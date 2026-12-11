@@ -56,7 +56,8 @@ if ($found) {
              '</dt><dd>', h(trim($found['collect_date'] . ' ' . $found['collect_time'])), '</dd>';
     }
     if ($found['total'] !== '' && (float)$found['total'] != 0.0) {
-        echo '<dt>Total so far</dt><dd>', h(wl_currency() . $found['total']), '</dd>';
+        $done = in_array($found['status'], ['Closed', 'Collected'], true);
+        echo '<dt>', $done ? 'Total' : 'Total so far', '</dt><dd>', h(wl_currency() . $found['total']), '</dd>';
     }
     if ($found['notes'] !== '') {
         echo '<dt>Notes</dt><dd>', h($found['notes']), '</dd>';

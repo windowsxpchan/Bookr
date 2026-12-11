@@ -415,6 +415,23 @@ static void test_db_roundtrip(void)
         CHECK(strncmp(rec + 155, "7890", 4) == 0);
         CHECK(strncmp(rec + 159, "Collect on", 10) == 0);
         CHECK(memcmp(rec + 179, "Customer says: \"it beeps\" three times\r\n", 39) == 0);
+        /* a closed ticket is exported as Closed or Collected */
+        wt_ticket closed = *rt;
+        closed.closed = true;
+        closed.collected = false;
+        char *up2 = wt_path_join(g_tmp, "upload2.dat");
+        FILE *fp2 = fopen(up2, "wb+");
+        CHECK(wt_weblink_write_record(fp2, &db, &closed) == WT_OK);
+        closed.collected = true;
+        CHECK(wt_weblink_write_record(fp2, &db, &closed) == WT_OK);
+        rewind(fp2);
+        char two[1024] = {0};
+        fread(two, 1, sizeof two - 1, fp2);
+        fclose(fp2);
+        remove(up2);
+        free(up2);
+        CHECK(strncmp(two + 119, "Closed              ", 20) == 0);
+        CHECK(strncmp(two + 218 + 119, "Collected           ", 20) == 0);
     }
     wt_db_close(&db);
 

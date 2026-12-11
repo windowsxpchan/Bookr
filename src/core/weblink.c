@@ -87,7 +87,9 @@ wt_status wt_weblink_write_record(FILE *fp, const wt_db *db, const wt_ticket *t)
     bad = bad || put_field(fp, c ? c->name : "", 30);
     bad = bad || put_field(fp, t->description, 40);
     bad = bad || put_field(fp, t->serial, 20);
-    bad = bad || put_field(fp, t->status, 20);
+    /* a closed ticket shows as closed, whatever its last status was */
+    const char *status = !t->closed ? t->status : t->collected ? "Collected" : "Closed";
+    bad = bad || put_field(fp, status, 20);
     bad = bad || put_field(fp, cdate, 8);
     bad = bad || put_field(fp, ctime, 8);
     bad = bad || put_field(fp, tel, 4);
