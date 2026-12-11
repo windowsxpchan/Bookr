@@ -3,11 +3,28 @@
 Bookr is a work ticket tracker for repair shops, written in modern portable
 C (C17, no third-party dependencies).
 
-**Status: version 0.15. Work tickets, quotations, customers, stock, stock orders
-to suppliers, the work scheduler, the employee time clock, counter sales, accounts,
-invoices and statements, service contracts, 28 reports, booking slips on an 80 mm receipt printer, a setup password, backup and restore, and customer notifications by email, WhatsApp or text, in a native Windows program (`Bookr.exe`,
-dark or light, Windows 7 and later) and from the command line
-(`bookr-cli`).** Both use the same `wtcore` library and data folder.
+**Status: version 0.17.** Work tickets, quotations, customers, stock, stock orders
+to suppliers, the work scheduler, the employee time clock, counter sales,
+lay-bys, accounts, invoices and statements, service contracts, reports,
+booking slips on an 80 mm receipt printer, a setup password, backup and
+restore, customer notifications by email, WhatsApp or text, import from the
+old WorkTracer, and WebLink pages for the shop website that Bookr can keep
+up to date by FTP.
+
+Three programs share the same `wtcore` library and data folder:
+
+- `Bookr.exe`: the Windows program (dark or light, Windows 7 and later)
+- `bookr-web.exe`: the whole program as web pages, for any browser on the
+  shop network
+- `bookr-cli.exe`: the command line
+
+## Download
+
+Ready-built copies are on the
+[releases page](https://github.com/windowsxpchan/Bookr/releases): a 64-bit
+and a 32-bit zip (each with all three programs, the HTML manual and the PDF
+manual), and a zip of the WebLink PHP pages for the website. Unzip anywhere
+and run `Bookr.exe`; nothing is installed.
 
 ## Manual
 
@@ -39,9 +56,11 @@ running on Windows 7; use `x86-windows.win7-gnu` for a 32-bit build):
 
 ```
 T="-target x86_64-windows.win7-gnu"
-zig cc $T -std=c17 -O2 -Isrc/core src/core/*.c src/cli/*.c -lshell32 -lwinspool -lbcrypt -lws2_32 -lsecur32 -lcrypt32 -o build/bookr-cli.exe
-zig cc $T -std=c17 -O2 -Isrc/core src/core/*.c tests/test_main.c -lwinspool -lbcrypt -lws2_32 -lsecur32 -lcrypt32 -o build/wt_tests.exe
-zig cc $T -std=c17 -O2 -Isrc/core -Isrc/gui -DUNICODE -D_UNICODE -municode src/core/*.c src/gui/*.c src/gui/bookr.rc -lcomctl32 -lshell32 -lole32 -luser32 -lgdi32 -ladvapi32 -lwinspool -luxtheme -lbcrypt -lws2_32 -lsecur32 -lcrypt32 -Wl,--subsystem,windows -o build/Bookr.exe
+L="-lwinspool -lbcrypt -lws2_32 -lsecur32 -lcrypt32 -ladvapi32 -lwininet"
+zig cc $T -std=c17 -O2 -Isrc/core src/core/*.c src/cli/*.c src/cli/bookr-cli.rc -lshell32 $L -o build/bookr-cli.exe
+zig cc $T -std=c17 -O2 -Isrc/core src/core/*.c tests/test_main.c $L -o build/wt_tests.exe
+zig cc $T -std=c17 -O2 -Isrc/core -Isrc/gui -DUNICODE -D_UNICODE -municode src/core/*.c src/gui/*.c src/gui/bookr.rc -lcomctl32 -lshell32 -lole32 -luser32 -lgdi32 -lcomdlg32 -luxtheme $L -Wl,--subsystem,windows -o build/Bookr.exe
+zig cc $T -std=c17 -O2 -Isrc/core -Isrc/web src/core/*.c src/web/*.c src/web/bookr-web.rc -lshell32 $L -o build/bookr-web.exe
 ```
 
 **Windows versions.** The programs run on Windows 7 SP1, 8, 8.1, 10 and 11,
@@ -113,7 +132,7 @@ and a customer with only a mobile number shows it as the contact number.
 | F12 | Reports |
 | Ctrl+K | Customers |
 | Ctrl+R | Reload from disk |
-| Ctrl+U | Export the WebLink files to `weblink\` in the data folder |
+| Ctrl+U | Export the WebLink files to `weblink\` in the data folder (Setup > WebLink upload (FTP) sends them to the website) |
 
 ### Dark mode
 
@@ -692,25 +711,50 @@ Run `bookr-cli help` for every command. The data folder is `./data`, or
   (`counter.tsv`, locked). Saving takes a folder lock (`data.lock`), so
   workstations sharing the folder don't overwrite each other.
 
-## WebLink compatibility
+## WebLink (the shop website)
 
-The `weblink/` folder has new PHP pages for the shop website (repair status
-and stock list) that read these files: see `weblink/README.md`.
+WebLink lets customers check a repair on the shop website (ticket number and
+the last 4 digits of their phone number) and see what is in stock.
 
-Setup > **WebLink upload (FTP)** can send them to the website after every change
-(see `weblink/README.md`).
+1. Upload the PHP pages in `weblink/` (or the release's
+   `weblink-pages` zip) to a folder on the website and put the shop name in
+   `weblink.php`. See `weblink/README.md`.
+2. In Bookr, **Setup > WebLink upload (FTP)**: the FTP server, port (usually
+   21), user name, password and that folder (for example
+   `/public_html/repairs`). **Upload now** checks them.
+3. Tick **Upload automatically after every change**. From then on Bookr
+   writes the WebLink files and sends them in the background whenever a
+   ticket, customer, stock item or setting is saved. The status bar shows
+   when the last upload finished, or why it failed.
 
-`bookr-cli weblink export [FOLDER]` writes these files in the fixed-width
-layouts the existing PHP pages read (see `src/core/weblink.h`):
+The FTP password is kept on each PC only (encrypted for the Windows user),
+so enter it on every PC that saves changes. Each file is sent under a
+temporary name and then renamed, so the pages never read a half-sent file.
+It is plain FTP: the password travels unencrypted. The web version has the
+same settings at the bottom of its Setup page; on the command line:
 
-- `upload.dat` and `sname.dat` for the ticket status pages
-  (`query.php` / `result.php`)
-- `webstock.dat` and `currency.dat` for the stock availability pages
-  (`stock.php` / `stock_1.php` / `stock_2.php`). Only items marked for the
-  web are listed (`stock edit ITEM --no-web` hides one).
+```
+bookr-cli settings set ftp_host ftp.example.com
+bookr-cli settings set ftp_user shop
+bookr-cli settings set ftp_folder /public_html/repairs
+bookr-cli settings set ftp_auto yes
+bookr-cli weblink password        # asks for it, kept on this PC
+bookr-cli weblink upload          # send the files now
+```
 
-Upload them next to those pages as before. WebLink dates are 8 characters
-(`settings set date_order dmy|mdy`). All text is UTF-8.
+Without FTP, **File > Export WebLink files** (Ctrl+U) or
+`bookr-cli weblink export [FOLDER]` writes the files to `weblink\` in the
+data folder to upload by hand. They use the fixed-width layouts of the
+original WorkTracer pages (see `src/core/weblink.h`), so those pages work
+too:
+
+- `upload.dat` and `sname.dat`: repair status. Closed tickets show as
+  "Collected" or "Closed".
+- `webstock.dat` and `currency.dat`: the stock list. Only items marked for
+  the web are listed (`stock edit ITEM --no-web` hides one).
+
+WebLink dates are 8 characters (`settings set date_order dmy|mdy`). All
+text is UTF-8.
 
 ## Data files
 
@@ -720,7 +764,7 @@ Every file is UTF-8, tab-separated text in the data folder: `settings.tsv`,
 `quote_charges.tsv` (quotations and their lines), `suppliers.tsv`,
 `orders.tsv` and `order_lines.tsv` (stock orders), `employees.tsv`,
 `holidays.tsv`, `breaks.tsv` and `schedule.tsv` (the scheduler), `timeclock.tsv`
-(the time clock), `security.tsv` (the setup password's hash and what it locks), `notifications.tsv` (the notices sent), a `backups` folder (the data as it was before each restore), `contracts.tsv` and `contract_payments.tsv` (service
+(the time clock), `security.tsv` (the setup password's hash and what it locks), `notifications.tsv` (the notices sent), a `backups` folder (the data as it was before each restore), a `weblink` folder (the WebLink files last written), `contracts.tsv` and `contract_payments.tsv` (service
 contracts), `laybys.tsv` and `layby_payments.tsv` (lay-bys) and `counter.tsv`.
 Stages 2 and 4 added columns at the end of `tickets.tsv` (and stage 2 of
 `charges.tsv`), and stage 6 the order quantity at the end of `stock.tsv`;
@@ -739,11 +783,15 @@ src/core/   wtcore library: data model, storage, totals, accounts, stock
             orders, the scheduler, the time clock, service contracts, reports (HTML, CSV,
             text), invoices, statements, quotations, orders, contracts and
             worksheets (HTML),
-            receipt slips (ESC/POS), WebLink export, import from WorkTracer
+            receipt slips (ESC/POS), WebLink export and FTP upload, import from
+            WorkTracer
 src/cli/    bookr-cli command-line program
 src/gui/    Bookr Windows program (Win32, common controls; theme.c is dark
             mode, compat.c the Windows 7 fallbacks)
+src/web/    bookr-web: the program as web pages (a small built-in web server)
+weblink/    the WebLink PHP pages for the shop website
 tests/      unit tests (wt_tests)
 docs/manual/ the user manual (HTML)
+docs/manual-src/ the manual's sources and the PDF build
 res/        the program icon
 ```
