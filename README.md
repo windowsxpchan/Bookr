@@ -531,6 +531,20 @@ file that Windows releases by itself, so a crash or power cut never leaves the
 folder locked. Changes made on other computers appear when you switch back
 to the program, or with Ctrl+R.
 
+## Web version
+
+`bookr-web.exe` runs the whole program as web pages, using the same data
+folder as `Bookr.exe` (both can be used at once). Double-click it and the
+browser opens at `http://127.0.0.1:8085`. Only that PC can use it unless
+it is started with `--lan`, which lets other PCs, tablets and phones on the
+shop network in (keep it to a private network, and set a setup password).
+
+    bookr-web [--data FOLDER] [--port N] [--lan] [--no-open] [--quiet]
+
+Slips print on the receipt printer of the PC running it; invoices, reports
+and other documents open in the browser to print. See the manual page
+"Using Bookr in a web browser".
+
 ## Quick tour
 
 ```

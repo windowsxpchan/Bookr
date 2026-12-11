@@ -2,7 +2,7 @@
 use strict; use warnings;
 my ($src, $out, $img) = @ARGV;
 my @order = qw(index getting-started tickets customers notifications quotations stock selling orders
-               accounts contracts reports scheduler timeclock setup printing data command-line faq);
+               accounts contracts reports scheduler timeclock setup printing data web command-line faq);
 my (%title, %lead, %body);
 opendir my $d, $src or die;
 for my $f (grep /\.html$/, readdir $d) {

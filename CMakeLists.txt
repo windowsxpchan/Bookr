@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(Bookr VERSION 0.15.0 LANGUAGES C)
+project(Bookr VERSION 0.16.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -104,4 +104,12 @@ if(WIN32)
     else()
         target_link_options(bookr PRIVATE -municode) # wWinMain entry point
     endif()
+endif()
+
+# bookr-web: the whole program as web pages, from the same data folder
+if(WIN32)
+    file(GLOB WEB_SOURCES src/web/*.c)
+    add_executable(bookr-web ${WEB_SOURCES} src/web/bookr-web.rc)
+    target_include_directories(bookr-web PRIVATE src/web)
+    target_link_libraries(bookr-web PRIVATE wtcore ws2_32 bcrypt shell32 winspool)
 endif()

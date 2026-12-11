@@ -6,7 +6,7 @@ my @groups = (
   ['Stock',          [qw(stock selling orders)]],
   ['Money',          [qw(accounts contracts reports)]],
   ['Staff',          [qw(scheduler timeclock)]],
-  ['Setting up',     [qw(setup printing data command-line)]],
+  ['Setting up',     [qw(setup printing data web command-line)]],
 );
 my (%title, %lead, %body);
 opendir my $d, $src or die; for my $f (sort grep /\.html$/, readdir $d) {
