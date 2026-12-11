@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt printer - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html">Getting started</a>
+    <a href="faq.html">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html">Customers</a>
+    <a href="notifications.html">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html">Accounts and invoices</a>
+    <a href="contracts.html">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html" class="here" aria-current="page">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Receipt printer</h1>
+<p class="lead">Print booking slips on a 58 or 80 mm thermal receipt printer.</p>
+<p>When a repair is booked in, Bookr can print a slip for the customer: your shop name and address, the ticket number (large, and as a barcode), the date and time it was booked in, the collect-on date, the customer, the item, its password and fault, the <b>estimated cost</b>, any deposit and charges, and your terms.</p>
+
+<h2>Setting up</h2>
+<ol class="steps">
+  <li><b>Install the printer in Windows first</b>, with its own driver (or Windows' "Generic / Text Only" driver).</li>
+  <li>Open <span class="ui">Setup &gt; Settings</span> and, under <span class="ui">Receipt printer</span>, choose it in the <span class="ui">Printer</span> list.</li>
+  <li>Choose the <span class="ui">Paper</span>: 80 mm (48 characters a line), 80 mm (42 characters a line) or 58 mm (32).</li>
+  <li>Set <span class="ui">Copies</span>. With 2, one is marked "CUSTOMER COPY" and the other "SHOP COPY".</li>
+  <li>Tick <span class="ui">Print a slip when a new ticket is saved</span> to print automatically, and <span class="ui">Cut the paper</span> if the printer has a cutter.</li>
+  <li>Type your terms and conditions in the <span class="ui">Footer</span> box.</li>
+  <li>Press <span class="ui">Print test slip</span>.</li>
+</ol>
+<div class="tip"><p>On the test slip, the line of numbers should fit on one line. If it wraps, choose "80 mm (42 characters a line)".</p></div>
+
+<h2>Printing a slip</h2>
+<ul>
+  <li>On a new ticket, <span class="ui">Create and print</span> saves it and prints the slip in one step.</li>
+  <li>On an existing ticket, <span class="ui">Print slip</span> prints it again.</li>
+  <li>Converting a quotation into a ticket prints the slip too.</li>
+</ul>
+<p>If a slip can't print (the printer is off or out of paper, say), Bookr tells you, but the ticket is saved either way. Press <span class="ui">Print slip</span> once the printer is ready.</p>
+
+<h2>Which printers work?</h2>
+<p>Almost any thermal receipt printer: Bookr sends standard ESC/POS commands, which Epson TM, Star, Xprinter, Rongta, Munbyn and most others understand. £ and most accented letters print correctly; the euro sign prints as "EUR".</p>
+
+<div class="pager"><a class="prev" href="setup.html">&larr; Settings and password</a> <a class="next" href="data.html">Your data &rarr;</a></div>
+<div class="foot">Bookr 0.15</div>
+  </div>
+</div>
+</body>
+</html>

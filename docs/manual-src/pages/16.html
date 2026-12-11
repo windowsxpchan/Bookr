@@ -1,0 +1,25 @@
+<!--printing.html|Receipt printer|Print booking slips on a 58 or 80 mm thermal receipt printer.-->
+<p>When a repair is booked in, Bookr can print a slip for the customer: your shop name and address, the ticket number (large, and as a barcode), the date and time it was booked in, the collect-on date, the customer, the item, its password and fault, the <b>estimated cost</b>, any deposit and charges, and your terms.</p>
+
+<h2>Setting up</h2>
+<ol class="steps">
+  <li><b>Install the printer in Windows first</b>, with its own driver (or Windows' "Generic / Text Only" driver).</li>
+  <li>Open <span class="ui">Setup &gt; Settings</span> and, under <span class="ui">Receipt printer</span>, choose it in the <span class="ui">Printer</span> list.</li>
+  <li>Choose the <span class="ui">Paper</span>: 80 mm (48 characters a line), 80 mm (42 characters a line) or 58 mm (32).</li>
+  <li>Set <span class="ui">Copies</span>. With 2, one is marked "CUSTOMER COPY" and the other "SHOP COPY".</li>
+  <li>Tick <span class="ui">Print a slip when a new ticket is saved</span> to print automatically, and <span class="ui">Cut the paper</span> if the printer has a cutter.</li>
+  <li>Type your terms and conditions in the <span class="ui">Footer</span> box.</li>
+  <li>Press <span class="ui">Print test slip</span>.</li>
+</ol>
+<div class="tip"><p>On the test slip, the line of numbers should fit on one line. If it wraps, choose "80 mm (42 characters a line)".</p></div>
+
+<h2>Printing a slip</h2>
+<ul>
+  <li>On a new ticket, <span class="ui">Create and print</span> saves it and prints the slip in one step.</li>
+  <li>On an existing ticket, <span class="ui">Print slip</span> prints it again.</li>
+  <li>Converting a quotation into a ticket prints the slip too.</li>
+</ul>
+<p>If a slip can't print (the printer is off or out of paper, say), Bookr tells you, but the ticket is saved either way. Press <span class="ui">Print slip</span> once the printer is ready.</p>
+
+<h2>Which printers work?</h2>
+<p>Almost any thermal receipt printer: Bookr sends standard ESC/POS commands, which Epson TM, Star, Xprinter, Rongta, Munbyn and most others understand. £ and most accented letters print correctly; the euro sign prints as "EUR".</p>

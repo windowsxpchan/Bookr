@@ -1,0 +1,35 @@
+<!--setup.html|Settings and password|Your shop's details, prices and labels, the setup password, and your website's stock pages.-->
+<div class="figure"><img src="img/settings.png" alt="The settings window"><div class="caption"><span class="ui">Setup &gt; Settings</span></div></div>
+
+<h2>Shop settings</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td class="ui">Shop name</td><td>Shown across the home screen, in the title bar, and on slips and printed pages.</td></tr>
+  <tr><td class="ui">Tax rate %</td><td>Added to taxable lines. Use 0 if you don't charge tax.</td></tr>
+  <tr><td class="ui">Labour rate per hour</td><td>The standard rate for hourly labour, the time clock and the scheduler.</td></tr>
+  <tr><td class="ui">Standard stock markup %</td><td>Prices any stock item that has a cost price but no sales price.</td></tr>
+  <tr><td class="ui">Currency symbol</td><td>£ unless you change it, for example to € or $.</td></tr>
+  <tr><td class="ui">Charge stock used on repairs at cost price</td><td>Tick to charge parts on tickets at cost rather than the sales price.</td></tr>
+  <tr><td class="ui">Serial number, "Collect on", "Collected on" labels</td><td>Rename these boxes to suit your trade, for example "IMEI".</td></tr>
+  <tr><td class="ui">Ticket numbering</td><td>Leave on "Reserve number when a ticket starts" when several PCs share the data, so two people never get the same number.</td></tr>
+  <tr><td class="ui">Sales numbering</td><td>Counter sales share the ticket numbers, or have their own (M0000001…).</td></tr>
+  <tr><td class="ui">Shop address, phone, email, tax registration no.</td><td>Printed at the top of invoices, statements and quotations.</td></tr>
+  <tr><td class="ui">Receipt printer</td><td>See <a href="printing.html">Receipt printer</a>.</td></tr>
+  <tr><td class="ui">Text printed on service contracts</td><td>Your terms, printed on every contract.</td></tr>
+  <tr><td class="ui">Also save each report as a spreadsheet</td><td>Keeps a .csv copy of every report you run.</td></tr>
+</table>
+
+<h2 id="password">The setup password</h2>
+<div class="figure"><img src="img/passwords.png" alt="The passwords window"><div class="caption"><span class="ui">Setup &gt; Passwords</span>: set the password and choose what else it locks</div></div>
+<p>One password keeps staff out of the setup commands. Set it in <span class="ui">Setup &gt; Passwords</span>. Until you do, nothing is locked.</p>
+<ul>
+  <li><b>When Bookr starts</b> it asks for the password. Press <span class="ui">Continue</span> to skip it: tickets, customers, selling and the rest of the everyday work stay open to everyone.</li>
+  <li><b>Always locked:</b> the Setup menu, <span class="ui">File &gt; Open data folder</span>, restoring a backup, importing and resetting.</li>
+  <li><b>Lock more if you like</b> by ticking them in <span class="ui">Setup &gt; Passwords</span>: reports; accounts; stock; stock orders and suppliers; service contracts; employees, holidays and breaks; changing time clock entries; removing customers and deleting tickets.</li>
+  <li>After typing the password once, you stay logged on until you press <span class="ui">Log on</span> on the toolbar again (or <span class="ui">File &gt; Log on / log off setup</span>). The status bar says "Setup: logged on" while you are.</li>
+</ul>
+<div class="warn"><p><b>Forgotten the password?</b> Close Bookr and delete the file <code>security.tsv</code> from the data folder. That removes the password and all the locks; nothing else is affected.</p></div>
+<p>The password itself is never saved, only a scrambled form of it. It keeps people out of parts of Bookr; it doesn't protect the data files, so keep the data folder somewhere only staff can reach.</p>
+
+<h2 id="weblink">WebLink: repair status and stock on your website</h2>
+<p>If your website has the WebLink pages (where customers check a repair's progress and see what's in stock), <span class="ui">File &gt; Export WebLink files</span> (<kbd>Ctrl</kbd>+<kbd>U</kbd>) writes the files those pages read into the <code>weblink</code> folder in your data folder. Upload them to your website as before. Only stock items with <span class="ui">Show on WebLink</span> ticked are listed.</p>

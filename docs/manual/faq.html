@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions and fixes - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html">Getting started</a>
+    <a href="faq.html" class="here" aria-current="page">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html">Customers</a>
+    <a href="notifications.html">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html">Accounts and invoices</a>
+    <a href="contracts.html">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Questions and fixes</h1>
+<p class="lead">Answers for when something doesn't do what you expect.</p>
+<h3>I've forgotten the setup password.</h3>
+<p>Close Bookr and delete <code>security.tsv</code> from the data folder. The password and its locks are removed; nothing else changes.</p>
+
+<h3>Another PC's changes aren't showing.</h3>
+<p>Press <kbd>Ctrl</kbd>+<kbd>R</kbd>. Also check both PCs use the same data folder: it's shown at the bottom left of the home screen.</p>
+
+<h3>The booking slip doesn't print.</h3>
+<ul>
+  <li>Check the printer is on, has paper, and prints a Windows test page.</li>
+  <li>In <span class="ui">Setup &gt; Settings</span>, check the right printer is chosen and press <span class="ui">Print test slip</span>.</li>
+  <li>If the text comes out as gibberish, the printer may not understand ESC/POS commands; most thermal receipt printers do.</li>
+</ul>
+
+<h3>The slip's lines wrap or look squashed.</h3>
+<p>Change <span class="ui">Paper</span> to "80 mm (42 characters a line)", or "58 mm" for narrow paper.</p>
+
+<h3>Email won't send.</h3>
+<ul>
+  <li>Gmail and Microsoft 365 need an <b>app password</b>, not your normal one.</li>
+  <li>Try port 587 with STARTTLS, or 465 with TLS.</li>
+  <li>Read the server's reply in the error message: it usually names the problem.</li>
+  <li>The password is kept per PC: enter it on each PC that sends email.</li>
+</ul>
+
+<h3>I can't remove a customer.</h3>
+<p>They still have something open: a ticket, a quotation, money owing, a service contract or a lay-by. Close or settle it first.</p>
+
+<h3>I can't reopen a ticket.</h3>
+<p>An account payment has been taken against it. Cancel the payment first with <span class="ui">Accounts &gt; Cancel payment</span>.</p>
+
+<h3>Bookr won't start on Windows 7.</h3>
+<p>It needs the Universal C Runtime. Install Windows Updates (KB2999226), or any Visual C++ 2015 or later redistributable from Microsoft.</p>
+
+<h3>I imported the wrong files, or reset by mistake.</h3>
+<p>Use <span class="ui">File &gt; Restore backup</span> and choose the "Before import" or "Before reset" folder inside the data folder's <code>backups</code> folder.</p>
+
+<h3>How do I move Bookr to a new PC?</h3>
+<p>Copy the Bookr program folder and the data folder across (or make a backup and restore it on the new PC). Then point Bookr at the data folder with <span class="ui">File &gt; Open data folder</span>. Re-enter the email password, since that's kept per PC.</p>
+
+<div class="pager"><a class="prev" href="getting-started.html">&larr; Getting started</a> <a class="next" href="tickets.html">Work tickets &rarr;</a></div>
+<div class="foot">Bookr 0.15</div>
+  </div>
+</div>
+</body>
+</html>

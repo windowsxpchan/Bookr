@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service contracts - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html">Getting started</a>
+    <a href="faq.html">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html">Customers</a>
+    <a href="notifications.html">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html">Accounts and invoices</a>
+    <a href="contracts.html" class="here" aria-current="page">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Service contracts</h1>
+<p class="lead">A care plan for a customer: they pay a fee, and their repairs during the contract are discounted.</p>
+<h2>How a contract works</h2>
+<div class="figure"><img src="img/contracts.png" alt="The service contracts list"><div class="caption"><span class="ui">Contracts &gt; Service contracts</span> (<kbd>Ctrl</kbd>+<kbd>J</kbd>)</div></div>
+<p>A contract runs for a period, usually a year. The customer pays a fee, all at once or in parts. While it runs, every repair they book in gets a discount: one percentage off labour and another off parts.</p>
+
+<h2>Starting a contract</h2>
+<ol class="steps">
+  <li>Choose <span class="ui">Contracts &gt; New service contract</span> and pick the customer.</li>
+  <li>Type a description, check the dates (a year from today unless you change them), and enter the fee and the two discounts.</li>
+  <li>Press <span class="ui">Print contract</span> for a copy to sign. It includes your contract wording from <span class="ui">Setup &gt; Settings</span>.</li>
+</ol>
+
+<h2>Discounts on tickets</h2>
+<p>You don't need to do anything: every labour and parts line added to the customer's tickets booked in while the contract runs gets its discount. The ticket's title bar names the contract and its discounts. A discount you type on a line yourself is kept.</p>
+
+<h2>Payments, cancelling and removing</h2>
+<ul>
+  <li><span class="ui">Take payment</span> takes all or part of what's still owed. <span class="ui">Cancel payment</span> undoes one; it stays listed, marked cancelled.</li>
+  <li><span class="ui">Cancel contract</span> ends it from today. Repairs booked in from today get no discount, nothing more is owed, and it can't be changed again.</li>
+  <li>A contract can only be removed while nothing has been paid on it.</li>
+</ul>
+<p><span class="ui">Contracts &gt; Service contracts</span> (<kbd>Ctrl</kbd>+<kbd>J</kbd>) lists current contracts, those with money owing, or all of them. A contract's <b>cost</b> is the total discount the customer has had through it, so you can see whether it pays.</p>
+
+<div class="pager"><a class="prev" href="accounts.html">&larr; Accounts and invoices</a> <a class="next" href="reports.html">Reports &rarr;</a></div>
+<div class="foot">Bookr 0.15</div>
+  </div>
+</div>
+</body>
+</html>

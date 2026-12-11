@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html" class="here" aria-current="page">Getting started</a>
+    <a href="faq.html">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html">Customers</a>
+    <a href="notifications.html">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html">Accounts and invoices</a>
+    <a href="contracts.html">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Getting started</h1>
+<p class="lead">Installing Bookr, the first run, and how the screens work.</p>
+<h2>What you need</h2>
+<ul>
+  <li>Windows 7 SP1, 8, 8.1, 10 or 11, 32- or 64-bit. Use the files in the <code>x86</code> folder on 32-bit Windows.</li>
+  <li><b>Windows 7 only:</b> the Universal C Runtime. A Windows 7 PC kept up to date through Windows Update already has it (update KB2999226), and so does any PC with a Visual C++ 2015 or later redistributable installed. Sending email also needs Service Pack 1 with its updates.</li>
+</ul>
+<p>There's nothing to install: copy the Bookr folder anywhere and run <code>Bookr.exe</code>. You can pin it to the taskbar or make a desktop shortcut as usual.</p>
+
+<h2>The first run</h2>
+<ol class="steps">
+  <li><b>Choose where the data goes.</b> Bookr starts with a <code>data</code> folder next to the program. To keep it elsewhere, or to share it between several PCs, use <span class="ui">File &gt; Open data folder</span>. See <a href="data.html">Your data</a>.</li>
+  <li><b>Fill in your shop's details</b> in <span class="ui">Setup &gt; Settings</span>: the shop name (it appears across the home screen and in the title bar), tax rate, hourly labour rate, currency symbol, and the address, phone and email printed on invoices.</li>
+  <li><b>Set up the receipt printer</b> if you have one, so booking slips print. See <a href="printing.html">Receipt printer</a>.</li>
+  <li><b>Set a setup password</b> in <span class="ui">Setup &gt; Passwords</span> if staff shouldn't change settings or see reports. See <a href="setup.html#password">the setup password</a>.</li>
+  <li><b>Coming from the old WorkTracer?</b> Bring your customers and tickets across with <span class="ui">File &gt; Import old WorkTracer data</span>. See <a href="data.html#import">Importing</a>.</li>
+</ol>
+
+<h2>The home screen</h2>
+<div class="figure"><img src="img/home.png" alt="The home screen"><div class="caption">The home screen, with the toolbar along the top and the status bar along the bottom.</div></div>
+<table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td class="ui">NEW TICKET</td><td>Book in a repair: choose or add the customer, then fill in the ticket.</td></tr>
+  <tr><td class="ui">EDIT TICKET</td><td>Opens the ticket list ready to search: type the ticket number and press <kbd>Enter</kbd>.</td></tr>
+  <tr><td class="ui">SELL STOCK</td><td>A counter sale.</td></tr>
+  <tr><td class="ui">NEW CUSTOMER</td><td>Add a customer without booking anything in.</td></tr>
+  <tr><td class="ui">NEW STOCK ITEM</td><td>Add an item to your stock list.</td></tr>
+  <tr><td class="ui">OPEN TICKETS</td><td>Every ticket, coloured by state, with a filter.</td></tr>
+  <tr><td class="ui">CUSTOMERS</td><td>Find, change, add or remove customers.</td></tr>
+  <tr><td class="ui">STOCK</td><td>Find, change, receive, add or remove stock items.</td></tr>
+  <tr><td class="ui">QUOTATIONS</td><td>Open, expired, declined and accepted quotations.</td></tr>
+</table>
+<p>The <b>toolbar</b> has the same jobs plus stock orders, the scheduler, the time clock, account payments, invoices, service contracts, reports and settings. Hover over a button to see its shortcut key. On Windows 7 and 8 the toolbar shows words without pictures.</p>
+<p>The <b>status bar</b> at the bottom shows the data folder, how many tickets and quotations are open, the number of customers and stock items, how many items are low, and stock orders still to arrive.</p>
+
+<h2>Lists and searching</h2>
+<p>Every list window (tickets, customers, stock, quotations and so on) works the same way:</p>
+<ul>
+  <li>Type in the <span class="ui">Search</span> box to narrow the list. You can type a number, part of a name, part of an email, or the last 4 digits of a phone number.</li>
+  <li>Double-click a row, or select it and press <kbd>Enter</kbd>, to open it.</li>
+  <li>Click a column heading to sort by it.</li>
+</ul>
+<div class="tip"><p>Ticket numbers are 8 digits, but you never have to type the zeros: <code>178</code> finds ticket <code>00000178</code>.</p></div>
+
+<h2 id="keys">Keyboard shortcuts</h2>
+<table>
+  <tr><th>Key</th><th>Does</th></tr>
+  <tr><td><kbd>F1</kbd></td><td>This manual</td></tr>
+  <tr><td><kbd>F2</kbd></td><td>New work ticket</td></tr>
+  <tr><td><kbd>F3</kbd></td><td>Edit a ticket (the ticket list, ready to search)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Ticket list</td></tr>
+  <tr><td><kbd>F4</kbd> / <kbd>F5</kbd></td><td>Add a stock item / stock list</td></tr>
+  <tr><td><kbd>F6</kbd></td><td>Sell stock over the counter</td></tr>
+  <tr><td><kbd>F7</kbd></td><td>Accept an account payment</td></tr>
+  <tr><td><kbd>F8</kbd></td><td>Print an invoice</td></tr>
+  <tr><td><kbd>F9</kbd></td><td>New quotation</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Quotations</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Customers</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Notify a customer</td></tr>
+  <tr><td><kbd>F11</kbd></td><td>Scheduler (inside it, <kbd>F10</kbd> / <kbd>F12</kbd> move a day back / forward)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Employee time clock</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td><td>Stock orders / new stock order</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>J</kbd></td><td>Service contracts</td></tr>
+  <tr><td><kbd>F12</kbd></td><td>Reports</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Reload: show changes made on other PCs straight away</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>U</kbd></td><td>Export the WebLink files for your website</td></tr>
+</table>
+
+<h2>Dark and light</h2>
+<p>Bookr starts dark. <span class="ui">Setup &gt; Dark mode</span> switches between dark and light, and each PC remembers its own choice. If Windows is set to a high-contrast theme, Bookr uses that instead. Printed pages (invoices, quotations and so on) are always black on white.</p>
+
+<div class="pager"><a class="prev" href="index.html">&larr; Welcome</a> <a class="next" href="faq.html">Questions and fixes &rarr;</a></div>
+<div class="foot">Bookr 0.15</div>
+  </div>
+</div>
+</body>
+</html>

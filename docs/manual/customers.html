@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html">Getting started</a>
+    <a href="faq.html">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html" class="here" aria-current="page">Customers</a>
+    <a href="notifications.html">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html">Accounts and invoices</a>
+    <a href="contracts.html">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Customers</h1>
+<p class="lead">Each customer has a name, a contact number and an email address. Nothing else is asked for.</p>
+<div class="figure"><img src="img/customers.png" alt="The customer list"><div class="caption">The customer list (<span class="ui">CUSTOMERS</span> or <kbd>Ctrl</kbd>+<kbd>K</kbd>).</div></div>
+
+<h2>Adding a customer</h2>
+<p>Press <span class="ui">NEW CUSTOMER</span>, or <span class="ui">New customer</span> while booking in a ticket. Type their name, a contact number and their email (for sending notices). Each customer is numbered automatically.</p>
+
+<h2>Finding a customer</h2>
+<p>In any customer search you can type:</p>
+<ul>
+  <li>their customer number,</li>
+  <li>part of their name or email,</li>
+  <li>the last 4 digits of their phone number.</li>
+</ul>
+
+<h2>Changing or removing a customer</h2>
+<p>Open the customer from the list to change their details. <span class="ui">Remove</span> deletes a customer, but only when nothing depends on them:</p>
+<ul>
+  <li>no open tickets or quotations,</li>
+  <li>no money owing on their account,</li>
+  <li>no service contracts or lay-bys.</li>
+</ul>
+<p>If the setup password locks "removing customers and deleting tickets", removing one asks for it.</p>
+
+<div class="note"><p><b>Account holders</b>, the companies or people you send invoices to, are kept separately and do have an address. See <a href="accounts.html#holders">Account holders</a>.</p></div>
+
+<div class="pager"><a class="prev" href="tickets.html">&larr; Work tickets</a> <a class="next" href="notifications.html">Telling customers &rarr;</a></div>
+<div class="foot">Bookr 0.15</div>
+  </div>
+</div>
+</body>
+</html>

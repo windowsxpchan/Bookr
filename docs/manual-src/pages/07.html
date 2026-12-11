@@ -1,0 +1,26 @@
+<!--stock.html|Stock|Keep a list of the parts and products you fit and sell, with their prices and how many you have.-->
+<div class="figure"><img src="img/stock.png" alt="The stock list"><div class="caption">The stock list (<span class="ui">STOCK</span> or <kbd>F5</kbd>). <span class="ui">Show</span> can limit it to items that are running low.</div></div>
+
+<h2>Adding a stock item</h2>
+<p>Press <span class="ui">NEW STOCK ITEM</span> (<kbd>F4</kbd>) and fill in:</p>
+<table>
+  <tr><th>Box</th><th>What it's for</th></tr>
+  <tr><td class="ui">Stock number</td><td>Leave blank to number it automatically, or type your own, such as the barcode number on the packet (up to 14 characters).</td></tr>
+  <tr><td class="ui">Description</td><td>What it is, as it should appear on tickets and receipts.</td></tr>
+  <tr><td class="ui">Unit, Category</td><td>For grouping (Parts, Accessories…) and how it's sold (each, metre…).</td></tr>
+  <tr><td class="ui">Cost price, Sales price</td><td>What you pay and what you charge. Leave the sales price blank to set the price at the time of each sale, for things like cable sold by length.</td></tr>
+  <tr><td class="ui">Quantity, Reorder level</td><td>How many you have, and the level at which it counts as low.</td></tr>
+  <tr><td class="ui">Order qty</td><td>How many you usually order from the supplier.</td></tr>
+  <tr><td class="ui">Taxable</td><td>Whether tax is charged on it.</td></tr>
+  <tr><td class="ui">Show on WebLink</td><td>Whether it appears on your website's stock pages (see <a href="setup.html#weblink">WebLink</a>).</td></tr>
+</table>
+<div class="tip"><p>Set a <b>standard stock markup</b> in Settings (for example 40%) and any item with a cost price but no sales price is priced automatically at cost plus that markup.</p></div>
+
+<h2>Receiving stock</h2>
+<p>When stock arrives, select the item and press <span class="ui">Receive</span>. Type how many came in and, if it changed, what you paid. To book in a whole delivery against a supplier order, use <a href="orders.html">stock orders</a> instead.</p>
+
+<h2>Low stock</h2>
+<p>An item is low when the number in stock is at or below its reorder level. The status bar on the home screen counts them, and <span class="ui">Stock &gt; Show low stock</span> lists them. Bookr lets you sell more than you have (the count goes below zero, with a warning), because in a real shop the shelf is sometimes ahead of the computer.</p>
+
+<h2>Stock on repairs</h2>
+<p>Stock added to a ticket comes out of stock straight away and goes back if the line is removed. To charge stock used on repairs at cost price rather than the sales price, tick <span class="ui">Charge stock used on repairs at cost price</span> in Settings.</p>

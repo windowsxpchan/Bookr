@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time clock - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html">Getting started</a>
+    <a href="faq.html">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html">Customers</a>
+    <a href="notifications.html">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html">Accounts and invoices</a>
+    <a href="contracts.html">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html" class="here" aria-current="page">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Time clock</h1>
+<p class="lead">Staff clock on to a job and off again, and the time can go straight onto the ticket.</p>
+<div class="figure"><img src="img/timeclock.png" alt="The employee time clock"><div class="caption">The time clock (<span class="ui">Time clock</span> on the toolbar, or <kbd>Ctrl</kbd>+<kbd>L</kbd>).</div></div>
+<h2>Clocking on and off</h2>
+<ol class="steps">
+  <li><b>Clock on:</b> choose the employee and the ticket (or <span class="ui">New ticket</span>), fill in the <span class="ui">Type of labour</span>, such as "Diagnosis", and check the <span class="ui">Rate per hour</span>. Each person is on one job at a time; the window shows what they're on and for how long.</li>
+  <li><b>Clock off:</b> choose the employee and press <span class="ui">Clock off</span>. Bookr offers to put the time on the ticket as hourly labour, in their name, at that rate.</li>
+</ol>
+
+<h2>Fixing mistakes</h2>
+<p>The list below shows who's clocked on now, today's entries, this week's, or all of them.</p>
+<ul>
+  <li><span class="ui">Change</span> fixes an entry, such as a forgotten clock-off or the wrong ticket.</li>
+  <li><span class="ui">Add to ticket</span> puts an entry's time on its ticket later.</li>
+  <li><span class="ui">Remove</span> deletes an entry.</li>
+</ul>
+<p>Once an entry's time is on the ticket, the entry is locked: change the labour line on the ticket instead. An employee with time clock entries can't be removed, so their name stays in the reports.</p>
+<p>Three reports use the time clock: <b>Employees clocked on</b>, <b>Time clock for an employee</b> and <b>Time clock for a ticket</b>.</p>
+
+<div class="pager"><a class="prev" href="scheduler.html">&larr; Scheduler</a> <a class="next" href="setup.html">Settings and password &rarr;</a></div>
+<div class="foot">Bookr 0.15</div>
+  </div>
+</div>
+</body>
+</html>

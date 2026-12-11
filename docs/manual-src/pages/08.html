@@ -1,0 +1,31 @@
+<!--selling.html|Selling and lay-bys|Sell over the counter, or keep an item for a customer while they pay for it in instalments.-->
+<h2>Counter sales</h2>
+<ol class="steps">
+  <li>Press <span class="ui">SELL STOCK</span> (<kbd>F6</kbd>).</li>
+  <li>Choose who's buying: tick <span class="ui">Walk-in customer</span>, or press <span class="ui">Choose</span> for an existing or new customer.</li>
+  <li>Press <span class="ui">Add item</span> for each item. Search by stock number, description or category, then type the quantity. An item without a set price asks for one.</li>
+  <li>Choose the <span class="ui">Payment method</span>, take off any <span class="ui">Discount amount</span>, and press <span class="ui">Complete sale</span>. Choose <span class="ui">Post to account</span> to let a known customer pay later (not for walk-ins).</li>
+</ol>
+<div class="figure"><img src="img/choose-stock.png" alt="Choosing a stock item"><div class="caption">Choosing an item. The same window is used for adding stock to tickets.</div></div>
+<p>Sales use the same numbers as tickets unless you choose <span class="ui">Sales numbering: Separate</span> in Settings, which numbers them <code>M0000001</code>, <code>M0000002</code> and so on. Counter sales always use the sales price.</p>
+
+<h2 id="laybys">Lay-bys</h2>
+<div class="figure"><img src="img/laybys.png" alt="The lay-bys list"><div class="caption"><span class="ui">Stock &gt; Lay-bys &gt; Lay-bys</span></div></div>
+<p>A lay-by keeps an item aside for a customer while they pay for it bit by bit.</p>
+<h3>Starting a lay-by</h3>
+<ol class="steps">
+  <li>Choose <span class="ui">Stock &gt; Lay-bys &gt; New lay-by</span> and pick the customer.</li>
+  <li>Pick the item from stock (it comes out of stock now, set aside for them), or type one that isn't in stock.</li>
+  <li>Set the price, including any lay-by charge you make, and take the first payment.</li>
+  <li>Tick <span class="ui">Print a statement</span> to give them a record.</li>
+</ol>
+<h3>Looking after a lay-by</h3>
+<p><span class="ui">Stock &gt; Lay-bys &gt; Lay-bys (payments, release)</span> lists open lay-bys (or all of them). Open one to:</p>
+<table>
+  <tr><th>Button</th><th>Does</th></tr>
+  <tr><td class="ui">Take payment</td><td>Records an instalment, up to what's still owed.</td></tr>
+  <tr><td class="ui">Cancel payment</td><td>For a payment taken by mistake. It stays in the list, marked cancelled, and the amount is owed again.</td></tr>
+  <tr><td class="ui">Release item</td><td>Hands the item over. Only possible once it's paid in full; after that the lay-by can't change.</td></tr>
+  <tr><td class="ui">Cancel lay-by</td><td>Only once every payment has been refunded and cancelled. A stock item goes back into stock.</td></tr>
+  <tr><td class="ui">Print statement</td><td>The item, the payments and what's still owed.</td></tr>
+</table>

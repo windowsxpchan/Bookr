@@ -1,0 +1,62 @@
+<!--data.html|Your data|Where Bookr keeps its data, sharing it between PCs, backups, importing from WorkTracer, and starting afresh.-->
+<h2>The data folder</h2>
+<p>Everything Bookr knows is in one folder. It uses, in this order:</p>
+<ol>
+  <li>a folder given when starting it, as in <code>Bookr.exe "D:\Shop data"</code> (for that time only);</li>
+  <li>the folder last chosen with <span class="ui">File &gt; Open data folder</span>;</li>
+  <li>the <code>data</code> folder next to the program.</li>
+</ol>
+<p>The status bar on the home screen shows which folder is in use. Printed invoices, statements, quotations, orders, worksheets and reports are saved in folders inside it, such as <code>invoices</code> and <code>reports</code>.</p>
+
+<h2 id="network">Using Bookr on several PCs</h2>
+<p>Put the data folder on a shared network folder, then on each PC choose it with <span class="ui">File &gt; Open data folder</span>. Everyone works on the same tickets, customers and stock.</p>
+<ul>
+  <li>Each change takes a moment and then lets go, so one PC never holds up another, even with a window left open.</li>
+  <li>Changes from other PCs appear when you switch back to Bookr, or straight away with <kbd>Ctrl</kbd>+<kbd>R</kbd>.</li>
+  <li>If a PC crashes or loses power, the folder is never left locked.</li>
+</ul>
+
+<h2 id="backup">Backing up</h2>
+<div class="figure"><img src="img/backup.png" alt="The backup window"><div class="caption"><span class="ui">File &gt; Back up data</span></div></div>
+<ol class="steps">
+  <li>Choose <span class="ui">File &gt; Back up data</span>.</li>
+  <li>Choose where to put it with <span class="ui">Browse</span>. A flash drive or another computer is best, so a backup survives if this PC fails.</li>
+  <li>Press <span class="ui">Back up now</span>. Bookr makes a new folder named "Bookr backup" plus the date and time, and says how many tickets, customers and stock items it copied.</li>
+</ol>
+<p>Each backup is a new folder, so an older one is never overwritten. Tick <span class="ui">Offer a backup each time Bookr closes</span> to be asked every time you close Bookr: <span class="ui">Yes</span> backs up and closes, <span class="ui">No</span> just closes, <span class="ui">Cancel</span> keeps Bookr open.</p>
+<p>Only the data is backed up, not printed invoices and reports: those can be printed again from the data.</p>
+
+<h2 id="restore">Restoring a backup</h2>
+<ol class="steps">
+  <li>Choose <span class="ui">File &gt; Restore backup</span> (this needs the setup password, if you've set one).</li>
+  <li>Pick the "Bookr backup" folder. Bookr checks it reads cleanly and shows what's in it.</li>
+  <li>Confirm. The backup replaces the current data on every PC that shares the folder.</li>
+</ol>
+<div class="tip"><p>Before restoring, Bookr saves the data as it was into the <code>backups</code> folder inside the data folder, named "Before restore" and the date. Restoring that folder undoes the restore.</p></div>
+
+<h2 id="import">Importing from the old WorkTracer</h2>
+<div class="figure"><img src="img/import.png" alt="The import window"><div class="caption"><span class="ui">File &gt; Import old WorkTracer data</span></div></div>
+<ol class="steps">
+  <li>Find the old program's data folder and the files <code>customers.dat</code> and <code>ticket.dat</code>.</li>
+  <li>Choose <span class="ui">File &gt; Import old WorkTracer data</span>, press <span class="ui">Browse</span> next to each box and pick the files. You can import either one, or both.</li>
+  <li>Press <span class="ui">Import</span>, then <span class="ui">Yes</span> to confirm. Bookr says how many customers and tickets came across.</li>
+</ol>
+<ul>
+  <li>Customer and ticket numbers stay the same, so new tickets carry on after your old ones.</li>
+  <li>Customers come across with their name and phone number. Where the old program held two numbers joined with "/", the second becomes the mobile number.</li>
+  <li>Tickets keep their dates and booking time, fault, make and model, notes and deposit. Each ticket's old total becomes its <span class="ui">Estimated cost</span>, with no charges added, so add the real work and parts as usual. Closed tickets come across closed and collected.</li>
+  <li><b>Importing replaces what is here.</b> Every customer and ticket in Bookr is deleted first (with their quotations, contracts, lay-bys and account payments), then the old ones are added. Stock, suppliers, employees and settings stay. Importing the same files again gives the same result, not twice as much.</li>
+  <li>If a customer or ticket number appears more than once in the old files, the first one is kept and the rest are left out. Records that can't be read are left out too. Bookr says how many were left out.</li>
+  <li>If a file can't be opened, or isn't an old WorkTracer file at all, nothing changes.</li>
+  <li>Your data as it was is saved first in the <code>backups</code> folder as "Before import", so you can undo it with <span class="ui">Restore backup</span>.</li>
+</ul>
+
+<h2 id="reset">Starting afresh</h2>
+<div class="figure"><img src="img/reset.png" alt="The reset database window"><div class="caption"><span class="ui">File &gt; Reset database</span></div></div>
+<p><span class="ui">File &gt; Reset database</span> deletes all tickets, or all customers. It needs the setup password if one is set, and asks you to confirm.</p>
+<table>
+  <tr><th>Tick</th><th>Deletes</th><th>Keeps</th></tr>
+  <tr><td class="ui">All tickets</td><td>Every ticket, with its account payments, notices sent, time clock entries and scheduled work</td><td>Customers</td></tr>
+  <tr><td class="ui">All customers</td><td>Every customer and every ticket, plus their quotations, service contracts and lay-bys. Items set aside on open lay-bys go back into stock.</td><td>—</td></tr>
+</table>
+<p>Either way, stock, account holders, suppliers, stock orders, employees and settings stay, and numbering carries on where it was. A copy of the data is saved first in the <code>backups</code> folder as "Before reset". To undo, restore that folder.</p>

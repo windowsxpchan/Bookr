@@ -1,0 +1,489 @@
+/* Bookr GUI - resource identifiers. */
+#ifndef WT_RESOURCE_H
+#define WT_RESOURCE_H
+
+#define IDI_APP 1
+#define IDR_MENU 2
+#define IDR_ACCEL 3
+
+/* menu commands */
+#define IDM_OPEN_FOLDER 1001
+#define IDM_EXPORT_WEBLINK 1002
+#define IDM_EXIT 1003
+#define IDM_NEW_TICKET 1010
+#define IDM_FIND 1011          /* edit ticket: the ticket list, ready to search */
+#define IDM_ADD_CUSTOMER 1013
+#define IDM_CUSTOMER_LIST 1014
+#define IDM_ADD_STOCK 1020
+#define IDM_STOCK_LIST 1021
+#define IDM_LOW_STOCK 1024
+#define IDM_SELL 1025
+#define IDM_SETTINGS 1030
+#define IDM_REFRESH 1031
+#define IDM_DARK_MODE 1032
+#define IDM_PASSWORDS 1033
+#define IDM_LOGON 1034
+#define IDM_REFRESH_STATUS 1035
+#define IDM_BACKUP 1036
+#define IDM_RESTORE 1037
+#define IDM_EMAIL_SETUP 1038
+#define IDM_NOTIFY 1039
+#define IDM_NEW_LAYBY 1041
+#define IDM_LAYBY_LIST 1042
+#define IDM_IMPORT_OLD 1043
+#define IDM_RESET 1044
+#define IDM_MANUAL 1045
+#define IDM_ABOUT 1040
+#define IDM_TICKET_LIST 1054
+#define IDM_ACCEPT_PAYMENT 1060
+#define IDM_CANCEL_PAYMENT 1061
+#define IDM_INVOICE 1062
+#define IDM_STATEMENT 1063
+#define IDM_HOLDERS 1064
+#define IDM_NEW_QUOTE 1070
+#define IDM_QUOTE_LIST 1071
+#define IDM_CONVERT_QUOTE 1072
+#define IDM_SUPPLIERS 1073
+#define IDM_NEW_ORDER 1074
+#define IDM_ORDER_LIST 1075
+#define IDM_SCHEDULER 1080
+#define IDM_WORKSHEET 1081
+#define IDM_EMPLOYEES 1082
+#define IDM_TIMEOFF 1083
+#define IDM_CONTRACT_LIST 1090
+#define IDM_NEW_CONTRACT 1091
+#define IDM_CONTRACT_PAY 1092
+#define IDM_REPORTS 1095
+#define IDM_TIMECLOCK 1096
+
+/* main window controls */
+#define IDC_TOOLBAR 2001
+#define IDC_STATUS 2005
+#define IDC_HOME 2007
+
+/* dialogs */
+#define IDD_TICKET 100
+#define IDD_PICK_CUSTOMER 101
+#define IDD_CUSTOMER 102
+#define IDD_LABOUR 103
+#define IDD_PART 104
+#define IDD_PERCENT 105
+#define IDD_PICK_STOCK 106
+#define IDD_CLOSE 107
+#define IDD_STOCK 108
+#define IDD_RECEIVE 109
+#define IDD_SELL 110
+#define IDD_SETTINGS 111
+#define IDD_TICKET_LIST 112
+#define IDD_PICK_ACCOUNT 113
+#define IDD_PAYMENT 114
+#define IDD_PAYMENTS 115
+#define IDD_INVOICE 116
+#define IDD_STATEMENT 117
+#define IDD_HOLDERS 118
+#define IDD_HOLDER 119
+#define IDD_LIST 120
+#define IDD_QUOTE 121
+#define IDD_ORDER 122
+#define IDD_ORDER_LINE 123
+#define IDD_ORDER_RECEIVE 124
+#define IDD_SCHEDULE 125
+#define IDD_PERIOD 126
+#define IDD_STAFF 127
+#define IDD_EMPLOYEE 128
+#define IDD_TIMEOFF 129
+#define IDD_HOLIDAY 130
+#define IDD_BREAK 131
+#define IDD_WORKSHEET 132
+#define IDD_SC_WEEK 133
+#define IDD_CONTRACT 134
+#define IDD_CONTRACT_PAY 135
+#define IDD_REPORTS 136
+#define IDD_TIMECLOCK 137
+#define IDD_CLOCK_EDIT 138
+#define IDD_SETUP_PW 139
+#define IDD_PASSWORDS 140
+#define IDD_BACKUP 141
+#define IDD_NOTIFY 142
+#define IDD_EMAIL 143
+#define IDD_LAYBY 144
+#define IDD_LAYBY_NEW 145
+#define IDD_IMPORT 146
+#define IDD_RESET 147
+
+/* list windows: customers, stock, quotations */
+#define IDC_LS_FILTER_LBL 4001
+#define IDC_LS_FILTER 4002
+#define IDC_LS_SEARCH 4003
+#define IDC_LS_LIST 4004
+#define IDC_LS_COUNT 4005
+#define IDC_LS_B1 4006
+#define IDC_LS_B2 4007
+#define IDC_LS_B3 4008
+#define IDC_LS_B4 4009
+
+/* ticket dialog */
+#define IDC_T_HEADER 3001
+#define IDC_T_DESC 3002
+#define IDC_T_MAKE 3003
+#define IDC_T_MODEL 3004
+#define IDC_T_SERIAL_LBL 3005
+#define IDC_T_SERIAL 3006
+#define IDC_T_STATUS 3007
+#define IDC_T_COLLECT_LBL 3008
+#define IDC_T_COLLECT_DATE 3009
+#define IDC_T_COLLECT_TIME 3010
+#define IDC_T_COLLECTED 3011
+#define IDC_T_PRIORITY 3012
+#define IDC_T_WORK 3013
+#define IDC_T_NOTES 3014
+#define IDC_T_DEPOSIT 3015
+#define IDC_T_DEPMETHOD 3016
+#define IDC_T_CHARGES 3017
+#define IDC_T_TOTALS 3018
+#define IDC_T_ADD_LABOUR 3019
+#define IDC_T_ADD_STOCK 3020
+#define IDC_T_ADD_PART 3021
+#define IDC_T_ADD_PERCENT 3022
+#define IDC_T_REMOVE 3023
+#define IDC_T_CLOSE 3024
+#define IDC_T_REOPEN 3025
+#define IDC_T_CHARGES_LBL 3026
+#define IDC_T_COMPLETED 3027
+#define IDC_T_PRINT 3028
+#define IDC_T_ESTIMATE 3035
+#define IDC_T_PASSCODE 3036
+#define IDC_Q_VALID 3029
+#define IDC_Q_DECLINED 3030
+#define IDC_Q_CONVERT 3031
+
+/* ticket list popup */
+#define IDC_TL_FILTER 3801
+#define IDC_TL_SEARCH 3802
+#define IDC_TL_LIST 3803
+#define IDC_TL_COUNT 3804
+#define IDC_TL_NEW 3805
+#define IDC_TL_KEY_PENDING 3806
+#define IDC_TL_KEY_COMPLETED 3807
+#define IDC_TL_KEY_CLOSED 3808
+#define IDC_TL_DELETE 3809
+
+/* pickers (customer and stock share the search/list ids) */
+#define IDC_P_SEARCH 3101
+#define IDC_P_LIST 3102
+#define IDC_P_NEW 3103
+#define IDC_P_QTY 3104
+#define IDC_P_PRICE 3105
+#define IDC_P_DISCOUNT 3106
+#define IDC_P_INFO 3107
+
+/* customer form */
+#define IDC_C_NUMBER 3201
+#define IDC_C_NAME 3202
+#define IDC_C_CONTACT 3203
+#define IDC_C_ADDR1 3204
+#define IDC_C_ADDR2 3205
+#define IDC_C_ADDR3 3206
+#define IDC_C_POSTCODE 3207
+#define IDC_C_PHONE 3208
+#define IDC_C_MOBILE 3209
+#define IDC_C_EMAIL 3210
+#define IDC_C_NUMBER_LBL 3211
+#define IDC_C_NUMBER_HINT 3212
+
+/* charge forms */
+#define IDC_L_HOURS 3301
+#define IDC_L_MINUTES 3302
+#define IDC_L_RATE 3303
+#define IDC_L_DESC 3304
+#define IDC_L_EMPLOYEE 3305
+#define IDC_L_TAXABLE 3306
+#define IDC_L_QTY 3307
+#define IDC_L_PRICE 3308
+#define IDC_L_DISCOUNT 3309
+#define IDC_L_PARTNO 3310
+#define IDC_L_PERCENT 3311
+#define IDC_L_WITH_STOCK 3312
+
+/* close ticket */
+#define IDC_X_BALANCE 3401
+#define IDC_X_METHOD 3402
+#define IDC_X_DISCOUNT 3403
+#define IDC_X_HOLDER 3404
+#define IDC_X_HOLDER_LBL 3405
+
+/* stock form */
+#define IDC_S_NUMBER 3501
+#define IDC_S_DESC 3502
+#define IDC_S_UNIT 3503
+#define IDC_S_CATEGORY 3504
+#define IDC_S_COST 3505
+#define IDC_S_PRICE 3506
+#define IDC_S_QTY 3507
+#define IDC_S_REORDER 3508
+#define IDC_S_TAXABLE 3509
+#define IDC_S_WEB 3510
+#define IDC_S_INFO 3511
+#define IDC_S_ORDER_QTY 3512
+
+/* stock orders */
+#define IDC_O_INFO 4101
+#define IDC_O_STATE 4102
+#define IDC_O_NOTES 4103
+#define IDC_O_LINES 4104
+#define IDC_O_ADD 4105
+#define IDC_O_CHANGE 4106
+#define IDC_O_REMOVE 4107
+#define IDC_O_RECEIVE 4108
+#define IDC_O_RECEIVE_ALL 4109
+#define IDC_O_PRINT 4110
+#define IDC_O_TOTAL 4111
+#define IDC_O_DELETE 4112
+#define IDC_OL_ITEM 4120
+#define IDC_OL_QTY 4121
+#define IDC_OL_COST 4122
+#define IDC_OL_CODE 4123
+#define IDC_OL_KEEP 4124
+#define IDC_OL_SET 4125
+#define IDC_OL_MARKUP 4126
+#define IDC_OL_PRICE 4127
+#define IDC_OL_MARKUP_PCT 4128
+#define IDC_OL_QTY_LBL 4129
+#define IDC_OL_COST_LBL 4130
+
+/* the scheduler (dlg_sched.c) */
+#define IDC_SC_PREV 4201
+#define IDC_SC_DATE 4202
+#define IDC_SC_NEXT 4203
+#define IDC_SC_TODAY 4204
+#define IDC_SC_GRID 4205
+#define IDC_SC_BOOK 4206
+#define IDC_SC_PRINT 4207
+#define IDC_SC_STAFF 4208
+#define IDC_SC_TIMEOFF 4209
+#define IDC_SC_KEY 4210
+#define IDC_SC_DAYNAME 4211
+#define IDC_SC_LIST 4212
+/* booking form */
+#define IDC_P_EMPLOYEE 4220
+#define IDC_P_DATE 4221
+#define IDC_P_START 4222
+#define IDC_P_END 4223
+#define IDC_P_TICKET 4224
+#define IDC_P_NEW_TICKET 4225
+#define IDC_P_NOTES 4226
+#define IDC_P_LABOUR 4227
+#define IDC_P_OPEN 4228
+#define IDC_P_DELETE 4229
+#define IDC_P_ADD_LABOUR 4230
+/* employees, holidays, breaks */
+#define IDC_E_LIST 4240
+#define IDC_E_ADD 4241
+#define IDC_E_EDIT 4242
+#define IDC_E_REMOVE 4243
+#define IDC_E_DAY_START 4244
+#define IDC_E_DAY_END 4245
+#define IDC_E_SLOT 4246
+#define IDC_E_NAME 4247
+#define IDC_E_COMMISSION 4248
+#define IDC_E_OFF0 4250 /* ..4256: Monday..Sunday */
+#define IDC_H_LIST 4260
+#define IDC_H_ADD 4261
+#define IDC_H_EDIT 4262
+#define IDC_H_REMOVE 4263
+#define IDC_B_LIST 4264
+#define IDC_B_ADD 4265
+#define IDC_B_EDIT 4266
+#define IDC_B_REMOVE 4267
+#define IDC_H_WHO 4270
+#define IDC_H_FROM 4271
+#define IDC_H_TO 4272
+#define IDC_H_NOTE 4273
+#define IDC_B_DATE 4274
+#define IDC_B_START 4275
+#define IDC_B_END 4276
+#define IDC_W_DETAILS 4277
+
+/* sell */
+#define IDC_SL_WALKIN 3601
+#define IDC_SL_EXISTING 3602
+#define IDC_SL_CHOOSE 3603
+#define IDC_SL_CUSTOMER 3604
+#define IDC_SL_ITEMS 3605
+#define IDC_SL_ADD 3606
+#define IDC_SL_REMOVE 3607
+#define IDC_SL_METHOD 3608
+#define IDC_SL_DISCOUNT 3609
+#define IDC_SL_TOTAL 3610
+
+/* settings */
+#define IDC_ST_SHOP 3701
+#define IDC_ST_TAX 3702
+#define IDC_ST_LABOUR 3703
+#define IDC_ST_MARKUP 3704
+#define IDC_ST_CURRENCY 3705
+#define IDC_ST_SERIAL 3706
+#define IDC_ST_COLLECT 3707
+#define IDC_ST_COLLECTED 3708
+#define IDC_ST_SALENUM 3709
+#define IDC_ST_DATEORDER 3710
+#define IDC_ST_ATCOST 3711
+#define IDC_ST_NUMMODE 3712
+#define IDC_ST_ADDRESS 3713
+#define IDC_ST_PHONE 3714
+#define IDC_ST_EMAIL 3715
+#define IDC_ST_TAXNO 3716
+#define IDC_ST_RPRINTER 3717
+#define IDC_ST_RWIDTH 3718
+#define IDC_ST_RCOPIES 3719
+#define IDC_ST_RAUTO 3720
+#define IDC_ST_RCUT 3721
+#define IDC_ST_RFOOTER 3722
+#define IDC_ST_RTEST 3723
+#define IDC_ST_CTEXT 3724
+#define IDC_ST_RCSV 3725
+
+/* account dialogs (shared ids) */
+#define IDC_AC_HEADER 3901
+#define IDC_AC_LIST 3902
+#define IDC_AC_SEARCH 3903
+#define IDC_AC_OWING 3904
+#define IDC_AC_AMOUNT 3905
+#define IDC_AC_METHOD 3906
+#define IDC_AC_DATE 3907
+#define IDC_AC_TOTAL 3908
+#define IDC_AC_ADD 3909
+#define IDC_AC_EDIT 3910
+#define IDC_AC_REMOVE 3911
+#define IDC_AC_MONTH 3912
+
+
+/* service contracts */
+#define IDC_K_NUMBER 4301
+#define IDC_K_STATE 4302
+#define IDC_K_CUSTOMER 4303
+#define IDC_K_CHOOSE 4304
+#define IDC_K_DESC 4305
+#define IDC_K_START 4306
+#define IDC_K_END 4307
+#define IDC_K_FEE 4308
+#define IDC_K_LABOUR 4309
+#define IDC_K_PARTS 4310
+#define IDC_K_NOTES 4311
+#define IDC_K_PAYMENTS 4312
+#define IDC_K_BALANCE 4313
+#define IDC_K_PAY 4314
+#define IDC_K_UNPAY 4315
+#define IDC_K_PRINT 4316
+#define IDC_K_CANCEL 4317
+#define IDC_KP_INFO 4330
+#define IDC_KP_AMOUNT 4331
+#define IDC_KP_METHOD 4332
+#define IDC_KP_DATE 4333
+
+/* reports */
+#define IDC_R_LIST 4401
+#define IDC_R_TITLE 4402
+#define IDC_R_ABOUT 4403
+#define IDC_R_QUICK 4404
+#define IDC_R_FROM 4405
+#define IDC_R_TO 4406
+#define IDC_R_CUSTOMER 4407
+#define IDC_R_OPTION 4408
+#define IDC_R_SEARCH 4409
+#define IDC_R_CSV 4410
+#define IDC_R_SEARCH_LBL 4411
+#define IDC_R_EMPLOYEE 4412
+
+/* time clock */
+#define IDC_TC_EMPLOYEE 4501
+#define IDC_TC_STATUS 4502
+#define IDC_TC_TICKET 4503
+#define IDC_TC_NEW_TICKET 4504
+#define IDC_TC_LABOUR 4505
+#define IDC_TC_RATE 4506
+#define IDC_TC_ON 4507
+#define IDC_TC_OFF 4508
+#define IDC_TC_SHOW 4509
+#define IDC_TC_LIST 4510
+#define IDC_TC_EDIT 4511
+#define IDC_TC_ADD_LABOUR 4512
+#define IDC_TC_REMOVE 4513
+#define IDC_TC_OPEN 4514
+#define IDC_CE_EMPLOYEE 4530
+#define IDC_CE_TICKET 4531
+#define IDC_CE_LABOUR 4532
+#define IDC_CE_RATE 4533
+#define IDC_CE_ON_DATE 4534
+#define IDC_CE_ON_TIME 4535
+#define IDC_CE_IS_OFF 4536
+#define IDC_CE_OFF_DATE 4537
+#define IDC_CE_OFF_TIME 4538
+
+/* passwords */
+#define IDC_SP_PW 4601
+#define IDC_SP_INFO 4602
+#define IDC_SP_ICON 4603
+#define IDC_PW_STATE 4604
+#define IDC_PW_NEW 4605
+#define IDC_PW_AGAIN 4606
+#define IDC_PW_REMOVE 4607
+#define IDC_PW_AREA1 4611 /* to 4618 */
+
+/* backup */
+#define IDC_BK_FOLDER 4651
+#define IDC_BK_BROWSE 4652
+#define IDC_BK_PROMPT 4653
+
+/* notifications */
+#define IDC_NF_HEAD 4701
+#define IDC_NF_KIND 4702
+#define IDC_NF_TEXT 4703
+#define IDC_NF_LAST 4704
+#define IDC_NF_EMAIL 4705
+#define IDC_NF_WHATSAPP 4706
+#define IDC_NF_COPY 4707
+#define IDC_NF_PHONED 4708
+#define IDC_T_NOTIFY 4709
+#define IDC_TL_NOTIFY 4710
+#define IDC_EM_HOST 4721
+#define IDC_EM_PORT 4722
+#define IDC_EM_SECURITY 4723
+#define IDC_EM_USER 4724
+#define IDC_EM_PASSWORD 4725
+#define IDC_EM_FROM 4726
+#define IDC_EM_TEST_TO 4727
+#define IDC_EM_TEST 4728
+#define IDC_EM_SUBJECT 4729
+#define IDC_EM_READY 4730
+#define IDC_EM_UPDATE 4731
+#define IDC_EM_COUNTRY 4732
+
+/* lay-bys */
+#define IDC_LB_HEAD 4751
+#define IDC_LB_PAYMENTS 4752
+#define IDC_LB_BALANCE 4753
+#define IDC_LB_PAY 4754
+#define IDC_LB_UNPAY 4755
+#define IDC_LB_RELEASE 4756
+#define IDC_LB_CANCEL 4757
+#define IDC_LB_PRINT 4758
+#define IDC_LN_CUSTOMER 4761
+#define IDC_LN_CHOOSE_CUST 4762
+#define IDC_LN_CHOOSE_STOCK 4763
+#define IDC_LN_DESC 4764
+#define IDC_LN_SERIAL 4765
+#define IDC_LN_PRICE 4766
+#define IDC_LN_FIRST 4767
+#define IDC_LN_METHOD 4768
+#define IDC_LN_PRINT 4769
+
+#define IDC_IM_CUST 4771
+#define IDC_IM_CUST_BROWSE 4772
+#define IDC_IM_TICK 4773
+#define IDC_IM_TICK_BROWSE 4774
+#define IDC_RS_INFO 4781
+#define IDC_RS_CUSTOMERS 4782
+#define IDC_RS_TICKETS 4783
+
+#endif

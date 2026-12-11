@@ -1,0 +1,37 @@
+<!--command-line.html|Command line|bookr-cli does everything Bookr does, from a Command Prompt or a script.-->
+<p><code>bookr-cli.exe</code> sits next to <code>Bookr.exe</code> and uses the same data. It's handy for scripts, scheduled backups, or a quick look at a ticket. Run <code>bookr-cli help</code> for every command and option.</p>
+<div class="note"><p>Choose the data folder with <code>-d FOLDER</code>, or set the <code>BOOKR_DATA</code> environment variable. Otherwise it uses <code>data</code> in the current folder.</p></div>
+
+<h2>Examples</h2>
+<h3>Tickets</h3>
+<pre><code>bookr-cli ticket new --name "Ada Lovelace" --phone "07700 900123" --desc "Laptop won't boot" --make Lenovo --passcode 1234 --estimate 60 --deposit 20
+bookr-cli ticket labour 1 1h30 --employee Sam
+bookr-cli ticket stock 1 fan 2
+bookr-cli ticket status 1 "Waiting for parts"
+bookr-cli ticket show 1
+bookr-cli ticket print 1 --text
+bookr-cli ticket close 1 --method Card
+bookr-cli ticket delete 7 --yes</code></pre>
+<h3>Stock and sales</h3>
+<pre><code>bookr-cli stock add --desc "Cooling fan" --category Parts --cost 10 --price 25 --qty 4 --reorder 2
+bookr-cli stock receive fan 10 --cost 9.50
+bookr-cli stock low
+bookr-cli sell paste 2 --method Cash</code></pre>
+<h3>Accounts</h3>
+<pre><code>bookr-cli ticket close 2 --method "Post to account"
+bookr-cli account list
+bookr-cli account pay 2 --method Cash --amount 50
+bookr-cli invoice 2
+bookr-cli statement --customer 1 --month 2026-11</code></pre>
+<h3>Reports</h3>
+<pre><code>bookr-cli report list
+bookr-cli report sales --csv sales.csv</code></pre>
+<h3>Backups and data</h3>
+<pre><code>bookr-cli backup make "E:\Backups"
+bookr-cli backup check "E:\Backups\Bookr backup 2026-12-11 140000"
+bookr-cli import old --customers customers.dat --tickets ticket.dat --yes
+bookr-cli reset tickets --yes</code></pre>
+<div class="tip"><p>A nightly backup is a single line in Windows Task Scheduler: run <code>bookr-cli.exe</code> with the arguments <code>-d "D:\Shop data" backup make "E:\Backups"</code>.</p></div>
+
+<h2>Other commands</h2>
+<p>Also available: <code>customer</code>, <code>quote</code>, <code>holder</code>, <code>supplier</code>, <code>order</code>, <code>employee</code>, <code>holiday</code>, <code>break</code>, <code>schedule</code>, <code>clock</code>, <code>contract</code>, <code>layby</code>, <code>notify</code>, <code>email</code>, <code>printer</code>, <code>password</code>, <code>settings</code> and <code>weblink</code>. Commands that change settings ask for the setup password if one is set.</p>

@@ -1,0 +1,39 @@
+<!--faq.html|Questions and fixes|Answers for when something doesn't do what you expect.-->
+<h3>I've forgotten the setup password.</h3>
+<p>Close Bookr and delete <code>security.tsv</code> from the data folder. The password and its locks are removed; nothing else changes.</p>
+
+<h3>Another PC's changes aren't showing.</h3>
+<p>Press <kbd>Ctrl</kbd>+<kbd>R</kbd>. Also check both PCs use the same data folder: it's shown at the bottom left of the home screen.</p>
+
+<h3>The booking slip doesn't print.</h3>
+<ul>
+  <li>Check the printer is on, has paper, and prints a Windows test page.</li>
+  <li>In <span class="ui">Setup &gt; Settings</span>, check the right printer is chosen and press <span class="ui">Print test slip</span>.</li>
+  <li>If the text comes out as gibberish, the printer may not understand ESC/POS commands; most thermal receipt printers do.</li>
+</ul>
+
+<h3>The slip's lines wrap or look squashed.</h3>
+<p>Change <span class="ui">Paper</span> to "80 mm (42 characters a line)", or "58 mm" for narrow paper.</p>
+
+<h3>Email won't send.</h3>
+<ul>
+  <li>Gmail and Microsoft 365 need an <b>app password</b>, not your normal one.</li>
+  <li>Try port 587 with STARTTLS, or 465 with TLS.</li>
+  <li>Read the server's reply in the error message: it usually names the problem.</li>
+  <li>The password is kept per PC: enter it on each PC that sends email.</li>
+</ul>
+
+<h3>I can't remove a customer.</h3>
+<p>They still have something open: a ticket, a quotation, money owing, a service contract or a lay-by. Close or settle it first.</p>
+
+<h3>I can't reopen a ticket.</h3>
+<p>An account payment has been taken against it. Cancel the payment first with <span class="ui">Accounts &gt; Cancel payment</span>.</p>
+
+<h3>Bookr won't start on Windows 7.</h3>
+<p>It needs the Universal C Runtime. Install Windows Updates (KB2999226), or any Visual C++ 2015 or later redistributable from Microsoft.</p>
+
+<h3>I imported the wrong files, or reset by mistake.</h3>
+<p>Use <span class="ui">File &gt; Restore backup</span> and choose the "Before import" or "Before reset" folder inside the data folder's <code>backups</code> folder.</p>
+
+<h3>How do I move Bookr to a new PC?</h3>
+<p>Copy the Bookr program folder and the data folder across (or make a backup and restore it on the new PC). Then point Bookr at the data folder with <span class="ui">File &gt; Open data folder</span>. Re-enter the email password, since that's kept per PC.</p>

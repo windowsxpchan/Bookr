@@ -1,0 +1,32 @@
+<!--scheduler.html|Scheduler|Plan who works on which job, and when, across the day.-->
+<div class="figure"><img src="img/scheduler.png" alt="The scheduler"><div class="caption">The scheduler (<kbd>F11</kbd>): one row per employee across the working day. The red line is the time now.</div></div>
+
+<h2>Setting it up</h2>
+<div class="figure"><img src="img/employees.png" alt="The employees window"><div class="caption"><span class="ui">Scheduler &gt; Employees</span>: names, commission, days off and opening hours</div></div>
+<ol class="steps">
+  <li><span class="ui">Employees</span>: add each person with their commission % and regular days off. Here you also set the working day (opening and closing time) and the slot size: 15 minutes, 30 minutes or an hour.</li>
+  <li><span class="ui">Holidays and breaks</span>: holidays for one person or the whole shop, and breaks such as a daily lunch hour, for one person or everyone.</li>
+</ol>
+
+<h2>Booking work</h2>
+<ul>
+  <li><b>Click a free time</b> to book work there. Choose the ticket, or <span class="ui">New ticket</span> to book one in on the spot, or leave it as "(no ticket)" for other work such as a stock take.</li>
+  <li>Tick <span class="ui">Add the time to the ticket as labour</span> to charge it at the standard rate, in that employee's name.</li>
+  <li><b>Click booked work</b> to change its time, person, date or notes, open its ticket, or remove it.</li>
+  <li><b>Click a name</b> to see that person's week. Double-click a day to go to it.</li>
+</ul>
+<p>Bookr won't let work overlap another booking, a break, a holiday or a day off, and says which one is in the way.</p>
+
+<h2>Reading the grid</h2>
+<table>
+  <tr><th>Colour</th><th>Means</th></tr>
+  <tr><td><span class="swatch" style="background:#22406e"></span> Blue</td><td>Free</td></tr>
+  <tr><td><span class="swatch" style="background:#b03a3a"></span> Red</td><td>Work on a ticket that's still in progress</td></tr>
+  <tr><td><span class="swatch" style="background:#2f7a3c"></span> Green</td><td>Work on a completed ticket</td></tr>
+  <tr><td><span class="swatch" style="background:#777"></span> Grey</td><td>A closed ticket, or a break, holiday or day off (labelled)</td></tr>
+  <tr><td><span class="swatch" style="background:#d9b300"></span> Yellow</td><td>Work not on a ticket</td></tr>
+</table>
+<p>▶ at the end of a booking means more work is booked on that ticket on a later day.</p>
+
+<h2>Worksheets</h2>
+<p><span class="ui">Print worksheet</span> prints one person's day: each job's customer, item and work. Tick <span class="ui">details</span> to include the work required and notes.</p>

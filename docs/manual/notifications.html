@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telling customers - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html">Getting started</a>
+    <a href="faq.html">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html">Customers</a>
+    <a href="notifications.html" class="here" aria-current="page">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html">Accounts and invoices</a>
+    <a href="contracts.html">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Telling customers</h1>
+<p class="lead">Let customers know their repair is ready, or send an update, by email, WhatsApp or text.</p>
+<h2>Sending a notice</h2>
+<ol class="steps">
+  <li>Open the ticket and press <span class="ui">Notify</span>. Or use <span class="ui">Tickets &gt; Notify a customer</span> (<kbd>Ctrl</kbd>+<kbd>N</kbd>), which lists completed tickets first.</li>
+  <li>Choose the message: <b>Ready to collect</b> (it includes the amount to pay) or <b>Repair update</b> (it includes the ticket's status).</li>
+  <li>Change the wording if you like, then choose how to send it:
+    <ul>
+      <li><span class="ui">Send email</span>: sends it straight away from the shop's email account.</li>
+      <li><span class="ui">WhatsApp</span>: opens WhatsApp on the customer's number with the message filled in. Press send in WhatsApp.</li>
+      <li><span class="ui">Copy for a text</span>: copies the message so you can paste it into a text on the shop phone.</li>
+      <li><span class="ui">I phoned them</span>: just records that you called.</li>
+    </ul>
+  </li>
+</ol>
+<p>Every notice is logged against the ticket, and the window shows when the customer was last told and how.</p>
+
+<h2 id="email">Setting up email</h2>
+<div class="figure"><img src="img/email.png" alt="The email settings window"><div class="caption"><span class="ui">Setup &gt; Email and notifications</span></div></div>
+<p>Open <span class="ui">Setup &gt; Email and notifications</span>. You'll need your email provider's sending ("SMTP") details:</p>
+<table>
+  <tr><th>Box</th><th>What to enter</th></tr>
+  <tr><td class="ui">Server</td><td>For example <code>smtp.gmail.com</code> or <code>smtp.office365.com</code>.</td></tr>
+  <tr><td class="ui">Port and security</td><td>Usually port 587 with STARTTLS. Some providers use port 465 with TLS.</td></tr>
+  <tr><td class="ui">User name, Password</td><td>The email account's login. <b>Gmail and Microsoft 365 need an "app password"</b>, made in your account's security settings, not your normal password.</td></tr>
+  <tr><td class="ui">Shop email address</td><td>The address messages come from.</td></tr>
+</table>
+<p>Press <span class="ui">Send test</span> to check it works before saving. If it fails, the message includes the server's own reply, which usually says what's wrong.</p>
+<div class="note"><p>The email password isn't saved in the shared data folder. Each PC keeps its own copy, encrypted for its Windows user, so type it once on every PC that sends email.</p></div>
+
+<h2>Changing the messages</h2>
+<p>The same window holds the subject line and the two message templates. In a template, these words in curly brackets are filled in for each customer:</p>
+<table>
+  <tr><th>Write</th><th>Becomes</th></tr>
+  <tr><td><code>{name}</code></td><td>The customer's name</td></tr>
+  <tr><td><code>{ticket}</code></td><td>The ticket number</td></tr>
+  <tr><td><code>{item}</code></td><td>The make and model</td></tr>
+  <tr><td><code>{status}</code></td><td>The ticket's status</td></tr>
+  <tr><td><code>{balance}</code></td><td>The amount still to pay</td></tr>
+  <tr><td><code>{shop}</code>, <code>{shop_phone}</code></td><td>Your shop's name and phone number</td></tr>
+</table>
+<p>For WhatsApp, set the <span class="ui">country code</span> (44 for the UK). Bookr turns a number like 07700 900123 into the international form WhatsApp needs.</p>
+
+<div class="pager"><a class="prev" href="customers.html">&larr; Customers</a> <a class="next" href="quotations.html">Quotations &rarr;</a></div>
+<div class="foot">Bookr 0.15</div>
+  </div>
+</div>
+</body>
+</html>

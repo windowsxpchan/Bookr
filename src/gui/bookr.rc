@@ -1,0 +1,1213 @@
+// Bookr GUI resources. Saved as UTF-8.
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+1 RT_MANIFEST "bookr.manifest"
+
+IDI_APP ICON "../../res/bookr.ico"
+
+// ------------------------------------------------------------------ menus
+
+IDR_MENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Log on / log off setup...", IDM_LOGON
+        MENUITEM SEPARATOR
+        MENUITEM "&Open data folder...", IDM_OPEN_FOLDER
+        MENUITEM "&Export WebLink files\tCtrl+U", IDM_EXPORT_WEBLINK
+        MENUITEM SEPARATOR
+        MENUITEM "&Back up data...", IDM_BACKUP
+        MENUITEM "&Restore backup...", IDM_RESTORE
+        MENUITEM SEPARATOR
+        MENUITEM "&Import old WorkTracer data...", IDM_IMPORT_OLD
+        MENUITEM "Re&set database...", IDM_RESET
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", IDM_EXIT
+    END
+    POPUP "&Tickets"
+    BEGIN
+        MENUITEM "&New ticket...\tF2", IDM_NEW_TICKET
+        MENUITEM "&Edit ticket...\tF3", IDM_FIND
+        MENUITEM "&Open tickets...\tCtrl+T", IDM_TICKET_LIST
+        MENUITEM "Notify a &customer...\tCtrl+N", IDM_NOTIFY
+        MENUITEM SEPARATOR
+        MENUITEM "Employee &time clock...\tCtrl+L", IDM_TIMECLOCK
+    END
+    POPUP "&Customers"
+    BEGIN
+        MENUITEM "&New customer...", IDM_ADD_CUSTOMER
+        MENUITEM "&Customer list...\tCtrl+K", IDM_CUSTOMER_LIST
+    END
+    POPUP "&Stock"
+    BEGIN
+        MENUITEM "&Add stock item...\tF4", IDM_ADD_STOCK
+        MENUITEM "&Stock list...\tF5", IDM_STOCK_LIST
+        MENUITEM "Show &low stock...", IDM_LOW_STOCK
+        MENUITEM SEPARATOR
+        MENUITEM "S&ell stock...\tF6", IDM_SELL
+        MENUITEM SEPARATOR
+        POPUP "Lay-&bys"
+        BEGIN
+            MENUITEM "&New lay-by...", IDM_NEW_LAYBY
+            MENUITEM "&Lay-bys (payments, release)...", IDM_LAYBY_LIST
+        END
+    END
+    POPUP "&Quotations"
+    BEGIN
+        MENUITEM "&New quotation...\tF9", IDM_NEW_QUOTE
+        MENUITEM "&Retrieve quotation...\tCtrl+Q", IDM_QUOTE_LIST
+        MENUITEM "&Convert to ticket...", IDM_CONVERT_QUOTE
+    END
+    POPUP "Or&ders"
+    BEGIN
+        MENUITEM "&New stock order...\tCtrl+Shift+O", IDM_NEW_ORDER
+        MENUITEM "&Stock orders...\tCtrl+O", IDM_ORDER_LIST
+        MENUITEM SEPARATOR
+        MENUITEM "S&uppliers...", IDM_SUPPLIERS
+    END
+    POPUP "Sc&heduler"
+    BEGIN
+        MENUITEM "&Open scheduler...\tF11", IDM_SCHEDULER
+        MENUITEM "&Print worksheet...", IDM_WORKSHEET
+        MENUITEM SEPARATOR
+        MENUITEM "&Employees...", IDM_EMPLOYEES
+        MENUITEM "&Holidays and breaks...", IDM_TIMEOFF
+    END
+    POPUP "Co&ntracts"
+    BEGIN
+        MENUITEM "&New service contract...", IDM_NEW_CONTRACT
+        MENUITEM "&Service contracts...\tCtrl+J", IDM_CONTRACT_LIST
+        MENUITEM "Contract &payment...", IDM_CONTRACT_PAY
+    END
+    POPUP "&Accounts"
+    BEGIN
+        MENUITEM "&Accept payment...\tF7", IDM_ACCEPT_PAYMENT
+        MENUITEM "&Cancel payment...", IDM_CANCEL_PAYMENT
+        MENUITEM SEPARATOR
+        MENUITEM "Print &invoice...\tF8", IDM_INVOICE
+        MENUITEM "Account &statement...", IDM_STATEMENT
+        MENUITEM SEPARATOR
+        MENUITEM "Account &holders...", IDM_HOLDERS
+    END
+    POPUP "&Reports"
+    BEGIN
+        MENUITEM "&Reports...\tF12", IDM_REPORTS
+    END
+    POPUP "S&etup"
+    BEGIN
+        MENUITEM "&Settings...", IDM_SETTINGS
+        MENUITEM "&Passwords...", IDM_PASSWORDS
+        MENUITEM "&Email and notifications...", IDM_EMAIL_SETUP
+        MENUITEM "&Refresh\tCtrl+R", IDM_REFRESH
+        MENUITEM SEPARATOR
+        MENUITEM "&Dark mode", IDM_DARK_MODE
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "Bookr &manual\tF1", IDM_MANUAL
+        MENUITEM SEPARATOR
+        MENUITEM "&About Bookr", IDM_ABOUT
+    END
+END
+
+IDR_ACCEL ACCELERATORS
+BEGIN
+    VK_F1, IDM_MANUAL, VIRTKEY
+    VK_F2, IDM_NEW_TICKET, VIRTKEY
+    "N", IDM_NOTIFY, VIRTKEY, CONTROL
+    VK_F3, IDM_FIND, VIRTKEY
+    VK_F4, IDM_ADD_STOCK, VIRTKEY
+    VK_F5, IDM_STOCK_LIST, VIRTKEY
+    VK_F9, IDM_NEW_QUOTE, VIRTKEY
+    VK_F6, IDM_SELL, VIRTKEY
+    VK_F7, IDM_ACCEPT_PAYMENT, VIRTKEY
+    VK_F8, IDM_INVOICE, VIRTKEY
+    "U", IDM_EXPORT_WEBLINK, VIRTKEY, CONTROL
+    "R", IDM_REFRESH, VIRTKEY, CONTROL
+    "K", IDM_CUSTOMER_LIST, VIRTKEY, CONTROL
+    "Q", IDM_QUOTE_LIST, VIRTKEY, CONTROL
+    "T", IDM_TICKET_LIST, VIRTKEY, CONTROL
+    VK_F11, IDM_SCHEDULER, VIRTKEY
+    VK_F12, IDM_REPORTS, VIRTKEY
+    "J", IDM_CONTRACT_LIST, VIRTKEY, CONTROL
+    "L", IDM_TIMECLOCK, VIRTKEY, CONTROL
+    "O", IDM_NEW_ORDER, VIRTKEY, CONTROL, SHIFT
+    "O", IDM_ORDER_LIST, VIRTKEY, CONTROL
+END
+
+// ---------------------------------------------------------------- ticket list
+
+IDD_TICKET_LIST DIALOGEX 0, 0, 520, 296
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Tickets"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Show:", -1, 7, 9, 24, 8
+    COMBOBOX        IDC_TL_FILTER, 33, 7, 80, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Searc&h:", -1, 123, 9, 28, 8
+    EDITTEXT        IDC_TL_SEARCH, 153, 7, 150, 13, ES_AUTOHSCROLL
+    CTEXT           "Pending", IDC_TL_KEY_PENDING, 337, 8, 56, 11, SS_CENTERIMAGE | WS_BORDER
+    CTEXT           "Completed", IDC_TL_KEY_COMPLETED, 397, 8, 56, 11, SS_CENTERIMAGE | WS_BORDER
+    CTEXT           "Closed", IDC_TL_KEY_CLOSED, 457, 8, 56, 11, SS_CENTERIMAGE | WS_BORDER
+    CONTROL         "", IDC_TL_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 26, 506, 242
+    LTEXT           "", IDC_TL_COUNT, 7, 277, 140, 8
+    PUSHBUTTON      "&Delete...", IDC_TL_DELETE, 151, 274, 70, 14
+    PUSHBUTTON      "Noti&fy...", IDC_TL_NOTIFY, 225, 274, 70, 14
+    PUSHBUTTON      "&New ticket...", IDC_TL_NEW, 299, 274, 70, 14
+    DEFPUSHBUTTON   "&Open", IDOK, 375, 274, 64, 14
+    PUSHBUTTON      "Close", IDCANCEL, 449, 274, 64, 14
+END
+
+// ---------------------------------------------------------------- ticket
+
+IDD_TICKET DIALOGEX 0, 0, 440, 306
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Work ticket"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_T_HEADER, 7, 7, 426, 18
+
+    LTEXT           "Brief &description:", -1, 7, 31, 62, 8
+    EDITTEXT        IDC_T_DESC, 72, 29, 361, 13, ES_AUTOHSCROLL
+    LTEXT           "&Manufacturer:", -1, 7, 49, 62, 8
+    EDITTEXT        IDC_T_MAKE, 72, 47, 140, 13, ES_AUTOHSCROLL
+    LTEXT           "M&odel:", -1, 222, 49, 40, 8
+    EDITTEXT        IDC_T_MODEL, 265, 47, 168, 13, ES_AUTOHSCROLL
+    LTEXT           "Serial number:", IDC_T_SERIAL_LBL, 7, 67, 62, 8
+    EDITTEXT        IDC_T_SERIAL, 72, 65, 100, 13, ES_AUTOHSCROLL
+    LTEXT           "Password:", -1, 178, 67, 36, 8
+    EDITTEXT        IDC_T_PASSCODE, 214, 65, 72, 13, ES_AUTOHSCROLL
+    LTEXT           "&Status:", -1, 292, 67, 26, 8
+    COMBOBOX        IDC_T_STATUS, 320, 65, 113, 120, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "Collect on:", IDC_T_COLLECT_LBL, 7, 86, 62, 8
+    CONTROL         "", IDC_T_COLLECT_DATE, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | DTS_SHOWNONE | WS_TABSTOP, 72, 83, 90, 14
+    CONTROL         "", IDC_T_COLLECT_TIME, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 166, 83, 56, 14
+    AUTOCHECKBOX    "C&ollected", IDC_T_COLLECTED, 232, 85, 60, 10
+    AUTOCHECKBOX    "&Priority", IDC_T_PRIORITY, 296, 85, 50, 10
+    AUTOCHECKBOX    "Work complete", IDC_T_COMPLETED, 350, 85, 80, 10
+
+    LTEXT           "&Work required:", -1, 7, 104, 100, 8
+    EDITTEXT        IDC_T_WORK, 7, 114, 210, 44, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "&Notes:", -1, 223, 104, 100, 8
+    EDITTEXT        IDC_T_NOTES, 223, 114, 210, 44, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+
+    LTEXT           "D&eposit:", -1, 7, 166, 62, 8
+    EDITTEXT        IDC_T_DEPOSIT, 72, 164, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    COMBOBOX        IDC_T_DEPMETHOD, 136, 164, 90, 120, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Estimated cost:", -1, 250, 166, 58, 8
+    EDITTEXT        IDC_T_ESTIMATE, 310, 164, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+
+    LTEXT           "Charges:", IDC_T_CHARGES_LBL, 7, 184, 300, 8
+    CONTROL         "", IDC_T_CHARGES, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 194, 310, 70
+    LTEXT           "", IDC_T_TOTALS, 323, 194, 110, 70
+    PUSHBUTTON      "Add &labour...", IDC_T_ADD_LABOUR, 7, 268, 58, 14
+    PUSHBUTTON      "Add s&tock...", IDC_T_ADD_STOCK, 69, 268, 58, 14
+    PUSHBUTTON      "Add p&art...", IDC_T_ADD_PART, 131, 268, 58, 14
+    PUSHBUTTON      "Per&centage...", IDC_T_ADD_PERCENT, 193, 268, 58, 14
+    PUSHBUTTON      "&Remove item", IDC_T_REMOVE, 255, 268, 62, 14
+
+    PUSHBUTTON      "Print slip", IDC_T_PRINT, 7, 287, 72, 14
+    PUSHBUTTON      "&Notify...", IDC_T_NOTIFY, 83, 287, 56, 14
+    DEFPUSHBUTTON   "Save", IDOK, 223, 287, 50, 14
+    PUSHBUTTON      "Close tic&ket...", IDC_T_CLOSE, 277, 287, 60, 14
+    PUSHBUTTON      "Reo&pen", IDC_T_REOPEN, 277, 287, 60, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 383, 287, 50, 14
+END
+
+// ---------------------------------------------------------------- quotation
+
+IDD_QUOTE DIALOGEX 0, 0, 440, 306
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Quotation"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_T_HEADER, 7, 7, 426, 18
+
+    LTEXT           "Brief &description:", -1, 7, 31, 62, 8
+    EDITTEXT        IDC_T_DESC, 72, 29, 361, 13, ES_AUTOHSCROLL
+    LTEXT           "&Manufacturer:", -1, 7, 49, 62, 8
+    EDITTEXT        IDC_T_MAKE, 72, 47, 140, 13, ES_AUTOHSCROLL
+    LTEXT           "M&odel:", -1, 222, 49, 40, 8
+    EDITTEXT        IDC_T_MODEL, 265, 47, 168, 13, ES_AUTOHSCROLL
+    LTEXT           "Serial number:", IDC_T_SERIAL_LBL, 7, 67, 62, 8
+    EDITTEXT        IDC_T_SERIAL, 72, 65, 140, 13, ES_AUTOHSCROLL
+    LTEXT           "Valid &until:", -1, 222, 67, 40, 8
+    CONTROL         "", IDC_Q_VALID, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | DTS_SHOWNONE | WS_TABSTOP, 265, 64, 90, 14
+    AUTOCHECKBOX    "Customer declin&ed", IDC_Q_DECLINED, 361, 66, 72, 10
+
+    LTEXT           "&Work required (printed on the quotation):", -1, 7, 86, 200, 8
+    EDITTEXT        IDC_T_WORK, 7, 96, 210, 54, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "&Notes (not printed):", -1, 223, 86, 200, 8
+    EDITTEXT        IDC_T_NOTES, 223, 96, 210, 54, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+
+    LTEXT           "Lines:", IDC_T_CHARGES_LBL, 7, 158, 426, 16
+    CONTROL         "", IDC_T_CHARGES, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 176, 310, 88
+    LTEXT           "", IDC_T_TOTALS, 323, 176, 110, 88
+    PUSHBUTTON      "Add &labour...", IDC_T_ADD_LABOUR, 7, 268, 58, 14
+    PUSHBUTTON      "Add s&tock...", IDC_T_ADD_STOCK, 69, 268, 58, 14
+    PUSHBUTTON      "Add p&art...", IDC_T_ADD_PART, 131, 268, 58, 14
+    PUSHBUTTON      "Per&centage...", IDC_T_ADD_PERCENT, 193, 268, 58, 14
+    PUSHBUTTON      "&Remove item", IDC_T_REMOVE, 255, 268, 62, 14
+
+    PUSHBUTTON      "&Print quotation", IDC_T_PRINT, 7, 287, 64, 14
+    DEFPUSHBUTTON   "Save", IDOK, 175, 287, 50, 14
+    PUSHBUTTON      "Save and con&vert to ticket", IDC_Q_CONVERT, 229, 287, 104, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 383, 287, 50, 14
+END
+
+// ------------------------------------------------- customers, stock, quotes
+
+IDD_LIST DIALOGEX 0, 0, 560, 296
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "List"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Searc&h:", -1, 7, 9, 28, 8
+    EDITTEXT        IDC_LS_SEARCH, 37, 7, 200, 13, ES_AUTOHSCROLL
+    LTEXT           "&Show:", IDC_LS_FILTER_LBL, 249, 9, 24, 8
+    COMBOBOX        IDC_LS_FILTER, 275, 7, 100, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "", IDC_LS_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 26, 546, 242
+    LTEXT           "", IDC_LS_COUNT, 7, 277, 110, 8
+    PUSHBUTTON      "&New...", IDC_LS_B1, 121, 274, 78, 14
+    PUSHBUTTON      "", IDC_LS_B2, 203, 274, 78, 14
+    PUSHBUTTON      "", IDC_LS_B3, 285, 274, 60, 14
+    PUSHBUTTON      "", IDC_LS_B4, 349, 274, 50, 14
+    DEFPUSHBUTTON   "&Open", IDOK, 415, 274, 64, 14
+    PUSHBUTTON      "Close", IDCANCEL, 489, 274, 64, 14
+END
+
+// --------------------------------------------------------------- pickers
+
+IDD_PICK_CUSTOMER DIALOGEX 0, 0, 330, 210
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Choose customer"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Number, name, email, or the last 4 digits of the phone number:", -1, 7, 7, 316, 8
+    EDITTEXT        IDC_P_SEARCH, 7, 18, 316, 13, ES_AUTOHSCROLL
+    CONTROL         "", IDC_P_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 36, 316, 148
+    PUSHBUTTON      "&New customer...", IDC_P_NEW, 7, 189, 70, 14
+    DEFPUSHBUTTON   "OK", IDOK, 219, 189, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 273, 189, 50, 14
+END
+
+IDD_PICK_STOCK DIALOGEX 0, 0, 330, 226
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Choose stock item"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Stock number, description or category:", -1, 7, 7, 316, 8
+    EDITTEXT        IDC_P_SEARCH, 7, 18, 316, 13, ES_AUTOHSCROLL
+    CONTROL         "", IDC_P_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 36, 316, 130
+    LTEXT           "", IDC_P_INFO, 7, 170, 316, 8
+    LTEXT           "&Quantity:", -1, 7, 186, 36, 8
+    EDITTEXT        IDC_P_QTY, 46, 184, 36, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    LTEXT           "&Price each:", -1, 92, 186, 42, 8
+    EDITTEXT        IDC_P_PRICE, 136, 184, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "&Discount %:", -1, 196, 186, 44, 8
+    EDITTEXT        IDC_P_DISCOUNT, 242, 184, 36, 13, ES_AUTOHSCROLL | ES_RIGHT
+    DEFPUSHBUTTON   "OK", IDOK, 219, 205, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 273, 205, 50, 14
+END
+
+// --------------------------------------------------------------- customer
+
+IDD_CUSTOMER DIALOGEX 0, 0, 260, 106
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Customer"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Customer no.:", IDC_C_NUMBER_LBL, 7, 9, 64, 8
+    EDITTEXT        IDC_C_NUMBER, 74, 7, 60, 13, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "(blank = next number)", IDC_C_NUMBER_HINT, 140, 9, 113, 8
+    LTEXT           "&Name:", -1, 7, 27, 64, 8
+    EDITTEXT        IDC_C_NAME, 74, 25, 179, 13, ES_AUTOHSCROLL
+    LTEXT           "C&ontact number:", -1, 7, 45, 64, 8
+    EDITTEXT        IDC_C_PHONE, 74, 43, 110, 13, ES_AUTOHSCROLL
+    LTEXT           "&Email:", -1, 7, 63, 64, 8
+    EDITTEXT        IDC_C_EMAIL, 74, 61, 179, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Save", IDOK, 149, 85, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 203, 85, 50, 14
+END
+
+IDD_HOLDER DIALOGEX 0, 0, 260, 214
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Account holder"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Holder no.:", IDC_C_NUMBER_LBL, 7, 9, 55, 8
+    EDITTEXT        IDC_C_NUMBER, 66, 7, 60, 13, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "", IDC_C_NUMBER_HINT, 132, 9, 120, 8
+    LTEXT           "&Name:", -1, 7, 27, 55, 8
+    EDITTEXT        IDC_C_NAME, 66, 25, 187, 13, ES_AUTOHSCROLL
+    LTEXT           "&Contact:", -1, 7, 45, 55, 8
+    EDITTEXT        IDC_C_CONTACT, 66, 43, 187, 13, ES_AUTOHSCROLL
+    LTEXT           "&Address:", -1, 7, 63, 55, 8
+    EDITTEXT        IDC_C_ADDR1, 66, 61, 187, 13, ES_AUTOHSCROLL
+    EDITTEXT        IDC_C_ADDR2, 66, 77, 187, 13, ES_AUTOHSCROLL
+    EDITTEXT        IDC_C_ADDR3, 66, 93, 187, 13, ES_AUTOHSCROLL
+    LTEXT           "&Postcode / zip:", -1, 7, 113, 55, 8
+    EDITTEXT        IDC_C_POSTCODE, 66, 111, 80, 13, ES_AUTOHSCROLL
+    LTEXT           "P&hone:", -1, 7, 131, 55, 8
+    EDITTEXT        IDC_C_PHONE, 66, 129, 100, 13, ES_AUTOHSCROLL
+    LTEXT           "&Mobile:", -1, 7, 149, 55, 8
+    EDITTEXT        IDC_C_MOBILE, 66, 147, 100, 13, ES_AUTOHSCROLL
+    LTEXT           "&Email:", -1, 7, 167, 55, 8
+    EDITTEXT        IDC_C_EMAIL, 66, 165, 187, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Save", IDOK, 149, 193, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 203, 193, 50, 14
+END
+
+// ---------------------------------------------------------------- charges
+
+IDD_LABOUR DIALOGEX 0, 0, 230, 140
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Add hourly labour"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Time:", -1, 7, 9, 60, 8
+    EDITTEXT        IDC_L_HOURS, 70, 7, 30, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    LTEXT           "hours", -1, 104, 9, 22, 8
+    EDITTEXT        IDC_L_MINUTES, 130, 7, 30, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    LTEXT           "minutes", -1, 164, 9, 40, 8
+    LTEXT           "&Rate per hour:", -1, 7, 27, 60, 8
+    EDITTEXT        IDC_L_RATE, 70, 25, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "&Description:", -1, 7, 45, 60, 8
+    EDITTEXT        IDC_L_DESC, 70, 43, 153, 13, ES_AUTOHSCROLL
+    LTEXT           "&Employee:", -1, 7, 63, 60, 8
+    EDITTEXT        IDC_L_EMPLOYEE, 70, 61, 153, 13, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "&Taxable", IDC_L_TAXABLE, 70, 80, 80, 10
+    DEFPUSHBUTTON   "Add", IDOK, 119, 119, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 173, 119, 50, 14
+END
+
+IDD_PART DIALOGEX 0, 0, 230, 140
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Add non-inventory part"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Description:", -1, 7, 9, 60, 8
+    EDITTEXT        IDC_L_DESC, 70, 7, 153, 13, ES_AUTOHSCROLL
+    LTEXT           "Part &number:", -1, 7, 27, 60, 8
+    EDITTEXT        IDC_L_PARTNO, 70, 25, 80, 13, ES_AUTOHSCROLL
+    LTEXT           "&Quantity:", -1, 7, 45, 60, 8
+    EDITTEXT        IDC_L_QTY, 70, 43, 40, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    LTEXT           "&Price each:", -1, 7, 63, 60, 8
+    EDITTEXT        IDC_L_PRICE, 70, 61, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "D&iscount %:", -1, 7, 81, 60, 8
+    EDITTEXT        IDC_L_DISCOUNT, 70, 79, 40, 13, ES_AUTOHSCROLL | ES_RIGHT
+    AUTOCHECKBOX    "&Taxable", IDC_L_TAXABLE, 70, 98, 80, 10
+    DEFPUSHBUTTON   "Add", IDOK, 119, 119, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 173, 119, 50, 14
+END
+
+IDD_PERCENT DIALOGEX 0, 0, 230, 110
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Add percentage charge"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Description:", -1, 7, 9, 60, 8
+    EDITTEXT        IDC_L_DESC, 70, 7, 153, 13, ES_AUTOHSCROLL
+    LTEXT           "&Percentage:", -1, 7, 27, 60, 8
+    EDITTEXT        IDC_L_PERCENT, 70, 25, 40, 13, ES_AUTOHSCROLL | ES_RIGHT
+    AUTOCHECKBOX    "Based on labour &and stock (not labour only)", IDC_L_WITH_STOCK, 70, 44, 155, 10
+    AUTOCHECKBOX    "&Taxable", IDC_L_TAXABLE, 70, 58, 80, 10
+    DEFPUSHBUTTON   "Add", IDOK, 119, 89, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 173, 89, 50, 14
+END
+
+IDD_CLOSE DIALOGEX 0, 0, 240, 118
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Close ticket"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_X_BALANCE, 7, 7, 226, 18
+    LTEXT           "&Payment method:", -1, 7, 33, 62, 8
+    COMBOBOX        IDC_X_METHOD, 72, 31, 161, 120, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Bill to:", IDC_X_HOLDER_LBL, 7, 51, 62, 8
+    COMBOBOX        IDC_X_HOLDER, 72, 49, 161, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Discount amount:", -1, 7, 69, 62, 8
+    EDITTEXT        IDC_X_DISCOUNT, 72, 67, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    DEFPUSHBUTTON   "Close ticket", IDOK, 129, 97, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 183, 97, 50, 14
+END
+
+// ------------------------------------------------------------------ stock
+
+IDD_STOCK DIALOGEX 0, 0, 250, 214
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Stock item"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Stock &number:", -1, 7, 9, 60, 8
+    EDITTEXT        IDC_S_NUMBER, 70, 7, 80, 13, ES_AUTOHSCROLL
+    LTEXT           "(blank = next number)", -1, 155, 9, 90, 8
+    LTEXT           "&Description:", -1, 7, 27, 60, 8
+    EDITTEXT        IDC_S_DESC, 70, 25, 173, 13, ES_AUTOHSCROLL
+    LTEXT           "&Unit:", -1, 7, 45, 60, 8
+    EDITTEXT        IDC_S_UNIT, 70, 43, 80, 13, ES_AUTOHSCROLL
+    LTEXT           "e.g. litre, set", -1, 155, 45, 90, 8
+    LTEXT           "&Category:", -1, 7, 63, 60, 8
+    COMBOBOX        IDC_S_CATEGORY, 70, 61, 110, 120, CBS_DROPDOWN | CBS_AUTOHSCROLL | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "C&ost price:", -1, 7, 81, 60, 8
+    EDITTEXT        IDC_S_COST, 70, 79, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "&Sales price:", -1, 7, 99, 60, 8
+    EDITTEXT        IDC_S_PRICE, 70, 97, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "", IDC_S_INFO, 135, 99, 110, 8
+    LTEXT           "&Quantity:", -1, 7, 117, 60, 8
+    EDITTEXT        IDC_S_QTY, 70, 115, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "&Reorder level:", -1, 7, 135, 60, 8
+    EDITTEXT        IDC_S_REORDER, 70, 133, 50, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    LTEXT           "Order qt&y:", -1, 132, 135, 42, 8
+    EDITTEXT        IDC_S_ORDER_QTY, 176, 133, 40, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    AUTOCHECKBOX    "&Taxable", IDC_S_TAXABLE, 70, 152, 80, 10
+    AUTOCHECKBOX    "Show on &WebLink", IDC_S_WEB, 70, 165, 100, 10
+    DEFPUSHBUTTON   "Save", IDOK, 139, 193, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 193, 193, 50, 14
+END
+
+IDD_RECEIVE DIALOGEX 0, 0, 220, 96
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Receive stock"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_S_INFO, 7, 7, 206, 18
+    LTEXT           "&Quantity received:", -1, 7, 33, 68, 8
+    EDITTEXT        IDC_S_QTY, 78, 31, 50, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    LTEXT           "New &cost price:", -1, 7, 51, 68, 8
+    EDITTEXT        IDC_S_COST, 78, 49, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    DEFPUSHBUTTON   "Receive", IDOK, 109, 75, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 163, 75, 50, 14
+END
+
+// ------------------------------------------------------------------- sell
+
+IDD_SELL DIALOGEX 0, 0, 340, 240
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sell stock"
+FONT 9, "Segoe UI"
+BEGIN
+    AUTORADIOBUTTON "&Walk-in customer", IDC_SL_WALKIN, 7, 8, 80, 10, WS_GROUP
+    AUTORADIOBUTTON "&Customer:", IDC_SL_EXISTING, 92, 8, 50, 10
+    LTEXT           "", IDC_SL_CUSTOMER, 145, 9, 130, 8
+    PUSHBUTTON      "C&hoose...", IDC_SL_CHOOSE, 283, 6, 50, 14
+    CONTROL         "", IDC_SL_ITEMS, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 26, 326, 130
+    PUSHBUTTON      "&Add item...", IDC_SL_ADD, 7, 160, 60, 14
+    PUSHBUTTON      "&Remove item", IDC_SL_REMOVE, 71, 160, 60, 14
+    LTEXT           "", IDC_SL_TOTAL, 183, 160, 150, 40
+    LTEXT           "&Payment method:", -1, 7, 185, 62, 8
+    COMBOBOX        IDC_SL_METHOD, 72, 183, 100, 120, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Discount amount:", -1, 7, 203, 62, 8
+    EDITTEXT        IDC_SL_DISCOUNT, 72, 201, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    DEFPUSHBUTTON   "Complete sale", IDOK, 223, 219, 56, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 283, 219, 50, 14
+END
+
+// --------------------------------------------------------------- settings
+
+IDD_SETTINGS DIALOGEX 0, 0, 560, 336
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Settings"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Shop name:", -1, 7, 9, 90, 8
+    EDITTEXT        IDC_ST_SHOP, 100, 7, 173, 13, ES_AUTOHSCROLL
+    LTEXT           "&Tax rate %:", -1, 7, 27, 90, 8
+    EDITTEXT        IDC_ST_TAX, 100, 25, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "&Labour rate per hour:", -1, 7, 45, 90, 8
+    EDITTEXT        IDC_ST_LABOUR, 100, 43, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Standard stock &markup %:", -1, 7, 63, 90, 8
+    EDITTEXT        IDC_ST_MARKUP, 100, 61, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Currency &symbol:", -1, 7, 81, 90, 8
+    EDITTEXT        IDC_ST_CURRENCY, 100, 79, 30, 13, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "Charge stock used on &repairs at cost price", IDC_ST_ATCOST, 100, 97, 173, 10
+    LTEXT           "Serial number &label:", -1, 7, 115, 90, 8
+    EDITTEXT        IDC_ST_SERIAL, 100, 113, 100, 13, ES_AUTOHSCROLL
+    LTEXT           """C&ollect on"" label:", -1, 7, 133, 90, 8
+    EDITTEXT        IDC_ST_COLLECT, 100, 131, 100, 13, ES_AUTOHSCROLL
+    LTEXT           """Coll&ected on"" label:", -1, 7, 151, 90, 8
+    EDITTEXT        IDC_ST_COLLECTED, 100, 149, 100, 13, ES_AUTOHSCROLL
+    LTEXT           "Ticket &numbering:", -1, 7, 169, 90, 8
+    COMBOBOX        IDC_ST_NUMMODE, 100, 167, 173, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "S&ales numbering:", -1, 7, 187, 90, 8
+    COMBOBOX        IDC_ST_SALENUM, 100, 185, 173, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "&WebLink date order:", -1, 7, 205, 90, 8
+    COMBOBOX        IDC_ST_DATEORDER, 100, 203, 173, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "On invoices and statements:", -1, 7, 225, 266, 8
+    LTEXT           "Shop a&ddress:", -1, 7, 241, 90, 8
+    EDITTEXT        IDC_ST_ADDRESS, 100, 239, 173, 13, ES_AUTOHSCROLL
+    LTEXT           "Shop &phone:", -1, 7, 259, 90, 8
+    EDITTEXT        IDC_ST_PHONE, 100, 257, 100, 13, ES_AUTOHSCROLL
+    LTEXT           "Shop email:", -1, 7, 277, 90, 8
+    EDITTEXT        IDC_ST_EMAIL, 100, 275, 173, 13, ES_AUTOHSCROLL
+    LTEXT           "Ta&x registration no.:", -1, 7, 295, 90, 8
+    EDITTEXT        IDC_ST_TAXNO, 100, 293, 100, 13, ES_AUTOHSCROLL
+    GROUPBOX        "Receipt printer (booking slips)", -1, 287, 3, 266, 190
+    LTEXT           "Printer:", -1, 295, 19, 60, 8
+    COMBOBOX        IDC_ST_RPRINTER, 358, 17, 187, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Paper:", -1, 295, 37, 60, 8
+    COMBOBOX        IDC_ST_RWIDTH, 358, 35, 187, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Copies:", -1, 295, 55, 60, 8
+    EDITTEXT        IDC_ST_RCOPIES, 358, 53, 30, 13, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "(2 = customer's and shop's copy)", -1, 394, 55, 151, 8
+    AUTOCHECKBOX    "Print a slip when a new ticket is saved", IDC_ST_RAUTO, 295, 72, 250, 10
+    AUTOCHECKBOX    "Cut the paper after each slip (auto cutter)", IDC_ST_RCUT, 295, 86, 250, 10
+    LTEXT           "Footer printed on every slip (terms and conditions):", -1, 295, 102, 250, 8
+    EDITTEXT        IDC_ST_RFOOTER, 295, 113, 250, 52, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    PUSHBUTTON      "Print test slip", IDC_ST_RTEST, 295, 172, 70, 14
+    LTEXT           "For ESC/POS printers: almost all 58 and 80 mm thermal printers.", -1, 371, 171, 174, 18
+    GROUPBOX        "Service contracts and reports", -1, 287, 199, 266, 106
+    LTEXT           "Te&xt printed on service contracts (terms):", -1, 295, 213, 250, 8
+    EDITTEXT        IDC_ST_CTEXT, 295, 224, 250, 52, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    AUTOCHECKBOX    "Also save each report as a spreadsheet (.csv) file", IDC_ST_RCSV, 295, 284, 250, 10
+    DEFPUSHBUTTON   "Save", IDOK, 449, 315, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 503, 315, 50, 14
+END
+
+// ------------------------------------------------------------- version
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 0,15,0,0
+PRODUCTVERSION 0,15,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Bookr work ticket tracking"
+            VALUE "FileVersion", "0.15.0"
+            VALUE "ProductName", "Bookr"
+            VALUE "ProductVersion", "0.15.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+// ---------------------------------------------------------------- accounts
+
+IDD_PICK_ACCOUNT DIALOGEX 0, 0, 330, 214
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Choose account"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Search:", -1, 7, 9, 30, 8
+    EDITTEXT        IDC_AC_SEARCH, 40, 7, 160, 13, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "&Only accounts that owe money", IDC_AC_OWING, 210, 8, 113, 10
+    CONTROL         "", IDC_AC_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 26, 316, 162
+    DEFPUSHBUTTON   "OK", IDOK, 219, 193, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 273, 193, 50, 14
+END
+
+IDD_PAYMENT DIALOGEX 0, 0, 360, 252
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Accept account payment"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_AC_HEADER, 7, 7, 346, 18
+    LTEXT           "Tick the tickets being paid. For a part payment, select the ticket and change its amount.", -1, 7, 28, 346, 8
+    CONTROL         "", IDC_AC_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 39, 346, 120
+    LTEXT           "&Amount for the selected ticket:", -1, 7, 167, 110, 8
+    EDITTEXT        IDC_AC_AMOUNT, 120, 165, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Payment &method:", -1, 7, 185, 110, 8
+    COMBOBOX        IDC_AC_METHOD, 120, 183, 120, 120, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Date received:", -1, 7, 203, 110, 8
+    CONTROL         "", IDC_AC_DATE, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 120, 200, 90, 14
+    LTEXT           "", IDC_AC_TOTAL, 250, 185, 103, 26
+    DEFPUSHBUTTON   "Accept payment", IDOK, 233, 231, 66, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 303, 231, 50, 14
+END
+
+IDD_PAYMENTS DIALOGEX 0, 0, 360, 220
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Cancel account payment"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_AC_HEADER, 7, 7, 346, 18
+    CONTROL         "", IDC_AC_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 28, 346, 164
+    PUSHBUTTON      "Cancel &payment", IDC_AC_REMOVE, 7, 199, 70, 14
+    DEFPUSHBUTTON   "Close", IDCANCEL, 303, 199, 50, 14
+END
+
+IDD_INVOICE DIALOGEX 0, 0, 360, 220
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Print invoice"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_AC_HEADER, 7, 7, 346, 18
+    LTEXT           "Tick the tickets to invoice. Two or more make one combined invoice.", -1, 7, 28, 346, 8
+    CONTROL         "", IDC_AC_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 39, 346, 153
+    DEFPUSHBUTTON   "Create invoice", IDOK, 239, 199, 60, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 303, 199, 50, 14
+END
+
+IDD_STATEMENT DIALOGEX 0, 0, 240, 82
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Account statement"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_AC_HEADER, 7, 7, 226, 18
+    LTEXT           "Statement for &month:", -1, 7, 34, 75, 8
+    CONTROL         "", IDC_AC_MONTH, DATETIMEPICK_CLASS, WS_TABSTOP, 85, 31, 90, 14
+    DEFPUSHBUTTON   "Create statement", IDOK, 115, 61, 64, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 183, 61, 50, 14
+END
+
+IDD_HOLDERS DIALOGEX 0, 0, 360, 220
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Account holders"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Third parties who pay for some work, such as a manufacturer paying for warranty repairs.", -1, 7, 7, 346, 8
+    CONTROL         "", IDC_AC_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 20, 346, 172
+    PUSHBUTTON      "&Add...", IDC_AC_ADD, 7, 199, 50, 14
+    PUSHBUTTON      "&Edit...", IDC_AC_EDIT, 61, 199, 50, 14
+    PUSHBUTTON      "&Remove", IDC_AC_REMOVE, 115, 199, 50, 14
+    DEFPUSHBUTTON   "Close", IDCANCEL, 303, 199, 50, 14
+END
+
+// ------------------------------------------------------------ stock orders
+
+IDD_ORDER DIALOGEX 0, 0, 560, 300
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Stock order"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_O_INFO, 7, 7, 330, 26
+    LTEXT           "", IDC_O_STATE, 345, 7, 208, 10
+    LTEXT           "&Notes:", -1, 7, 40, 26, 8
+    EDITTEXT        IDC_O_NOTES, 37, 38, 516, 13, ES_AUTOHSCROLL
+    CONTROL         "", IDC_O_LINES, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 57, 546, 190
+    RTEXT           "", IDC_O_TOTAL, 403, 251, 150, 10
+    PUSHBUTTON      "&Add item...", IDC_O_ADD, 7, 264, 62, 14
+    PUSHBUTTON      "&Change...", IDC_O_CHANGE, 73, 264, 56, 14
+    PUSHBUTTON      "Re&move item", IDC_O_REMOVE, 133, 264, 62, 14
+    PUSHBUTTON      "&Receive...", IDC_O_RECEIVE, 211, 264, 60, 14
+    PUSHBUTTON      "Receive a&ll...", IDC_O_RECEIVE_ALL, 275, 264, 64, 14
+    PUSHBUTTON      "&Print order", IDC_O_PRINT, 355, 264, 60, 14
+    PUSHBUTTON      "&Delete order", IDC_O_DELETE, 7, 282, 62, 14
+    DEFPUSHBUTTON   "Close", IDCANCEL, 493, 282, 60, 14
+END
+
+IDD_ORDER_LINE DIALOGEX 0, 0, 240, 106
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Order line"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_OL_ITEM, 7, 7, 226, 18
+    LTEXT           "&Quantity:", -1, 7, 33, 80, 8
+    EDITTEXT        IDC_OL_QTY, 90, 31, 50, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    LTEXT           "Unit &cost:", -1, 7, 51, 80, 8
+    EDITTEXT        IDC_OL_COST, 90, 49, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Supplier's c&ode:", -1, 7, 69, 80, 8
+    EDITTEXT        IDC_OL_CODE, 90, 67, 100, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 129, 86, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 183, 86, 50, 14
+END
+
+IDD_ORDER_RECEIVE DIALOGEX 0, 0, 250, 164
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Receive"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_OL_ITEM, 7, 7, 236, 18
+    LTEXT           "&Quantity received:", IDC_OL_QTY_LBL, 7, 33, 80, 8
+    EDITTEXT        IDC_OL_QTY, 90, 31, 50, 13, ES_AUTOHSCROLL | ES_NUMBER | ES_RIGHT
+    LTEXT           "Unit &cost:", IDC_OL_COST_LBL, 7, 51, 80, 8
+    EDITTEXT        IDC_OL_COST, 90, 49, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    GROUPBOX        "Sales price", -1, 7, 69, 236, 68
+    AUTORADIOBUTTON "&Keep the current price", IDC_OL_KEEP, 15, 81, 150, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "&Set the price to:", IDC_OL_SET, 15, 99, 80, 10
+    AUTORADIOBUTTON "Cost plus &markup %:", IDC_OL_MARKUP, 15, 117, 82, 10
+    EDITTEXT        IDC_OL_PRICE, 100, 97, 60, 13, ES_AUTOHSCROLL | ES_RIGHT | WS_GROUP
+    EDITTEXT        IDC_OL_MARKUP_PCT, 100, 115, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    DEFPUSHBUTTON   "Receive", IDOK, 139, 144, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 193, 144, 50, 14
+END
+
+IDD_SCHEDULE DIALOGEX 0, 0, 640, 330
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Scheduler"
+FONT 9, "Segoe UI"
+BEGIN
+    PUSHBUTTON      "< Pre&vious day", IDC_SC_PREV, 7, 7, 64, 14
+    CONTROL         "", IDC_SC_DATE, DATETIMEPICK_CLASS, DTS_LONGDATEFORMAT | WS_TABSTOP, 75, 7, 130, 14
+    PUSHBUTTON      "&Next day >", IDC_SC_NEXT, 209, 7, 56, 14
+    PUSHBUTTON      "&Today", IDC_SC_TODAY, 269, 7, 40, 14
+    LTEXT           "", IDC_SC_DAYNAME, 317, 10, 316, 10
+    CONTROL         "", IDC_SC_GRID, "WTSchedGrid", WS_TABSTOP | WS_VSCROLL | WS_BORDER, 7, 26, 626, 260
+    LTEXT           "", IDC_SC_KEY, 7, 290, 626, 10
+    PUSHBUTTON      "&Book work...", IDC_SC_BOOK, 7, 309, 60, 14
+    PUSHBUTTON      "&Print worksheet...", IDC_SC_PRINT, 71, 309, 72, 14
+    PUSHBUTTON      "&Employees...", IDC_SC_STAFF, 163, 309, 60, 14
+    PUSHBUTTON      "&Holidays and breaks...", IDC_SC_TIMEOFF, 227, 309, 86, 14
+    DEFPUSHBUTTON   "Close", IDCANCEL, 573, 309, 60, 14
+END
+
+IDD_PERIOD DIALOGEX 0, 0, 300, 162
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Book work"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Employee:", -1, 7, 9, 50, 8
+    COMBOBOX        IDC_P_EMPLOYEE, 62, 7, 140, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Date:", -1, 7, 27, 50, 8
+    CONTROL         "", IDC_P_DATE, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 62, 25, 90, 14
+    LTEXT           "&From:", -1, 7, 45, 50, 8
+    CONTROL         "", IDC_P_START, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 62, 43, 56, 14
+    LTEXT           "t&o", -1, 124, 45, 10, 8
+    CONTROL         "", IDC_P_END, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 138, 43, 56, 14
+    LTEXT           "&Ticket:", -1, 7, 63, 50, 8
+    COMBOBOX        IDC_P_TICKET, 62, 61, 170, 160, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Ne&w ticket...", IDC_P_NEW_TICKET, 236, 60, 57, 14
+    LTEXT           "Wor&k / notes:", -1, 7, 81, 50, 8
+    EDITTEXT        IDC_P_NOTES, 62, 79, 231, 13, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "&Add the time to the ticket as labour", IDC_P_LABOUR, 62, 98, 200, 10
+    PUSHBUTTON      "&Open ticket", IDC_P_OPEN, 7, 120, 60, 14
+    PUSHBUTTON      "Add as &labour", IDC_P_ADD_LABOUR, 71, 120, 64, 14
+    PUSHBUTTON      "&Remove", IDC_P_DELETE, 139, 120, 50, 14
+    DEFPUSHBUTTON   "Save", IDOK, 189, 141, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 243, 141, 50, 14
+END
+
+IDD_STAFF DIALOGEX 0, 0, 330, 216
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Employees"
+FONT 9, "Segoe UI"
+BEGIN
+    CONTROL         "", IDC_E_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 7, 316, 120
+    PUSHBUTTON      "&Add...", IDC_E_ADD, 7, 131, 50, 14
+    PUSHBUTTON      "&Edit...", IDC_E_EDIT, 61, 131, 50, 14
+    PUSHBUTTON      "&Remove", IDC_E_REMOVE, 115, 131, 50, 14
+    GROUPBOX        "The scheduler's day", -1, 7, 152, 316, 36
+    LTEXT           "&Opens:", -1, 15, 168, 28, 8
+    CONTROL         "", IDC_E_DAY_START, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 45, 166, 56, 14
+    LTEXT           "&Closes:", -1, 110, 168, 28, 8
+    CONTROL         "", IDC_E_DAY_END, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 140, 166, 56, 14
+    LTEXT           "&Slots:", -1, 206, 168, 24, 8
+    COMBOBOX        IDC_E_SLOT, 232, 166, 80, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    DEFPUSHBUTTON   "Close", IDCANCEL, 273, 195, 50, 14
+END
+
+IDD_EMPLOYEE DIALOGEX 0, 0, 240, 120
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Employee"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Name:", -1, 7, 9, 60, 8
+    EDITTEXT        IDC_E_NAME, 72, 7, 161, 13, ES_AUTOHSCROLL
+    LTEXT           "&Commission %:", -1, 7, 27, 60, 8
+    EDITTEXT        IDC_E_COMMISSION, 72, 25, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    GROUPBOX        "Days off every week", -1, 7, 44, 226, 34
+    AUTOCHECKBOX    "Mon", IDC_E_OFF0, 13, 58, 30, 10
+    AUTOCHECKBOX    "Tue", IDC_E_OFF0+1, 44, 58, 30, 10
+    AUTOCHECKBOX    "Wed", IDC_E_OFF0+2, 75, 58, 30, 10
+    AUTOCHECKBOX    "Thu", IDC_E_OFF0+3, 106, 58, 30, 10
+    AUTOCHECKBOX    "Fri", IDC_E_OFF0+4, 137, 58, 30, 10
+    AUTOCHECKBOX    "Sat", IDC_E_OFF0+5, 168, 58, 30, 10
+    AUTOCHECKBOX    "Sun", IDC_E_OFF0+6, 199, 58, 30, 10
+    DEFPUSHBUTTON   "OK", IDOK, 129, 99, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 183, 99, 50, 14
+END
+
+IDD_TIMEOFF DIALOGEX 0, 0, 380, 262
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Holidays and breaks"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Holidays: days when an employee is away, or the whole shop is closed", -1, 7, 7, 366, 8
+    CONTROL         "", IDC_H_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 18, 366, 80
+    PUSHBUTTON      "&Add holiday...", IDC_H_ADD, 7, 101, 62, 14
+    PUSHBUTTON      "&Edit...", IDC_H_EDIT, 73, 101, 50, 14
+    PUSHBUTTON      "&Remove", IDC_H_REMOVE, 127, 101, 50, 14
+    LTEXT           "Scheduled breaks: every day (a lunch hour) or on one date", -1, 7, 124, 366, 8
+    CONTROL         "", IDC_B_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 135, 366, 80
+    PUSHBUTTON      "Add &break...", IDC_B_ADD, 7, 218, 62, 14
+    PUSHBUTTON      "E&dit...", IDC_B_EDIT, 73, 218, 50, 14
+    PUSHBUTTON      "Re&move", IDC_B_REMOVE, 127, 218, 50, 14
+    DEFPUSHBUTTON   "Close", IDCANCEL, 323, 241, 50, 14
+END
+
+IDD_HOLIDAY DIALOGEX 0, 0, 240, 104
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Holiday"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Who:", -1, 7, 9, 40, 8
+    COMBOBOX        IDC_H_WHO, 52, 7, 181, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&From:", -1, 7, 27, 40, 8
+    CONTROL         "", IDC_H_FROM, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 52, 25, 90, 14
+    LTEXT           "&To:", -1, 7, 45, 40, 8
+    CONTROL         "", IDC_H_TO, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 52, 43, 90, 14
+    LTEXT           "&Note:", -1, 7, 63, 40, 8
+    EDITTEXT        IDC_H_NOTE, 52, 61, 181, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 129, 83, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 183, 83, 50, 14
+END
+
+IDD_BREAK DIALOGEX 0, 0, 240, 122
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Scheduled break"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Who:", -1, 7, 9, 40, 8
+    COMBOBOX        IDC_H_WHO, 52, 7, 181, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Date:", -1, 7, 27, 40, 8
+    CONTROL         "", IDC_B_DATE, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | DTS_SHOWNONE | WS_TABSTOP, 52, 25, 90, 14
+    LTEXT           "Untick the date for every day", -1, 148, 28, 85, 8
+    LTEXT           "&From:", -1, 7, 45, 40, 8
+    CONTROL         "", IDC_B_START, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 52, 43, 56, 14
+    LTEXT           "t&o", -1, 114, 45, 10, 8
+    CONTROL         "", IDC_B_END, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 128, 43, 56, 14
+    LTEXT           "&Description:", -1, 7, 63, 44, 8
+    EDITTEXT        IDC_H_NOTE, 52, 61, 181, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 129, 101, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 183, 101, 50, 14
+END
+
+IDD_WORKSHEET DIALOGEX 0, 0, 220, 94
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Print worksheet"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Employee:", -1, 7, 9, 40, 8
+    COMBOBOX        IDC_P_EMPLOYEE, 52, 7, 161, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Date:", -1, 7, 27, 40, 8
+    CONTROL         "", IDC_P_DATE, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 52, 25, 90, 14
+    AUTOCHECKBOX    "Include each ticket's &details (work required, notes)", IDC_W_DETAILS, 52, 45, 161, 10
+    DEFPUSHBUTTON   "Print", IDOK, 109, 73, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 163, 73, 50, 14
+END
+
+IDD_SC_WEEK DIALOGEX 0, 0, 420, 220
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Week"
+FONT 9, "Segoe UI"
+BEGIN
+    CONTROL         "", IDC_SC_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 7, 406, 180
+    LTEXT           "Double-click a line to go to that day.", -1, 7, 196, 200, 8
+    DEFPUSHBUTTON   "Close", IDCANCEL, 363, 199, 50, 14
+END
+
+// ------------------------------------------------------- service contracts
+
+IDD_CONTRACT DIALOGEX 0, 0, 420, 286
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Service contract"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Contract:", -1, 7, 9, 60, 8
+    LTEXT           "", IDC_K_NUMBER, 70, 9, 80, 8
+    LTEXT           "", IDC_K_STATE, 160, 9, 253, 8
+    LTEXT           "Customer:", -1, 7, 27, 60, 8
+    LTEXT           "", IDC_K_CUSTOMER, 70, 27, 270, 8, SS_ENDELLIPSIS
+    PUSHBUTTON      "C&hoose...", IDC_K_CHOOSE, 353, 24, 60, 14
+    LTEXT           "&Description:", -1, 7, 45, 60, 8
+    EDITTEXT        IDC_K_DESC, 70, 43, 343, 13, ES_AUTOHSCROLL
+    LTEXT           "&From:", -1, 7, 63, 60, 8
+    CONTROL         "", IDC_K_START, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 70, 61, 80, 14
+    LTEXT           "&To:", -1, 162, 63, 20, 8
+    CONTROL         "", IDC_K_END, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 184, 61, 80, 14
+    LTEXT           "Contract f&ee:", -1, 7, 82, 60, 8
+    EDITTEXT        IDC_K_FEE, 70, 80, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Discount on &labour %:", -1, 140, 82, 80, 8
+    EDITTEXT        IDC_K_LABOUR, 222, 80, 40, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "on p&arts %:", -1, 272, 82, 44, 8
+    EDITTEXT        IDC_K_PARTS, 318, 80, 40, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "The customer's repairs booked in while the contract runs get these discounts.", -1, 70, 97, 343, 8
+    LTEXT           "&Notes:", -1, 7, 113, 60, 8
+    EDITTEXT        IDC_K_NOTES, 70, 111, 343, 34, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    GROUPBOX        "Payments", -1, 7, 151, 406, 106
+    CONTROL         "", IDC_K_PAYMENTS, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 14, 164, 300, 86
+    LTEXT           "", IDC_K_BALANCE, 320, 164, 86, 34
+    PUSHBUTTON      "Take &payment...", IDC_K_PAY, 320, 216, 86, 14
+    PUSHBUTTON      "Cancel pa&yment", IDC_K_UNPAY, 320, 236, 86, 14
+    PUSHBUTTON      "P&rint contract", IDC_K_PRINT, 7, 265, 66, 14
+    PUSHBUTTON      "&Cancel contract...", IDC_K_CANCEL, 77, 265, 76, 14
+    DEFPUSHBUTTON   "Save", IDOK, 309, 265, 50, 14
+    PUSHBUTTON      "Close", IDCANCEL, 363, 265, 50, 14
+END
+
+IDD_CONTRACT_PAY DIALOGEX 0, 0, 240, 104
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Contract payment"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_KP_INFO, 7, 7, 226, 16
+    LTEXT           "&Amount:", -1, 7, 29, 50, 8
+    EDITTEXT        IDC_KP_AMOUNT, 62, 27, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Paid &by:", -1, 7, 47, 50, 8
+    COMBOBOX        IDC_KP_METHOD, 62, 45, 120, 100, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Date:", -1, 7, 65, 50, 8
+    CONTROL         "", IDC_KP_DATE, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 62, 63, 80, 14
+    DEFPUSHBUTTON   "OK", IDOK, 129, 83, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 183, 83, 50, 14
+END
+
+// ----------------------------------------------------------- import and reset
+
+IDD_IMPORT DIALOGEX 0, 0, 300, 112
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Import old WorkTracer data"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.", -1, 7, 7, 286, 26
+    LTEXT           "&Customers file (customers.dat):", -1, 7, 38, 200, 8
+    EDITTEXT        IDC_IM_CUST, 7, 48, 230, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "&Browse...", IDC_IM_CUST_BROWSE, 243, 47, 50, 14
+    LTEXT           "&Tickets file (ticket.dat):", -1, 7, 66, 200, 8
+    EDITTEXT        IDC_IM_TICK, 7, 76, 230, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "B&rowse...", IDC_IM_TICK_BROWSE, 243, 75, 50, 14
+    DEFPUSHBUTTON   "Import", IDOK, 189, 94, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 243, 94, 50, 14
+END
+
+IDD_RESET DIALOGEX 0, 0, 280, 100
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Reset database"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_RS_INFO, 7, 7, 266, 10
+    LTEXT           "Delete:", -1, 7, 22, 100, 8
+    AUTOCHECKBOX    "All &customers, with their tickets, quotations, contracts and lay-bys", IDC_RS_CUSTOMERS, 14, 34, 259, 10
+    AUTOCHECKBOX    "All &tickets, with their payments and time clock entries", IDC_RS_TICKETS, 14, 48, 259, 10
+    LTEXT           "Stock, account holders, suppliers, employees and settings stay.", -1, 7, 64, 266, 8
+    DEFPUSHBUTTON   "Delete...", IDOK, 169, 80, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 223, 80, 50, 14
+END
+
+// ----------------------------------------------------------------- reports
+
+IDD_REPORTS DIALOGEX 0, 0, 520, 268
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Reports"
+FONT 9, "Segoe UI"
+BEGIN
+    CONTROL         "", IDC_R_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 7, 7, 250, 233
+    LTEXT           "", IDC_R_TITLE, 267, 9, 246, 10
+    LTEXT           "", IDC_R_ABOUT, 267, 22, 246, 26
+    LTEXT           "&Period:", -1, 267, 57, 50, 8
+    COMBOBOX        IDC_R_QUICK, 320, 55, 120, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&From:", -1, 267, 75, 50, 8
+    CONTROL         "", IDC_R_FROM, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 320, 73, 80, 14
+    LTEXT           "&To:", -1, 267, 93, 50, 8
+    CONTROL         "", IDC_R_TO, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 320, 91, 80, 14
+    LTEXT           "&Customer:", -1, 267, 113, 50, 8
+    COMBOBOX        IDC_R_CUSTOMER, 320, 111, 193, 160, CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Show:", -1, 267, 131, 50, 8
+    COMBOBOX        IDC_R_OPTION, 320, 129, 193, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "S&erial number:", IDC_R_SEARCH_LBL, 267, 149, 52, 8
+    EDITTEXT        IDC_R_SEARCH, 320, 147, 120, 13, ES_AUTOHSCROLL
+    LTEXT           "E&mployee:", -1, 267, 167, 50, 8
+    COMBOBOX        IDC_R_EMPLOYEE, 320, 165, 120, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.", -1, 267, 192, 246, 18
+    DEFPUSHBUTTON   "&View and print", IDOK, 267, 247, 70, 14
+    PUSHBUTTON      "&Spreadsheet (.csv)", IDC_R_CSV, 341, 247, 80, 14
+    PUSHBUTTON      "Close", IDCANCEL, 463, 247, 50, 14
+END
+
+IDD_TIMECLOCK DIALOGEX 0, 0, 440, 262
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Employee time clock"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Employee:", -1, 7, 9, 60, 8
+    COMBOBOX        IDC_TC_EMPLOYEE, 70, 7, 130, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "", IDC_TC_STATUS, 210, 7, 223, 26
+    LTEXT           "&Ticket:", -1, 7, 37, 60, 8
+    COMBOBOX        IDC_TC_TICKET, 70, 35, 250, 160, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Ne&w ticket...", IDC_TC_NEW_TICKET, 326, 34, 60, 14
+    LTEXT           "Type of &labour:", -1, 7, 55, 60, 8
+    EDITTEXT        IDC_TC_LABOUR, 70, 53, 130, 13, ES_AUTOHSCROLL
+    LTEXT           "&Rate per hour:", -1, 210, 55, 55, 8
+    EDITTEXT        IDC_TC_RATE, 268, 53, 52, 13, ES_AUTOHSCROLL | ES_RIGHT
+    PUSHBUTTON      "Clock &on", IDC_TC_ON, 70, 73, 70, 16
+    PUSHBUTTON      "Clock o&ff", IDC_TC_OFF, 146, 73, 70, 16
+    LTEXT           "Time clock entries", -1, 7, 104, 120, 8
+    LTEXT           "&Show:", -1, 280, 104, 26, 8
+    COMBOBOX        IDC_TC_SHOW, 310, 102, 123, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "", IDC_TC_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 118, 426, 116
+    PUSHBUTTON      "&Change...", IDC_TC_EDIT, 7, 241, 55, 14
+    PUSHBUTTON      "&Add to ticket", IDC_TC_ADD_LABOUR, 66, 241, 62, 14
+    PUSHBUTTON      "O&pen ticket", IDC_TC_OPEN, 132, 241, 55, 14
+    PUSHBUTTON      "Re&move", IDC_TC_REMOVE, 191, 241, 50, 14
+    PUSHBUTTON      "Close", IDCANCEL, 383, 241, 50, 14
+END
+
+IDD_CLOCK_EDIT DIALOGEX 0, 0, 270, 158
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Time clock entry"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "&Employee:", -1, 7, 9, 62, 8
+    COMBOBOX        IDC_CE_EMPLOYEE, 72, 7, 120, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Ticket number:", -1, 7, 27, 62, 8
+    EDITTEXT        IDC_CE_TICKET, 72, 25, 60, 13, ES_AUTOHSCROLL
+    LTEXT           "Type of &labour:", -1, 7, 45, 62, 8
+    EDITTEXT        IDC_CE_LABOUR, 72, 43, 120, 13, ES_AUTOHSCROLL
+    LTEXT           "&Rate per hour:", -1, 7, 63, 62, 8
+    EDITTEXT        IDC_CE_RATE, 72, 61, 52, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Clocked o&n:", -1, 7, 83, 62, 8
+    CONTROL         "", IDC_CE_ON_DATE, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 72, 81, 80, 14
+    CONTROL         "", IDC_CE_ON_TIME, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 156, 81, 50, 14
+    AUTOCHECKBOX    "Clocked o&ff:", IDC_CE_IS_OFF, 7, 102, 62, 10
+    CONTROL         "", IDC_CE_OFF_DATE, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | WS_TABSTOP, 72, 100, 80, 14
+    CONTROL         "", IDC_CE_OFF_TIME, DATETIMEPICK_CLASS, DTS_TIMEFORMAT | DTS_UPDOWN | WS_TABSTOP, 156, 100, 50, 14
+    DEFPUSHBUTTON   "Save", IDOK, 159, 137, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 213, 137, 50, 14
+END
+
+IDD_SETUP_PW DIALOGEX 0, 0, 230, 110
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Password for setup commands"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Please enter the setup &password:", -1, 10, 12, 110, 8
+    EDITTEXT        IDC_SP_PW, 124, 10, 96, 13, ES_PASSWORD | ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 30, 32, 60, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 140, 32, 60, 14
+    ICON            "", IDC_SP_ICON, 12, 62, 20, 20
+    LTEXT           "", IDC_SP_INFO, 40, 60, 180, 40
+END
+
+IDD_PASSWORDS DIALOGEX 0, 0, 300, 228
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Passwords"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_PW_STATE, 7, 7, 286, 18
+    LTEXT           "&New setup password:", -1, 7, 32, 80, 8
+    EDITTEXT        IDC_PW_NEW, 92, 30, 110, 13, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "Type it &again:", -1, 7, 50, 80, 8
+    EDITTEXT        IDC_PW_AGAIN, 92, 48, 110, 13, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "The Setup menu always needs it. These need it too:", -1, 7, 72, 286, 8
+    AUTOCHECKBOX    "", 4611, 14, 86, 279, 10
+    AUTOCHECKBOX    "", 4612, 14, 99, 279, 10
+    AUTOCHECKBOX    "", 4613, 14, 112, 279, 10
+    AUTOCHECKBOX    "", 4614, 14, 125, 279, 10
+    AUTOCHECKBOX    "", 4615, 14, 138, 279, 10
+    AUTOCHECKBOX    "", 4616, 14, 151, 279, 10
+    AUTOCHECKBOX    "", 4617, 14, 164, 279, 10
+    AUTOCHECKBOX    "", 4618, 14, 177, 279, 10
+    PUSHBUTTON      "&Remove password", IDC_PW_REMOVE, 7, 207, 70, 14
+    DEFPUSHBUTTON   "Save", IDOK, 189, 207, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 243, 207, 50, 14
+END
+
+IDD_BACKUP DIALOGEX 0, 0, 300, 112
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Data backup"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.", -1, 7, 7, 286, 18
+    LTEXT           "Back up &to:", -1, 7, 33, 44, 8
+    EDITTEXT        IDC_BK_FOLDER, 54, 31, 184, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "&Browse...", IDC_BK_BROWSE, 243, 30, 50, 14
+    AUTOCHECKBOX    "&Offer a backup each time Bookr closes", IDC_BK_PROMPT, 54, 52, 239, 10
+    LTEXT           "Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.", -1, 7, 68, 286, 18
+    DEFPUSHBUTTON   "Back &up now", IDOK, 179, 91, 60, 14
+    PUSHBUTTON      "Close", IDCANCEL, 243, 91, 50, 14
+END
+
+IDD_NOTIFY DIALOGEX 0, 0, 320, 196
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Notify customer"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_NF_HEAD, 7, 7, 306, 18
+    LTEXT           "&Message:", -1, 7, 32, 40, 8
+    COMBOBOX        IDC_NF_KIND, 50, 30, 120, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    EDITTEXT        IDC_NF_TEXT, 7, 48, 306, 90, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "", IDC_NF_LAST, 7, 143, 306, 8
+    PUSHBUTTON      "Send &email", IDC_NF_EMAIL, 7, 175, 56, 14
+    PUSHBUTTON      "&WhatsApp...", IDC_NF_WHATSAPP, 67, 175, 56, 14
+    PUSHBUTTON      "&Copy for a text", IDC_NF_COPY, 127, 175, 62, 14
+    PUSHBUTTON      "I &phoned them", IDC_NF_PHONED, 193, 175, 60, 14
+    PUSHBUTTON      "Close", IDCANCEL, 263, 175, 50, 14
+END
+
+IDD_EMAIL DIALOGEX 0, 0, 330, 290
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Email and notifications"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "The shop's email account, as your email provider gives it (Gmail and others need an app password).", -1, 7, 7, 316, 16
+    LTEXT           "&Server:", -1, 7, 28, 60, 8
+    EDITTEXT        IDC_EM_HOST, 70, 26, 150, 13, ES_AUTOHSCROLL
+    LTEXT           "P&ort:", -1, 228, 28, 20, 8
+    EDITTEXT        IDC_EM_PORT, 252, 26, 40, 13, ES_NUMBER
+    LTEXT           "Securit&y:", -1, 7, 46, 60, 8
+    COMBOBOX        IDC_EM_SECURITY, 70, 44, 150, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "&User name:", -1, 7, 64, 60, 8
+    EDITTEXT        IDC_EM_USER, 70, 62, 150, 13, ES_AUTOHSCROLL
+    LTEXT           "Pass&word:", -1, 7, 82, 60, 8
+    EDITTEXT        IDC_EM_PASSWORD, 70, 80, 150, 13, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "(kept on this PC only)", -1, 228, 82, 95, 8
+    LTEXT           "Shop's &address:", -1, 7, 100, 60, 8
+    EDITTEXT        IDC_EM_FROM, 70, 98, 150, 13, ES_AUTOHSCROLL
+    LTEXT           "Test &to:", -1, 7, 118, 60, 8
+    EDITTEXT        IDC_EM_TEST_TO, 70, 116, 150, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "Send &test", IDC_EM_TEST, 228, 115, 64, 14
+    LTEXT           "Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.", -1, 7, 140, 316, 8
+    LTEXT           "Su&bject:", -1, 7, 155, 60, 8
+    EDITTEXT        IDC_EM_SUBJECT, 70, 153, 253, 13, ES_AUTOHSCROLL
+    LTEXT           "&Ready to collect:", -1, 7, 171, 60, 16
+    EDITTEXT        IDC_EM_READY, 70, 170, 253, 36, ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "Repair u&pdate:", -1, 7, 211, 60, 8
+    EDITTEXT        IDC_EM_UPDATE, 70, 210, 253, 36, ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "WhatsApp &country code:", -1, 7, 253, 90, 8
+    EDITTEXT        IDC_EM_COUNTRY, 100, 251, 30, 13, ES_NUMBER
+    DEFPUSHBUTTON   "Save", IDOK, 219, 270, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 273, 270, 50, 14
+END
+
+IDD_LAYBY DIALOGEX 0, 0, 340, 220
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Lay-by"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_LB_HEAD, 7, 7, 326, 26
+    LTEXT           "Payments:", -1, 7, 38, 60, 8
+    CONTROL         "", IDC_LB_PAYMENTS, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 49, 226, 120
+    LTEXT           "", IDC_LB_BALANCE, 241, 49, 92, 30
+    PUSHBUTTON      "Take &payment...", IDC_LB_PAY, 241, 86, 92, 14
+    PUSHBUTTON      "Ca&ncel payment", IDC_LB_UNPAY, 241, 104, 92, 14
+    PUSHBUTTON      "&Release item", IDC_LB_RELEASE, 241, 122, 92, 14
+    PUSHBUTTON      "Cancel &lay-by", IDC_LB_CANCEL, 241, 140, 92, 14
+    PUSHBUTTON      "Print &statement", IDC_LB_PRINT, 7, 199, 70, 14
+    DEFPUSHBUTTON   "Close", IDOK, 283, 199, 50, 14
+END
+
+IDD_LAYBY_NEW DIALOGEX 0, 0, 300, 172
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "New lay-by"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Customer:", -1, 7, 9, 60, 8
+    LTEXT           "", IDC_LN_CUSTOMER, 70, 9, 160, 8
+    PUSHBUTTON      "C&hange...", IDC_LN_CHOOSE_CUST, 237, 6, 56, 14
+    LTEXT           "&Item:", -1, 7, 29, 60, 8
+    EDITTEXT        IDC_LN_DESC, 70, 27, 160, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "&Stock item...", IDC_LN_CHOOSE_STOCK, 237, 26, 56, 14
+    LTEXT           "Serial &no.:", -1, 7, 47, 60, 8
+    EDITTEXT        IDC_LN_SERIAL, 70, 45, 110, 13, ES_AUTOHSCROLL
+    LTEXT           "&Price:", -1, 7, 65, 60, 8
+    EDITTEXT        IDC_LN_PRICE, 70, 63, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "(add any lay-by surcharge)", -1, 136, 65, 150, 8
+    LTEXT           "&First payment:", -1, 7, 83, 60, 8
+    EDITTEXT        IDC_LN_FIRST, 70, 81, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Paid &by:", -1, 7, 101, 60, 8
+    COMBOBOX        IDC_LN_METHOD, 70, 99, 110, 100, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "Print a s&tatement", IDC_LN_PRINT, 70, 119, 150, 10
+    LTEXT           "A stock item comes out of stock now, kept for the customer until it's paid for.", -1, 7, 134, 286, 16
+    DEFPUSHBUTTON   "Start lay-by", IDOK, 189, 151, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 243, 151, 50, 14
+END

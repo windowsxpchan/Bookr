@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts and invoices - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html">Getting started</a>
+    <a href="faq.html">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html">Customers</a>
+    <a href="notifications.html">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html" class="here" aria-current="page">Accounts and invoices</a>
+    <a href="contracts.html">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Accounts and invoices</h1>
+<p class="lead">Let customers, or companies such as insurers and manufacturers, pay later, and send them invoices and statements.</p>
+<h2>Putting a ticket on account</h2>
+<p>When you close a ticket, choose <span class="ui">Post to account</span> as the payment method. Instead of taking the money, Bookr puts the balance on an account. The <span class="ui">Bill to</span> choice says whose:</p>
+<ul>
+  <li><b>the customer's own account</b>, or</li>
+  <li><b>an account holder's</b>: someone else who pays, such as a manufacturer paying for warranty work.</li>
+</ul>
+<p>Counter sales can go on account the same way.</p>
+
+<h2 id="holders">Account holders</h2>
+<p><span class="ui">Accounts &gt; Account holders</span> lists them. Each has a name, a contact, an address, phone and email, which print on their invoices and statements. An account holder who owes money can't be removed.</p>
+
+<h2>Taking a payment</h2>
+<div class="figure"><img src="img/payment.png" alt="Choosing the account to take a payment for"><div class="caption"><span class="ui">Accounts &gt; Accept payment</span> (<kbd>F7</kbd>) starts by choosing the account</div></div>
+<ol class="steps">
+  <li>Choose <span class="ui">Accounts &gt; Accept payment</span> (<kbd>F7</kbd>) and pick the account.</li>
+  <li>Tick the tickets being paid. To take part of a ticket's balance, change its amount.</li>
+  <li>Choose how they paid and press OK.</li>
+</ol>
+<p>A payment can't be more than what's due. <span class="ui">Accounts &gt; Cancel payment</span> undoes a payment taken by mistake, and puts the amount back on the account.</p>
+
+<h2>Invoices and statements</h2>
+<ul>
+  <li><span class="ui">Accounts &gt; Print invoice</span> (<kbd>F8</kbd>): an invoice for one ticket, or several tickets on one invoice.</li>
+  <li><span class="ui">Accounts &gt; Account statement</span>: one month for one account (last month unless you choose another), with the balance brought forward, tickets posted, payments received and the balance owed.</li>
+</ul>
+<p>Both open in your web browser to print, or to save and attach to an email. They're also kept in the <code>invoices</code> and <code>statements</code> folders inside your data folder. The shop address, phone, email and tax number at the top come from <span class="ui">Setup &gt; Settings</span>.</p>
+
+<h2>Who owes what</h2>
+<p>The <span class="ui">Tickets requiring account payment</span> report lists every account with money owing. See <a href="reports.html">Reports</a>.</p>
+
+<div class="pager"><a class="prev" href="orders.html">&larr; Stock orders</a> <a class="next" href="contracts.html">Service contracts &rarr;</a></div>
+<div class="foot">Bookr 0.15</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!--tickets.html|Work tickets|Every repair has a ticket: book it in, add the work and parts, then close it when the customer collects.-->
+<h2>Booking in a repair</h2>
+<ol class="steps">
+  <li>Press <span class="ui">NEW TICKET</span> (or <kbd>F2</kbd>).</li>
+  <li><b>Choose the customer.</b> Search by name, phone or email and pick them, or press <span class="ui">New customer</span> to add them there and then.</li>
+  <li><b>Fill in the ticket</b> (see the next section). Only the brief description is required.</li>
+  <li>Press <span class="ui">Create and print</span> to save the ticket and print the booking slip in one go, or <span class="ui">Save</span> to save it without a slip.</li>
+  <li>The ticket stays open after saving, so you can carry on adding to it. <span class="ui">Save</span> saves later changes too, and <span class="ui">Print slip</span> saves any changes before it prints, so the slip is always up to date. <span class="ui">Close</span> closes the ticket window.</li>
+</ol>
+
+<div class="figure"><img src="img/ticket.png" alt="A work ticket"><div class="caption">A work ticket. The charges list fills up as you add work and parts.</div></div>
+
+<h2>What goes on a ticket</h2>
+<table>
+  <tr><th>Box</th><th>What to put in it</th></tr>
+  <tr><td class="ui">Brief description</td><td>The fault in a few words, such as "Cracked screen". Required; it's what shows in lists.</td></tr>
+  <tr><td class="ui">Manufacturer, Model</td><td>The make and model of the item.</td></tr>
+  <tr><td class="ui">Serial number</td><td>The item's serial or IMEI number. You can rename this box in Settings.</td></tr>
+  <tr><td class="ui">Password</td><td>The customer's password or PIN for the device, so you can test it. It prints on the booking slip.</td></tr>
+  <tr><td class="ui">Status</td><td>Where the job is up to. New tickets start as "In progress"; change it to "Waiting for parts" and so on as the job moves on, or type your own.</td></tr>
+  <tr><td class="ui">Collect on</td><td>The date and time the customer expects to collect. Leave it unticked if there's no date.</td></tr>
+  <tr><td class="ui">Priority</td><td>Marks an urgent job.</td></tr>
+  <tr><td class="ui">Work complete</td><td>Tick when the job is done: the status changes to "Work complete" and the ticket turns green, waiting for the customer to collect and pay. Untick it and the status goes back to "In progress".</td></tr>
+  <tr><td class="ui">Work required, Notes</td><td>What needs doing, and anything else worth remembering. Both can run to several lines.</td></tr>
+  <tr><td class="ui">Deposit</td><td>Money taken when the item was booked in, and how it was paid.</td></tr>
+  <tr><td class="ui">Estimated cost</td><td>What you told the customer it will probably cost, before any parts or labour are added. It prints on the booking slip.</td></tr>
+</table>
+
+<h2 id="charges">Adding work and parts</h2>
+<p>Use the buttons under the charges list. Each line is saved as soon as you add it.</p>
+<table>
+  <tr><th>Button</th><th>Adds</th></tr>
+  <tr><td class="ui">Add labour</td><td>Time spent, charged by the hour (your standard rate unless you change it), or a fixed price for the job. You can name the employee who did it.</td></tr>
+  <tr><td class="ui">Add stock</td><td>A part from your stock list. It comes out of stock straight away, and goes back if you remove the line. You can give a discount on the line.</td></tr>
+  <tr><td class="ui">Add part</td><td>A part that isn't in your stock list, such as a special order. Type its description and price.</td></tr>
+  <tr><td class="ui">Percentage</td><td>A charge worked out as a percentage, of labour only or of labour and stock: for example "Shop supplies, 5%".</td></tr>
+  <tr><td class="ui">Remove item</td><td>Takes the selected line off the ticket.</td></tr>
+</table>
+<p>Each line can be taxed or not. The totals on the right show the subtotal, tax, total, deposit and the balance still to pay.</p>
+<div class="note"><p>If the customer has a <a href="contracts.html">service contract</a>, their discounts are taken off labour and parts lines automatically, and the ticket's title bar says so.</p></div>
+
+<h2 id="colours">Ticket colours</h2>
+<div class="figure"><img src="img/ticket-list.png" alt="The ticket list"><div class="caption">The ticket list (<span class="ui">OPEN TICKETS</span> or <kbd>Ctrl</kbd>+<kbd>T</kbd>). <span class="ui">Show</span> picks all tickets, completed ones or pending ones.</div></div>
+<table>
+  <tr><th>Colour</th><th>Means</th></tr>
+  <tr><td><span class="swatch" style="background:#22406e"></span> Blue</td><td><b>Pending:</b> work still to do.</td></tr>
+  <tr><td><span class="swatch" style="background:#2f7a3c"></span> Green</td><td><b>Completed:</b> the work is done and the item is waiting to be collected and paid for.</td></tr>
+  <tr><td><span class="swatch" style="background:#ffffff"></span> White</td><td><b>Closed:</b> collected and paid, or put on an account.</td></tr>
+</table>
+
+<h2>Closing a ticket</h2>
+<p>When the customer collects, open the ticket and press <span class="ui">Close ticket</span>. Choose how they paid. To let them pay later, choose <span class="ui">Post to account</span>; see <a href="accounts.html">Accounts and invoices</a>.</p>
+<p>A closed ticket can't be changed. If you need to correct it, press <span class="ui">Reopen</span>. A ticket that has had account payments taken against it can't be reopened until those payments are cancelled.</p>
+
+<h2>Booking slips</h2>
+<p>With a receipt printer set up, a slip prints for the customer to keep. It shows the ticket number large and as a barcode, the date and time it was booked in, the collect-on date, the customer, the item, its password, the fault, the estimated cost, the deposit and your terms. <span class="ui">Print slip</span> prints it again at any time. See <a href="printing.html">Receipt printer</a>.</p>
+
+<h2>Finding a ticket</h2>
+<p>Press <span class="ui">EDIT TICKET</span> (<kbd>F3</kbd>) and type the ticket number, the start of the description or the make, or the customer's name. Typing <code>178</code> finds <code>00000178</code>.</p>
+
+<h2 id="delete">Deleting a ticket</h2>
+<p>To get rid of a ticket made by mistake, open the ticket list (<span class="ui">OPEN TICKETS</span>), select the ticket and press <span class="ui">Delete</span>, then <span class="ui">Yes</span>.</p>
+<ul>
+  <li>The ticket goes completely, with its charges, notices sent, time clock entries and scheduled work. Any stock it used goes back into stock.</li>
+  <li>A ticket with an account payment against it can't be deleted until the payment is cancelled (<span class="ui">Accounts &gt; Cancel payment</span>).</li>
+  <li>Its number isn't used again, and deleting can't be undone, except by restoring a backup.</li>
+  <li>If the setup password locks "removing customers and deleting tickets", deleting asks for it.</li>
+</ul>
+
+<h2>Telling the customer it's ready</h2>
+<p>Press <span class="ui">Notify</span> on the ticket to send an email or WhatsApp message, or to copy a text message. See <a href="notifications.html">Telling customers</a>.</p>
