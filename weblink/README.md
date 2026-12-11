@@ -23,3 +23,11 @@ them directly; otherwise block `*.dat` in the web server's settings.
 
 A ticket only shows when both the ticket number and the phone digits match,
 and customers without a phone number can't be looked up.
+
+## Automatic upload
+
+Bookr can upload the four files itself after every change: **Setup > WebLink
+upload (FTP)** in Bookr.exe, the bottom of the Setup page in the web version, or
+`bookr-cli settings set ftp_host ...` plus `bookr-cli weblink password`. Point the
+folder at the one holding these PHP pages. Each file is sent under a temporary
+name and then renamed, so the pages never read a half-sent file.

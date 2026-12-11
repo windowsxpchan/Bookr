@@ -78,6 +78,12 @@ typedef struct {
     char smtp_from[81];
     bool backup_prompt;           /* offer a backup when the program closes */
     char backup_folder[241];      /* where backups go, e.g. a flash drive */
+    /* uploading the WebLink files to the shop website (the password is per PC) */
+    char ftp_host[121];
+    int ftp_port;
+    char ftp_user[81];
+    char ftp_folder[241];         /* folder on the server, e.g. /public_html/repairs */
+    bool ftp_auto;                /* upload after every change */
 } wt_settings;
 
 #define WT_SETTING_VALUE_MAX 256 /* longest setting value, with its NUL */

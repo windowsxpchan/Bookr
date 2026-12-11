@@ -1,5 +1,6 @@
 /* Bookr web - helpers for requests, pages and forms, the style sheet, and
  * the home and log-on pages. */
+#include "publish.h"
 #include "web.h"
 
 #include "fsutil.h"
@@ -587,6 +588,8 @@ bool db_write(web_req *r, wt_db *db)
 bool db_commit(web_req *r, wt_db *db)
 {
     wt_status st = wt_db_save(db);
+    if (st == WT_OK)
+        wt_weblink_publish_async(db);
     wt_db_close(db);
     if (st != WT_OK) {
         web_error_page(r, 500, "The change couldn't be saved: %s.", status_text(st));

@@ -1,6 +1,7 @@
 /* Bookr GUI - main window: the menu, the toolbar, the home screen's big
  * buttons and the status bar. Lists of tickets, customers, stock and
  * quotations open in their own windows. */
+#include "publish.h"
 #include "gui.h"
 
 #include "strutil.h"
@@ -36,6 +37,12 @@ static void update_status(void)
              "%zu customers   |   %zu stock items (%zu low)   |   %zu stock orders due",
              g_app.setup_ok && wt_db_has_setup_password(db) ? "Setup: logged on   |   " : "",
              g_app.dir, open, quotes, db->ncustomers, db->nstock, low, orders);
+    char up[400];
+    wt_weblink_publish_status(up, sizeof up);
+    if (up[0]) {
+        size_t n = strlen(buf);
+        snprintf(buf + n, sizeof buf - n, "   |   %s", up);
+    }
     ui_set_window_text(W.status, buf);
     toolbar_logged_on(g_app.setup_ok && wt_db_has_setup_password(db));
     if (db->settings.shop_name[0])
@@ -108,7 +115,7 @@ static void set_dark(HWND hwnd, bool dark)
 static wt_area area_of(int id)
 {
     switch (id) {
-    case IDM_EMAIL_SETUP:
+    case IDM_EMAIL_SETUP: case IDM_WEBLINK_SETUP:
     case IDM_RESTORE: case IDM_IMPORT_OLD: case IDM_RESET:
     case IDM_SETTINGS: case IDM_PASSWORDS: case IDM_OPEN_FOLDER: return WT_AREA_SETUP;
     case IDM_REPORTS: return WT_AREA_REPORTS;
@@ -214,6 +221,7 @@ static void on_command(HWND hwnd, int id)
     case IDM_TIMECLOCK: changed = dlg_timeclock(hwnd); break;
     case IDM_PASSWORDS: changed = dlg_passwords(hwnd); break;
     case IDM_EMAIL_SETUP: changed = dlg_email_setup(hwnd); break;
+    case IDM_WEBLINK_SETUP: changed = dlg_weblink_setup(hwnd); break;
     case IDM_NOTIFY: changed = dlg_ticket_notify_list(hwnd); break;
     case IDM_NEW_LAYBY: changed = dlg_new_layby(hwnd); break;
     case IDM_LAYBY_LIST: changed = dlg_layby_list(hwnd); break;
@@ -312,6 +320,7 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     switch (msg) {
     case WM_CREATE:
         W.toolbar = toolbar_create(hwnd);
+        SetTimer(hwnd, 77, 3000, NULL); /* shows when a WebLink upload ends */
         W.status = CreateWindowExW(0, STATUSCLASSNAMEW, L"", WS_CHILD | WS_VISIBLE | SBARS_SIZEGRIP,
                                    0, 0, 0, 0, hwnd, (HMENU)IDC_STATUS, g_app.inst, NULL);
         SetWindowSubclass(W.status, status_proc, 1, 0);
@@ -365,7 +374,23 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         if (toolbar_customdraw((NMHDR *)lp, &themed))
             return themed;
         break;
+    case WM_TIMER:
+        if (wp == 77) {
+            static char last[400];
+            char now[400];
+            wt_weblink_publish_status(now, sizeof now);
+            if (strcmp(now, last) != 0) {
+                strcpy(last, now);
+                update_status();
+            }
+        }
+        return 0;
     case WM_CLOSE:
+        if (!wt_weblink_publish_wait(0)) { /* let a WebLink upload finish */
+            HCURSOR old = SetCursor(LoadCursorW(NULL, IDC_WAIT));
+            wt_weblink_publish_wait(20000);
+            SetCursor(old);
+        }
         if (ui_backup_on_close(hwnd))
             DestroyWindow(hwnd);
         return 0;

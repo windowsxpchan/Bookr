@@ -4,6 +4,7 @@
 
 #include "backup.h"
 #include "import_old.h"
+#include "publish.h"
 #include "receipt.h"
 #include "smtp.h"
 #include "weblink.h"
@@ -64,7 +65,8 @@ static const setting_label *label_of(const char *key)
 /* email settings are on their own page */
 static bool is_email_key(const char *key)
 {
-    return strncmp(key, "smtp_", 5) == 0 || strncmp(key, "notify_", 7) == 0;
+    return strncmp(key, "smtp_", 5) == 0 || strncmp(key, "notify_", 7) == 0 ||
+           strncmp(key, "ftp_", 4) == 0;
 }
 
 static bool is_bool(const char *v)
@@ -126,6 +128,42 @@ void route_setup(web_req *r)
             wt_buf_free(&b);
             wt_db_close(&db);
             redirect(r, "/setup?msg=%s", U(msg));
+            return;
+        }
+        if (strcmp(what, "ftp") == 0 || strcmp(what, "ftpupload") == 0) {
+            wt_settings s = db.settings;
+            const char *keys[] = {"ftp_host", "ftp_port", "ftp_user", "ftp_folder"};
+            for (size_t i = 0; i < sizeof keys / sizeof keys[0]; i++) {
+                const char *v = P(r, keys[i]);
+                if (v && wt_settings_set(&s, keys[i], v) != WT_OK) {
+                    wt_db_close(&db);
+                    web_error_page(r, 400, "\"%s\" isn't a valid value for %s.", v, keys[i]);
+                    return;
+                }
+            }
+            s.ftp_auto = PB(r, "ftp_auto");
+            const char *pw = PV(r, "ftp_password", "");
+            if (strcmp(what, "ftpupload") == 0) {
+                wt_db tmp = db; /* read only, with the settings from the form */
+                tmp.settings = s;
+                char err[400];
+                wt_status st = wt_weblink_publish(&tmp, pw[0] ? pw : NULL, err, sizeof err);
+                wt_db_close(&db);
+                redirect(r, "/setup?msg=%s",
+                         U(st == WT_OK ? "Uploaded the WebLink files."
+                                       : F("The WebLink upload failed: %s", err)));
+                return;
+            }
+            if (s.ftp_auto && !s.ftp_host[0]) {
+                wt_db_close(&db);
+                web_error_page(r, 400, "Give the FTP server to upload automatically.");
+                return;
+            }
+            if (pw[0] || PB(r, "ftp_clear"))
+                wt_ftp_password_save(PB(r, "ftp_clear") ? NULL : pw);
+            db.settings = s;
+            if (db_commit(r, &db))
+                redirect(r, "/setup?msg=%s", U("Saved the WebLink upload settings."));
             return;
         }
         if (strcmp(what, "weblink") == 0) {
@@ -205,6 +243,32 @@ void route_setup(web_req *r)
     button_form(r, "/setup?do=testslip", "Print test slip", NULL, "plain");
     button_form(r, "/setup?do=weblink", "Export WebLink files", NULL, "plain");
     out(r, "</div><p class=\"small muted\">Data folder: %s</p>", E(db.dir));
+    {
+        const wt_settings *s = &db.settings;
+        char pw[256] = "", st[400];
+        bool have_pw = wt_ftp_password_load(pw, sizeof pw) && pw[0];
+        SecureZeroMemory(pw, sizeof pw);
+        wt_weblink_publish_status(st, sizeof st);
+        out(r, "<h2 id=\"ftp\">WebLink upload (FTP)</h2><p>Bookr can send the WebLink files to the "
+               "shop website itself, to the folder holding the WebLink pages. Your web host gives "
+               "the FTP details. Plain FTP: the password is sent unencrypted.</p>");
+        if (st[0])
+            out(r, "<p class=\"muted\">%s</p>", E(st));
+        form_begin(r, "/setup");
+        f_text(r, "Server", "ftp_host", s->ftp_host, 120, NULL);
+        f_text(r, "Port", "ftp_port", F("%d", s->ftp_port), 5, NULL);
+        f_text(r, "User name", "ftp_user", s->ftp_user, 80, NULL);
+        f_text(r, have_pw ? "Password (saved on the server PC; blank = keep it)" : "Password",
+               "ftp_password", "", 200, "type=\"password\" autocomplete=\"new-password\"");
+        if (have_pw)
+            f_check(r, "Remove the saved password", "ftp_clear", false);
+        f_text(r, "Folder (e.g. /public_html/repairs)", "ftp_folder", s->ftp_folder, 240, NULL);
+        out(r, "<br>");
+        f_check(r, "Upload automatically after every change", "ftp_auto", s->ftp_auto);
+        out(r, "<div><button type=\"submit\" name=\"do\" value=\"ftp\">Save</button> "
+               "<button type=\"submit\" name=\"do\" value=\"ftpupload\" class=\"plain\">"
+               "Upload now</button></div></form>");
+    }
     page_end(r);
     wt_db_close(&db);
 }

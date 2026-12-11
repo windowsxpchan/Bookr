@@ -166,6 +166,7 @@ bool ui_backup_on_close(HWND owner); /* false: stay open */
 /* customer notifications (dlg_notify.c) */
 bool dlg_notify(HWND owner, const char *ticket_no); /* true if one was recorded */
 bool dlg_email_setup(HWND owner);
+bool dlg_weblink_setup(HWND owner);
 bool dlg_ticket_notify_list(HWND owner); /* the ticket list, completed ones, to notify */
 /* the employee time clock (dlg_timeclock.c) */
 bool dlg_timeclock(HWND owner);

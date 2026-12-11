@@ -1,4 +1,5 @@
 /* Bookr GUI - data folder snapshot and write transactions. */
+#include "publish.h"
 #include "gui.h"
 
 #include "strutil.h"
@@ -56,6 +57,8 @@ bool app_begin(wt_db *db)
 bool app_commit(wt_db *db)
 {
     wt_status st = wt_db_save(db);
+    if (st == WT_OK)
+        wt_weblink_publish_async(db); /* the shop website, when set up */
     wt_db_close(db);
     if (st != WT_OK)
         ui_error(g_app.main, "Saving failed; your change was not saved", st);

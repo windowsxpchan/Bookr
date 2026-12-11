@@ -101,6 +101,7 @@ BEGIN
         MENUITEM "&Settings...", IDM_SETTINGS
         MENUITEM "&Passwords...", IDM_PASSWORDS
         MENUITEM "&Email and notifications...", IDM_EMAIL_SETUP
+        MENUITEM "&WebLink upload (FTP)...", IDM_WEBLINK_SETUP
         MENUITEM "&Refresh\tCtrl+R", IDM_REFRESH
         MENUITEM SEPARATOR
         MENUITEM "&Dark mode", IDM_DARK_MODE
@@ -1167,6 +1168,32 @@ BEGIN
     EDITTEXT        IDC_EM_COUNTRY, 100, 251, 30, 13, ES_NUMBER
     DEFPUSHBUTTON   "Save", IDOK, 219, 270, 50, 14
     PUSHBUTTON      "Cancel", IDCANCEL, 273, 270, 50, 14
+END
+
+IDD_WEBLINK DIALOGEX 0, 0, 330, 196
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "WebLink upload (FTP)"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Bookr can send the WebLink files to the shop website itself, to the folder holding the WebLink pages. Your web host gives the FTP details.", -1, 7, 7, 316, 16
+    LTEXT           "&Server:", -1, 7, 30, 60, 8
+    EDITTEXT        IDC_WL_HOST, 70, 28, 150, 13, ES_AUTOHSCROLL
+    LTEXT           "P&ort:", -1, 228, 30, 20, 8
+    EDITTEXT        IDC_WL_PORT, 252, 28, 40, 13, ES_NUMBER
+    LTEXT           "&User name:", -1, 7, 48, 60, 8
+    EDITTEXT        IDC_WL_USER, 70, 46, 150, 13, ES_AUTOHSCROLL
+    LTEXT           "Pass&word:", -1, 7, 66, 60, 8
+    EDITTEXT        IDC_WL_PASSWORD, 70, 64, 150, 13, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "(kept on this PC only)", -1, 228, 66, 95, 8
+    LTEXT           "&Folder:", -1, 7, 84, 60, 8
+    EDITTEXT        IDC_WL_FOLDER, 70, 82, 222, 13, ES_AUTOHSCROLL
+    LTEXT           "e.g. /public_html/repairs (blank = the folder you log in to)", -1, 70, 98, 253, 8
+    AUTOCHECKBOX    "Upload &automatically after every change (new or edited tickets, stock...)", IDC_WL_AUTO, 7, 116, 316, 10
+    PUSHBUTTON      "Upload &now", IDC_WL_UPLOAD, 7, 134, 64, 14
+    LTEXT           "", IDC_WL_STATUS, 76, 136, 247, 26
+    LTEXT           "Plain FTP: the password is sent unencrypted, as with most FTP.", -1, 7, 160, 316, 8
+    DEFPUSHBUTTON   "Save", IDOK, 219, 176, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 273, 176, 50, 14
 END
 
 IDD_LAYBY DIALOGEX 0, 0, 340, 220

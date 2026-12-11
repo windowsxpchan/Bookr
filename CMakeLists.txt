@@ -47,10 +47,11 @@ add_library(wtcore STATIC
     src/core/import_old.c
     src/core/db_reset.c
     src/core/smtp.c
+    src/core/publish.c
 )
 target_include_directories(wtcore PUBLIC src/core)
 if(WIN32)
-    target_link_libraries(wtcore PUBLIC winspool bcrypt ws2_32 secur32 crypt32) # raw printing to receipt printers
+    target_link_libraries(wtcore PUBLIC winspool bcrypt ws2_32 secur32 crypt32 wininet) # raw printing to receipt printers
 endif()
 
 add_executable(bookr-cli src/cli/main.c src/cli/args.c src/cli/bookr-cli.rc)
@@ -88,6 +89,7 @@ if(WIN32)
         src/gui/dlg_password.c
         src/gui/dlg_backup.c
         src/gui/dlg_notify.c
+        src/gui/dlg_weblink.c
         src/gui/dlg_layby.c
         src/gui/dlg_import.c
         src/gui/compat.c

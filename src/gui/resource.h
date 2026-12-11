@@ -55,6 +55,7 @@
 #define IDM_CONTRACT_PAY 1092
 #define IDM_REPORTS 1095
 #define IDM_TIMECLOCK 1096
+#define IDM_WEBLINK_SETUP 1097
 
 /* main window controls */
 #define IDC_TOOLBAR 2001
@@ -110,6 +111,7 @@
 #define IDD_LAYBY_NEW 145
 #define IDD_IMPORT 146
 #define IDD_RESET 147
+#define IDD_WEBLINK 148
 
 /* list windows: customers, stock, quotations */
 #define IDC_LS_FILTER_LBL 4001
@@ -485,5 +487,13 @@
 #define IDC_RS_INFO 4781
 #define IDC_RS_CUSTOMERS 4782
 #define IDC_RS_TICKETS 4783
+#define IDC_WL_HOST 4790
+#define IDC_WL_PORT 4791
+#define IDC_WL_USER 4792
+#define IDC_WL_PASSWORD 4793
+#define IDC_WL_FOLDER 4794
+#define IDC_WL_AUTO 4795
+#define IDC_WL_UPLOAD 4796
+#define IDC_WL_STATUS 4797
 
 #endif

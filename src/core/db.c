@@ -64,6 +64,7 @@ void wt_settings_defaults(wt_settings *s)
     WT_SET(s->notify_country, "44");
     s->smtp_port = 587;
     s->smtp_security = WT_SMTP_STARTTLS;
+    s->ftp_port = 21;
     s->day_start = 9 * 60;
     s->day_end = 18 * 60;
     s->slot_minutes = 30;
@@ -78,6 +79,7 @@ static const char *const SETTING_KEYS[] = {
     "receipt_printer", "receipt_width", "receipt_auto", "receipt_copies", "receipt_cut",
     "receipt_footer", "quote_days", "day_start", "day_end", "slot_minutes",
     "contract_text", "report_csv", "backup_prompt", "backup_folder", "notify_subject", "notify_ready", "notify_update", "notify_country", "smtp_host", "smtp_port", "smtp_security", "smtp_user", "smtp_from",
+    "ftp_host", "ftp_port", "ftp_user", "ftp_folder", "ftp_auto",
 };
 
 static wt_status set_text(char *dst, size_t sz, const char *v)
@@ -200,6 +202,29 @@ wt_status wt_settings_set(wt_settings *s, const char *key, const char *value)
                 return WT_ERR_INVALID;
         return set_text(s->notify_country, sizeof s->notify_country, value);
     }
+    if (strcmp(key, "ftp_host") == 0)
+        return set_text(s->ftp_host, sizeof s->ftp_host, value);
+    if (strcmp(key, "ftp_user") == 0)
+        return set_text(s->ftp_user, sizeof s->ftp_user, value);
+    if (strcmp(key, "ftp_folder") == 0)
+        return set_text(s->ftp_folder, sizeof s->ftp_folder, value);
+    if (strcmp(key, "ftp_port") == 0) {
+        char *end;
+        long port = strtol(value, &end, 10);
+        if (!*value || *end || port < 1 || port > 65535)
+            return WT_ERR_INVALID;
+        s->ftp_port = (int)port;
+        return WT_OK;
+    }
+    if (strcmp(key, "ftp_auto") == 0) {
+        if (strcmp(value, "yes") == 0)
+            s->ftp_auto = true;
+        else if (strcmp(value, "no") == 0)
+            s->ftp_auto = false;
+        else
+            return WT_ERR_INVALID;
+        return WT_OK;
+    }
     if (strcmp(key, "backup_folder") == 0)
         return set_text(s->backup_folder, sizeof s->backup_folder, value);
     if (strcmp(key, "backup_prompt") == 0) {
@@ -319,6 +344,11 @@ bool wt_settings_get(const wt_settings *s, size_t index, const char **key,
     case 36: wt_strcpy(value, WT_SETTING_VALUE_MAX, wt_smtp_security_key((wt_smtp_security)s->smtp_security)); break;
     case 37: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->smtp_user); break;
     case 38: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->smtp_from); break;
+    case 39: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_host); break;
+    case 40: snprintf(value, WT_SETTING_VALUE_MAX, "%d", s->ftp_port); break;
+    case 41: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_user); break;
+    case 42: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_folder); break;
+    case 43: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_auto ? "yes" : "no"); break;
     default: return false;
     }
     return true;

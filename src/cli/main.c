@@ -1,4 +1,5 @@
 /* Bookr command-line front end. */
+#include "publish.h"
 #include "args.h"
 #include "backup.h"
 #include "import_old.h"
@@ -378,11 +379,23 @@ static int open_db(wt_db *db, const char *dir, bool for_write)
     return 1;
 }
 
+/* With automatic WebLink upload on, send the files now (the program is about
+ * to end, so it can't be left to run in the background). */
+static void publish_after_save(const wt_db *db)
+{
+    if (!db->settings.ftp_auto || !db->settings.ftp_host[0])
+        return;
+    char err[300];
+    if (wt_weblink_publish(db, NULL, err, sizeof err) != WT_OK)
+        fprintf(stderr, "bookr-cli: the change is saved, but the WebLink upload failed: %s\n", err);
+}
+
 static int save_db(wt_db *db)
 {
     wt_status st = wt_db_save(db);
     if (st != WT_OK)
         return fail("saving", st);
+    publish_after_save(db);
     return 0;
 }
 
@@ -1825,8 +1838,41 @@ static int cmd_statement(cmd_ctx *cx)
 static int cmd_weblink(cmd_ctx *cx)
 {
     const wt_args *a = &cx->args;
+    if (a->npos >= 1 && strcmp(a->pos[0], "password") == 0) {
+        wt_db db;
+        if (open_db(&db, cx->dir, false))
+            return 1;
+        bool ok = setup_unlocked(&db);
+        wt_db_close(&db);
+        if (!ok)
+            return 1;
+        char pw[256];
+        if (!read_secret("FTP password (empty to remove): ", pw, sizeof pw))
+            return usage_error("no password given");
+        wt_status st = wt_ftp_password_save(pw);
+        bool removed = !pw[0];
+        SecureZeroMemory(pw, sizeof pw);
+        if (st != WT_OK)
+            return fail("saving the FTP password", st);
+        puts(removed ? "FTP password removed from this PC." : "FTP password saved on this PC.");
+        return 0;
+    }
+    if (a->npos >= 1 && strcmp(a->pos[0], "upload") == 0) {
+        wt_db db;
+        if (open_db(&db, cx->dir, false))
+            return 1;
+        char err[400];
+        wt_status st = wt_weblink_publish(&db, NULL, err, sizeof err);
+        wt_db_close(&db);
+        if (st != WT_OK) {
+            fprintf(stderr, "bookr-cli: WebLink upload failed: %s\n", err[0] ? err : wt_status_str(st));
+            return 1;
+        }
+        puts("Uploaded the WebLink files.");
+        return 0;
+    }
     if (a->npos < 1 || strcmp(a->pos[0], "export") != 0)
-        return usage_error("usage: weblink export [OUTPUT_FOLDER]");
+        return usage_error("usage: weblink export [OUTPUT_FOLDER] | weblink upload | weblink password");
     wt_db db;
     if (open_db(&db, cx->dir, false))
         return 1;
@@ -3392,6 +3438,8 @@ static int keep_and_save(wt_db *db, const char *prefix, char *kept, size_t kepts
         return fail("keeping a copy of the data first", st);
     }
     st = wt_db_save(db);
+    if (st == WT_OK)
+        publish_after_save(db);
     wt_db_close(db);
     return st == WT_OK ? 0 : fail("saving", st);
 }
@@ -3971,7 +4019,11 @@ static void print_help(void)
     puts("weblink\n"
          "  weblink export [FOLDER]                write upload.dat, sname.dat, webstock.dat\n"
          "                                         and currency.dat for the WebLink PHP pages\n"
-         "                                         (default DATA/weblink)");
+         "                                         (default DATA/weblink)\n"
+         "  weblink upload                         write them and send them to the FTP server\n"
+         "                                         set with: settings set ftp_host HOST, ftp_port,\n"
+         "                                         ftp_user, ftp_folder, ftp_auto yes|no\n"
+         "  weblink password                       set the FTP password on this PC");
 }
 
 static int run(int argc, char **argv, const char *env_dir)
