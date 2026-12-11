@@ -153,7 +153,7 @@ void ui_logon(HWND owner); /* log on, or off when on */
 bool dlg_passwords(HWND owner);
 
 /* backup and restore (dlg_backup.c) */
-#define WT_GUI_VERSION "0.16.0"
+#define WT_GUI_VERSION "0.17.0"
 bool ui_pick_folder(HWND owner, const wchar_t *title, char *out, size_t size);
 void dlg_backup(HWND owner);
 bool dlg_restore(HWND owner); /* true if the data changed */

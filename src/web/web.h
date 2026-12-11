@@ -11,7 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define WT_VERSION "0.16.0"
+#define WT_VERSION "0.17.0"
 
 typedef struct {
     char *key, *val;
