@@ -694,6 +694,9 @@ Run `bookr-cli help` for every command. The data folder is `./data`, or
 
 ## WebLink compatibility
 
+The `weblink/` folder has new PHP pages for the shop website (repair status
+and stock list) that read these files: see `weblink/README.md`.
+
 `bookr-cli weblink export [FOLDER]` writes these files in the fixed-width
 layouts the existing PHP pages read (see `src/core/weblink.h`):
 
