@@ -27,7 +27,7 @@ and customers without a phone number can't be looked up.
 ## Automatic upload
 
 Bookr can upload the four files itself after every change: **Setup > WebLink
-upload (FTP)** in Bookr.exe, the bottom of the Setup page in the web version, or
+upload (FTP)** in Bookr.exe, or
 `bookr-cli settings set ftp_host ...` plus `bookr-cli weblink password`. Point the
 folder at the one holding these PHP pages. Each file is sent under a temporary
 name and then renamed, so the pages never read a half-sent file.

@@ -107,11 +107,3 @@ if(WIN32)
         target_link_options(bookr PRIVATE -municode) # wWinMain entry point
     endif()
 endif()
-
-# bookr-web: the whole program as web pages, from the same data folder
-if(WIN32)
-    file(GLOB WEB_SOURCES src/web/*.c)
-    add_executable(bookr-web ${WEB_SOURCES} src/web/bookr-web.rc)
-    target_include_directories(bookr-web PRIVATE src/web)
-    target_link_libraries(bookr-web PRIVATE wtcore ws2_32 bcrypt shell32 winspool)
-endif()

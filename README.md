@@ -11,18 +11,16 @@ restore, customer notifications by email, WhatsApp or text, import from the
 old WorkTracer, and WebLink pages for the shop website that Bookr can keep
 up to date by FTP.
 
-Three programs share the same `wtcore` library and data folder:
+Two programs share the same `wtcore` library and data folder:
 
 - `Bookr.exe`: the Windows program (dark or light, Windows 7 and later)
-- `bookr-web.exe`: the whole program as web pages, for any browser on the
-  shop network
 - `bookr-cli.exe`: the command line
 
 ## Download
 
 Ready-built copies are on the
 [releases page](https://github.com/windowsxpchan/Bookr/releases): a 64-bit
-and a 32-bit zip (each with all three programs, the HTML manual and the PDF
+and a 32-bit zip (each with both programs, the HTML manual and the PDF
 manual), and a zip of the WebLink PHP pages for the website. Unzip anywhere
 and run `Bookr.exe`; nothing is installed.
 
@@ -60,7 +58,6 @@ L="-lwinspool -lbcrypt -lws2_32 -lsecur32 -lcrypt32 -ladvapi32 -lwininet"
 zig cc $T -std=c17 -O2 -Isrc/core src/core/*.c src/cli/*.c src/cli/bookr-cli.rc -lshell32 $L -o build/bookr-cli.exe
 zig cc $T -std=c17 -O2 -Isrc/core src/core/*.c tests/test_main.c $L -o build/wt_tests.exe
 zig cc $T -std=c17 -O2 -Isrc/core -Isrc/gui -DUNICODE -D_UNICODE -municode src/core/*.c src/gui/*.c src/gui/bookr.rc -lcomctl32 -lshell32 -lole32 -luser32 -lgdi32 -lcomdlg32 -luxtheme $L -Wl,--subsystem,windows -o build/Bookr.exe
-zig cc $T -std=c17 -O2 -Isrc/core -Isrc/web src/core/*.c src/web/*.c src/web/bookr-web.rc -lshell32 $L -o build/bookr-web.exe
 ```
 
 **Windows versions.** The programs run on Windows 7 SP1, 8, 8.1, 10 and 11,
@@ -550,20 +547,6 @@ file that Windows releases by itself, so a crash or power cut never leaves the
 folder locked. Changes made on other computers appear when you switch back
 to the program, or with Ctrl+R.
 
-## Web version
-
-`bookr-web.exe` runs the whole program as web pages, using the same data
-folder as `Bookr.exe` (both can be used at once). Double-click it and the
-browser opens at `http://127.0.0.1:8085`. Only that PC can use it unless
-it is started with `--lan`, which lets other PCs, tablets and phones on the
-shop network in (keep it to a private network, and set a setup password).
-
-    bookr-web [--data FOLDER] [--port N] [--lan] [--no-open] [--quiet]
-
-Slips print on the receipt printer of the PC running it; invoices, reports
-and other documents open in the browser to print. See the manual page
-"Using Bookr in a web browser".
-
 ## Quick tour
 
 ```
@@ -730,8 +713,7 @@ the last 4 digits of their phone number) and see what is in stock.
 The FTP password is kept on each PC only (encrypted for the Windows user),
 so enter it on every PC that saves changes. Each file is sent under a
 temporary name and then renamed, so the pages never read a half-sent file.
-It is plain FTP: the password travels unencrypted. The web version has the
-same settings at the bottom of its Setup page; on the command line:
+It is plain FTP: the password travels unencrypted. On the command line:
 
 ```
 bookr-cli settings set ftp_host ftp.example.com
@@ -788,7 +770,6 @@ src/core/   wtcore library: data model, storage, totals, accounts, stock
 src/cli/    bookr-cli command-line program
 src/gui/    Bookr Windows program (Win32, common controls; theme.c is dark
             mode, compat.c the Windows 7 fallbacks)
-src/web/    bookr-web: the program as web pages (a small built-in web server)
 weblink/    the WebLink PHP pages for the shop website
 tests/      unit tests (wt_tests)
 docs/manual/ the user manual (HTML)
