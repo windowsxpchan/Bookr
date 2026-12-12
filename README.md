@@ -724,6 +724,8 @@ bookr-cli weblink password        # asks for it, kept on this PC
 bookr-cli weblink upload          # send the files now
 ```
 
+![The WebLink upload (FTP) window](docs/manual/img/weblink-upload.png)
+
 Without FTP, **File > Export WebLink files** (Ctrl+U) or
 `bookr-cli weblink export [FOLDER]` writes the files to `weblink\` in the
 data folder to upload by hand. They use the fixed-width layouts of the
