@@ -1,5 +1,7 @@
 # One HTML file of the whole manual, laid out for A5 pages.
 use strict; use warnings;
+use FindBin;
+my $VER = do { open my $c, "<", "$FindBin::Bin/../../CMakeLists.txt" or die "CMakeLists.txt: $!"; local $/; (<$c> =~ /project\([^)]*VERSION\s+([0-9.]+)/)[0] or die "no version" };
 my ($src, $out, $img) = @ARGV;
 my @order = qw(index getting-started tickets customers notifications quotations stock selling orders
                accounts contracts reports scheduler timeclock setup printing data command-line faq);
@@ -85,7 +87,7 @@ ol.steps li:before { content: counter(step); position: absolute; left: 0; top: 0
 .swatch { display: inline-block; width: 3mm; height: 3mm; vertical-align: middle; border: 0.2mm solid #999; margin-right: 1mm; }
 .blank { page: blank; break-before: page; height: 1mm; }
 </style></head><body>
-<div class="cover"><img src="$img/bookr.png" alt=""><h1>Bookr</h1><p>User manual</p><p class="ver">Version 0.15</p></div>
+<div class="cover"><img src="$img/bookr.png" alt=""><h1>Bookr</h1><p>User manual</p><p class="ver">Version $VER</p></div>
 <div class="toc"><h1>Contents</h1><ol>
 $toc</ol></div>
 $chapters

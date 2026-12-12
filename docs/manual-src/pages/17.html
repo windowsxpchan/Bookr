@@ -43,7 +43,8 @@
 </ol>
 <ul>
   <li>Customer and ticket numbers stay the same, so new tickets carry on after your old ones.</li>
-  <li>Customers come across with their name and phone number. Where the old program held two numbers joined with "/", the second becomes the mobile number.</li>
+  <li>Customers come across with their name and phone number. Where the old program held two numbers joined with "/", the first becomes the contact number; the second is kept too, so searching by its last 4 digits still finds them.</li>
+  <li>Some old <code>ticket.dat</code> files have no customer number on their tickets. Bookr then makes a customer from the name on each ticket, and tickets with the same name share one customer.</li>
   <li>Tickets keep their dates and booking time, fault, make and model, notes and deposit. Each ticket's old total becomes its <span class="ui">Estimated cost</span>, with no charges added, so add the real work and parts as usual. Closed tickets come across closed and collected.</li>
   <li><b>Importing replaces what is here.</b> Every customer and ticket in Bookr is deleted first (with their quotations, contracts, lay-bys and account payments), then the old ones are added. Stock, suppliers, employees and settings stay. Importing the same files again gives the same result, not twice as much.</li>
   <li>If a customer or ticket number appears more than once in the old files, the first one is kept and the rest are left out. Records that can't be read are left out too. Bookr says how many were left out.</li>

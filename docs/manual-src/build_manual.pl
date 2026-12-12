@@ -1,4 +1,6 @@
 use strict; use warnings;
+use FindBin;
+my $VER = do { open my $c, "<", "$FindBin::Bin/../../CMakeLists.txt" or die "CMakeLists.txt: $!"; local $/; (<$c> =~ /project\([^)]*VERSION\s+([0-9.]+)/)[0] or die "no version" };
 my ($src, $out) = @ARGV;
 my @groups = (
   ['Start',          [qw(index getting-started faq)]],
@@ -46,7 +48,7 @@ for my $i (0 .. $#order) {
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version $VER</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
 $nav  </div>
@@ -55,7 +57,7 @@ $nav  </div>
 <p class="lead">$lead{$p}</p>
 $body{$p}
 <div class="pager">$prev $next</div>
-<div class="foot">Bookr 0.15</div>
+<div class="foot">Bookr $VER</div>
   </div>
 </div>
 </body>

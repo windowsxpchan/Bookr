@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.17.2</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -60,14 +60,18 @@ bookr-cli stock receive fan 10 --cost 9.50
 bookr-cli stock low
 bookr-cli sell paste 2 --method Cash</code></pre>
 <h3>Accounts</h3>
-<pre><code>bookr-cli ticket close 2 --method "Post to account"
+<pre><code>bookr-cli ticket close 3 --method "Post to account"
 bookr-cli account list
-bookr-cli account pay 2 --method Cash --amount 50
-bookr-cli invoice 2
+bookr-cli account pay 3 --method Cash --amount 50
+bookr-cli invoice 3
 bookr-cli statement --customer 1 --month 2026-11</code></pre>
 <h3>Reports</h3>
 <pre><code>bookr-cli report list
 bookr-cli report sales --csv sales.csv</code></pre>
+<h3>WebLink</h3>
+<pre><code>bookr-cli weblink export
+bookr-cli weblink password
+bookr-cli weblink upload</code></pre>
 <h3>Backups and data</h3>
 <pre><code>bookr-cli backup make "E:\Backups"
 bookr-cli backup check "E:\Backups\Bookr backup 2026-12-11 140000"
@@ -79,7 +83,7 @@ bookr-cli reset tickets --yes</code></pre>
 <p>Also available: <code>customer</code>, <code>quote</code>, <code>holder</code>, <code>supplier</code>, <code>order</code>, <code>employee</code>, <code>holiday</code>, <code>break</code>, <code>schedule</code>, <code>clock</code>, <code>contract</code>, <code>layby</code>, <code>notify</code>, <code>email</code>, <code>printer</code>, <code>password</code>, <code>settings</code> and <code>weblink</code>. Commands that change settings ask for the setup password if one is set.</p>
 
 <div class="pager"><a class="prev" href="data.html">&larr; Your data</a> </div>
-<div class="foot">Bookr 0.15</div>
+<div class="foot">Bookr 0.17.2</div>
   </div>
 </div>
 </body>

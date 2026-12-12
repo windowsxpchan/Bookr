@@ -18,14 +18,18 @@ bookr-cli stock receive fan 10 --cost 9.50
 bookr-cli stock low
 bookr-cli sell paste 2 --method Cash</code></pre>
 <h3>Accounts</h3>
-<pre><code>bookr-cli ticket close 2 --method "Post to account"
+<pre><code>bookr-cli ticket close 3 --method "Post to account"
 bookr-cli account list
-bookr-cli account pay 2 --method Cash --amount 50
-bookr-cli invoice 2
+bookr-cli account pay 3 --method Cash --amount 50
+bookr-cli invoice 3
 bookr-cli statement --customer 1 --month 2026-11</code></pre>
 <h3>Reports</h3>
 <pre><code>bookr-cli report list
 bookr-cli report sales --csv sales.csv</code></pre>
+<h3>WebLink</h3>
+<pre><code>bookr-cli weblink export
+bookr-cli weblink password
+bookr-cli weblink upload</code></pre>
 <h3>Backups and data</h3>
 <pre><code>bookr-cli backup make "E:\Backups"
 bookr-cli backup check "E:\Backups\Bookr backup 2026-12-11 140000"

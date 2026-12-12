@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.15</span></div>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.17.2</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -55,6 +55,7 @@
   <tr><td class="ui">Serial number, "Collect on", "Collected on" labels</td><td>Rename these boxes to suit your trade, for example "IMEI".</td></tr>
   <tr><td class="ui">Ticket numbering</td><td>Leave on "Reserve number when a ticket starts" when several PCs share the data, so two people never get the same number.</td></tr>
   <tr><td class="ui">Sales numbering</td><td>Counter sales share the ticket numbers, or have their own (M0000001…).</td></tr>
+  <tr><td class="ui">WebLink date order</td><td>How dates are written in the WebLink files: day/month/year or month/day/year.</td></tr>
   <tr><td class="ui">Shop address, phone, email, tax registration no.</td><td>Printed at the top of invoices, statements and quotations.</td></tr>
   <tr><td class="ui">Receipt printer</td><td>See <a href="printing.html">Receipt printer</a>.</td></tr>
   <tr><td class="ui">Text printed on service contracts</td><td>Your terms, printed on every contract.</td></tr>
@@ -68,19 +69,20 @@
   <li><b>When Bookr starts</b> it asks for the password. Press <span class="ui">Continue</span> to skip it: tickets, customers, selling and the rest of the everyday work stay open to everyone.</li>
   <li><b>Always locked:</b> the Setup menu, <span class="ui">File &gt; Open data folder</span>, restoring a backup, importing and resetting.</li>
   <li><b>Lock more if you like</b> by ticking them in <span class="ui">Setup &gt; Passwords</span>: reports; accounts; stock; stock orders and suppliers; service contracts; employees, holidays and breaks; changing time clock entries; removing customers and deleting tickets.</li>
-  <li>After typing the password once, you stay logged on until you press <span class="ui">Log on</span> on the toolbar again (or <span class="ui">File &gt; Log on / log off setup</span>). The status bar says "Setup: logged on" while you are.</li>
+  <li>After typing the password once, you stay logged on until you press <span class="ui">Log off</span> on the toolbar (or <span class="ui">File &gt; Log on / log off setup</span>). While you are logged on, the toolbar button reads <span class="ui">Log off</span> and the status bar says "Setup: logged on".</li>
 </ul>
 <div class="warn"><p><b>Forgotten the password?</b> Close Bookr and delete the file <code>security.tsv</code> from the data folder. That removes the password and all the locks; nothing else is affected.</p></div>
 <p>The password itself is never saved, only a scrambled form of it. It keeps people out of parts of Bookr; it doesn't protect the data files, so keep the data folder somewhere only staff can reach.</p>
 
 <h2 id="weblink">WebLink: repair status and stock on your website</h2>
-<p>If your website has the WebLink pages (where customers check a repair's progress and see what's in stock), <span class="ui">File &gt; Export WebLink files</span> (<kbd>Ctrl</kbd>+<kbd>U</kbd>) writes the files those pages read into the <code>weblink</code> folder in your data folder. Upload them to your website as before. Only stock items with <span class="ui">Show on WebLink</span> ticked are listed. The status page shows each ticket's status, booking date, estimated cost (when one is set), total and notes.</p>
+<p>WebLink puts two pages on your shop's website: a repair status page, where customers type their ticket number and the last 4 digits of their phone number to see how the repair is going, and a stock list. The pages come with Bookr as <code>Bookr-<i>version</i>-weblink-pages.zip</code> on the download page; upload the PHP files to your website once, following the README inside, and type your shop's name into <code>weblink.php</code>.</p>
+<p>The pages read files that Bookr writes: <span class="ui">File &gt; Export WebLink files</span> (<kbd>Ctrl</kbd>+<kbd>U</kbd>) writes the files those pages read into the <code>weblink</code> folder in your data folder. Upload them next to the pages, or let Bookr do it by FTP (below). Only stock items with <span class="ui">Show on WebLink</span> ticked are listed. The status page shows each ticket's status ("Collected" or "Closed" once it is closed), item, booking date, collect-on date, estimated cost (when one is set), total and notes.</p>
 <h3>Uploading automatically by FTP</h3>
 <p>Bookr can send the files to your website itself. In <span class="ui">Setup &gt; WebLink upload (FTP)</span>, fill in the server, port (usually 21), user name, password and the folder that holds the WebLink pages (for example <code>/public_html/repairs</code>); your web host gives these. Press <span class="ui">Upload now</span> to check them. Tick <span class="ui">Upload automatically after every change</span> and Bookr sends the files in the background whenever a ticket, customer, stock item or setting is saved, so the status page is always up to date. The status bar shows when the last upload finished, or why it failed. The password is kept on each PC only, so enter it on every PC that saves changes. On the command line it is <code>bookr-cli weblink upload</code> and <code>bookr-cli weblink password</code>. Plain FTP is used, so the password travels unencrypted, as with most FTP.</p>
 <div class="figure"><img src="img/weblink-upload.png" alt="The WebLink upload (FTP) window"><div class="caption">Setup &gt; WebLink upload (FTP): your web host's FTP details, and the tick that uploads after every change.</div></div>
 
 <div class="pager"><a class="prev" href="timeclock.html">&larr; Time clock</a> <a class="next" href="printing.html">Receipt printer &rarr;</a></div>
-<div class="foot">Bookr 0.15</div>
+<div class="foot">Bookr 0.17.2</div>
   </div>
 </div>
 </body>
