@@ -1621,6 +1621,46 @@ static void old_ticket(FILE *f, bool closed, const char *num, const char *cust, 
     fputs("\r\n", f);
 }
 
+/* A ticket.dat on its own whose tickets have no customer number (all
+ * zeros): each name becomes a customer, the same name (any case) once. */
+static void test_import_old_no_customer_numbers(void)
+{
+    CHECK(wt_db_init_dir(g_tmp) == WT_OK);
+    char *tpath = wt_path_join(g_tmp, "ticket.dat");
+    FILE *f = fopen(tpath, "wb");
+    CHECK(f != NULL);
+    old_ticket(f, false, "10015819", "00000000", "Ada Lovelace", "01/12/2615.41", "", "", "LCD",
+               "Apple", "0.00", "0.00", "Inspection\r\x02" "Check camera");
+    old_ticket(f, false, "10015820", "00000000", "Grace Hopper", "01/12/2616.15", "", "", "LCD",
+               "Samsung", "70.00", "0.00", "LCD");
+    old_ticket(f, false, "10015821", "00000000", "ADA LOVELACE", "02/12/2613.11", "", "", "Port",
+               "Samsung", "50.00", "0.00", "");
+    fclose(f);
+
+    wt_db db;
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    wt_import_result r;
+    CHECK(wt_import_old(&db, NULL, tpath, &r) == WT_OK);
+    CHECK_EQ_I((int64_t)r.tickets, 3);
+    CHECK_EQ_I((int64_t)r.customers, 2);
+    CHECK_EQ_I((int64_t)r.bad_records, 0);
+    CHECK(db.ncustomers == 2 && db.ntickets == 3);
+    wt_ticket *a = wt_db_ticket(&db, "10015819"), *b = wt_db_ticket(&db, "10015820"),
+              *c = wt_db_ticket(&db, "10015821");
+    CHECK(a && b && c);
+    if (a && b && c) {
+        CHECK(a->customer_no != 0 && a->customer_no == c->customer_no);
+        CHECK(b->customer_no != 0 && b->customer_no != a->customer_no);
+        CHECK(wt_db_customer(&db, a->customer_no) != NULL);
+        CHECK_STR(wt_db_customer(&db, a->customer_no)->name, "Ada Lovelace");
+        CHECK_STR(wt_db_customer(&db, b->customer_no)->name, "Grace Hopper");
+        CHECK_EQ_I(b->estimate, 7000);
+        CHECK_STR(a->work_required, "Inspection\nCheck camera");
+    }
+    wt_db_close(&db);
+    free(tpath);
+}
+
 static void test_import_old(void)
 {
     char u[16];
@@ -2808,6 +2848,7 @@ int main(void)
     test_smtp();
     test_layby();
     test_import_old();
+    test_import_old_no_customer_numbers();
     test_reset();
     test_remove_ticket();
     test_estimate();

@@ -184,6 +184,22 @@ static new_cust *find_new(new_cust *v, size_t n, uint32_t number)
     return NULL;
 }
 
+/* A customer made earlier in this import for tickets with no customer
+ * number, matched on the name (ignoring case). */
+static new_cust *find_by_name(new_cust *v, size_t n, const char *name)
+{
+    for (size_t i = 0; i < n; i++) {
+        if (v[i].c.number != 0)
+            continue;
+        const char *a = v[i].c.name, *b = name;
+        while (*a && tolower((unsigned char)*a) == tolower((unsigned char)*b))
+            a++, b++;
+        if (!*a && !*b)
+            return &v[i];
+    }
+    return NULL;
+}
+
 /* Notes: line breaks are CR 0x02 (or a lone CR); trailing blanks dropped. */
 static void notes_field(const char *rec, size_t len, size_t from, char *out, size_t outsz)
 {
@@ -333,7 +349,7 @@ wt_status wt_import_old(wt_db *db, const char *customers_path, const char *ticke
             nnt++;
             uint32_t tn, cn;
             wt_cents tot, depo;
-            if (len < 217 || !parse_u32(num, &tn) || tn == 0 || !parse_u32(cust, &cn) || cn == 0 ||
+            if (len < 217 || !parse_u32(num, &tn) || tn == 0 || !parse_u32(cust, &cn) ||
                 !parse_when(in, &t->received, &t->received_time) || !wt_date_is_set(t->received) ||
                 !parse_when(coll, &t->collect_date, &t->collect_time) ||
                 !parse_when(closed, &t->closed_on, NULL) || !parse_money(total, &tot) ||
@@ -347,7 +363,7 @@ wt_status wt_import_old(wt_db *db, const char *customers_path, const char *ticke
                 continue;
             }
             snprintf(t->number, sizeof t->number, "%08u", (unsigned)tn);
-            t->customer_no = cn;
+            t->customer_no = cn; /* 0: none in the file; given one below */
             bool dup = false;
             for (size_t i = 0; i + 1 < nnt && !dup; i++)
                 dup = strcmp(nt[i].number, t->number) == 0;
@@ -376,8 +392,11 @@ wt_status wt_import_old(wt_db *db, const char *customers_path, const char *ticke
             t->estimate = tot; /* the old total, as an estimated cost */
 
             /* its customer: in the file, or made from the name on the ticket */
-            new_cust *x = find_new(nc, nnc, cn);
-            if (x) {
+            const char *who = cname[0] ? cname : "(no name)";
+            new_cust *x = cn ? find_new(nc, nnc, cn) : find_by_name(nc, nnc, who);
+            if (x && cn == 0) {
+                t->customer_no = 0x80000000u | (uint32_t)(x - nc);
+            } else if (x) {
                 x->used = true;
                 if (x->blank && cname[0]) {
                     WT_SET(x->c.name, cname);
@@ -389,8 +408,25 @@ wt_status wt_import_old(wt_db *db, const char *customers_path, const char *ticke
                 x->c.number = cn;
                 x->used = true;
                 WT_SET(x->c.name, cname[0] ? cname : "(no name)");
+                if (cn == 0)
+                    t->customer_no = 0x80000000u | (uint32_t)(nnc - 1);
             }
         }
+    }
+
+    /* Tickets with no customer number: number their customers after the
+     * highest one in use. */
+    {
+        uint32_t top = 0;
+        for (size_t i = 0; i < nnc; i++)
+            if (nc[i].c.number > top)
+                top = nc[i].c.number;
+        for (size_t i = 0; i < nnc; i++)
+            if (nc[i].c.number == 0)
+                nc[i].c.number = ++top;
+        for (size_t i = 0; i < nnt; i++)
+            if (nt[i].customer_no & 0x80000000u)
+                nt[i].customer_no = nc[nt[i].customer_no & 0x7fffffffu].c.number;
     }
 
     /* A file with nothing usable in it isn't an old WorkTracer file. */
