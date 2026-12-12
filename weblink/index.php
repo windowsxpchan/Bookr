@@ -55,6 +55,9 @@ if ($found) {
         echo '<dt>', h($found['collect_label'] !== '' ? $found['collect_label'] : 'Collect on'),
              '</dt><dd>', h(trim($found['collect_date'] . ' ' . $found['collect_time'])), '</dd>';
     }
+    if ($found['estimate'] !== '' && (float)$found['estimate'] != 0.0) {
+        echo '<dt>Estimated cost</dt><dd>', h(wl_currency() . $found['estimate']), '</dd>';
+    }
     if ($found['total'] !== '' && (float)$found['total'] != 0.0) {
         $done = in_array($found['status'], ['Closed', 'Collected'], true);
         echo '<dt>', $done ? 'Total' : 'Total so far', '</dt><dd>', h(wl_currency() . $found['total']), '</dd>';

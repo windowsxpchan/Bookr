@@ -432,6 +432,20 @@ static void test_db_roundtrip(void)
         free(up2);
         CHECK(strncmp(two + 119, "Closed              ", 20) == 0);
         CHECK(strncmp(two + 218 + 119, "Collected           ", 20) == 0);
+        /* an estimated cost follows the notes */
+        wt_ticket est = *rt;
+        est.estimate = 8500;
+        char *up3 = wt_path_join(g_tmp, "upload3.dat");
+        FILE *fp3 = fopen(up3, "wb+");
+        CHECK(wt_weblink_write_record(fp3, &db, &est) == WT_OK);
+        CHECK_EQ_I(ftell(fp3), 179 + 37 + 11 + 2);
+        rewind(fp3);
+        char three[512] = {0};
+        fread(three, 1, sizeof three - 1, fp3);
+        fclose(fp3);
+        remove(up3);
+        free(up3);
+        CHECK(memcmp(three + 179 + 37, "E     85.00\r\n", 13) == 0);
     }
     wt_db_close(&db);
 

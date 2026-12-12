@@ -95,6 +95,14 @@ wt_status wt_weblink_write_record(FILE *fp, const wt_db *db, const wt_ticket *t)
     bad = bad || put_field(fp, tel, 4);
     bad = bad || put_field(fp, t->collected ? s->collected_label : s->collect_label, 20);
     bad = bad || fputs(notes, fp) < 0;
+    /* Bookr addition: the estimated cost, as "E" and 10 bytes right
+     * aligned, only when there is one */
+    if (t->estimate > 0) {
+        char est[24];
+        wt_format_fixed2(t->estimate, est);
+        bad = bad || fputc('E', fp) == EOF;
+        bad = bad || put_right(fp, est, 10);
+    }
     bad = bad || fputs("\r\n", fp) < 0;
     return bad ? WT_ERR_IO : WT_OK;
 }

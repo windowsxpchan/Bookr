@@ -7,7 +7,8 @@
  *               notes length (3) | ticket no (8) | received (8) | total (10) |
  *               customer name (30) | description (40) | serial (20) |
  *               status (20) | collect date (8) | collect time (8) |
- *               phone last 4 (4) | collect label (20) | notes | CRLF
+ *               phone last 4 (4) | collect label (20) | notes |
+ *               [ "E" estimated cost (10), only when one is set ] | CRLF
  *   sname.dat   the label used for serial numbers (max 20 bytes)
  *
  * and for the stock pages (stock.php / stock_1.php / stock_2.php):
