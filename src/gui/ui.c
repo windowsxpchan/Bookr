@@ -378,8 +378,8 @@ COLORREF ui_ticket_colour(ui_ticket_state s)
 
 static const wchar_t *const k_ticket_cols[] = {L"Ticket",    L"Received", L"Customer",
                                                L"Description", L"Equipment", L"Status",
-                                               L"Total"};
-static const int k_ticket_widths[] = {80, 80, 160, 220, 140, 130, -80};
+                                               L"Total", L"Estimate"};
+static const int k_ticket_widths[] = {80, 95, 150, 180, 130, 120, -75, -75};
 
 void ui_lv_setup_tickets(HWND lv)
 {
@@ -397,18 +397,21 @@ void ui_lv_add_ticket(HWND lv, size_t index)
             break;
         }
     }
-    char recv[11], equip[64], total[24], num[16];
+    char recv[11], equip[64], total[24], estimate[24], num[16];
     wt_date_format(t->received, recv);
     snprintf(equip, sizeof equip, "%s %s", t->manufacturer, t->model);
     wt_format_fixed2(wt_ticket_totals(t, db->settings.tax_rate_bp).total, total);
+    estimate[0] = 0; /* blank when no estimate was given */
+    if (t->estimate > 0)
+        wt_format_fixed2(t->estimate, estimate);
     snprintf(num, sizeof num, "%s%s", t->number, t->priority ? " !" : "");
     const char *name = c ? c->name : (t->customer_no == WT_WALK_IN ? "(walk-in)" : "?");
     const char *status = t->closed      ? "Closed"
                          : t->status[0] ? t->status
                          : t->completed ? "Completed"
                                         : "Pending";
-    const char *cells[] = {num, recv, name, t->description, wt_trim(equip), status, total};
-    ui_lv_add(lv, (LPARAM)index, cells, 7);
+    const char *cells[] = {num, recv, name, t->description, wt_trim(equip), status, total, estimate};
+    ui_lv_add(lv, (LPARAM)index, cells, 8);
 }
 
 LRESULT ui_ticket_customdraw(NMLVCUSTOMDRAW *cd)
