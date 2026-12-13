@@ -7,6 +7,7 @@
 1 RT_MANIFEST "bookr.manifest"
 
 IDI_APP ICON "../../res/bookr.ico"
+2 RCDATA "../../res/bookr.ico" /* the network ticket view's favicon */
 
 // ------------------------------------------------------------------ menus
 
@@ -102,6 +103,7 @@ BEGIN
         MENUITEM "&Passwords...", IDM_PASSWORDS
         MENUITEM "&Email and notifications...", IDM_EMAIL_SETUP
         MENUITEM "&WebLink upload (FTP)...", IDM_WEBLINK_SETUP
+        MENUITEM "&Network ticket view...", IDM_LAN_SETUP
         MENUITEM "&Refresh\tCtrl+R", IDM_REFRESH
         MENUITEM SEPARATOR
         MENUITEM "&Dark mode", IDM_DARK_MODE
@@ -572,8 +574,8 @@ END
 // ------------------------------------------------------------- version
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 0,17,4,0
-PRODUCTVERSION 0,17,4,0
+FILEVERSION 0,18,0,0
+PRODUCTVERSION 0,18,0,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -582,9 +584,9 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription", "Bookr work ticket tracking"
-            VALUE "FileVersion", "0.17.4"
+            VALUE "FileVersion", "0.18.0"
             VALUE "ProductName", "Bookr"
-            VALUE "ProductVersion", "0.17.4"
+            VALUE "ProductVersion", "0.18.0"
         END
     END
     BLOCK "VarFileInfo"
@@ -1237,4 +1239,24 @@ BEGIN
     LTEXT           "A stock item comes out of stock now, kept for the customer until it's paid for.", -1, 7, 134, 286, 16
     DEFPUSHBUTTON   "Start lay-by", IDOK, 189, 151, 50, 14
     PUSHBUTTON      "Cancel", IDCANCEL, 243, 151, 50, 14
+END
+
+IDD_LAN DIALOGEX 0, 0, 330, 206
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Network ticket view"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.", -1, 7, 7, 316, 34
+    AUTOCHECKBOX    "&Turn on the network ticket view", IDC_LAN_ON, 7, 46, 316, 10
+    LTEXT           "P&ort:", -1, 7, 64, 60, 8
+    EDITTEXT        IDC_LAN_PORT, 70, 62, 40, 13, ES_NUMBER
+    LTEXT           "(usually 8080)", -1, 116, 64, 120, 8
+    LTEXT           "Pass&word:", -1, 7, 82, 60, 8
+    EDITTEXT        IDC_LAN_PW, 70, 80, 150, 13, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "(blank = none)", -1, 228, 82, 95, 8
+    LTEXT           "On the other PCs, open this address in a web browser:", -1, 7, 102, 316, 8
+    EDITTEXT        IDC_LAN_ADDR, 7, 113, 316, 28, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "Keep Bookr open on this PC while the others use it. The first time, Windows may ask whether to let Bookr through the firewall: allow it on private networks.", -1, 7, 147, 316, 24
+    DEFPUSHBUTTON   "Save", IDOK, 219, 186, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 273, 186, 50, 14
 END

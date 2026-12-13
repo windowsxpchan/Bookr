@@ -1,6 +1,7 @@
 /* Bookr GUI - data folder snapshot and write transactions. */
 #include "publish.h"
 #include "gui.h"
+#include "lan.h"
 
 #include "strutil.h"
 
@@ -9,6 +10,7 @@
 #include <string.h>
 
 wt_app g_app;
+static uint64_t g_stamp; /* the data files when the snapshot was loaded */
 
 static void report_open_error(wt_status st, const wt_db_error *err)
 {
@@ -24,6 +26,7 @@ static void report_open_error(wt_status st, const wt_db_error *err)
 
 bool app_reload(void)
 {
+    g_stamp = lan_stamp(g_app.dir);
     if (g_app.loaded) {
         wt_db_close(&g_app.snap);
         g_app.loaded = false;
@@ -64,6 +67,14 @@ bool app_commit(wt_db *db)
         ui_error(g_app.main, "Saving failed; your change was not saved", st);
     app_reload();
     return st == WT_OK;
+}
+
+bool app_poll_changes(void)
+{
+    if (!g_app.dir[0] || lan_stamp(g_app.dir) == g_stamp)
+        return false;
+    app_reload();
+    return true;
 }
 
 void app_abort(wt_db *db)

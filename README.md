@@ -3,13 +3,14 @@
 Bookr is a work ticket tracker for repair shops, written in modern portable
 C (C17, no third-party dependencies).
 
-**Status: version 0.17.** Work tickets, quotations, customers, stock, stock orders
+**Status: version 0.18.** Work tickets, quotations, customers, stock, stock orders
 to suppliers, the work scheduler, the employee time clock, counter sales,
 lay-bys, accounts, invoices and statements, service contracts, reports,
 booking slips on an 80 mm receipt printer, a setup password, backup and
 restore, customer notifications by email, WhatsApp or text, import from the
-old WorkTracer, and WebLink pages for the shop website that Bookr can keep
-up to date by FTP.
+old WorkTracer, WebLink pages for the shop website that Bookr can keep up
+to date by FTP, and a network ticket view so technicians on other PCs can
+work on tickets in a web browser.
 
 Two programs share the same `wtcore` library and data folder:
 
@@ -694,6 +695,22 @@ Run `bookr-cli help` for every command. The data folder is `./data`, or
   (`counter.tsv`, locked). Saving takes a folder lock (`data.lock`), so
   workstations sharing the folder don't overwrite each other.
 
+## Network ticket view
+
+Technicians on other PCs can use the tickets in a web browser while Bookr runs on the
+main PC. Turn it on in **Setup > Network ticket view**: tick it, choose the port
+(8080) and a password, and Bookr shows the address to open on the other PCs, such as
+`http://192.168.1.20:8080/`. From there they can see open, pending and completed
+tickets, open a ticket, add notes (stamped with their name), change the status, mark
+work complete and notify the customer by email, WhatsApp, a text or a call.
+
+Changes are saved to the data folder like any change in Bookr and upload the WebLink
+files when automatic upload is on. The pages, and Bookr's own window and ticket list,
+refresh by themselves when tickets change. Saving a ticket in Bookr only writes the
+fields changed in its window, so a technician's note added meanwhile is kept. Windows
+may ask to let Bookr through the firewall the first time: allow it on private
+networks.
+
 ## WebLink (the shop website)
 
 WebLink lets customers check a repair on the shop website (ticket number and
@@ -772,7 +789,8 @@ src/core/   wtcore library: data model, storage, totals, accounts, stock
             WorkTracer
 src/cli/    bookr-cli command-line program
 src/gui/    Bookr Windows program (Win32, common controls; theme.c is dark
-            mode, compat.c the Windows 7 fallbacks)
+            mode, compat.c the Windows 7 fallbacks; lan_*.c the network
+            ticket view)
 weblink/    the WebLink PHP pages for the shop website
 tests/      unit tests (wt_tests)
 docs/manual/ the user manual (HTML)

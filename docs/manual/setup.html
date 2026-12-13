@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.17.4</span></div>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.18.0</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -81,8 +81,24 @@
 <p>Bookr can send the files to your website itself. In <span class="ui">Setup &gt; WebLink upload (FTP)</span>, fill in the server, port (usually 21), user name, password and the folder that holds the WebLink pages (for example <code>/public_html/repairs</code>); your web host gives these. Press <span class="ui">Upload now</span> to check them. Tick <span class="ui">Upload automatically after every change</span> and Bookr sends the files in the background whenever a ticket, customer, stock item or setting is saved, so the status page is always up to date. The status bar shows when the last upload finished, or why it failed. The password is kept on each PC only, so enter it on every PC that saves changes. On the command line it is <code>bookr-cli weblink upload</code> and <code>bookr-cli weblink password</code>. Plain FTP is used, so the password travels unencrypted, as with most FTP.</p>
 <div class="figure"><img src="img/weblink-upload.png" alt="The WebLink upload (FTP) window"><div class="caption">Setup &gt; WebLink upload (FTP): your web host's FTP details, and the tick that uploads after every change.</div></div>
 
+<h2 id="network">Network ticket view: tickets on the other PCs</h2>
+<p>Technicians at their own benches can open the tickets in a web browser on any PC, laptop or tablet on the shop network, without installing Bookr. They can read every ticket, add notes, change the status, mark work complete and notify the customer. Bookr on the main PC does the work: keep it open while the others use it.</p>
+<ol>
+<li>On the main PC, open <span class="ui">Setup &gt; Network ticket view</span>.</li>
+<li>Tick <span class="ui">Turn on the network ticket view</span>. Leave the port at 8080 unless another program uses it.</li>
+<li>Give a password, so only your staff can get in. With no password, anyone on the shop network can read and change the tickets.</li>
+<li>Press <span class="ui">Save</span>. Bookr shows the address to type on the other PCs, such as <code>http://192.168.1.20:8080/</code>; the status bar shows it too. The first time, Windows may ask whether to let Bookr through the firewall: allow it on private networks.</li>
+</ol>
+<p>On the other PCs, open that address. After the password, each technician types their name once; it is stamped on the notes they add, for example <code>2026-12-13 14:32 Sam: Battery ordered</code>.</p>
+<ul>
+<li><b>Ticket list:</b> open, pending, completed or all tickets, coloured as in Bookr (pending blue, completed green), with a search for the ticket number, customer, phone number or device.</li>
+<li><b>A ticket:</b> the customer and their contact number, the device, its password or PIN, the fault, the estimate and the charges so far. <span class="ui">Mark work complete</span> ticks it and sets the status to Work complete; the status list changes it to anything else.</li>
+<li><b>Notify customer:</b> sends the email from the main PC's email account, or opens WhatsApp with the message ready; after a WhatsApp message, a text from the shop phone or a call, press the matching button to record it.</li>
+</ul>
+<p>Every change is saved straight to the data folder, as if it were made in Bookr, and uploads the WebLink files when automatic upload is on, so the repair status on your website follows. The pages update by themselves within a few seconds when a ticket changes, and so do Bookr's own window and ticket list. If someone has a ticket open in Bookr while a technician adds a note, saving the ticket keeps the note: Bookr only saves the boxes changed in its window. Charges, closing tickets and everything else are still done in Bookr itself.</p>
+
 <div class="pager"><a class="prev" href="timeclock.html">&larr; Time clock</a> <a class="next" href="printing.html">Receipt printer &rarr;</a></div>
-<div class="foot">Bookr 0.17.4</div>
+<div class="foot">Bookr 0.18.0</div>
   </div>
 </div>
 </body>

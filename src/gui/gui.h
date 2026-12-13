@@ -38,6 +38,9 @@ extern wt_app g_app;
 bool app_reload(void);                 /* re-read snapshot; reports errors */
 bool app_begin(wt_db *db);             /* open for writing; reports errors */
 bool app_commit(wt_db *db);            /* save + close + reload */
+/* Reload the snapshot if a data file changed since the last load (another PC,
+ * or the network ticket view); true if it did. */
+bool app_poll_changes(void);
 void app_abort(wt_db *db);             /* close without saving */
 /* Switch folder (creates it if needed); remember = open it next time too. */
 bool app_set_folder(const char *dir, bool remember);
@@ -153,7 +156,7 @@ void ui_logon(HWND owner); /* log on, or off when on */
 bool dlg_passwords(HWND owner);
 
 /* backup and restore (dlg_backup.c) */
-#define WT_GUI_VERSION "0.17.4"
+#define WT_GUI_VERSION "0.18.0"
 bool ui_pick_folder(HWND owner, const wchar_t *title, char *out, size_t size);
 void dlg_backup(HWND owner);
 bool dlg_restore(HWND owner); /* true if the data changed */
@@ -167,6 +170,7 @@ bool ui_backup_on_close(HWND owner); /* false: stay open */
 bool dlg_notify(HWND owner, const char *ticket_no); /* true if one was recorded */
 bool dlg_email_setup(HWND owner);
 bool dlg_weblink_setup(HWND owner);
+bool dlg_lan_setup(HWND owner); /* Setup > Network ticket view */
 bool dlg_ticket_notify_list(HWND owner); /* the ticket list, completed ones, to notify */
 /* the employee time clock (dlg_timeclock.c) */
 bool dlg_timeclock(HWND owner);

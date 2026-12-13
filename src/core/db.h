@@ -84,6 +84,10 @@ typedef struct {
     char ftp_user[81];
     char ftp_folder[241];         /* folder on the server, e.g. /public_html/repairs */
     bool ftp_auto;                /* upload after every change */
+    /* the network ticket view: other PCs open http://this-pc:port in a browser */
+    bool lan_on;
+    int lan_port;
+    char lan_hash[WT_HASH_TEXT_MAX]; /* hash of its password; "" = none */
 } wt_settings;
 
 #define WT_SETTING_VALUE_MAX 256 /* longest setting value, with its NUL */

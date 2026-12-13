@@ -191,6 +191,7 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         SetWindowSubclass(GetDlgItem(dlg, IDC_TL_SEARCH), search_proc, 1, (DWORD_PTR)cx);
         ui_lv_setup_tickets(cx->list);
         fill(dlg, cx);
+        SetTimer(dlg, 1, 3000, NULL); /* live: tickets changed elsewhere */
         SetFocus(cx->focus_search ? GetDlgItem(dlg, IDC_TL_SEARCH) : cx->list);
         return FALSE; /* focus set */
     }
@@ -259,8 +260,15 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             EndDialog(dlg, IDCANCEL);
         return TRUE;
     }
+    case WM_TIMER:
+        if (wp == 1 && IsWindowEnabled(dlg) && app_poll_changes()) {
+            cx->changed = true;
+            fill(dlg, cx);
+        }
+        return TRUE;
     case WM_DESTROY:
         RemoveWindowSubclass(GetDlgItem(dlg, IDC_TL_SEARCH), search_proc, 1);
+        KillTimer(dlg, 1);
         for (int s = 0; s < 3; s++)
             DeleteObject(cx->key_brush[s]);
         break;

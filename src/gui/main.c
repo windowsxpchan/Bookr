@@ -3,6 +3,7 @@
  * quotations open in their own windows. */
 #include "publish.h"
 #include "gui.h"
+#include "lan.h"
 
 #include "strutil.h"
 #include "weblink.h"
@@ -18,6 +19,24 @@ static struct {
     HWND toolbar, status, home;
     HFONT font;
 } W;
+
+static char g_lan_err[300]; /* why the network ticket view didn't start */
+
+/* Start, restart or stop the network ticket view to match the settings. */
+static void apply_lan(bool loud)
+{
+    const wt_settings *s = &g_app.snap.settings;
+    char err[300];
+    if (lan_apply(g_app.loaded && s->lan_on, g_app.dir, s->lan_port, err, sizeof err)) {
+        g_lan_err[0] = 0;
+        return;
+    }
+    bool fresh = strcmp(err, g_lan_err) != 0;
+    WT_SET(g_lan_err, err);
+    if (loud && fresh)
+        ui_msg(g_app.main, MB_ICONWARNING, "The network ticket view couldn't start.\n\n%s\n\n"
+               "Change the port in Setup > Network ticket view.", err);
+}
 
 static void update_status(void)
 {
@@ -43,6 +62,19 @@ static void update_status(void)
         size_t n = strlen(buf);
         snprintf(buf + n, sizeof buf - n, "   |   %s", up);
     }
+    int port;
+    if (lan_running(&port)) {
+        char addr[600];
+        lan_addresses(port, addr, sizeof addr);
+        addr[strcspn(addr, "\r")] = 0;
+        size_t n = strlen(buf);
+        snprintf(buf + n, sizeof buf - n, "   |   Network view: %s",
+                 addr[0] ? addr : "on");
+    } else if (g_lan_err[0]) {
+        size_t n = strlen(buf);
+        snprintf(buf + n, sizeof buf - n, "   |   Network view is off: port %d is in use",
+                 db->settings.lan_port);
+    }
     ui_set_window_text(W.status, buf);
     toolbar_logged_on(g_app.setup_ok && wt_db_has_setup_password(db));
     if (db->settings.shop_name[0])
@@ -54,6 +86,7 @@ static void update_status(void)
 
 static void refresh_view(void)
 {
+    apply_lan(false);
     update_status();
     home_refresh(); /* the shop name may have changed */
 }
@@ -115,7 +148,7 @@ static void set_dark(HWND hwnd, bool dark)
 static wt_area area_of(int id)
 {
     switch (id) {
-    case IDM_EMAIL_SETUP: case IDM_WEBLINK_SETUP:
+    case IDM_EMAIL_SETUP: case IDM_WEBLINK_SETUP: case IDM_LAN_SETUP:
     case IDM_RESTORE: case IDM_IMPORT_OLD: case IDM_RESET:
     case IDM_SETTINGS: case IDM_PASSWORDS: case IDM_OPEN_FOLDER: return WT_AREA_SETUP;
     case IDM_REPORTS: return WT_AREA_REPORTS;
@@ -222,6 +255,7 @@ static void on_command(HWND hwnd, int id)
     case IDM_PASSWORDS: changed = dlg_passwords(hwnd); break;
     case IDM_EMAIL_SETUP: changed = dlg_email_setup(hwnd); break;
     case IDM_WEBLINK_SETUP: changed = dlg_weblink_setup(hwnd); break;
+    case IDM_LAN_SETUP: changed = dlg_lan_setup(hwnd); break;
     case IDM_NOTIFY: changed = dlg_ticket_notify_list(hwnd); break;
     case IDM_NEW_LAYBY: changed = dlg_new_layby(hwnd); break;
     case IDM_LAYBY_LIST: changed = dlg_layby_list(hwnd); break;
@@ -235,7 +269,7 @@ static void on_command(HWND hwnd, int id)
     case IDM_MANUAL: open_manual(hwnd); break;
     case IDM_ABOUT:
         ui_msg(hwnd, MB_ICONINFORMATION,
-               "Bookr 0.15\n\nWork tickets, quotations, customers, stock, stock "
+               "Bookr " WT_GUI_VERSION "\n\nWork tickets, quotations, customers, stock, stock "
                "orders, accounts, service contracts, reports, the work scheduler and the "
                "employee time clock.\n\n"
                "F2 new ticket   F3 edit ticket   Ctrl+T ticket list\n"
@@ -383,6 +417,9 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
                 strcpy(last, now);
                 update_status();
             }
+            /* tickets changed on another PC or in the network view */
+            if (IsWindowEnabled(hwnd) && app_poll_changes())
+                refresh_view();
         }
         return 0;
     case WM_CLOSE:
@@ -395,6 +432,7 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             DestroyWindow(hwnd);
         return 0;
     case WM_DESTROY:
+        lan_stop();
         if (W.font)
             DeleteObject(W.font);
         toolbar_destroy();
@@ -498,6 +536,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
     ShowWindow(g_app.main, show == SW_SHOWMINNOACTIVE || show == SW_MINIMIZE || show == SW_SHOWMINIMIZED ? show : SW_SHOWMAXIMIZED); /* opens maximised */
     UpdateWindow(g_app.main);
     ui_startup_password(g_app.main);
+    apply_lan(true);
     update_status();
 
     HACCEL accel = LoadAcceleratorsW(inst, MAKEINTRESOURCEW(IDR_ACCEL));

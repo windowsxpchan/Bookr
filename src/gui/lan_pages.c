@@ -1,0 +1,924 @@
+/* Bookr - the network ticket view's pages: the ticket list, one ticket (add
+ * a note, change the status, mark work complete) and notifying the customer.
+ * Plain HTML forms with a little JavaScript that reloads a page when the
+ * data changes; works in Internet Explorer 8 and later. */
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+#include "lan.h"
+
+#include "money.h"
+#include "notify.h"
+#include "publish.h"
+#include "smtp.h"
+
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* ---------------------------------------------------------------- style */
+
+/* Bookr's own colours: the window's dark greys, and the home screen's
+ * yellow, red and blue buttons. Pending and completed rows as in the ticket
+ * list window. */
+const char *const lan_css[] = {
+    "*{box-sizing:border-box}"
+    "html,body{margin:0;background:#202020}"
+    "body{font:14px/1.45 'Segoe UI',Tahoma,Arial,sans-serif;color:#f0f0f0}"
+    "a{color:#a8a8f0}a:hover{color:#c8c8ff}"
+    /* the top bar, like Bookr's toolbar */
+    ".top{background:#2b2b2b;border-bottom:1px solid #505050;height:52px}"
+    ".top .in{max-width:1120px;margin:0 auto;padding:0 16px;height:52px}"
+    ".brand{float:left;height:52px;line-height:52px;margin-right:22px;color:#f0f0f0;"
+    "text-decoration:none;font-size:17px;font-weight:600;white-space:nowrap}"
+    ".brand img{width:24px;height:24px;vertical-align:middle;margin:-3px 9px 0 0}"
+    ".brand:hover{color:#fff}"
+    ".tabs{float:left;height:52px}"
+    ".tabs a{float:left;height:34px;line-height:34px;margin:9px 4px 0 0;padding:0 14px;"
+    "border-radius:4px;color:#d8d8d8;text-decoration:none;background:#383838}"
+    ".tabs a:hover{background:#464646;color:#fff}"
+    ".tabs a.on{background:#e8e470;color:#141414;font-weight:600}"
+    ".user{float:right;height:52px;line-height:52px;color:#969696;white-space:nowrap}"
+    ".user form{display:inline;margin-left:10px}"
+    /* the page */
+    ".main{max-width:1120px;margin:0 auto;padding:18px 16px 40px;position:relative}"
+    ".head{overflow:hidden;margin:0 0 14px}"
+    ".head h1{float:left;margin:0;font-size:22px;font-weight:600;line-height:34px}"
+    ".head .acts{float:right}"
+    "h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;"
+    "color:#969696;margin:0 0 8px}"
+    ".msg{padding:9px 14px;border-radius:4px;margin:0 0 14px;border:1px solid}"
+    ".ok{background:#1e3a26;border-color:#2f7a42}.err{background:#4a2020;border-color:#a04848}"
+    ".warn{background:#4a4420;border-color:#e8e470}"
+    /* panels */
+    ".card{background:#2b2b2b;border:1px solid #444;border-radius:6px;padding:14px 16px;"
+    "margin:0 0 14px}"
+    ".grid{overflow:hidden;margin:0 -7px}"
+    ".grid .half{float:left;width:50%;padding:0 7px}"
+    ".grid{display:flex}.grid .half{display:flex;flex-direction:column}.grid .card{flex:1}"
+    "@media (max-width:820px){.grid{display:block}.grid .half{float:none;width:auto}"
+    ".tabs a{padding:0 9px}.brand span{display:none}}"
+    "table.info{border-collapse:collapse;width:100%}"
+    "table.info th{width:130px;text-align:left;color:#969696;font-weight:normal;"
+    "padding:4px 12px 4px 0;vertical-align:top;white-space:nowrap}"
+    "table.info td{padding:4px 0;vertical-align:top;word-wrap:break-word}",
+    /* the ticket list */
+    ".tools{overflow:hidden;margin:0 0 12px}"
+    ".tools form{float:left}"
+    ".tools .keys{float:right;line-height:34px;color:#969696;font-size:13px}"
+    ".key{display:inline-block;width:14px;height:14px;border:1px solid #6a6a6a;"
+    "vertical-align:-2px;margin:0 5px 0 14px}"
+    ".key.pending{background:#223860}.key.done{background:#1e502c}"
+    ".key.closed{background:#2b2b2b}"
+    ".table{background:#2b2b2b;border:1px solid #444;border-radius:6px;overflow:hidden}"
+    "table.list{border-collapse:collapse;width:100%}"
+    "table.list th,table.list td{text-align:left;padding:8px 12px;vertical-align:top}"
+    "table.list th{background:#333;color:#c8c8c8;font-weight:600;font-size:13px;"
+    "border-bottom:1px solid #505050;white-space:nowrap}"
+    "table.list td{border-top:1px solid #3a3a3a}"
+    "table.list tr.row{cursor:pointer}"
+    "tr.pending td{background:#223860}tr.done td{background:#1e502c}"
+    "tr.closed td{color:#a0a0a0}"
+    "table.list tr.row:hover td{background:#3a3a50}"
+    "table.list td a{color:#f0f0f0;font-weight:600;text-decoration:none}"
+    "table.list .n{text-align:right;white-space:nowrap}table.list .nw{white-space:nowrap}"
+    ".empty{padding:28px;text-align:center;color:#969696}"
+    ".badge{display:inline-block;padding:3px 11px;border-radius:12px;font-size:13px;"
+    "font-weight:600;vertical-align:middle;margin-left:10px;background:#7878e4;color:#141414;"
+    "line-height:18px}"
+    ".badge.done{background:#5cb46e}.badge.closed{background:#5a5a5a;color:#eee}"
+    ".badge.pri{background:#ec7474;color:#141414}"
+    ".pri{color:#ec7474;font-weight:bold}"
+    ".mark{position:fixed;right:40px;bottom:30px;font-size:64px;font-weight:bold;"
+    "font-style:italic;color:#78848e;opacity:.18;transform:rotate(-12deg);"
+    "-ms-transform:rotate(-12deg);pointer-events:none;white-space:nowrap;z-index:-1}",
+    /* forms and buttons, all 34px tall so they line up */
+    "input,select,textarea{font:inherit;color:#f0f0f0;background:#2d2d2d;"
+    "border:1px solid #5a5a5a;border-radius:4px;padding:0 10px;height:34px;"
+    "vertical-align:middle}"
+    "select{padding:0 6px}"
+    "textarea{width:100%;height:auto;min-height:84px;padding:8px 10px;display:block;"
+    "resize:vertical}"
+    "input:focus,select:focus,textarea:focus{border-color:#e8e470;outline:none}"
+    "label{color:#969696;margin-right:6px;vertical-align:middle}"
+    "button,.btn{font:inherit;display:inline-block;height:34px;line-height:32px;padding:0 16px;"
+    "border-radius:4px;border:1px solid #c8c450;background:#e8e470;color:#141414;"
+    "font-weight:600;cursor:pointer;text-decoration:none;vertical-align:middle;"
+    "white-space:nowrap}"
+    "button:hover,.btn:hover{background:#f2ee8a;color:#141414}"
+    "button.blue,.btn.blue{background:#7878e4;border-color:#5c5cc0}"
+    "button.blue:hover,.btn.blue:hover{background:#8c8cf0}"
+    "button.plain,.btn.plain{background:#383838;border-color:#5a5a5a;color:#f0f0f0;"
+    "font-weight:normal}"
+    "button.plain:hover,.btn.plain:hover{background:#464646;color:#fff}"
+    "form.inline{display:inline;margin:0}"
+    ".row2{margin-top:10px;overflow:hidden}.row2 .r{float:right}"
+    ".acts>*,.acts>form.inline{margin-left:6px}.line>*,.line>form.inline{margin:0 6px 8px 0}"
+    "pre.notes{white-space:pre-wrap;word-wrap:break-word;font:inherit;margin:0 0 12px;"
+    "background:#202020;border:1px solid #444;border-radius:4px;padding:10px 12px;"
+    "min-height:44px;line-height:1.6}"
+    ".muted{color:#969696}.small{font-size:13px}"
+    "table.list tr.tot td{font-weight:bold;border-top:1px solid #6a6a6a}"
+    ".narrow{max-width:400px;margin:40px auto 0}.narrow h1{font-size:22px;margin:0 0 6px}"
+    ".logo{text-align:center;margin:4px 0 10px}.logo img{width:48px;height:48px}"
+    ".field{margin:0 0 14px}.field label{display:block;margin:0 0 4px}"
+    ".field input{width:100%}button.wide{width:100%}"
+    "#changed{display:none}",
+    NULL};
+
+/* ----------------------------------------------------------------- pages */
+
+static void page_begin(lan_req *r, const wt_db *db, const char *title, const char *on)
+{
+    r->ctype = "text/html; charset=utf-8";
+    const char *shop = db && db->settings.shop_name[0] ? db->settings.shop_name : "Bookr";
+    out(r, "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+           "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">"
+           "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+           "<title>%s - %s</title><link rel=\"stylesheet\" href=\"/style.css\">"
+           "<link rel=\"icon\" href=\"/favicon.ico\"></head><body>",
+        E(title), E(shop));
+    out(r, "<div class=\"top\"><div class=\"in\"><a class=\"brand\" href=\"/tickets\">"
+           "<img src=\"/favicon.ico\" alt=\"\"><span>%s</span></a><div class=\"tabs\">",
+        E(shop));
+    static const char *const tabs[][3] = {{"open", "/tickets", "Open"},
+                                          {"pending", "/tickets?show=pending", "Pending"},
+                                          {"done", "/tickets?show=done", "Completed"},
+                                          {"all", "/tickets?show=all", "All tickets"}};
+    for (size_t i = 0; on && i < WT_ARRAY_LEN(tabs); i++)
+        out(r, "<a href=\"%s\"%s>%s</a>", tabs[i][1],
+            on && strcmp(on, tabs[i][0]) == 0 ? " class=\"on\"" : "", tabs[i][2]);
+    out(r, "</div><div class=\"user\">");
+    if (r->who[0])
+        out(r, "%s", E(r->who));
+    if (db && db->settings.lan_hash[0] && lan_logged_on(r))
+        out(r, "<form method=\"post\" action=\"/logoff\">"
+               "<button class=\"plain\" type=\"submit\">Log off</button></form>");
+    out(r, "</div></div></div><div class=\"main\">");
+    if (!r->ok && P(r, "msg") && !r->post)
+        r->ok = P(r, "msg");
+    if (r->err)
+        out(r, "<div class=\"msg err\">%s</div>", E(r->err));
+    else if (r->ok && *r->ok)
+        out(r, "<div class=\"msg ok\">%s</div>", E(r->ok));
+}
+
+/* Reloads the page when the data changes. With guard, a page someone is
+ * typing on shows a notice instead. */
+static void live_script(lan_req *r, bool guard)
+{
+    out(r, "<script>(function(){var stamp='%016llx',busy=false;"
+           "function typing(){var a=document.activeElement,t=document.getElementsByTagName("
+           "'textarea');for(var i=0;i<t.length;i++)if(t[i].value!='')return true;"
+           "return a&&(a.tagName=='INPUT'||a.tagName=='TEXTAREA'||a.tagName=='SELECT');}"
+           "function poll(){if(busy)return;busy=true;var x=window.XMLHttpRequest?"
+           "new XMLHttpRequest():new ActiveXObject('Microsoft.XMLHTTP');"
+           "x.open('GET','/stamp?'+(new Date()).getTime(),true);"
+           "x.onreadystatechange=function(){if(x.readyState!=4)return;busy=false;"
+           "if(x.status==200&&x.responseText&&x.responseText!=stamp){"
+           "if(%s){var c=document.getElementById('changed');if(c)c.style.display='block';}"
+           "else location.reload();}};x.send(null);}"
+           "setInterval(poll,4000);})();</script>",
+        (unsigned long long)lan_stamp(r->dir), guard ? "typing()" : "false");
+}
+
+static void page_end(lan_req *r)
+{
+    out(r, "</div></body></html>");
+}
+
+void lan_error_page(lan_req *r, int status, const char *fmt, ...)
+{
+    char msg[1024];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(msg, sizeof msg, fmt, ap);
+    va_end(ap);
+    r->status = status;
+    r->body.len = 0;
+    r->err = NULL;
+    r->ok = NULL;
+    page_begin(r, NULL, "Problem", NULL);
+    out(r, "<div class=\"msg err\">%s</div><p><a href=\"javascript:history.back()\">Go back</a>"
+           " &middot; <a href=\"/tickets\">Tickets</a></p>",
+        E(msg));
+    page_end(r);
+}
+
+static const char *status_text(wt_status st)
+{
+    switch (st) {
+    case WT_ERR_NOT_FOUND: return "it wasn't found";
+    case WT_ERR_INVALID: return "a value isn't valid";
+    case WT_ERR_BUSY: return "another computer is saving right now; try again in a moment";
+    case WT_ERR_IO: return "a data file couldn't be read or written";
+    case WT_ERR_PARSE: return "a data file is damaged";
+    default: return wt_status_str(st);
+    }
+}
+
+static bool open_db(lan_req *r, wt_db *db, bool write)
+{
+    wt_db_error e = {0};
+    wt_status st = wt_db_open(db, r->dir, write, &e);
+    if (st == WT_OK)
+        return true;
+    if (e.file && e.line)
+        lan_error_page(r, 503, "The tickets couldn't be opened: %s line %zu: %s.", e.file,
+                       e.line, status_text(st));
+    else
+        lan_error_page(r, 503, "The tickets couldn't be opened: %s.", status_text(st));
+    return false;
+}
+
+/* Save, upload the WebLink files when automatic upload is on, and close. */
+static bool commit(lan_req *r, wt_db *db)
+{
+    wt_status st = wt_db_save(db);
+    if (st == WT_OK)
+        wt_weblink_publish_async(db);
+    wt_db_close(db);
+    if (st != WT_OK) {
+        lan_error_page(r, 500, "The change couldn't be saved: %s.", status_text(st));
+        return false;
+    }
+    return true;
+}
+
+static const char *money(const wt_db *db, wt_cents v)
+{
+    char m[24];
+    wt_format_fixed2(v < 0 ? -v : v, m);
+    return F("%s%s%s", v < 0 ? "-" : "", db->settings.currency, m);
+}
+
+static const char *date_time(wt_date d, int minutes)
+{
+    if (!wt_date_is_set(d))
+        return "";
+    char ds[11], ts[6] = "";
+    wt_date_format(d, ds);
+    if (minutes >= 0)
+        wt_time_format(minutes, ts);
+    return F("%s%s%s", ds, ts[0] ? " " : "", ts);
+}
+
+static const char *device_of(const wt_ticket *t)
+{
+    return F("%s%s%s", t->manufacturer, t->manufacturer[0] && t->model[0] ? " " : "",
+             t->model);
+}
+
+/* The ticket number from ?no=, normalised; false with an error page. */
+static bool ticket_no(lan_req *r, char no[WT_TICKET_NO_LEN + 1])
+{
+    if (wt_ticket_normalize_no(PV(r, "no", ""), no) != WT_OK) {
+        lan_error_page(r, 400, "That isn't a ticket number.");
+        return false;
+    }
+    return true;
+}
+
+/* ----------------------------------------------------------- the list */
+
+static bool digits_match(const char *phone, const char *q)
+{
+    char d[32];
+    size_t n = 0;
+    for (const char *p = phone; *p && n + 1 < sizeof d; p++)
+        if (*p >= '0' && *p <= '9')
+            d[n++] = *p;
+    d[n] = '\0';
+    return n && strstr(d, q) != NULL;
+}
+
+static bool contains(const char *hay, const char *q)
+{
+    size_t n = strlen(q);
+    for (; *hay; hay++)
+        if (_strnicmp(hay, q, n) == 0)
+            return true;
+    return false;
+}
+
+static void route_tickets(lan_req *r)
+{
+    wt_db db;
+    if (!open_db(r, &db, false))
+        return;
+    const char *show = PV(r, "show", "open");
+    if (strcmp(show, "pending") && strcmp(show, "done") && strcmp(show, "all"))
+        show = "open";
+    const char *find = PV(r, "find", "");
+    bool all_digits = find[0] != '\0';
+    for (const char *p = find; *p; p++)
+        all_digits = all_digits && *p >= '0' && *p <= '9';
+
+    page_begin(r, &db, "Tickets", show);
+    static const char *const titles[][2] = {{"open", "Open tickets"},
+                                            {"pending", "Pending tickets (work not complete)"},
+                                            {"done", "Completed, waiting for collection"},
+                                            {"all", "All tickets"}};
+    const char *title = "Open tickets";
+    for (size_t i = 0; i < WT_ARRAY_LEN(titles); i++)
+        if (strcmp(show, titles[i][0]) == 0)
+            title = titles[i][1];
+    out(r, "<div class=\"head\"><h1>%s</h1></div>", title);
+    out(r, "<div class=\"tools\"><form method=\"get\" action=\"/tickets\">"
+           "<input type=\"hidden\" name=\"show\" value=\"%s\">"
+           "<input type=\"text\" name=\"find\" value=\"%s\" size=\"34\" "
+           "placeholder=\"Ticket, customer, phone or device\"> "
+           "<button type=\"submit\">Find</button>%s</form>"
+           "<div class=\"keys\"><span class=\"key pending\"></span>Pending"
+           "<span class=\"key done\"></span>Completed"
+           "<span class=\"key closed\"></span>Closed</div></div>",
+        show, E(find),
+        find[0] ? F(" <a class=\"btn plain\" href=\"/tickets?show=%s\">Clear</a>", show) : "");
+
+    out(r, "<div class=\"table\"><table class=\"list\"><tr><th>Ticket</th><th>Booked in</th>"
+           "<th>Customer</th><th>Device</th><th>Fault</th><th>Status</th>"
+           "<th class=\"n\">Estimate</th></tr>");
+    size_t shown = 0, limit = strcmp(show, "all") == 0 && !find[0] ? 300 : 2000;
+    for (size_t k = db.ntickets; k-- > 0 && shown < limit;) { /* newest first */
+        const wt_ticket *t = &db.tickets[k];
+        if (t->sale)
+            continue;
+        if (strcmp(show, "all") != 0 && t->closed)
+            continue;
+        if (strcmp(show, "pending") == 0 && t->completed)
+            continue;
+        if (strcmp(show, "done") == 0 && !t->completed)
+            continue;
+        const wt_customer *c = wt_db_customer(&db, t->customer_no);
+        if (find[0]) {
+            bool hit = wt_ticket_matches(t, find) || contains(t->model, find) ||
+                       contains(t->description, find) || contains(t->serial, find) ||
+                       (c && contains(c->name, find)) ||
+                       (c && all_digits && strlen(find) >= 4 &&
+                        (digits_match(c->phone, find) || digits_match(c->mobile, find)));
+            if (!hit)
+                continue;
+        }
+        const char *cls = t->closed ? "closed" : t->completed ? "done" : "pending";
+        out(r, "<tr class=\"row %s\" onclick=\"location.href='/ticket?no=%s'\">"
+               "<td class=\"nw\"><a href=\"/ticket?no=%s\">%s</a>%s</td><td class=\"nw\">%s</td>"
+               "<td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class=\"n\">%s</td></tr>",
+            cls, t->number, t->number, t->number,
+            t->priority ? " <span class=\"pri\" title=\"Priority\">!</span>" : "",
+            E(date_time(t->received, -1)), E(c ? c->name : ""), E(device_of(t)),
+            E(t->description), E(t->closed ? "Closed" : t->status),
+            t->estimate > 0 ? money(&db, t->estimate) : "");
+        shown++;
+    }
+    out(r, "</table>");
+    if (!shown)
+        out(r, "<div class=\"empty\">No tickets%s.</div>", find[0] ? " match that" : " here");
+    out(r, "</div>");
+    if (shown >= limit)
+        out(r, "<p class=\"muted small\">Showing the newest %zu. Use Find for older ones.</p>",
+            shown);
+    out(r, "<p class=\"muted small\">%zu ticket%s &middot; this page updates by itself when "
+           "tickets change.</p>",
+        shown, shown == 1 ? "" : "s");
+    out(r, "<div class=\"mark\">%s</div>", E(db.settings.shop_name));
+    live_script(r, true);
+    page_end(r);
+    wt_db_close(&db);
+}
+
+/* --------------------------------------------------------- one ticket */
+
+static const char *const k_statuses[] = {"In progress", "Waiting for parts",
+                                         "Waiting for approval", "Work complete",
+                                         "Ready for collection"};
+
+static void route_ticket(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    if (!ticket_no(r, no))
+        return;
+    wt_db db;
+    if (!open_db(r, &db, false))
+        return;
+    wt_ticket *t = wt_db_ticket(&db, no);
+    if (!t || t->sale) {
+        wt_db_close(&db);
+        lan_error_page(r, 404, "There is no ticket %s.", no);
+        return;
+    }
+    const wt_customer *c = wt_db_customer(&db, t->customer_no);
+    page_begin(r, &db, F("Ticket %s", t->number), "");
+    out(r, "<div id=\"changed\" class=\"msg warn\">This ticket has been changed on another "
+           "computer. <a href=\"/ticket?no=%s\">Reload it</a> to see the changes.</div>",
+        t->number);
+    const char *badge =
+        t->closed      ? "<span class=\"badge closed\">Closed</span>"
+        : t->completed ? F("<span class=\"badge done\">%s</span>", E(t->status[0] ? t->status
+                                                                                 : "Complete"))
+                       : F("<span class=\"badge\">%s</span>", E(t->status[0] ? t->status : "Open"));
+    out(r, "<div class=\"head\"><h1>Ticket %s%s%s</h1>", t->number, badge,
+        t->priority ? "<span class=\"badge pri\">Priority</span>" : "");
+    if (!t->closed) {
+        out(r, "<div class=\"acts\"><a class=\"btn blue\" href=\"/notify?no=%s\">Notify customer"
+               "</a>",
+            t->number);
+        out(r, "<form class=\"inline\" method=\"post\" action=\"/ticket/complete\">"
+               "<input type=\"hidden\" name=\"no\" value=\"%s\"><input type=\"hidden\" "
+               "name=\"on\" value=\"%d\"><button%s type=\"submit\">%s</button></form></div>",
+            t->number, t->completed ? 0 : 1, t->completed ? " class=\"plain\"" : "",
+            t->completed ? "Mark not complete" : "Mark work complete");
+    }
+    out(r, "</div>");
+
+    out(r, "<div class=\"grid\"><div class=\"half\"><div class=\"card\"><h2>Customer</h2>"
+           "<table class=\"info\">");
+    out(r, "<tr><th>Name</th><td>%s</td></tr>", E(c ? c->name : ""));
+    if (c && (c->phone[0] || c->mobile[0]))
+        out(r, "<tr><th>Contact number</th><td>%s</td></tr>",
+            E(c->phone[0] ? c->phone : c->mobile));
+    if (c && c->email[0])
+        out(r, "<tr><th>Email</th><td>%s</td></tr>", E(c->email));
+    out(r, "<tr><th>Booked in</th><td>%s</td></tr>", E(date_time(t->received, t->received_time)));
+    if (wt_date_is_set(t->collect_date))
+        out(r, "<tr><th>%s</th><td>%s</td></tr>", E(db.settings.collect_label),
+            E(date_time(t->collect_date, t->collect_time)));
+    if (t->estimate > 0)
+        out(r, "<tr><th>Estimated cost</th><td>%s</td></tr>", money(&db, t->estimate));
+    const wt_notification *n = wt_db_last_notification(&db, t->number);
+    if (n)
+        out(r, "<tr><th>Last notified</th><td>%s<br><span class=\"muted\">%s (%s)</span></td>"
+               "</tr>",
+            E(date_time(n->date, n->time)), wt_note_kind_label(n->kind),
+            wt_note_method_label(n->method));
+    out(r, "</table></div></div><div class=\"half\"><div class=\"card\"><h2>Device</h2>"
+           "<table class=\"info\">");
+    out(r, "<tr><th>Device</th><td>%s</td></tr>", E(device_of(t)));
+    if (t->serial[0])
+        out(r, "<tr><th>%s</th><td>%s</td></tr>", E(db.settings.serial_label), E(t->serial));
+    if (t->device_password[0])
+        out(r, "<tr><th>Password / PIN</th><td>%s</td></tr>", E(t->device_password));
+    out(r, "<tr><th>Fault</th><td>%s</td></tr>", E(t->description));
+    if (t->work_required[0])
+        out(r, "<tr><th>Work required</th><td>%s</td></tr>", E(t->work_required));
+    if (!t->closed) {
+        out(r, "<tr><th>Status</th><td><form method=\"post\" action=\"/ticket/status\">"
+               "<input type=\"hidden\" name=\"no\" value=\"%s\"><select name=\"status\">",
+            t->number);
+        bool listed = false;
+        for (size_t i = 0; i < WT_ARRAY_LEN(k_statuses); i++) {
+            bool sel = _stricmp(t->status, k_statuses[i]) == 0;
+            listed = listed || sel;
+            out(r, "<option%s>%s</option>", sel ? " selected" : "", k_statuses[i]);
+        }
+        if (!listed && t->status[0])
+            out(r, "<option selected>%s</option>", E(t->status));
+        out(r, "</select> <button class=\"plain\" type=\"submit\">Set</button></form></td></tr>");
+    }
+    out(r, "</table></div></div></div>");
+
+    /* notes */
+    out(r, "<div class=\"card\"><h2>Notes</h2><pre class=\"notes\">%s</pre>",
+        t->notes[0] ? E(t->notes) : "<span class=\"muted\">No notes yet.</span>");
+    if (!t->closed)
+        out(r, "<form method=\"post\" action=\"/ticket/note\">"
+               "<input type=\"hidden\" name=\"no\" value=\"%s\">"
+               "<textarea name=\"note\" maxlength=\"900\" placeholder=\"Add a note\"></textarea>"
+               "<div class=\"row2\"><div class=\"r\"><label>Your name</label>"
+               "<input type=\"text\" name=\"who\" value=\"%s\" maxlength=\"30\" size=\"16\"> "
+               "<button type=\"submit\">Add note</button></div></div></form>",
+            t->number, E(r->who));
+    else
+        out(r, "<p class=\"muted small\">This ticket is closed, so it can't be changed here."
+               "</p>");
+    out(r, "</div>");
+
+    /* charges */
+    out(r, "<div class=\"card\"><h2>Charges</h2>");
+    if (!t->ncharges) {
+        out(r, "<p class=\"muted\" style=\"margin:0\">None yet.</p>");
+    } else {
+        out(r, "<table class=\"list\"><tr><th>Description</th><th class=\"n\">Amount</th></tr>");
+        for (size_t i = 0; i < t->ncharges; i++)
+            out(r, "<tr><td>%s</td><td class=\"n\">%s</td></tr>", E(t->charges[i].description),
+                money(&db, wt_ticket_line_amount(t, i)));
+        wt_totals tt = wt_ticket_totals(t, db.settings.tax_rate_bp);
+        if (tt.tax)
+            out(r, "<tr><td>Tax</td><td class=\"n\">%s</td></tr>", money(&db, tt.tax));
+        if (tt.discount)
+            out(r, "<tr><td>Discount</td><td class=\"n\">-%s</td></tr>",
+                money(&db, tt.discount));
+        out(r, "<tr class=\"tot\"><td>Total</td><td class=\"n\">%s</td></tr>",
+            money(&db, tt.total));
+        if (tt.deposit)
+            out(r, "<tr><td>Deposit paid</td><td class=\"n\">%s</td></tr>"
+                   "<tr class=\"tot\"><td>Balance</td><td class=\"n\">%s</td></tr>",
+                money(&db, tt.deposit), money(&db, tt.balance));
+        out(r, "</table>");
+    }
+    out(r, "</div><p><a href=\"/tickets\">&larr; Back to the tickets</a></p>");
+    live_script(r, true);
+    page_end(r);
+    wt_db_close(&db);
+}
+
+/* Opens the ticket from ?no= for writing; false (with an error page) when it
+ * can't be changed. */
+static wt_ticket *ticket_for_change(lan_req *r, wt_db *db, char no[WT_TICKET_NO_LEN + 1])
+{
+    if (!r->post) {
+        redirect(r, "/tickets");
+        return NULL;
+    }
+    if (!ticket_no(r, no) || !open_db(r, db, true))
+        return NULL;
+    wt_ticket *t = wt_db_ticket(db, no);
+    if (!t || t->sale) {
+        wt_db_close(db);
+        lan_error_page(r, 404, "There is no ticket %s.", no);
+        return NULL;
+    }
+    if (t->closed) {
+        wt_db_close(db);
+        lan_error_page(r, 400, "Ticket %s is closed, so it can't be changed.", no);
+        return NULL;
+    }
+    return t;
+}
+
+/* Remember the technician's name in this browser for a year. */
+static void remember_who(lan_req *r, const char *who)
+{
+    char clean[31];
+    size_t w = 0;
+    for (const char *p = who; *p && w + 1 < sizeof clean; p++)
+        if ((unsigned char)*p >= ' ')
+            clean[w++] = *p;
+    clean[w] = '\0';
+    while (w && clean[w - 1] == ' ')
+        clean[--w] = '\0';
+    WT_SET(r->who, clean);
+    wt_buf_puts(&r->head, "Set-Cookie: who=");
+    wt_buf_puts(&r->head, U(clean));
+    wt_buf_puts(&r->head, "; Path=/; Max-Age=31536000; SameSite=Strict\r\n");
+}
+
+static void route_note(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t = ticket_for_change(r, &db, no);
+    if (!t)
+        return;
+    if (P(r, "who"))
+        remember_who(r, P(r, "who"));
+
+    /* the note, without tabs or other control characters, line breaks kept */
+    const char *in = PV(r, "note", "");
+    char text[WT_LONG_TEXT];
+    size_t w = 0;
+    for (const char *p = in; *p && w + 2 < sizeof text; p++) {
+        unsigned char ch = (unsigned char)*p;
+        if (ch == '\r')
+            continue;
+        if (ch == '\n') {
+            text[w++] = '\r';
+            text[w++] = '\n';
+        } else {
+            text[w++] = ch < ' ' ? ' ' : (char)ch;
+        }
+    }
+    text[w] = '\0';
+    while (w && (text[w - 1] == ' ' || text[w - 1] == '\n' || text[w - 1] == '\r'))
+        text[--w] = '\0';
+    const char *start = text;
+    while (*start == ' ' || *start == '\r' || *start == '\n')
+        start++;
+    if (!*start) {
+        wt_db_close(&db);
+        redirect(r, "/ticket?no=%s&msg=%s", no, U("The note was empty, so nothing was added."));
+        return;
+    }
+    char ds[11], ts[6];
+    wt_date_format(wt_date_today(), ds);
+    wt_time_format(wt_time_now(), ts);
+    char line[WT_LONG_TEXT + 80];
+    snprintf(line, sizeof line, "%s%s %s%s%s: %s", t->notes[0] ? "\r\n" : "", ds, ts,
+             r->who[0] ? " " : "", r->who, start);
+    if (strlen(t->notes) + strlen(line) >= sizeof t->notes) {
+        wt_db_close(&db);
+        lan_error_page(r, 400, "The notes on ticket %s are full (%d characters). Tidy them up in "
+                               "Bookr on the main PC, then add this note again.",
+                       no, WT_LONG_TEXT - 1);
+        return;
+    }
+    strcat(t->notes, line);
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no, U("Note added."));
+}
+
+static void route_status(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t = ticket_for_change(r, &db, no);
+    if (!t)
+        return;
+    const char *st = PV(r, "status", "");
+    if (!st[0] || strlen(st) >= sizeof t->status) {
+        wt_db_close(&db);
+        lan_error_page(r, 400, "Choose a status.");
+        return;
+    }
+    WT_SET(t->status, st);
+    /* the tick follows the status both ways, as in the ticket window */
+    if (_stricmp(st, "Work complete") == 0 || _stricmp(st, "Ready for collection") == 0)
+        t->completed = true;
+    else
+        t->completed = false;
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no, U(F("Status set to %s.", st)));
+}
+
+static void route_complete(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t = ticket_for_change(r, &db, no);
+    if (!t)
+        return;
+    bool on = strcmp(PV(r, "on", "1"), "0") != 0;
+    t->completed = on;
+    if (on)
+        WT_SET(t->status, "Work complete");
+    else if (_stricmp(t->status, "Work complete") == 0 ||
+             _stricmp(t->status, "Ready for collection") == 0)
+        WT_SET(t->status, "In progress");
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no,
+                 U(on ? "Marked as work complete." : "Marked as not complete."));
+}
+
+/* ------------------------------------------------------ notifications */
+
+static void route_notify(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    if (!ticket_no(r, no))
+        return;
+    wt_db db;
+    if (!open_db(r, &db, false))
+        return;
+    wt_ticket *t = wt_db_ticket(&db, no);
+    if (!t || t->sale) {
+        wt_db_close(&db);
+        lan_error_page(r, 404, "There is no ticket %s.", no);
+        return;
+    }
+    const wt_customer *c = wt_db_customer(&db, t->customer_no);
+    const wt_settings *s = &db.settings;
+    wt_note_kind kind = t->completed ? WT_NOTE_READY : WT_NOTE_UPDATE;
+    if (P(r, "kind"))
+        wt_note_kind_parse(P(r, "kind"), &kind);
+
+    if (r->post) {
+        const char *action = PV(r, "action", "");
+        const char *msg = PV(r, "msg_text", "");
+        wt_note_method method;
+        bool email = strcmp(action, "email") == 0;
+        if (email) {
+            method = WT_NOTE_EMAIL;
+        } else if (!wt_note_method_parse(PV(r, "method", ""), &method) ||
+                   method == WT_NOTE_EMAIL) {
+            wt_db_close(&db);
+            lan_error_page(r, 400, "That isn't a way of notifying the customer.");
+            return;
+        }
+        if (email) {
+            if (!c || !wt_email_valid(c->email)) {
+                r->err = "The customer has no email address. Use WhatsApp, a text or a call.";
+            } else if (!s->smtp_host[0] || !wt_email_valid(s->smtp_from)) {
+                r->err = "The shop's email account isn't set up: in Bookr on the main PC, use "
+                         "Setup > Email and notifications.";
+            } else {
+                wt_note_fields f = {c->name, t->number, t->description, t->status, "",
+                                    s->shop_name, s->shop_phone};
+                char subject[400], pw[256], err[600];
+                wt_note_fill(s->notify_subject, &f, subject, sizeof subject);
+                wt_smtp_password_load(pw, sizeof pw);
+                wt_smtp_account a = {s->smtp_host, s->smtp_port,
+                                     (wt_smtp_security)s->smtp_security, s->smtp_user, pw,
+                                     s->smtp_from, s->shop_name};
+                wt_status st = wt_smtp_send(&a, c->email, subject, msg, err, sizeof err);
+                SecureZeroMemory(pw, sizeof pw);
+                if (st != WT_OK)
+                    r->err = F("The email wasn't sent: %s", err[0] ? err : wt_status_str(st));
+            }
+        }
+        if (!r->err) {
+            wt_db_close(&db);
+            wt_db wdb;
+            if (!open_db(r, &wdb, true))
+                return;
+            wt_status st = wt_db_log_notification(&wdb, no, kind, method);
+            if (st != WT_OK) {
+                wt_db_close(&wdb);
+                lan_error_page(r, 500, "The notification couldn't be recorded: %s.",
+                               status_text(st));
+                return;
+            }
+            if (commit(r, &wdb))
+                redirect(r, "/ticket?no=%s&msg=%s", no,
+                         U(email ? F("Emailed %s.", c->email)
+                                 : F("Recorded: %s by %s.", wt_note_kind_label(kind),
+                                     wt_note_method_label(method))));
+            return;
+        }
+    }
+
+    char msg[1200];
+    if (r->post && P(r, "msg_text"))
+        WT_SET(msg, P(r, "msg_text"));
+    else
+        wt_db_note_message(&db, no, kind, msg, sizeof msg);
+    page_begin(r, &db, F("Notify - ticket %s", no), "");
+    out(r, "<div class=\"head\"><h1>Notify the customer <span class=\"muted\">&middot; ticket "
+           "<a href=\"/ticket?no=%s\">%s</a></span></h1></div>",
+        no, no);
+    out(r, "<div class=\"grid\"><div class=\"half\"><div class=\"card\"><h2>Customer</h2>"
+           "<table class=\"info\"><tr><th>Name</th><td>%s</td></tr>",
+        E(c ? c->name : ""));
+    const char *phone = c ? (c->phone[0] ? c->phone : c->mobile) : "";
+    if (phone[0])
+        out(r, "<tr><th>Contact number</th><td>%s</td></tr>", E(phone));
+    if (c && c->email[0])
+        out(r, "<tr><th>Email</th><td>%s</td></tr>", E(c->email));
+    const wt_notification *n = wt_db_last_notification(&db, no);
+    out(r, "<tr><th>Last notified</th><td>%s</td></tr>",
+        n ? F("%s<br><span class=\"muted\">%s (%s)</span>", E(date_time(n->date, n->time)),
+              wt_note_kind_label(n->kind), wt_note_method_label(n->method))
+          : "<span class=\"muted\">Not yet</span>");
+    out(r, "</table></div></div><div class=\"half\"><div class=\"card\"><h2>Ticket</h2>"
+           "<table class=\"info\"><tr><th>Device</th><td>%s</td></tr>"
+           "<tr><th>Fault</th><td>%s</td></tr><tr><th>Status</th><td>%s</td></tr>"
+           "</table></div></div></div>",
+        E(device_of(t)), E(t->description), E(t->status));
+
+    out(r, "<div class=\"card\"><h2>Message</h2>"
+           "<form method=\"get\" action=\"/notify\" class=\"line\"><input type=\"hidden\" "
+           "name=\"no\" value=\"%s\"><select name=\"kind\" onchange=\"this.form.submit()\">",
+        no);
+    for (int k = 0; k < WT_NOTE_KIND_COUNT; k++)
+        out(r, "<option value=\"%s\"%s>%s</option>", wt_note_kind_key((wt_note_kind)k),
+            k == (int)kind ? " selected" : "", wt_note_kind_label((wt_note_kind)k));
+    out(r, "</select><noscript> <button class=\"plain\" type=\"submit\">Change</button>"
+           "</noscript></form>");
+
+    out(r, "<form method=\"post\" action=\"/notify\"><input type=\"hidden\" name=\"no\" "
+           "value=\"%s\"><input type=\"hidden\" name=\"kind\" value=\"%s\">"
+           "<textarea id=\"msg\" name=\"msg_text\" rows=\"5\">%s</textarea>"
+           "<div class=\"row2 line\">",
+        no, wt_note_kind_key(kind), E(msg));
+    if (c && wt_email_valid(c->email))
+        out(r, "<button type=\"submit\" name=\"action\" value=\"email\">Send email</button>");
+    char num[24];
+    if (wt_phone_international(phone, s->notify_country, num, sizeof num))
+        out(r, "<a class=\"btn blue\" target=\"_blank\" rel=\"noopener\" href=\"#\" "
+               "onclick=\"this.href='https://wa.me/%s?text='+encodeURIComponent("
+               "document.getElementById('msg').value);\">Open in WhatsApp</a>",
+            num);
+    out(r, "</div><p class=\"small muted\" style=\"margin:6px 0 8px\">Sent it by WhatsApp, "
+           "a text from the shop phone, or rang them? Record it:</p><div class=\"line\">"
+           "<button class=\"plain\" type=\"submit\" name=\"method\" value=\"%s\">"
+           "Sent by WhatsApp</button>"
+           "<button class=\"plain\" type=\"submit\" name=\"method\" value=\"%s\">"
+           "Sent a text</button>"
+           "<button class=\"plain\" type=\"submit\" name=\"method\" value=\"%s\">"
+           "Phoned them</button></div></form></div>",
+        wt_note_method_key(WT_NOTE_WHATSAPP), wt_note_method_key(WT_NOTE_TEXT),
+        wt_note_method_key(WT_NOTE_PHONED));
+    out(r, "<p><a href=\"/ticket?no=%s\">&larr; Back to the ticket</a></p>", no);
+    page_end(r);
+    wt_db_close(&db);
+}
+
+/* --------------------------------------------------------------- log on */
+
+static void route_logon(lan_req *r, const wt_db *db)
+{
+    const char *back = PV(r, "back", strcmp(r->path, "/logon") != 0 ? r->path : "/tickets");
+    if (back[0] != '/' || back[1] == '/' || back[1] == '\\')
+        back = "/tickets";
+    if (r->post) {
+        if (wt_password_check(PV(r, "pw", ""), db->settings.lan_hash)) {
+            lan_log_on(r);
+            if (P(r, "who") && P(r, "who")[0])
+                remember_who(r, P(r, "who"));
+            redirect(r, "%s", back);
+            return;
+        }
+        r->err = "That isn't the password.";
+    }
+    page_begin(r, db, "Log on", NULL);
+    out(r, "<div class=\"narrow\"><div class=\"card\"><div class=\"logo\"><img "
+           "src=\"/favicon.ico\" alt=\"\"></div><h1>Log on</h1><p class=\"muted\">Enter the "
+           "network password set in Bookr on the main PC (Setup &gt; Network ticket view).</p>");
+    out(r, "<form method=\"post\" action=\"/logon\"><input type=\"hidden\" name=\"back\" "
+           "value=\"%s\"><div class=\"field\"><label for=\"who\">Your name (for notes)</label>"
+           "<input type=\"text\" id=\"who\" name=\"who\" value=\"%s\" maxlength=\"30\"></div>"
+           "<div class=\"field\"><label for=\"pw\">Password</label><input type=\"password\" "
+           "id=\"pw\" name=\"pw\" autofocus></div><button type=\"submit\" class=\"wide\">"
+           "Log on</button></form></div></div>",
+        E(back), E(r->who));
+    page_end(r);
+}
+
+/* ---------------------------------------------------------------- routes */
+
+static void route_style(lan_req *r)
+{
+    r->ctype = "text/css; charset=utf-8";
+    for (size_t i = 0; lan_css[i]; i++)
+        outs(r, lan_css[i]);
+}
+
+static void route_icon(lan_req *r)
+{
+    HRSRC res = FindResourceW(NULL, MAKEINTRESOURCEW(2), MAKEINTRESOURCEW(10)); /* RCDATA */
+    HGLOBAL g = res ? LoadResource(NULL, res) : NULL;
+    const void *data = g ? LockResource(g) : NULL;
+    if (!data) {
+        r->status = 404;
+        return;
+    }
+    r->ctype = "image/x-icon";
+    wt_buf_append(&r->body, data, SizeofResource(NULL, res));
+    wt_buf_puts(&r->head, "Cache-Control: max-age=86400\r\n");
+}
+
+static void route_stamp(lan_req *r)
+{
+    r->ctype = "text/plain; charset=utf-8";
+    out(r, "%016llx", (unsigned long long)lan_stamp(r->dir));
+}
+
+void lan_dispatch(lan_req *r)
+{
+    if (strcmp(r->path, "/style.css") == 0) {
+        route_style(r);
+        return;
+    }
+    if (strcmp(r->path, "/favicon.ico") == 0) {
+        route_icon(r);
+        return;
+    }
+    if (strcmp(r->path, "/stamp") == 0) {
+        route_stamp(r);
+        return;
+    }
+
+    /* the network password, when one is set */
+    wt_db db;
+    if (!open_db(r, &db, false))
+        return;
+    bool need = db.settings.lan_hash[0] != '\0';
+    if (strcmp(r->path, "/logon") == 0) {
+        if (need)
+            route_logon(r, &db);
+        else
+            redirect(r, "/tickets");
+        wt_db_close(&db);
+        return;
+    }
+    if (strcmp(r->path, "/logoff") == 0) {
+        wt_db_close(&db);
+        if (r->post)
+            lan_log_off(r);
+        redirect(r, need ? "/logon" : "/tickets");
+        return;
+    }
+    if (need && !lan_logged_on(r)) {
+        r->post = false; /* a form sent after the log-on ran out isn't saved */
+        route_logon(r, &db);
+        wt_db_close(&db);
+        return;
+    }
+    wt_db_close(&db);
+
+    if (strcmp(r->path, "/") == 0)
+        redirect(r, "/tickets");
+    else if (strcmp(r->path, "/tickets") == 0)
+        route_tickets(r);
+    else if (strcmp(r->path, "/ticket") == 0)
+        route_ticket(r);
+    else if (strcmp(r->path, "/ticket/note") == 0)
+        route_note(r);
+    else if (strcmp(r->path, "/ticket/status") == 0)
+        route_status(r);
+    else if (strcmp(r->path, "/ticket/complete") == 0)
+        route_complete(r);
+    else if (strcmp(r->path, "/notify") == 0)
+        route_notify(r);
+    else
+        lan_error_page(r, 404, "There is no page %s.", r->path);
+}

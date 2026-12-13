@@ -56,6 +56,7 @@
 #define IDM_REPORTS 1095
 #define IDM_TIMECLOCK 1096
 #define IDM_WEBLINK_SETUP 1097
+#define IDM_LAN_SETUP 1098
 
 /* main window controls */
 #define IDC_TOOLBAR 2001
@@ -112,6 +113,7 @@
 #define IDD_IMPORT 146
 #define IDD_RESET 147
 #define IDD_WEBLINK 148
+#define IDD_LAN 149
 
 /* list windows: customers, stock, quotations */
 #define IDC_LS_FILTER_LBL 4001
@@ -495,5 +497,9 @@
 #define IDC_WL_AUTO 4795
 #define IDC_WL_UPLOAD 4796
 #define IDC_WL_STATUS 4797
+#define IDC_LAN_ON 4800
+#define IDC_LAN_PORT 4801
+#define IDC_LAN_PW 4802
+#define IDC_LAN_ADDR 4803
 
 #endif

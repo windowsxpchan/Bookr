@@ -65,6 +65,7 @@ void wt_settings_defaults(wt_settings *s)
     s->smtp_port = 587;
     s->smtp_security = WT_SMTP_STARTTLS;
     s->ftp_port = 21;
+    s->lan_port = 8080;
     s->day_start = 9 * 60;
     s->day_end = 18 * 60;
     s->slot_minutes = 30;
@@ -80,6 +81,7 @@ static const char *const SETTING_KEYS[] = {
     "receipt_footer", "quote_days", "day_start", "day_end", "slot_minutes",
     "contract_text", "report_csv", "backup_prompt", "backup_folder", "notify_subject", "notify_ready", "notify_update", "notify_country", "smtp_host", "smtp_port", "smtp_security", "smtp_user", "smtp_from",
     "ftp_host", "ftp_port", "ftp_user", "ftp_folder", "ftp_auto",
+    "lan_on", "lan_port", "lan_hash",
 };
 
 static wt_status set_text(char *dst, size_t sz, const char *v)
@@ -216,6 +218,28 @@ wt_status wt_settings_set(wt_settings *s, const char *key, const char *value)
         s->ftp_port = (int)port;
         return WT_OK;
     }
+    if (strcmp(key, "lan_on") == 0) {
+        if (strcmp(value, "yes") == 0)
+            s->lan_on = true;
+        else if (strcmp(value, "no") == 0)
+            s->lan_on = false;
+        else
+            return WT_ERR_INVALID;
+        return WT_OK;
+    }
+    if (strcmp(key, "lan_port") == 0) {
+        char *end;
+        long port = strtol(value, &end, 10);
+        if (!*value || *end || port < 1 || port > 65535)
+            return WT_ERR_INVALID;
+        s->lan_port = (int)port;
+        return WT_OK;
+    }
+    if (strcmp(key, "lan_hash") == 0) {
+        if (value[0] && !wt_hash_text_valid(value))
+            return WT_ERR_INVALID;
+        return set_text(s->lan_hash, sizeof s->lan_hash, value);
+    }
     if (strcmp(key, "ftp_auto") == 0) {
         if (strcmp(value, "yes") == 0)
             s->ftp_auto = true;
@@ -349,6 +373,9 @@ bool wt_settings_get(const wt_settings *s, size_t index, const char **key,
     case 41: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_user); break;
     case 42: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_folder); break;
     case 43: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_auto ? "yes" : "no"); break;
+    case 44: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->lan_on ? "yes" : "no"); break;
+    case 45: snprintf(value, WT_SETTING_VALUE_MAX, "%d", s->lan_port); break;
+    case 46: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->lan_hash); break;
     default: return false;
     }
     return true;

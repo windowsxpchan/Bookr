@@ -234,6 +234,8 @@ typedef struct {
     uint32_t customer_no;              /* for a new ticket */
     bool changed;
     char converted[WT_TICKET_NO_LEN + 1]; /* ticket made from the quotation */
+    wt_ticket shown;  /* the ticket as the form last showed it (no charges) */
+    bool have_shown;
 } ticket_ctx;
 
 /* After a save the window stays open: the Save button says so briefly. */
@@ -442,6 +444,10 @@ static void load_form(HWND dlg, ticket_ctx *cx)
     const wt_ticket *t = snap_ticket(cx);
     set_header(dlg, cx, t);
     if (t) {
+        cx->shown = *t;
+        cx->shown.charges = NULL;
+        cx->shown.ncharges = cx->shown.capcharges = 0;
+        cx->have_shown = true;
         ui_set_text(dlg, IDC_T_DESC, t->description);
         ui_set_text(dlg, IDC_T_MAKE, t->manufacturer);
         ui_set_text(dlg, IDC_T_MODEL, t->model);
@@ -545,6 +551,42 @@ static void apply_form(wt_ticket *t, const wt_ticket *f)
     t->collect_time = f->collect_time;
 }
 
+/* Save only the fields changed in this window since it showed the ticket, so
+ * changes made meanwhile on another PC or in the network ticket view (a note,
+ * the status, work complete) are kept. */
+static void apply_form_changes(wt_ticket *t, const wt_ticket *f, const wt_ticket *base)
+{
+    if (!base) {
+        apply_form(t, f);
+        return;
+    }
+#define TAKE_STR(x) \
+    if (strcmp(f->x, base->x) != 0) \
+    memcpy(t->x, f->x, sizeof t->x)
+#define TAKE(x) \
+    if (f->x != base->x) \
+    t->x = f->x
+    TAKE_STR(description);
+    TAKE_STR(manufacturer);
+    TAKE_STR(model);
+    TAKE_STR(serial);
+    TAKE_STR(device_password);
+    TAKE_STR(status);
+    TAKE_STR(work_required);
+    TAKE_STR(notes);
+    TAKE_STR(deposit_method);
+    TAKE(deposit);
+    TAKE(estimate);
+    TAKE(priority);
+    TAKE(collected);
+    TAKE(completed);
+    if (wt_date_compare(f->collect_date, base->collect_date) != 0)
+        t->collect_date = f->collect_date;
+    TAKE(collect_time);
+#undef TAKE_STR
+#undef TAKE
+}
+
 /* Actions run while the data folder is locked, so they never show a message box
  * (that would block every other workstation until someone clicks OK). They leave
  * any message in note[] and transact() shows it once the lock is released. */
@@ -588,7 +630,7 @@ static bool transact(HWND dlg, ticket_ctx *cx, ticket_action action, void *arg)
         q->valid_until = valid;
         q->declined = declined;
     } else if (!q && !t->closed) {
-        apply_form(t, &form);
+        apply_form_changes(t, &form, cx->have_shown ? &cx->shown : NULL);
     }
     note n = {{0}, 0};
     bool ok;
