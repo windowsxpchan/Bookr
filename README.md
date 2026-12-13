@@ -733,7 +733,7 @@ original WorkTracer pages (see `src/core/weblink.h`), so those pages work
 too:
 
 - `upload.dat` and `sname.dat`: repair status. Closed tickets show as
-  "Collected" or "Closed". A ticket's estimated cost is included and
+  "Collected" or "Closed". A ticket's estimated cost, manufacturer and model are included and
   shown on the status page.
 - `webstock.dat` and `currency.dat`: the stock list. Only items marked for
   the web are listed (`stock edit ITEM --no-web` hides one).

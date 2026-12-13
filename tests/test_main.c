@@ -392,9 +392,12 @@ static void test_db_roundtrip(void)
 
     /* WebLink record layout */
     if (rt) {
+        /* without a make and model: those are checked below */
+        wt_ticket plain = *rt;
+        plain.manufacturer[0] = plain.model[0] = 0;
         char *up = wt_path_join(g_tmp, "upload.dat");
         FILE *fp = fopen(up, "wb+");
-        CHECK(wt_weblink_write_record(fp, &db, rt) == WT_OK);
+        CHECK(wt_weblink_write_record(fp, &db, &plain) == WT_OK);
         long size = ftell(fp);
         rewind(fp);
         char rec[512] = {0};
@@ -416,7 +419,7 @@ static void test_db_roundtrip(void)
         CHECK(strncmp(rec + 159, "Collect on", 10) == 0);
         CHECK(memcmp(rec + 179, "Customer says: \"it beeps\" three times\r\n", 39) == 0);
         /* a closed ticket is exported as Closed or Collected */
-        wt_ticket closed = *rt;
+        wt_ticket closed = plain;
         closed.closed = true;
         closed.collected = false;
         char *up2 = wt_path_join(g_tmp, "upload2.dat");
@@ -433,7 +436,7 @@ static void test_db_roundtrip(void)
         CHECK(strncmp(two + 119, "Closed              ", 20) == 0);
         CHECK(strncmp(two + 218 + 119, "Collected           ", 20) == 0);
         /* an estimated cost follows the notes */
-        wt_ticket est = *rt;
+        wt_ticket est = plain;
         est.estimate = 8500;
         char *up3 = wt_path_join(g_tmp, "upload3.dat");
         FILE *fp3 = fopen(up3, "wb+");
@@ -446,6 +449,22 @@ static void test_db_roundtrip(void)
         remove(up3);
         free(up3);
         CHECK(memcmp(three + 179 + 37, "E     85.00\r\n", 13) == 0);
+        /* then the make and model */
+        WT_SET(est.manufacturer, "Apple");
+        WT_SET(est.model, "iPhone 12");
+        char *up4 = wt_path_join(g_tmp, "upload4.dat");
+        FILE *fp4 = fopen(up4, "wb+");
+        CHECK(wt_weblink_write_record(fp4, &db, &est) == WT_OK);
+        CHECK_EQ_I(ftell(fp4), 179 + 37 + 11 + 61 + 2);
+        rewind(fp4);
+        char four[512] = {0};
+        fread(four, 1, sizeof four - 1, fp4);
+        fclose(fp4);
+        remove(up4);
+        free(up4);
+        CHECK(memcmp(four + 179 + 37 + 11, "MApple", 6) == 0);
+        CHECK(memcmp(four + 179 + 37 + 11 + 31, "iPhone 12", 9) == 0);
+        CHECK(memcmp(four + 179 + 37 + 11 + 61, "\r\n", 2) == 0);
     }
     wt_db_close(&db);
 

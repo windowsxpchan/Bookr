@@ -62,7 +62,8 @@ function wl_fields($rec, $widths)
 
 /* All tickets in upload.dat: each record is a 3-digit notes length, 176
  * bytes of fields, the notes, then (from Bookr, only when there is one) "E"
- * and a 10-byte estimated cost, then CRLF. */
+ * and a 10-byte estimated cost, then (only when there is one) "M" and a
+ * 30-byte manufacturer and 30-byte model, then CRLF. */
 function wl_tickets()
 {
     $data = wl_read('upload.dat');
@@ -89,6 +90,11 @@ function wl_tickets()
         if ($pos + 11 <= $len && $data[$pos] === 'E') {
             $t['estimate'] = trim(substr($data, $pos + 1, 10));
             $pos += 11;
+        }
+        $t['make'] = '';
+        if ($pos + 61 <= $len && $data[$pos] === 'M') {
+            $t['make'] = trim(trim(substr($data, $pos + 1, 30)) . ' ' . trim(substr($data, $pos + 31, 30)));
+            $pos += 61;
         }
         $tickets[] = $t;
         while ($pos < $len && ($data[$pos] === "\r" || $data[$pos] === "\n")) {

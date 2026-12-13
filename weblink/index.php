@@ -45,8 +45,11 @@ if ($found) {
     $serial = wl_small('sname.dat', 'Serial number');
     echo '<div class="card"><h2>Ticket ', h($found['number']), ' <span class="status">',
          h($found['status'] !== '' ? $found['status'] : 'Booked in'), '</span></h2><dl>',
-         '<dt>Name</dt><dd>', h($found['name']), '</dd>',
-         '<dt>Item</dt><dd>', h($found['description']), '</dd>';
+         '<dt>Name</dt><dd>', h($found['name']), '</dd>';
+    if ($found['make'] !== '') {
+        echo '<dt>Device</dt><dd>', h($found['make']), '</dd>';
+    }
+    echo '<dt>Fault</dt><dd>', h($found['description']), '</dd>';
     if ($found['serial'] !== '') {
         echo '<dt>', h($serial), '</dt><dd>', h($found['serial']), '</dd>';
     }

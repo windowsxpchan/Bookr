@@ -103,6 +103,13 @@ wt_status wt_weblink_write_record(FILE *fp, const wt_db *db, const wt_ticket *t)
         bad = bad || fputc('E', fp) == EOF;
         bad = bad || put_right(fp, est, 10);
     }
+    /* Bookr addition: the make and model, as "M" and 30 bytes each, only
+     * when either is set */
+    if (t->manufacturer[0] || t->model[0]) {
+        bad = bad || fputc('M', fp) == EOF;
+        bad = bad || put_field(fp, t->manufacturer, 30);
+        bad = bad || put_field(fp, t->model, 30);
+    }
     bad = bad || fputs("\r\n", fp) < 0;
     return bad ? WT_ERR_IO : WT_OK;
 }

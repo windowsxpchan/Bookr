@@ -4,7 +4,7 @@ Two PHP pages for the shop's website, written for Bookr:
 
 - `index.php`: **repair status**. The customer types the ticket number from
   their booking slip and the last 4 digits of their phone number, and sees
-  the status, booking date, estimated cost, total and notes.
+  the status, device (manufacturer and model), fault, booking date, estimated cost, total and notes.
 - `stock.php`: **stock list**, with search and categories. Only items ticked
   "Listed on the WebLink stock pages" in Bookr appear.
 
