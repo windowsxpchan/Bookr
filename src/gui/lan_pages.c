@@ -124,6 +124,11 @@ const char *const lan_css[] = {
     ".logo{text-align:center;margin:4px 0 10px}.logo img{width:48px;height:48px}"
     ".field{margin:0 0 14px}.field label{display:block;margin:0 0 4px}"
     ".field input{width:100%}button.wide{width:100%}"
+    "h2 a.edit{float:right;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:#e8e470}"
+    "table.info.form td input[type=text]{width:100%;max-width:320px}table.info.form td input.short{width:120px}table.info.form th{padding-top:14px}"
+    ".chk{display:inline-flex;align-items:center;gap:6px;height:34px}.chk input{height:auto;width:auto}"
+    ".addline{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.addline .grow{flex:1;min-width:160px}"
+    "td.pl{white-space:pre-line}button.sm{height:26px;padding:0 9px;line-height:24px}"
     "#changed{display:none}",
     NULL};
 
@@ -158,6 +163,8 @@ static void page_begin(lan_req *r, const wt_db *db, const char *title, const cha
     out(r, "</div></div></div><div class=\"main\">");
     if (!r->ok && P(r, "msg") && !r->post)
         r->ok = P(r, "msg");
+    if (!r->err && P(r, "err") && !r->post)
+        r->err = P(r, "err");
     if (r->err)
         out(r, "<div class=\"msg err\">%s</div>", E(r->err));
     else if (r->ok && *r->ok)
@@ -451,8 +458,9 @@ static void route_ticket(lan_req *r)
                "</tr>",
             E(date_time(n->date, n->time)), wt_note_kind_label(n->kind),
             wt_note_method_label(n->method));
-    out(r, "</table></div></div><div class=\"half\"><div class=\"card\"><h2>Device</h2>"
-           "<table class=\"info\">");
+    out(r, "</table></div></div><div class=\"half\"><div class=\"card\"><h2>Device%s</h2>"
+           "<table class=\"info\">",
+        t->closed ? "" : F(" <a class=\"edit\" href=\"/ticket/edit?no=%s\">Edit details</a>", t->number));
     out(r, "<tr><th>Device</th><td>%s</td></tr>", E(device_of(t)));
     if (t->serial[0])
         out(r, "<tr><th>%s</th><td>%s</td></tr>", E(db.settings.serial_label), E(t->serial));
@@ -460,7 +468,7 @@ static void route_ticket(lan_req *r)
         out(r, "<tr><th>Password / PIN</th><td>%s</td></tr>", E(t->device_password));
     out(r, "<tr><th>Fault</th><td>%s</td></tr>", E(t->description));
     if (t->work_required[0])
-        out(r, "<tr><th>Work required</th><td>%s</td></tr>", E(t->work_required));
+        out(r, "<tr><th>Work required</th><td class=\"pl\">%s</td></tr>", E(t->work_required));
     if (!t->closed) {
         out(r, "<tr><th>Status</th><td><form method=\"post\" action=\"/ticket/status\">"
                "<input type=\"hidden\" name=\"no\" value=\"%s\"><select name=\"status\">",
@@ -496,25 +504,85 @@ static void route_ticket(lan_req *r)
     /* charges */
     out(r, "<div class=\"card\"><h2>Charges</h2>");
     if (!t->ncharges) {
-        out(r, "<p class=\"muted\" style=\"margin:0\">None yet.</p>");
+        out(r, "<p class=\"muted\" style=\"margin:0 0 10px\">None yet.</p>");
     } else {
-        out(r, "<table class=\"list\"><tr><th>Description</th><th class=\"n\">Amount</th></tr>");
-        for (size_t i = 0; i < t->ncharges; i++)
-            out(r, "<tr><td>%s</td><td class=\"n\">%s</td></tr>", E(t->charges[i].description),
-                money(&db, wt_ticket_line_amount(t, i)));
+        out(r, "<table class=\"list\"><tr><th>Description</th><th class=\"n\">Qty</th>"
+               "<th class=\"n\">Each</th><th class=\"n\">Amount</th>%s</tr>",
+            t->closed ? "" : "<th></th>");
+        for (size_t i = 0; i < t->ncharges; i++) {
+            const wt_charge *ch = &t->charges[i];
+            const char *qty = "", *each = "";
+            if (ch->kind == WT_CHARGE_LABOUR_HOURLY) {
+                qty = F("%lld:%02lld h", (long long)(ch->quantity / 60),
+                        (long long)(ch->quantity % 60));
+                each = F("%s/h", money(&db, ch->unit));
+            } else if (ch->kind == WT_CHARGE_STOCK) {
+                qty = F("%lld", (long long)ch->quantity);
+                each = money(&db, ch->unit);
+            } else if (ch->kind == WT_CHARGE_PERCENT) {
+                char p[24];
+                wt_format_fixed2(ch->quantity, p);
+                qty = F("%s%%", p);
+            }
+            out(r, "<tr><td>%s</td><td class=\"n\">%s</td><td class=\"n\">%s</td>"
+                   "<td class=\"n\">%s</td>",
+                E(ch->description), qty, each, money(&db, wt_ticket_line_amount(t, i)));
+            if (!t->closed)
+                out(r, "<td class=\"n\"><form class=\"inline\" method=\"post\" "
+                       "action=\"/ticket/charge\" onsubmit=\"return confirm('Remove this "
+                       "charge?')\"><input type=\"hidden\" name=\"no\" value=\"%s\">"
+                       "<input type=\"hidden\" name=\"remove\" value=\"%zu\"><input "
+                       "type=\"hidden\" name=\"d\" value=\"%s\"><button class=\"plain sm\" "
+                       "type=\"submit\" title=\"Remove\">&times;</button></form></td>",
+                    t->number, i, E(ch->description));
+            out(r, "</tr>");
+        }
+        const char *pad = t->closed ? "<td></td><td></td>" : "<td></td><td></td>";
+        const char *tail = t->closed ? "" : "<td></td>";
         wt_totals tt = wt_ticket_totals(t, db.settings.tax_rate_bp);
         if (tt.tax)
-            out(r, "<tr><td>Tax</td><td class=\"n\">%s</td></tr>", money(&db, tt.tax));
+            out(r, "<tr><td>Tax</td>%s<td class=\"n\">%s</td>%s</tr>", pad, money(&db, tt.tax),
+                tail);
         if (tt.discount)
-            out(r, "<tr><td>Discount</td><td class=\"n\">-%s</td></tr>",
-                money(&db, tt.discount));
-        out(r, "<tr class=\"tot\"><td>Total</td><td class=\"n\">%s</td></tr>",
-            money(&db, tt.total));
+            out(r, "<tr><td>Discount</td>%s<td class=\"n\">-%s</td>%s</tr>", pad,
+                money(&db, tt.discount), tail);
+        out(r, "<tr class=\"tot\"><td>Total</td>%s<td class=\"n\">%s</td>%s</tr>", pad,
+            money(&db, tt.total), tail);
         if (tt.deposit)
-            out(r, "<tr><td>Deposit paid</td><td class=\"n\">%s</td></tr>"
-                   "<tr class=\"tot\"><td>Balance</td><td class=\"n\">%s</td></tr>",
-                money(&db, tt.deposit), money(&db, tt.balance));
+            out(r, "<tr><td>Deposit paid</td>%s<td class=\"n\">%s</td>%s</tr>"
+                   "<tr class=\"tot\"><td>Balance</td>%s<td class=\"n\">%s</td>%s</tr>",
+                pad, money(&db, tt.deposit), tail, pad, money(&db, tt.balance), tail);
         out(r, "</table>");
+    }
+    if (!t->closed) {
+        char rate[24];
+        wt_format_fixed2(db.settings.labour_rate, rate);
+        out(r, "<form method=\"post\" action=\"/ticket/charge\" class=\"addline\">"
+               "<input type=\"hidden\" name=\"no\" value=\"%s\">"
+               "<select name=\"type\" id=\"ctype\" onchange=\"chType()\">"
+               "<option value=\"part\">Part</option>"
+               "<option value=\"stock\">Stock item</option>"
+               "<option value=\"flat\">Labour (fixed)</option>"
+               "<option value=\"labour\">Labour (hourly)</option></select>"
+               "<input type=\"text\" name=\"desc\" id=\"cdesc\" maxlength=\"60\" "
+               "placeholder=\"Description\" class=\"grow\">"
+               "<input type=\"text\" name=\"item\" id=\"citem\" maxlength=\"40\" "
+               "placeholder=\"Stock number or name\" class=\"grow\" style=\"display:none\">"
+               "<input type=\"text\" name=\"qty\" id=\"cqty\" value=\"1\" size=\"4\" "
+               "title=\"Quantity\">"
+               "<input type=\"text\" name=\"hours\" id=\"chours\" size=\"5\" "
+               "placeholder=\"1:30\" title=\"Time, hours:minutes\" style=\"display:none\">"
+               "<input type=\"text\" name=\"price\" id=\"cprice\" size=\"8\" "
+               "placeholder=\"Price\" data-rate=\"%s\">"
+               "<button type=\"submit\">Add charge</button></form>"
+               "<script>function chType(){var t=document.getElementById('ctype').value,"
+               "g=function(i){return document.getElementById(i)},s=function(i,v){"
+               "g(i).style.display=v?'':'none'};s('cdesc',t!='stock');s('citem',t=='stock');"
+               "s('cqty',t=='part'||t=='stock');s('chours',t=='labour');"
+               "var p=g('cprice');p.placeholder=t=='labour'?'Rate/h':t=='stock'?"
+               "'Price (blank = stock price)':'Price';if(t=='labour'&&!p.value)"
+               "p.value=p.getAttribute('data-rate');}</script>",
+            t->number, rate);
     }
     out(r, "</div><p><a href=\"/tickets\">&larr; Back to the tickets</a></p>");
     live_script(r, true);
@@ -638,6 +706,342 @@ static void route_status(lan_req *r)
         t->completed = false;
     if (commit(r, &db))
         redirect(r, "/ticket?no=%s&msg=%s", no, U(F("Status set to %s.", st)));
+}
+
+/* ------------------------------------------------- edit a ticket's details */
+
+/* A one-line text field: control characters dropped, spaces trimmed.
+ * Returns false (and shows an error) when it is too long. */
+static bool take_line(lan_req *r, const char *name, const char *label, char *dst, size_t size)
+{
+    const char *in = PV(r, name, "");
+    char buf[WT_LONG_TEXT];
+    size_t w = 0;
+    for (const char *p = in; *p && w + 1 < sizeof buf; p++)
+        buf[w++] = (unsigned char)*p < ' ' ? ' ' : *p;
+    buf[w] = '\0';
+    while (w && buf[w - 1] == ' ')
+        buf[--w] = '\0';
+    const char *s = buf;
+    while (*s == ' ')
+        s++;
+    if (strlen(s) >= size) {
+        r->err = F("%s is too long (at most %zu characters).", label, size - 1);
+        return false;
+    }
+    wt_strcpy(dst, size, s);
+    return true;
+}
+
+/* Several lines (work required): line breaks kept as CR LF. */
+static bool take_text(lan_req *r, const char *name, const char *label, char *dst, size_t size)
+{
+    const char *in = PV(r, name, "");
+    size_t w = 0;
+    for (const char *p = in; *p; p++) {
+        unsigned char ch = (unsigned char)*p;
+        if (ch == '\r')
+            continue;
+        if (w + 3 >= size) {
+            r->err = F("%s is too long (at most %zu characters).", label, size - 1);
+            return false;
+        }
+        if (ch == '\n') {
+            dst[w++] = '\r';
+            dst[w++] = '\n';
+        } else {
+            dst[w++] = ch < ' ' ? ' ' : (char)ch;
+        }
+    }
+    dst[w] = '\0';
+    while (w && (dst[w - 1] == ' ' || dst[w - 1] == '\n' || dst[w - 1] == '\r'))
+        dst[--w] = '\0';
+    return true;
+}
+
+/* A money amount: blank = 0 when blank_ok. Accepts a leading currency sign. */
+static bool take_money(lan_req *r, const char *v, const char *label, bool blank_ok,
+                       wt_cents *out_v)
+{
+    while (*v == ' ')
+        v++;
+    if (!*v) {
+        if (blank_ok) {
+            *out_v = 0;
+            return true;
+        }
+        r->err = F("Give the %s.", label);
+        return false;
+    }
+    /* skip a currency symbol such as $ or the UTF-8 pound sign */
+    while (*v && !(*v >= '0' && *v <= '9') && *v != '.' && *v != '-')
+        v++;
+    int64_t x;
+    if (wt_parse_fixed2(v, &x) != WT_OK || x < 0) {
+        r->err = F("The %s isn't a valid amount.", label);
+        return false;
+    }
+    *out_v = x;
+    return true;
+}
+
+static void edit_form(lan_req *r, const wt_db *db, const wt_ticket *t, const wt_ticket *shown)
+{
+    char est[24] = "", cd[11] = "", ct[6] = "";
+    if (shown->estimate > 0)
+        wt_format_fixed2(shown->estimate, est);
+    if (wt_date_is_set(shown->collect_date))
+        wt_date_format(shown->collect_date, cd);
+    if (shown->collect_time >= 0)
+        wt_time_format(shown->collect_time, ct);
+    page_begin(r, db, F("Edit ticket %s", t->number), "");
+    out(r, "<div class=\"head\"><h1>Edit ticket %s <span class=\"muted\">&middot; "
+           "<a href=\"/ticket?no=%s\">back to the ticket</a></span></h1></div>",
+        t->number, t->number);
+    out(r, "<form method=\"post\" action=\"/ticket/edit\"><input type=\"hidden\" name=\"no\" "
+           "value=\"%s\"><div class=\"grid\"><div class=\"half\"><div class=\"card\">"
+           "<h2>Device</h2><table class=\"info form\">",
+        t->number);
+    out(r, "<tr><th>Manufacturer</th><td><input type=\"text\" name=\"manufacturer\" "
+           "maxlength=\"30\" value=\"%s\"></td></tr>",
+        E(shown->manufacturer));
+    out(r, "<tr><th>Model</th><td><input type=\"text\" name=\"model\" maxlength=\"30\" "
+           "value=\"%s\"></td></tr>",
+        E(shown->model));
+    out(r, "<tr><th>%s</th><td><input type=\"text\" name=\"serial\" maxlength=\"20\" "
+           "value=\"%s\"></td></tr>",
+        E(db->settings.serial_label), E(shown->serial));
+    out(r, "<tr><th>Password / PIN</th><td><input type=\"text\" name=\"device_password\" "
+           "maxlength=\"40\" value=\"%s\"></td></tr>",
+        E(shown->device_password));
+    out(r, "<tr><th>Fault</th><td><input type=\"text\" name=\"description\" maxlength=\"40\" "
+           "value=\"%s\"></td></tr>",
+        E(shown->description));
+    out(r, "</table></div></div><div class=\"half\"><div class=\"card\"><h2>Booking</h2>"
+           "<table class=\"info form\">");
+    out(r, "<tr><th>Estimated cost</th><td><input type=\"text\" name=\"estimate\" "
+           "class=\"short\" size=\"10\" value=\"%s\" placeholder=\"0.00\"></td></tr>",
+        est);
+    out(r, "<tr><th>%s</th><td><input type=\"text\" name=\"collect_date\" class=\"short\" size=\"10\" "
+           "value=\"%s\" placeholder=\"YYYY-MM-DD\"> <input type=\"text\" "
+           "name=\"collect_time\" class=\"short\" size=\"5\" value=\"%s\" placeholder=\"HH:MM\"></td></tr>",
+        E(db->settings.collect_label), cd, ct);
+    out(r, "<tr><th>Priority</th><td><label class=\"chk\"><input type=\"checkbox\" "
+           "name=\"priority\" value=\"1\"%s> Priority job</label></td></tr>",
+        shown->priority ? " checked" : "");
+    out(r, "</table></div></div></div>");
+    out(r, "<div class=\"card\"><h2>Work required</h2><textarea name=\"work_required\" "
+           "rows=\"4\" maxlength=\"999\">%s</textarea></div>",
+        E(shown->work_required));
+    out(r, "<div class=\"line\"><button type=\"submit\">Save changes</button>"
+           "<a class=\"btn plain\" href=\"/ticket?no=%s\">Cancel</a></div></form>",
+        t->number);
+    page_end(r);
+}
+
+static void route_edit(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    if (!r->post) {
+        if (!ticket_no(r, no) || !open_db(r, &db, false))
+            return;
+        wt_ticket *t = wt_db_ticket(&db, no);
+        if (!t || t->sale || t->closed) {
+            wt_db_close(&db);
+            lan_error_page(r, t ? 400 : 404, t ? "Ticket %s is closed, so it can't be changed."
+                                               : "There is no ticket %s.",
+                           no);
+            return;
+        }
+        edit_form(r, &db, t, t);
+        wt_db_close(&db);
+        return;
+    }
+    wt_ticket *t = ticket_for_change(r, &db, no);
+    if (!t)
+        return;
+
+    /* read everything into a copy first, so a mistake changes nothing */
+    wt_ticket f = *t;
+    f.charges = NULL;
+    const char *cd = PV(r, "collect_date", ""), *ctm = PV(r, "collect_time", "");
+    bool ok = take_line(r, "manufacturer", "The manufacturer", f.manufacturer,
+                        sizeof f.manufacturer) &&
+              take_line(r, "model", "The model", f.model, sizeof f.model) &&
+              take_line(r, "serial", "The serial number", f.serial, sizeof f.serial) &&
+              take_line(r, "device_password", "The password", f.device_password,
+                        sizeof f.device_password) &&
+              take_line(r, "description", "The fault", f.description, sizeof f.description) &&
+              take_text(r, "work_required", "Work required", f.work_required,
+                        sizeof f.work_required) &&
+              take_money(r, PV(r, "estimate", ""), "estimated cost", true, &f.estimate);
+    if (ok && wt_is_blank(f.description)) {
+        r->err = "The fault can't be empty.";
+        ok = false;
+    }
+    while (*cd == ' ')
+        cd++;
+    while (*ctm == ' ')
+        ctm++;
+    if (ok) {
+        if (!*cd) {
+            memset(&f.collect_date, 0, sizeof f.collect_date);
+            f.collect_time = -1;
+        } else if (wt_date_parse(cd, &f.collect_date) != WT_OK) {
+            r->err = "The collection date should look like 2026-12-24.";
+            ok = false;
+        } else if (!*ctm) {
+            f.collect_time = -1;
+        } else if (wt_time_parse(ctm, &f.collect_time) != WT_OK) {
+            r->err = "The collection time should look like 14:30.";
+            ok = false;
+        }
+    }
+    f.priority = P(r, "priority") != NULL;
+    if (!ok) {
+        edit_form(r, &db, t, &f);
+        wt_db_close(&db);
+        return;
+    }
+    f.charges = t->charges;
+    *t = f;
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no, U("Ticket details saved."));
+}
+
+/* ------------------------------------------------------------ charges */
+
+static void route_charge(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t = ticket_for_change(r, &db, no);
+    if (!t)
+        return;
+    const char *back = F("/ticket?no=%s", no);
+
+    if (P(r, "remove")) { /* the line's position and description must still match */
+        char *end;
+        unsigned long i = strtoul(P(r, "remove"), &end, 10);
+        if (*end || i >= t->ncharges || strcmp(t->charges[i].description, PV(r, "d", "")) != 0) {
+            wt_db_close(&db);
+            redirect(r, "%s&err=%s", back,
+                     U("That charge has changed on another computer. Check the list and try "
+                       "again."));
+            return;
+        }
+        char desc[61];
+        WT_SET(desc, t->charges[i].description);
+        wt_status st = wt_db_remove_charge(&db, t, i);
+        if (st != WT_OK) {
+            wt_db_close(&db);
+            lan_error_page(r, 500, "The charge couldn't be removed: %s.", status_text(st));
+            return;
+        }
+        if (commit(r, &db))
+            redirect(r, "%s&msg=%s", back, U(F("Removed %s.", desc)));
+        return;
+    }
+
+    const char *type = PV(r, "type", "");
+    wt_charge c = {0};
+    c.taxable = true;
+    const char *err = NULL;
+    if (strcmp(type, "stock") == 0) {
+        wt_stock_item *item = NULL;
+        int64_t qty;
+        wt_cents price = -1;
+        const char *pv = PV(r, "price", "");
+        while (*pv == ' ')
+            pv++;
+        wt_status st = wt_db_resolve_stock(&db, PV(r, "item", ""), &item);
+        if (st == WT_ERR_NOT_FOUND)
+            err = "No stock item matches that.";
+        else if (st == WT_ERR_DUPLICATE)
+            err = "More than one stock item matches that: type more of its name or its "
+                  "stock number.";
+        else if (st != WT_OK)
+            err = "Give a stock number or name.";
+        else if (wt_parse_fixed2(PV(r, "qty", "1"), &qty) != WT_OK || qty <= 0 || qty % 100)
+            err = "The quantity should be a whole number.";
+        else if (*pv && !take_money(r, pv, "price", false, &price))
+            err = r->err;
+        if (!err) {
+            st = wt_db_charge_stock(&db, t, item->number, qty / 100, price, 0);
+            if (st == WT_ERR_INVALID && price < 0)
+                err = "That item has no set price: give one.";
+            else if (st != WT_OK)
+                err = F("The item couldn't be added: %s.", status_text(st));
+        }
+        if (err) {
+            wt_db_close(&db);
+            redirect(r, "%s&err=%s", back, U(err));
+            return;
+        }
+        if (commit(r, &db))
+            redirect(r, "%s&msg=%s", back, U(F("Added %s.", item->description)));
+        return;
+    }
+
+    if (!take_line(r, "desc", "The description", c.description, sizeof c.description))
+        err = r->err;
+    else if (wt_is_blank(c.description))
+        WT_SET(c.description, strcmp(type, "labour") == 0 ? "Labour" : "");
+    if (!err && wt_is_blank(c.description))
+        err = "Give a description.";
+    if (!err && strcmp(type, "part") == 0) {
+        int64_t qty;
+        c.kind = WT_CHARGE_STOCK;
+        if (wt_parse_fixed2(PV(r, "qty", "1"), &qty) != WT_OK || qty <= 0 || qty % 100)
+            err = "The quantity should be a whole number.";
+        else if (!take_money(r, PV(r, "price", ""), "price", false, &c.unit))
+            err = r->err;
+        c.quantity = qty / 100;
+    } else if (!err && strcmp(type, "flat") == 0) {
+        c.kind = WT_CHARGE_LABOUR_FLAT;
+        c.quantity = 1;
+        if (!take_money(r, PV(r, "price", ""), "price", false, &c.unit))
+            err = r->err;
+    } else if (!err && strcmp(type, "labour") == 0) {
+        c.kind = WT_CHARGE_LABOUR_HOURLY;
+        const char *h = PV(r, "hours", "");
+        int mins = -1;
+        int64_t x;
+        if (strchr(h, ':')) {
+            if (wt_time_parse(h, &mins) != WT_OK)
+                mins = -1;
+        } else if (wt_parse_fixed2(h, &x) == WT_OK && x > 0) {
+            mins = (int)wt_mul_div_round(x, 60, 100); /* decimal hours */
+        }
+        if (mins <= 0)
+            err = "Give the time, such as 1:30 or 1.5 hours.";
+        else if (!take_money(r, PV(r, "price", ""), "rate", true, &c.unit))
+            err = r->err;
+        c.quantity = mins;
+        if (!err && c.unit == 0)
+            c.unit = db.settings.labour_rate;
+        if (!err && r->who[0])
+            WT_SET(c.employee, r->who);
+    } else if (!err) {
+        err = "Choose the kind of charge.";
+    }
+    if (err) {
+        wt_db_close(&db);
+        redirect(r, "%s&err=%s", back, U(err));
+        return;
+    }
+    if (strcmp(type, "flat") == 0 && wt_is_blank(t->description))
+        WT_SET(t->description, c.description);
+    wt_db_apply_contract(&db, t, &c); /* a service contract's discount */
+    wt_status st = wt_ticket_add_charge(t, &c);
+    if (st != WT_OK) {
+        wt_db_close(&db);
+        lan_error_page(r, 500, "The charge couldn't be added: %s.", status_text(st));
+        return;
+    }
+    if (commit(r, &db))
+        redirect(r, "%s&msg=%s", back, U(F("Added %s.", c.description)));
 }
 
 static void route_complete(lan_req *r)
@@ -917,6 +1321,10 @@ void lan_dispatch(lan_req *r)
         route_status(r);
     else if (strcmp(r->path, "/ticket/complete") == 0)
         route_complete(r);
+    else if (strcmp(r->path, "/ticket/edit") == 0)
+        route_edit(r);
+    else if (strcmp(r->path, "/ticket/charge") == 0)
+        route_charge(r);
     else if (strcmp(r->path, "/notify") == 0)
         route_notify(r);
     else
