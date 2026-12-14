@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.18.2</span></div>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.18.3</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -82,7 +82,7 @@
 <div class="figure"><img src="img/weblink-upload.png" alt="The WebLink upload (FTP) window"><div class="caption">Setup &gt; WebLink upload (FTP): your web host's FTP details, and the tick that uploads after every change.</div></div>
 
 <h2 id="network">Network ticket view: tickets on the other PCs</h2>
-<p>Technicians at their own benches can open the tickets in a web browser on any PC, laptop or tablet on the shop network, without installing Bookr. They can read every ticket, add notes, change the status, mark work complete, change the ticket's details, add and remove charges, and notify the customer. Bookr on the main PC does the work: keep it open while the others use it.</p>
+<p>Technicians at their own benches can open the tickets in a web browser on any PC, laptop or tablet on the shop network, without installing Bookr. They can read every ticket, add, edit and delete notes, change the status, mark work complete, change the ticket's details and the customer's, add and remove charges, and notify the customer. Bookr on the main PC does the work: keep it open while the others use it.</p>
 <ol>
 <li>On the main PC, open <span class="ui">Setup &gt; Network ticket view</span>.</li>
 <li>Tick <span class="ui">Turn on the network ticket view</span>. Leave the port at 8080 unless another program uses it.</li>
@@ -91,16 +91,18 @@
 </ol>
 <p>On the other PCs, open that address. After the password, each technician types their name once; it is stamped on the notes they add, for example <code>2026-12-13 14:32 Sam: Battery ordered</code>.</p>
 <ul>
-<li><b>Ticket list:</b> open, pending, completed or all tickets, coloured as in Bookr (pending blue, completed green), with a search for the ticket number, customer, phone number or device.</li>
+<li><b>Ticket list:</b> open, pending, completed or all tickets, coloured as in Bookr (pending blue, completed green), with a search for the ticket number, customer, phone number or device. On a phone each ticket shows as a card.</li>
 <li><b>A ticket:</b> the customer and their contact number, the device, its password or PIN, the fault, the estimate and the charges so far. <span class="ui">Mark work complete</span> ticks it and sets the status to Work complete; the status list changes it to anything else.</li>
 <li><b>Edit details:</b> the manufacturer, model, serial number, password or PIN, fault, work required, estimated cost, collection date and time, and priority.</li>
+<li><b>Edit customer:</b> the customer's name, contact number and email, for example when they have a new number. The change is to the customer, so it shows on all their tickets; the page warns when they have others.</li>
+<li><b>Notes:</b> each line of the notes is one note, with <span class="ui">Edit</span> and <span class="ui">Delete</span> buttons. A note added from the web that runs over several lines keeps its later lines indented, so it stays one note.</li>
 <li><b>Charges:</b> add a part (description, quantity, price), a stock item by its number or name (taken out of stock, at its own price unless you give one), fixed labour, or hourly labour (time such as 1:30, at the shop's rate unless you give one). The &times; button removes a line, putting a stock item back in stock.</li>
 <li><b>Notify customer:</b> sends the email from the main PC's email account, or opens WhatsApp with the message ready; after a WhatsApp message, a text from the shop phone or a call, press the matching button to record it.</li>
 </ul>
 <p>Every change is saved straight to the data folder, as if it were made in Bookr, and uploads the WebLink files when automatic upload is on, so the repair status on your website follows. The pages update by themselves within a few seconds when a ticket changes, and so do Bookr's own window and ticket list. If someone has a ticket open in Bookr while a technician adds a note, saving the ticket keeps the note: Bookr only saves the boxes changed in its window. Taking payment, closing tickets and everything else are still done in Bookr itself.</p>
 
 <div class="pager"><a class="prev" href="timeclock.html">&larr; Time clock</a> <a class="next" href="printing.html">Receipt printer &rarr;</a></div>
-<div class="foot">Bookr 0.18.2</div>
+<div class="foot">Bookr 0.18.3</div>
   </div>
 </div>
 </body>

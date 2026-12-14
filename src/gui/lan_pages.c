@@ -12,6 +12,7 @@
 #include "publish.h"
 #include "smtp.h"
 
+#include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -129,7 +130,11 @@ const char *const lan_css[] = {
     "table.info.form td input[type=text]{width:100%;max-width:320px}table.info.form td input.short{width:120px}table.info.form th{padding-top:14px}"
     ".chk{display:inline-flex;align-items:center;gap:6px;height:34px}.chk input{height:auto;width:auto}"
     ".addline{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.addline .grow{flex:1;min-width:160px}"
-    "td.pl{white-space:pre-line}button.sm{height:26px;padding:0 9px;line-height:24px}"
+    "td.pl{white-space:pre-line}button.sm{height:26px;padding:0 9px;line-height:24px}",
+    ".notelist{background:#202020;border:1px solid #444;border-radius:4px;margin:0 0 12px}"
+    ".note{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-top:1px solid #3a3a3a}"
+    ".note:first-child{border-top:0}.nt{flex:1;white-space:pre-wrap;word-wrap:break-word;line-height:1.6;min-width:0}"
+    ".na{white-space:nowrap}.na>*{margin-left:4px}.btn.sm,button.sm{height:26px;line-height:24px;padding:0 9px;font-size:13px}"
     "#changed{display:none}"
     /* phones and narrow windows */
     "@media (max-width:820px){"
@@ -152,6 +157,102 @@ const char *const lan_css[] = {
     ".scroll table.list{min-width:0}.scroll table.list th,.scroll table.list td{padding:6px 5px;font-size:13px}"
     ".mark{display:none}}",
     NULL};
+
+/* ----------------------------------------------------------------- notes */
+
+/* The notes are one block of text, one note per line. A note added here that runs to
+   several lines keeps its later lines indented by two spaces, so a line starting
+   with a space belongs to the note above it. */
+#define MAX_NOTES 200
+/* Fills start[] and len[] (the separating line break not included); returns how many. */
+static size_t note_split(const char *notes, size_t start[MAX_NOTES], size_t len[MAX_NOTES])
+{
+    size_t n = 0, cur = 0;
+    if (!notes[0])
+        return 0;
+    for (size_t i = 0;; i++) {
+        bool at_end = notes[i] == '\0';
+        bool new_note = !at_end && i > 0 && notes[i - 1] == '\n' && notes[i] != ' ' &&
+                        notes[i] != '\t' && notes[i] != '\r' && notes[i] != '\n';
+        if (at_end || (new_note && n + 1 < MAX_NOTES)) {
+            size_t e = i;
+            if (!at_end) { /* drop the line break before the next note */
+                e--;
+                if (e > cur && notes[e - 1] == '\r')
+                    e--;
+            }
+            start[n] = cur;
+            len[n] = e - cur;
+            n++;
+            if (at_end)
+                break;
+            cur = i;
+        }
+    }
+    return n;
+}
+
+/* Copies text, keeping line breaks as CR LF and turning other control characters to
+   spaces, without blank lines or spaces at either end. */
+static void note_clean(const char *in, char *dst, size_t size)
+{
+    char text[WT_LONG_TEXT * 2];
+    size_t w = 0;
+    for (const char *p = in; *p && w + 3 < sizeof text; p++) {
+        unsigned char ch = (unsigned char)*p;
+        if (ch == '\r')
+            continue;
+        if (ch == '\n') {
+            text[w++] = '\r';
+            text[w++] = '\n';
+        } else {
+            text[w++] = ch < ' ' ? ' ' : (char)ch;
+        }
+    }
+    text[w] = '\0';
+    while (w && (text[w - 1] == ' ' || text[w - 1] == '\n' || text[w - 1] == '\r'))
+        text[--w] = '\0';
+    const char *s = text;
+    while (*s == ' ' || *s == '\r' || *s == '\n')
+        s++;
+    wt_strcpy(dst, size, s);
+}
+
+/* Indents every line after the first by two spaces (in place, within size). */
+static void note_indent(char *text, size_t size)
+{
+    char tmp[WT_LONG_TEXT * 2];
+    size_t w = 0;
+    for (const char *p = text; *p && w + 3 < sizeof tmp; p++) {
+        tmp[w++] = *p;
+        if (*p == '\n') {
+            while (p[1] == ' ')
+                p++;
+            tmp[w++] = ' ';
+            tmp[w++] = ' ';
+        }
+    }
+    tmp[w] = '\0';
+    wt_strcpy(text, size, tmp);
+}
+
+/* The reverse: takes up to two spaces off the start of every line after the first. */
+static const char *note_unindent(const char *text)
+{
+    static char tmp[WT_LONG_TEXT];
+    size_t w = 0;
+    for (const char *p = text; *p && w + 1 < sizeof tmp; p++) {
+        tmp[w++] = *p;
+        if (*p == '\n') {
+            if (p[1] == ' ')
+                p++;
+            if (p[1] == ' ')
+                p++;
+        }
+    }
+    tmp[w] = '\0';
+    return tmp;
+}
 
 /* ----------------------------------------------------------------- pages */
 
@@ -461,8 +562,9 @@ static void route_ticket(lan_req *r)
     }
     out(r, "</div>");
 
-    out(r, "<div class=\"grid\"><div class=\"half\"><div class=\"card\"><h2>Customer</h2>"
-           "<table class=\"info\">");
+    out(r, "<div class=\"grid\"><div class=\"half\"><div class=\"card\"><h2>Customer%s</h2>"
+           "<table class=\"info\">",
+        t->closed ? "" : F(" <a class=\"edit\" href=\"/customer/edit?no=%s\">Edit customer</a>", t->number));
     out(r, "<tr><th>Name</th><td>%s</td></tr>", E(c ? c->name : ""));
     if (c && (c->phone[0] || c->mobile[0]))
         out(r, "<tr><th>Contact number</th><td>%s</td></tr>",
@@ -509,8 +611,33 @@ static void route_ticket(lan_req *r)
     out(r, "</table></div></div></div>");
 
     /* notes */
-    out(r, "<div class=\"card\"><h2>Notes</h2><pre class=\"notes\">%s</pre>",
-        t->notes[0] ? E(t->notes) : "<span class=\"muted\">No notes yet.</span>");
+    out(r, "<div class=\"card\"><h2>Notes</h2>");
+    {
+        size_t ns[MAX_NOTES], nl[MAX_NOTES];
+        size_t nn = note_split(t->notes, ns, nl);
+        if (!nn)
+            out(r, "<pre class=\"notes\"><span class=\"muted\">No notes yet.</span></pre>");
+        else
+            out(r, "<div class=\"notelist\">");
+        for (size_t i = 0; i < nn; i++) {
+            char one[WT_LONG_TEXT];
+            snprintf(one, sizeof one, "%.*s", (int)nl[i], t->notes + ns[i]);
+            out(r, "<div class=\"note\"><div class=\"nt\">%s</div>", E(note_unindent(one)));
+            if (!t->closed)
+                out(r, "<div class=\"na\"><a class=\"btn plain sm\" "
+                       "href=\"/ticket/note/edit?no=%s&amp;i=%zu\">Edit</a>"
+                       "<form class=\"inline\" method=\"post\" action=\"/ticket/note/delete\" "
+                       "onsubmit=\"return confirm('Delete this note?')\">"
+                       "<input type=\"hidden\" name=\"no\" value=\"%s\">"
+                       "<input type=\"hidden\" name=\"i\" value=\"%zu\">"
+                       "<input type=\"hidden\" name=\"d\" value=\"%s\">"
+                       "<button class=\"plain sm\" type=\"submit\">Delete</button></form></div>",
+                    t->number, i, t->number, i, E(one));
+            out(r, "</div>");
+        }
+        if (nn)
+            out(r, "</div>");
+    }
     if (!t->closed)
         out(r, "<form method=\"post\" action=\"/ticket/note\">"
                "<input type=\"hidden\" name=\"no\" value=\"%s\">"
@@ -690,12 +817,15 @@ static void route_note(lan_req *r)
         redirect(r, "/ticket?no=%s&msg=%s", no, U("The note was empty, so nothing was added."));
         return;
     }
+    char body[WT_LONG_TEXT];
+    wt_strcpy(body, sizeof body, start);
+    note_indent(body, sizeof body);
     char ds[11], ts[6];
     wt_date_format(wt_date_today(), ds);
     wt_time_format(wt_time_now(), ts);
     char line[WT_LONG_TEXT + 80];
     snprintf(line, sizeof line, "%s%s %s%s%s: %s", t->notes[0] ? "\r\n" : "", ds, ts,
-             r->who[0] ? " " : "", r->who, start);
+             r->who[0] ? " " : "", r->who, body);
     if (strlen(t->notes) + strlen(line) >= sizeof t->notes) {
         wt_db_close(&db);
         lan_error_page(r, 400, "The notes on ticket %s are full (%d characters). Tidy them up in "
@@ -706,6 +836,130 @@ static void route_note(lan_req *r)
     strcat(t->notes, line);
     if (commit(r, &db))
         redirect(r, "/ticket?no=%s&msg=%s", no, U("Note added."));
+}
+
+/* Finds note i and checks it still reads as the page showed it; on a mismatch the
+   browser goes back to the ticket with a message and false is returned. */
+static bool note_find(lan_req *r, wt_db *db, wt_ticket *t, size_t *at, size_t *len)
+{
+    size_t start[MAX_NOTES], nlen[MAX_NOTES];
+    size_t n = note_split(t->notes, start, nlen);
+    char *end;
+    unsigned long i = strtoul(PV(r, "i", "x"), &end, 10);
+    char was[WT_LONG_TEXT * 2];
+    note_clean(PV(r, "d", ""), was, sizeof was);
+    if (*end || i >= n || strlen(was) != nlen[i] ||
+        memcmp(t->notes + start[i], was, nlen[i]) != 0) {
+        wt_db_close(db);
+        redirect(r, "/ticket?no=%s&err=%s", t->number,
+                 U("That note has changed on another computer. Check the notes and try "
+                   "again."));
+        return false;
+    }
+    *at = start[i];
+    *len = nlen[i];
+    return true;
+}
+
+/* Replaces the note at [at, at+len) with text ("" removes it with its line break). */
+static bool note_replace(wt_ticket *t, size_t at, size_t len, const char *text)
+{
+    char out_[WT_LONG_TEXT * 2];
+    size_t cut_from = at, cut_to = at + len;
+    if (!text[0]) { /* take a line break with it */
+        const char *p = t->notes + cut_to;
+        if (p[0] == '\r' && p[1] == '\n')
+            cut_to += 2;
+        else if (p[0] == '\n')
+            cut_to += 1;
+        else if (cut_from >= 2 && t->notes[cut_from - 2] == '\r' && t->notes[cut_from - 1] == '\n')
+            cut_from -= 2;
+        else if (cut_from >= 1 && t->notes[cut_from - 1] == '\n')
+            cut_from -= 1;
+    }
+    int n = snprintf(out_, sizeof out_, "%.*s%s%s", (int)cut_from, t->notes, text,
+                     t->notes + cut_to);
+    if (n < 0 || (size_t)n >= sizeof t->notes)
+        return false;
+    memcpy(t->notes, out_, (size_t)n + 1);
+    return true;
+}
+
+static void route_note_edit(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t;
+    if (!r->post) {
+        if (!ticket_no(r, no) || !open_db(r, &db, false))
+            return;
+        t = wt_db_ticket(&db, no);
+        if (!t || t->sale || t->closed) {
+            wt_db_close(&db);
+            lan_error_page(r, t ? 400 : 404, t ? "Ticket %s is closed, so it can't be changed."
+                                               : "There is no ticket %s.",
+                           no);
+            return;
+        }
+        size_t start[MAX_NOTES], len[MAX_NOTES];
+        size_t n = note_split(t->notes, start, len);
+        char *end;
+        unsigned long i = strtoul(PV(r, "i", "x"), &end, 10);
+        if (*end || i >= n) {
+            wt_db_close(&db);
+            redirect(r, "/ticket?no=%s&err=%s", no,
+                     U("That note has changed on another computer. Check the notes and try "
+                       "again."));
+            return;
+        }
+        char text[WT_LONG_TEXT];
+        snprintf(text, sizeof text, "%.*s", (int)len[i], t->notes + start[i]);
+        page_begin(r, &db, F("Edit note - ticket %s", no), "");
+        out(r, "<div class=\"head\"><h1>Edit note <span class=\"muted\">&middot; "
+               "<a href=\"/ticket?no=%s\">back to ticket %s</a></span></h1></div>",
+            no, no);
+        out(r, "<form method=\"post\" action=\"/ticket/note/edit\"><input type=\"hidden\" "
+               "name=\"no\" value=\"%s\"><input type=\"hidden\" name=\"i\" value=\"%lu\">"
+               "<input type=\"hidden\" name=\"d\" value=\"%s\"><div class=\"card\"><h2>Note</h2>"
+               "<textarea name=\"text\" rows=\"6\" maxlength=\"999\">%s</textarea></div>"
+               "<div class=\"line\"><button type=\"submit\">Save note</button>"
+               "<a class=\"btn plain\" href=\"/ticket?no=%s\">Cancel</a></div></form>",
+            no, i, E(text), E(note_unindent(text)), no);
+        page_end(r);
+        wt_db_close(&db);
+        return;
+    }
+    if (!(t = ticket_for_change(r, &db, no)))
+        return;
+    size_t at, len;
+    if (!note_find(r, &db, t, &at, &len))
+        return;
+    char text[WT_LONG_TEXT];
+    note_clean(PV(r, "text", ""), text, sizeof text);
+    note_indent(text, sizeof text);
+    if (!note_replace(t, at, len, text)) {
+        wt_db_close(&db);
+        redirect(r, "/ticket?no=%s&err=%s", no,
+                 U(F("That would make the notes longer than %d characters.", WT_LONG_TEXT - 1)));
+        return;
+    }
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no, U(text[0] ? "Note saved." : "Note deleted."));
+}
+
+static void route_note_delete(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t = ticket_for_change(r, &db, no);
+    if (!t)
+        return;
+    size_t at, len;
+    if (!note_find(r, &db, t, &at, &len))
+        return;
+    note_replace(t, at, len, "");
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no, U("Note deleted."));
 }
 
 static void route_status(lan_req *r)
@@ -931,6 +1185,114 @@ static void route_edit(lan_req *r)
     *t = f;
     if (commit(r, &db))
         redirect(r, "/ticket?no=%s&msg=%s", no, U("Ticket details saved."));
+}
+
+/* ------------------------------------------------------- the customer */
+
+static void customer_form(lan_req *r, const wt_db *db, const wt_ticket *t, const wt_customer *c,
+                          int others)
+{
+    page_begin(r, db, F("Edit customer - ticket %s", t->number), "");
+    out(r, "<div class=\"head\"><h1>Edit customer <span class=\"muted\">&middot; "
+           "<a href=\"/ticket?no=%s\">back to ticket %s</a></span></h1></div>",
+        t->number, t->number);
+    if (others > 0)
+        out(r, "<div class=\"msg warn\">This customer has %d other ticket%s. The changes "
+               "apply to those too.</div>",
+            others, others == 1 ? "" : "s");
+    out(r, "<form method=\"post\" action=\"/customer/edit\"><input type=\"hidden\" name=\"no\" "
+           "value=\"%s\"><div class=\"card\"><h2>Customer</h2><table class=\"info form\">",
+        t->number);
+    out(r, "<tr><th>Name</th><td><input type=\"text\" name=\"name\" maxlength=\"60\" "
+           "value=\"%s\"></td></tr>",
+        E(c->name));
+    out(r, "<tr><th>Contact number</th><td><input type=\"text\" name=\"phone\" maxlength=\"24\" "
+           "inputmode=\"tel\" value=\"%s\"></td></tr>",
+        E(c->phone[0] ? c->phone : c->mobile));
+    out(r, "<tr><th>Email</th><td><input type=\"text\" name=\"email\" maxlength=\"80\" "
+           "inputmode=\"email\" value=\"%s\"></td></tr>",
+        E(c->email));
+    out(r, "</table></div><div class=\"line\"><button type=\"submit\">Save customer</button>"
+           "<a class=\"btn plain\" href=\"/ticket?no=%s\">Cancel</a></div></form>",
+        t->number);
+    page_end(r);
+}
+
+static int other_tickets(const wt_db *db, const wt_ticket *t)
+{
+    int n = 0;
+    for (size_t i = 0; i < db->ntickets; i++) {
+        const wt_ticket *o = &db->tickets[i];
+        if (o != t && !o->sale && o->customer_no == t->customer_no)
+            n++;
+    }
+    return n;
+}
+
+static void route_customer(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t;
+    if (!r->post) {
+        if (!ticket_no(r, no) || !open_db(r, &db, false))
+            return;
+        t = wt_db_ticket(&db, no);
+        if (!t || t->sale || t->closed) {
+            wt_db_close(&db);
+            lan_error_page(r, t ? 400 : 404, t ? "Ticket %s is closed, so it can't be changed."
+                                               : "There is no ticket %s.",
+                           no);
+            return;
+        }
+    } else if (!(t = ticket_for_change(r, &db, no))) {
+        return;
+    }
+    wt_customer *c = wt_db_customer(&db, t->customer_no);
+    if (!c) {
+        wt_db_close(&db);
+        lan_error_page(r, 404, "Ticket %s has no customer record.", no);
+        return;
+    }
+    if (!r->post) {
+        customer_form(r, &db, t, c, other_tickets(&db, t));
+        wt_db_close(&db);
+        return;
+    }
+
+    wt_customer f = *c;
+    char phone[sizeof f.phone];
+    bool ok = take_line(r, "name", "The name", f.name, sizeof f.name) &&
+              take_line(r, "phone", "The contact number", phone, sizeof phone) &&
+              take_line(r, "email", "The email address", f.email, sizeof f.email);
+    if (ok && wt_is_blank(f.name)) {
+        r->err = "The name is required.";
+        ok = false;
+    }
+    if (ok && f.email[0] && !strchr(f.email, '@')) {
+        r->err = "That email address does not look right.";
+        ok = false;
+    }
+    if (ok) {
+        /* the number was shown from the mobile field on older records: it moves */
+        if (!c->phone[0] && strcmp(phone, c->mobile) == 0)
+            f.mobile[0] = 0;
+        WT_SET(f.phone, phone);
+    } else {
+        WT_SET(f.phone, phone);
+        f.mobile[0] = 0;
+        customer_form(r, &db, t, &f, other_tickets(&db, t));
+        wt_db_close(&db);
+        return;
+    }
+    wt_status st = wt_db_update_customer(&db, &f);
+    if (st != WT_OK) {
+        wt_db_close(&db);
+        redirect(r, "/ticket?no=%s&err=%s", no, U(wt_status_str(st)));
+        return;
+    }
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no, U("Customer details saved."));
 }
 
 /* ------------------------------------------------------------ charges */
@@ -1340,12 +1702,18 @@ void lan_dispatch(lan_req *r)
         route_ticket(r);
     else if (strcmp(r->path, "/ticket/note") == 0)
         route_note(r);
+    else if (strcmp(r->path, "/ticket/note/edit") == 0)
+        route_note_edit(r);
+    else if (strcmp(r->path, "/ticket/note/delete") == 0)
+        route_note_delete(r);
     else if (strcmp(r->path, "/ticket/status") == 0)
         route_status(r);
     else if (strcmp(r->path, "/ticket/complete") == 0)
         route_complete(r);
     else if (strcmp(r->path, "/ticket/edit") == 0)
         route_edit(r);
+    else if (strcmp(r->path, "/customer/edit") == 0)
+        route_customer(r);
     else if (strcmp(r->path, "/ticket/charge") == 0)
         route_charge(r);
     else if (strcmp(r->path, "/notify") == 0)

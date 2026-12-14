@@ -701,9 +701,9 @@ Technicians on other PCs can use the tickets in a web browser while Bookr runs o
 main PC. Turn it on in **Setup > Network ticket view**: tick it, choose the port
 (8080) and a password, and Bookr shows the address to open on the other PCs, such as
 `http://192.168.1.20:8080/`. From there they can see open, pending and completed
-tickets, open a ticket, add notes (stamped with their name), change the status, mark
-work complete, edit the ticket's details (device, password, fault, estimate,
-collection date), add or remove charges (parts, stock items, labour) and notify the customer by email, WhatsApp, a text or a call.
+tickets, open a ticket, add, edit and delete notes (new ones stamped with their name), change the status,
+mark work complete, edit the ticket's details (device, password, fault, estimate,
+collection date) and the customer's name, number and email, add or remove charges (parts, stock items, labour) and notify the customer by email, WhatsApp, a text or a call.
 
 Changes are saved to the data folder like any change in Bookr and upload the WebLink
 files when automatic upload is on. The pages, and Bookr's own window and ticket list,
