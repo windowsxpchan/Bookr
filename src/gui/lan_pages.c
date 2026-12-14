@@ -71,7 +71,8 @@ const char *const lan_css[] = {
     "vertical-align:-2px;margin:0 5px 0 14px}"
     ".key.pending{background:#223860}.key.done{background:#1e502c}"
     ".key.closed{background:#2b2b2b}"
-    ".table{background:#2b2b2b;border:1px solid #444;border-radius:6px;overflow:hidden}"
+    ".table{background:#2b2b2b;border:1px solid #444;border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}"
+    ".scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.scroll table.list{min-width:420px}"
     "table.list{border-collapse:collapse;width:100%}"
     "table.list th,table.list td{text-align:left;padding:8px 12px;vertical-align:top}"
     "table.list th{background:#333;color:#c8c8c8;font-weight:600;font-size:13px;"
@@ -129,7 +130,27 @@ const char *const lan_css[] = {
     ".chk{display:inline-flex;align-items:center;gap:6px;height:34px}.chk input{height:auto;width:auto}"
     ".addline{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.addline .grow{flex:1;min-width:160px}"
     "td.pl{white-space:pre-line}button.sm{height:26px;padding:0 9px;line-height:24px}"
-    "#changed{display:none}",
+    "#changed{display:none}"
+    /* phones and narrow windows */
+    "@media (max-width:820px){"
+    ".top,.top .in{height:auto}.top .in{overflow:hidden;padding:0 10px;position:relative}.brand span{display:inline}"
+    ".brand{margin-right:10px}.tabs{float:none;clear:both;height:auto;overflow-x:auto;white-space:nowrap;padding:0 0 8px}"
+    ".tabs a{float:none;display:inline-block;margin:0 4px 0 0}"
+    ".user{position:absolute;top:0;right:10px}.user:empty{display:none}.main{padding:12px 10px 30px}"
+    ".head h1{float:none;line-height:1.3;margin:0 0 8px}.head .acts{float:none}.acts>*,.acts>form.inline{margin:0 6px 6px 0}"
+    ".tools form{float:none;display:flex;gap:6px}.tools form input{flex:1;min-width:0}.tools .keys{float:none;display:block}.key{margin-left:0}.key~.key{margin-left:10px}"
+    ".card{padding:12px}table.info th{width:auto;max-width:40%;white-space:normal}"
+    "table.info.form th,table.info.form td{display:block;width:auto;max-width:none;padding:2px 0}table.info.form th{padding-top:10px}"
+    "table.info.form td input[type=text]{max-width:none}"
+    "input,select,textarea{font-size:16px}"
+    "table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}"
+    "table.stack tr:first-child{display:none}"
+    "table.stack tr.row{border-top:1px solid #444;padding:8px 12px}"
+    "table.stack td,table.stack td.n{border:0;padding:1px 0;text-align:left;white-space:normal;background:none!important}"
+    "table.stack td:before{content:attr(data-l);display:inline-block;width:92px;color:#969696}"
+    "table.stack tr.pending{background:#223860}table.stack tr.done{background:#1e502c}"
+    ".scroll table.list{min-width:0}.scroll table.list th,.scroll table.list td{padding:6px 5px;font-size:13px}"
+    ".mark{display:none}}",
     NULL};
 
 /* ----------------------------------------------------------------- pages */
@@ -343,7 +364,7 @@ static void route_tickets(lan_req *r)
         show, E(find),
         find[0] ? F(" <a class=\"btn plain\" href=\"/tickets?show=%s\">Clear</a>", show) : "");
 
-    out(r, "<div class=\"table\"><table class=\"list\"><tr><th>Ticket</th><th>Booked in</th>"
+    out(r, "<div class=\"table\"><table class=\"list stack\"><tr><th>Ticket</th><th>Booked in</th>"
            "<th>Customer</th><th>Device</th><th>Fault</th><th>Status</th>"
            "<th class=\"n\">Estimate</th></tr>");
     size_t shown = 0, limit = strcmp(show, "all") == 0 && !find[0] ? 300 : 2000;
@@ -369,8 +390,10 @@ static void route_tickets(lan_req *r)
         }
         const char *cls = t->closed ? "closed" : t->completed ? "done" : "pending";
         out(r, "<tr class=\"row %s\" onclick=\"location.href='/ticket?no=%s'\">"
-               "<td class=\"nw\"><a href=\"/ticket?no=%s\">%s</a>%s</td><td class=\"nw\">%s</td>"
-               "<td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class=\"n\">%s</td></tr>",
+               "<td class=\"nw\" data-l=\"Ticket\"><a href=\"/ticket?no=%s\">%s</a>%s</td>"
+               "<td class=\"nw\" data-l=\"Booked in\">%s</td><td data-l=\"Customer\">%s</td>"
+               "<td data-l=\"Device\">%s</td><td data-l=\"Fault\">%s</td><td data-l=\"Status\">%s</td>"
+               "<td class=\"n\" data-l=\"Estimate\">%s</td></tr>",
             cls, t->number, t->number, t->number,
             t->priority ? " <span class=\"pri\" title=\"Priority\">!</span>" : "",
             E(date_time(t->received, -1)), E(c ? c->name : ""), E(device_of(t)),
@@ -506,7 +529,7 @@ static void route_ticket(lan_req *r)
     if (!t->ncharges) {
         out(r, "<p class=\"muted\" style=\"margin:0 0 10px\">None yet.</p>");
     } else {
-        out(r, "<table class=\"list\"><tr><th>Description</th><th class=\"n\">Qty</th>"
+        out(r, "<div class=\"scroll\"><table class=\"list\"><tr><th>Description</th><th class=\"n\">Qty</th>"
                "<th class=\"n\">Each</th><th class=\"n\">Amount</th>%s</tr>",
             t->closed ? "" : "<th></th>");
         for (size_t i = 0; i < t->ncharges; i++) {
@@ -552,7 +575,7 @@ static void route_ticket(lan_req *r)
             out(r, "<tr><td>Deposit paid</td>%s<td class=\"n\">%s</td>%s</tr>"
                    "<tr class=\"tot\"><td>Balance</td>%s<td class=\"n\">%s</td>%s</tr>",
                 pad, money(&db, tt.deposit), tail, pad, money(&db, tt.balance), tail);
-        out(r, "</table>");
+        out(r, "</table></div>");
     }
     if (!t->closed) {
         char rate[24];
