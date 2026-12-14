@@ -44,7 +44,26 @@ FILE *wt_fopen(const char *path, const char *mode)
 {
 #ifdef _WIN32
     wchar_t *wp = widen(path), *wm = widen(mode);
-    FILE *fp = (wp && wm) ? _wfopen(wp, wm) : NULL;
+    FILE *fp = NULL;
+    if (wp && wm && mode[0] == 'r' && !strchr(mode, '+')) {
+        /* Read with every kind of sharing, delete included, so a save that
+         * replaces the file at the same moment isn't refused. */
+        HANDLE h = CreateFileW(wp, GENERIC_READ,
+                               FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
+                               OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+        if (h == INVALID_HANDLE_VALUE) {
+            DWORD e = GetLastError();
+            errno = (e == ERROR_FILE_NOT_FOUND || e == ERROR_PATH_NOT_FOUND) ? ENOENT : EACCES;
+        } else {
+            int fd = _open_osfhandle((intptr_t)h, _O_RDONLY | (strchr(mode, 'b') ? _O_BINARY : _O_TEXT));
+            if (fd < 0)
+                CloseHandle(h);
+            else if (!(fp = _wfdopen(fd, wm)))
+                _close(fd);
+        }
+    } else if (wp && wm) {
+        fp = _wfopen(wp, wm);
+    }
     free(wp);
     free(wm);
     return fp;
@@ -153,8 +172,19 @@ wt_status wt_atomic_commit(wt_atomic_file *af)
     if (ok) {
 #ifdef _WIN32
         wchar_t *wfrom = widen(af->tmp_path), *wto = widen(af->path);
-        ok = wfrom && wto &&
-             MoveFileExW(wfrom, wto, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
+        /* Another program (a virus checker, the search indexer, a backup tool)
+         * may have the file open for a moment: try again for up to 2 seconds. */
+        ok = false;
+        for (int tries = 0; wfrom && wto && !ok && tries < 40; tries++) {
+            ok = MoveFileExW(wfrom, wto, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
+            if (!ok) {
+                DWORD e = GetLastError();
+                if (e != ERROR_ACCESS_DENIED && e != ERROR_SHARING_VIOLATION &&
+                    e != ERROR_LOCK_VIOLATION)
+                    break;
+                Sleep(50);
+            }
+        }
         free(wfrom);
         free(wto);
 #else
