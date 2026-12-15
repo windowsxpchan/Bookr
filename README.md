@@ -718,8 +718,9 @@ networks.
 The Android app (`Bookr-android.apk` in the release, source in `android/`) gives
 technicians the network ticket view on their phones and notifies them about new repairs,
 and about repairs still In progress after an hour (then hourly; the time can be
-changed). Turn on the network ticket view first, then in the app type the address Bookr
-shows, the password and the technician's name. It checks Bookr every 30 seconds while
+changed). Turn on the network ticket view first. The app finds Bookr on the shop's Wi-Fi by
+itself (Bookr answers a broadcast on UDP port 48270), or you can type the address
+Bookr shows; then type the password and the technician's name. It checks Bookr every 30 seconds while
 the phone is on the shop's Wi-Fi; tapping a notification opens the ticket. Android 8 or
 later. The app shows the open tickets as a native list with search and status filters; tapping one opens its ticket page. It reads `/api/tickets`, a small JSON list of the open tickets that needs the
 same log-on. Building it is described in `android/README.md`.

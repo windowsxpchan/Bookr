@@ -145,3 +145,44 @@ class Session private constructor(private val context: android.content.Context) 
 
     fun tickets(): JSONObject = client()!!.tickets()
 }
+
+/** Finds Bookr on the shop's Wi-Fi: Bookr answers "BOOKR <port>" to a "BOOKR?" broadcast. */
+object Discovery {
+    private const val PORT = 48270
+
+    /** The address of the first Bookr that answers, such as "http://192.168.1.20:8080", or null. */
+    fun find(timeoutMs: Int = 2500): String? {
+        val targets = mutableSetOf<java.net.InetAddress>(java.net.InetAddress.getByName("255.255.255.255"))
+        try {
+            for (ni in java.net.NetworkInterface.getNetworkInterfaces()) {
+                if (!ni.isUp || ni.isLoopback) continue
+                for (ia in ni.interfaceAddresses) ia.broadcast?.let { targets.add(it) }
+            }
+        } catch (e: Exception) { /* the general broadcast is still tried */ }
+        java.net.DatagramSocket().use { s ->
+            s.broadcast = true
+            s.soTimeout = 400
+            val ask = "BOOKR?".toByteArray()
+            val end = System.currentTimeMillis() + timeoutMs
+            var nextSend = 0L
+            val buf = ByteArray(64)
+            while (System.currentTimeMillis() < end) {
+                if (System.currentTimeMillis() >= nextSend) {
+                    for (t in targets) try { s.send(java.net.DatagramPacket(ask, ask.size, t, PORT)) } catch (e: Exception) {}
+                    nextSend = System.currentTimeMillis() + 800
+                }
+                val p = java.net.DatagramPacket(buf, buf.size)
+                try {
+                    s.receive(p)
+                } catch (e: java.net.SocketTimeoutException) {
+                    continue
+                }
+                val msg = String(p.data, 0, p.length)
+                val port = msg.removePrefix("BOOKR ").trim().toIntOrNull()
+                if (msg.startsWith("BOOKR ") && port != null && port in 1..65535)
+                    return "http://${p.address.hostAddress}:$port"
+            }
+        }
+        return null
+    }
+}

@@ -30,6 +30,7 @@ class SetupActivity : AppCompatActivity() {
     private lateinit var result: TextView
     private lateinit var battery: MaterialButton
     private lateinit var save: MaterialButton
+    private lateinit var find: MaterialButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -83,6 +84,12 @@ class SetupActivity : AppCompatActivity() {
         address = field("Address", prefs.address,
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI,
             "Shown in Bookr under Setup > Network ticket view, such as 192.168.1.20:8080")
+        find = MaterialButton(this, null,
+            com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+            this.text = "Find Bookr on this Wi-Fi"
+            setOnClickListener { findBookr() }
+        }
+        col.addView(find, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
         password = field("Password", prefs.password,
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD, password = true)
         who = field("Your name", prefs.who,
@@ -129,6 +136,7 @@ class SetupActivity : AppCompatActivity() {
         setSupportActionBar(toolbar)
         // Back is only offered once there is somewhere to go back to.
         supportActionBar?.setDisplayHomeAsUpEnabled(prefs.configured)
+        if (prefs.address.isBlank()) findBookr()
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -153,6 +161,24 @@ class SetupActivity : AppCompatActivity() {
         } catch (e: Exception) {
             startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
         }
+    }
+
+    private fun findBookr() {
+        find.isEnabled = false
+        find.text = "Looking for Bookr…"
+        Thread {
+            val got = try { Discovery.find() } catch (e: Exception) { null }
+            runOnUiThread {
+                find.isEnabled = true
+                find.text = "Find Bookr on this Wi-Fi"
+                if (got != null) {
+                    address.setText(got.removePrefix("http://"))
+                    result.text = "Found Bookr at ${got.removePrefix("http://")}. Type the password and your name, then Save and connect."
+                } else {
+                    result.text = "Bookr didn't answer. Check this phone is on the shop's Wi-Fi and the network ticket view is turned on in Bookr, or type the address yourself."
+                }
+            }
+        }.start()
     }
 
     private fun save() {

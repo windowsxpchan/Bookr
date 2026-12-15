@@ -110,11 +110,11 @@
 <p>Tap a notification to open that ticket. To set it up:</p>
 <ol>
 <li>Copy <code>Bookr-android.apk</code> from the download to the phone and open it. Android asks to allow installing apps from that source the first time.</li>
-<li>Open Bookr on the phone and type the address shown in Bookr under <span class="ui">Setup &gt; Network ticket view</span> (such as <code>192.168.1.20:8080</code>), the password, and the technician's name.</li>
+<li>Open Bookr on the phone and it looks for Bookr on the shop's Wi-Fi and fills in the address by itself. If it can't find it, press <span class="ui">Find Bookr on this Wi-Fi</span> again, or type the address shown in Bookr under <span class="ui">Setup &gt; Network ticket view</span> (such as <code>192.168.1.20:8080</code>). Then type the password and the technician's name.</li>
 <li>Press <span class="ui">Save and connect</span>, and allow notifications when Android asks.</li>
 <li>Press <span class="ui">Let Bookr run in the background</span> and allow it, so Android doesn't stop the checks while the phone is idle.</li>
 </ol>
-<p>The phone checks Bookr every 30 seconds while it is on the shop's Wi-Fi, and shows a quiet notification saying how many tickets are open. Away from the shop it can't reach Bookr and waits until it can. Calls, texts, WhatsApp and email from the <span class="ui">Notify customer</span> page open in the phone's own apps.</p>
+<p>The phone checks Bookr every 30 seconds while it is on the shop's Wi-Fi, and shows a quiet notification saying how many tickets are open. Away from the shop it can't reach Bookr and waits until it can. If the main PC's address changes, the app finds Bookr again by itself. Calls, texts, WhatsApp and email from the <span class="ui">Notify customer</span> page open in the phone's own apps.</p>
 <p>The app opens on the open tickets, newest first, with search at the top and filters for <span class="ui">All open</span>, <span class="ui">In progress</span>, <span class="ui">Pending</span> and <span class="ui">Completed</span>. Blue tickets are still being worked on and green ones are complete. Pull the list down to refresh it; it also refreshes itself every 15 seconds. Tap a ticket to open it: the page is the network ticket view's ticket page, with notes, status, charges and editing. Settings is in the menu at the top right.</p>
 
 <div class="pager"><a class="prev" href="timeclock.html">&larr; Time clock</a> <a class="next" href="printing.html">Receipt printer &rarr;</a></div>

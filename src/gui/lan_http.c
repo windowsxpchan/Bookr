@@ -489,11 +489,77 @@ static DWORD WINAPI serve(LPVOID arg)
     return 0;
 }
 
+/* ------------------------------------------------------------ discovery */
+
+/* The Android app finds Bookr by broadcasting "BOOKR?" to this UDP port on
+ * the shop's network; Bookr answers "BOOKR <port>" so it can connect. */
+#define DISCOVERY_PORT 48270
+
+static SOCKET g_us = INVALID_SOCKET;
+static HANDLE g_uthread;
+
+static DWORD WINAPI discover(LPVOID arg)
+{
+    SOCKET us = (SOCKET)(uintptr_t)arg;
+    char buf[64];
+    while (!g_stopping) {
+        struct sockaddr_in from;
+        int flen = sizeof from;
+        int n = recvfrom(us, buf, (int)sizeof buf - 1, 0, (struct sockaddr *)&from, &flen);
+        if (n < 0) {
+            if (g_stopping)
+                break;
+            Sleep(50);
+            continue;
+        }
+        buf[n] = '\0';
+        if (strncmp(buf, "BOOKR?", 6) != 0)
+            continue;
+        char reply[32];
+        int len = snprintf(reply, sizeof reply, "BOOKR %d", g_port);
+        sendto(us, reply, len, 0, (struct sockaddr *)&from, flen);
+    }
+    return 0;
+}
+
+static void discovery_start(void)
+{
+    SOCKET us = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+    if (us == INVALID_SOCKET)
+        return;
+    struct sockaddr_in addr = {0};
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(DISCOVERY_PORT);
+    addr.sin_addr.s_addr = htonl(INADDR_ANY);
+    if (bind(us, (struct sockaddr *)&addr, sizeof addr) != 0) {
+        closesocket(us); /* another copy of Bookr answers; the app still works by address */
+        return;
+    }
+    g_us = us;
+    g_uthread = CreateThread(NULL, 0, discover, (LPVOID)(uintptr_t)us, 0, NULL);
+    if (!g_uthread) {
+        closesocket(us);
+        g_us = INVALID_SOCKET;
+    }
+}
+
+static void discovery_stop(void)
+{
+    if (!g_uthread)
+        return;
+    closesocket(g_us); /* recvfrom() returns */
+    WaitForSingleObject(g_uthread, 5000);
+    CloseHandle(g_uthread);
+    g_uthread = NULL;
+    g_us = INVALID_SOCKET;
+}
+
 void lan_stop(void)
 {
     if (!g_thread)
         return;
     InterlockedExchange(&g_stopping, 1);
+    discovery_stop();
     closesocket(g_ls); /* accept() returns */
     WaitForSingleObject(g_thread, 20000);
     CloseHandle(g_thread);
@@ -556,6 +622,7 @@ bool lan_apply(bool on, const char *dir, int port, char *err, size_t errsize)
         snprintf(err, errsize, "The network ticket view couldn't be started.");
         return false;
     }
+    discovery_start();
     return true;
 }
 

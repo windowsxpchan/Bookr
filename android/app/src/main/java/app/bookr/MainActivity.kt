@@ -120,10 +120,23 @@ class MainActivity : AppCompatActivity() {
         loading = true
         if (!quiet) swipe.isRefreshing = true
         Thread {
-            val r = try {
+            var r = try {
                 Result.success(Session.get(this).tickets())
             } catch (e: Exception) {
                 Result.failure(e)
+            }
+            // Can't reach it: the PC may have a new address, so look for Bookr on the Wi-Fi.
+            if (r.isFailure && r.exceptionOrNull() !is WrongPassword) {
+                val found = try { Discovery.find() } catch (e: Exception) { null }
+                val prefs = Prefs(this)
+                if (found != null && found != prefs.address) {
+                    prefs.address = found
+                    r = try {
+                        Result.success(Session.get(this).tickets())
+                    } catch (e: Exception) {
+                        Result.failure(e)
+                    }
+                }
             }
             ui.post {
                 loading = false
