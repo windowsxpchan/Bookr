@@ -18,8 +18,8 @@ android {
         applicationId = "app.bookr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1900
-        versionName = "0.19.0"
+        versionCode = 1901
+        versionName = "0.19.1"
     }
 
     signingConfigs {
@@ -35,7 +35,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             if (signing.getProperty("storeFile") != null)
                 signingConfig = signingConfigs.getByName("release")
         }
@@ -45,4 +46,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 }

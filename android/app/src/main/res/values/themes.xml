@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Bookr" parent="android:Theme.Material">
-        <item name="android:colorPrimary">#2B2B2B</item>
-        <item name="android:colorPrimaryDark">#202020</item>
-        <item name="android:colorAccent">#E8E470</item>
-        <item name="android:windowBackground">#202020</item>
-        <item name="android:statusBarColor">#202020</item>
-        <item name="android:navigationBarColor">#202020</item>
+    <color name="bg">#FF1C1C1E</color>
+    <color name="surface">#FF2A2A2D</color>
+    <color name="accent">#FFE8E470</color>
+    <color name="on_accent">#FF1A1A1A</color>
+    <color name="text">#FFF2F2F2</color>
+    <color name="muted">#FFA0A0A6</color>
+    <color name="pending">#FF5B8DEF</color>
+    <color name="done">#FF4CAF6A</color>
+    <color name="priority">#FFEC7474</color>
+
+    <style name="Bookr" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorPrimaryContainer">#FF4A4820</item>
+        <item name="colorOnPrimaryContainer">@color/accent</item>
+        <item name="colorSecondaryContainer">#FF3A3A3E</item>
+        <item name="colorOnSecondaryContainer">@color/text</item>
+        <item name="colorSurface">@color/bg</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">#FF323236</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
     </style>
 </resources>

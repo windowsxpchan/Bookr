@@ -1,105 +1,139 @@
 package app.bookr
 
 import android.annotation.SuppressLint
-import android.app.Activity
-import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
 import android.text.InputType
 import android.view.View
-import android.widget.Button
-import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import android.widget.Switch
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 
 /** Where Bookr is, the password, the technician's name and the notifications. */
-class SetupActivity : Activity() {
-    private lateinit var address: EditText
-    private lateinit var password: EditText
-    private lateinit var who: EditText
-    private lateinit var notifyNew: Switch
-    private lateinit var remind: Switch
-    private lateinit var minutes: EditText
+class SetupActivity : AppCompatActivity() {
+    private lateinit var address: TextInputEditText
+    private lateinit var password: TextInputEditText
+    private lateinit var who: TextInputEditText
+    private lateinit var minutes: TextInputEditText
+    private lateinit var notifyNew: MaterialSwitch
+    private lateinit var remind: MaterialSwitch
     private lateinit var result: TextView
-    private lateinit var battery: Button
-
-    private val fg = Color.rgb(240, 240, 240)
-    private val muted = Color.rgb(150, 150, 150)
+    private lateinit var battery: MaterialButton
+    private lateinit var save: MaterialButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val prefs = Prefs(this)
+        val muted = ContextCompat.getColor(this, R.color.muted)
+        val text = ContextCompat.getColor(this, R.color.text)
+
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(14), dp(18), dp(24))
+            setPadding(dp(20), dp(4), dp(20), dp(32))
         }
         fun heading(t: String) = col.addView(TextView(this).apply {
-            text = t.uppercase(); setTextColor(muted); textSize = 13f
-            typeface = Typeface.DEFAULT_BOLD; setPadding(0, dp(18), 0, dp(4))
+            this.text = t
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall)
+            setTextColor(ContextCompat.getColor(this@SetupActivity, R.color.accent))
+            setPadding(0, dp(24), 0, dp(8))
         })
-        fun label(t: String) = col.addView(TextView(this).apply {
-            text = t; setTextColor(muted); textSize = 14f; setPadding(0, dp(10), 0, 0)
-        })
-        fun field(value: String, type: Int, hint: String = "") = EditText(this).apply {
-            isSingleLine = true // before inputType, or it undoes the password dots
-            setText(value); inputType = type; this.hint = hint
-            setTextColor(fg); setHintTextColor(Color.rgb(110, 110, 110))
-            col.addView(this)
+        fun field(label: String, value: String, type: Int, helper: String? = null,
+                  password: Boolean = false): TextInputEditText {
+            val box = TextInputLayout(this, null,
+                com.google.android.material.R.attr.textInputOutlinedStyle).apply {
+                hint = label
+                helperText = helper
+                if (password) endIconMode = TextInputLayout.END_ICON_PASSWORD_TOGGLE
+            }
+            val edit = TextInputEditText(box.context).apply {
+                isSingleLine = true // before inputType, or it undoes the password dots
+                inputType = type
+                setText(value)
+            }
+            box.addView(edit)
+            col.addView(box, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+            return edit
+        }
+        fun switch(label: String, on: Boolean) = MaterialSwitch(this).apply {
+            this.text = label
+            setTextColor(text)
+            textSize = 16f
+            isChecked = on
+            minHeight = dp(52)
+            col.addView(this, LinearLayout.LayoutParams(-1, -2))
         }
         fun note(t: String) = col.addView(TextView(this).apply {
-            text = t; setTextColor(muted); textSize = 13f; setPadding(0, dp(4), 0, 0)
+            this.text = t
+            setTextColor(muted)
+            textSize = 13f
+            setPadding(dp(2), dp(6), 0, 0)
         })
 
         heading("Bookr on the main PC")
-        label("Address")
-        address = field(prefs.address, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI,
-            "192.168.1.20:8080")
-        note("Shown in Bookr under Setup > Network ticket view, and in its status bar.")
-        label("Password")
-        password = field(prefs.password,
-            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
-        label("Your name")
-        who = field(prefs.who, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS,
-            "e.g. Sam")
-        note("Stamped on the notes you add.")
+        address = field("Address", prefs.address,
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI,
+            "Shown in Bookr under Setup > Network ticket view, such as 192.168.1.20:8080")
+        password = field("Password", prefs.password,
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD, password = true)
+        who = field("Your name", prefs.who,
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS,
+            "Stamped on the notes you add")
 
         heading("Notifications")
-        notifyNew = Switch(this).apply {
-            text = "New repairs"; setTextColor(fg); textSize = 16f; isChecked = prefs.notifyNew
-            setPadding(0, dp(10), 0, dp(6)); col.addView(this)
-        }
-        remind = Switch(this).apply {
-            text = "Remind me about repairs still In progress"; setTextColor(fg); textSize = 16f
-            isChecked = prefs.remind; setPadding(0, dp(10), 0, dp(6)); col.addView(this)
-        }
-        label("Remind after (minutes), then again every")
-        minutes = field(prefs.remindMinutes.toString(), InputType.TYPE_CLASS_NUMBER)
+        notifyNew = switch("New repairs", prefs.notifyNew)
+        remind = switch("Repairs still In progress", prefs.remind)
+        minutes = field("Remind after, and then every (minutes)", prefs.remindMinutes.toString(),
+            InputType.TYPE_CLASS_NUMBER)
         note("A ticket counts from when it was booked in, or from when its status was changed " +
                 "back to In progress. Bookr is checked every 30 seconds while this phone is on " +
-                "the shop's network.")
+                "the shop's Wi-Fi.")
 
-        battery = Button(this).apply {
-            text = "Let Bookr run in the background"
+        battery = MaterialButton(this, null,
+            com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+            this.text = "Let Bookr run in the background"
             setOnClickListener { askBattery() }
         }
-        col.addView(battery)
+        col.addView(battery, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
 
-        val save = Button(this).apply { text = "Save and connect"; setOnClickListener { save() } }
-        col.addView(save)
-        result = TextView(this).apply { setTextColor(fg); textSize = 15f; setPadding(0, dp(10), 0, 0) }
+        save = MaterialButton(this).apply {
+            this.text = "Save and connect"
+            setOnClickListener { save() }
+        }
+        col.addView(save, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(8) })
+        result = TextView(this).apply {
+            setTextColor(text)
+            textSize = 15f
+            setPadding(dp(2), dp(12), 0, 0)
+        }
         col.addView(result)
 
-        setContentView(ScrollView(this).apply {
-            setBackgroundColor(Color.rgb(32, 32, 32))
-            addView(col)
-        })
+        val toolbar = MaterialToolbar(this).apply { title = "Settings" }
+        val page = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            fitsSystemWindows = true
+            addView(toolbar, LinearLayout.LayoutParams(-1, -2))
+            addView(ScrollView(this@SetupActivity).apply { addView(col) },
+                LinearLayout.LayoutParams(-1, -1))
+        }
+        setContentView(page)
+        setSupportActionBar(toolbar)
+        // Back is only offered once there is somewhere to go back to.
+        supportActionBar?.setDisplayHomeAsUpEnabled(prefs.configured)
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
     }
 
     override fun onResume() {
@@ -134,35 +168,39 @@ class SetupActivity : Activity() {
             return
         }
         result.text = "Connecting…"
+        save.isEnabled = false
         val pw = password.text.toString()
         val name = who.text.toString().trim()
-        val ctx: Context = this
+        val newOn = notifyNew.isChecked
+        val remindOn = remind.isChecked
         Thread {
             val c = BookrClient(addr, pw, name)
             val msg = try {
                 c.logOn()
-                val data = c.tickets()
-                val prefs = Prefs(ctx)
+                c.tickets()
+                val prefs = Prefs(this)
                 prefs.address = base
                 prefs.password = pw
                 prefs.who = name
-                prefs.notifyNew = notifyNew.isChecked
-                prefs.remind = remind.isChecked
+                prefs.notifyNew = newOn
+                prefs.remind = remindOn
                 prefs.remindMinutes = mins
-                null.also { _ ->
-                    runOnUiThread {
-                        result.text = "Connected to ${data.optString("shop", "Bookr")}."
-                        WatchService.start(ctx)
-                        finish()
-                    }
-                }
+                null
             } catch (e: WrongPassword) {
                 "Bookr didn't accept that password."
             } catch (e: Exception) {
                 "Can't reach Bookr at $base. Check the address, that this phone is on the " +
                         "shop's Wi-Fi, and that the network ticket view is turned on in Bookr."
             }
-            if (msg != null) runOnUiThread { result.text = msg }
+            runOnUiThread {
+                save.isEnabled = true
+                if (msg != null) {
+                    result.text = msg
+                } else {
+                    WatchService.start(this)
+                    finish()
+                }
+            }
         }.start()
     }
 }

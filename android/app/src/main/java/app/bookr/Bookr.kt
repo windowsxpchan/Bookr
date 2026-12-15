@@ -111,3 +111,37 @@ class BookrClient(rawAddress: String, private val password: String, private val 
         throw WrongPassword()
     }
 }
+
+/** The one connection to Bookr the screens share, logged on once. */
+class Session private constructor(private val context: android.content.Context) {
+    companion object {
+        @Volatile private var one: Session? = null
+        fun get(context: android.content.Context): Session =
+            one ?: synchronized(this) { one ?: Session(context.applicationContext).also { one = it } }
+    }
+
+    private var client: BookrClient? = null
+    private var key = ""
+
+    val base: String get() = client()!!.base
+
+    @Synchronized
+    private fun client(): BookrClient? {
+        val p = Prefs(context)
+        val k = "${p.address}\n${p.password}\n${p.who}"
+        if (client == null || k != key) {
+            client = BookrClient(p.address, p.password, p.who)
+            key = k
+        }
+        return client
+    }
+
+    fun cookies(): List<String> = client()!!.cookies
+
+    fun ensureLoggedOn() {
+        val c = client()!!
+        if (c.cookies.isEmpty()) c.logOn()
+    }
+
+    fun tickets(): JSONObject = client()!!.tickets()
+}
