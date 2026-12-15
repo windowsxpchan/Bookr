@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Bookr" parent="android:Theme.Material">
+        <item name="android:colorPrimary">#2B2B2B</item>
+        <item name="android:colorPrimaryDark">#202020</item>
+        <item name="android:colorAccent">#E8E470</item>
+        <item name="android:windowBackground">#202020</item>
+        <item name="android:statusBarColor">#202020</item>
+        <item name="android:navigationBarColor">#202020</item>
+    </style>
+</resources>

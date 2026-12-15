@@ -1645,6 +1645,75 @@ static void route_icon(lan_req *r)
     wt_buf_puts(&r->head, "Cache-Control: max-age=86400\r\n");
 }
 
+/* ------------------------------------------------------------- the app */
+
+/* Writes s as a JSON string, quotes included. */
+static void out_json(lan_req *r, const char *s)
+{
+    char buf[8];
+    outs(r, "\"");
+    for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
+        if (*p == '"' || *p == '\\') {
+            buf[0] = '\\';
+            buf[1] = (char)*p;
+            buf[2] = '\0';
+            outs(r, buf);
+        } else if (*p < 0x20) {
+            snprintf(buf, sizeof buf, "\\u%04x", *p);
+            outs(r, buf);
+        } else {
+            buf[0] = (char)*p;
+            buf[1] = '\0';
+            outs(r, buf);
+        }
+    }
+    outs(r, "\"");
+}
+
+/* GET /api/tickets: every ticket not yet closed, for the Android app's background
+   check. {"shop":..., "stamp":..., "now":"YYYY-MM-DD HH:MM", "tickets":[{...}]} */
+static void route_api_tickets(lan_req *r)
+{
+    wt_db db;
+    if (!open_db(r, &db, false))
+        return;
+    r->ctype = "application/json; charset=utf-8";
+    wt_buf_puts(&r->head, "Cache-Control: no-store\r\n");
+    char ds[11], ts[6];
+    wt_date_format(wt_date_today(), ds);
+    wt_time_format(wt_time_now(), ts);
+    outs(r, "{\"shop\":");
+    out_json(r, db.settings.shop_name);
+    out(r, ",\"stamp\":\"%016llx\",\"now\":\"%s %s\",\"tickets\":[",
+        (unsigned long long)lan_stamp(r->dir), ds, ts);
+    bool first = true;
+    for (size_t i = 0; i < db.ntickets; i++) {
+        const wt_ticket *t = &db.tickets[i];
+        if (t->sale || t->closed)
+            continue;
+        const wt_customer *c = wt_db_customer(&db, t->customer_no);
+        char bd[11] = "", bt[6] = "";
+        if (wt_date_is_set(t->received))
+            wt_date_format(t->received, bd);
+        if (t->received_time >= 0)
+            wt_time_format(t->received_time, bt);
+        out(r, "%s{\"no\":\"%s\",\"booked\":\"%s\",\"booked_time\":\"%s\",\"customer\":",
+            first ? "" : ",", t->number, bd, bt);
+        out_json(r, c ? c->name : "");
+        outs(r, ",\"device\":");
+        out_json(r, device_of(t));
+        outs(r, ",\"fault\":");
+        out_json(r, t->description);
+        outs(r, ",\"status\":");
+        out_json(r, t->status[0] ? t->status : "Open");
+        out(r, ",\"completed\":%s,\"priority\":%s}", t->completed ? "true" : "false",
+            t->priority ? "true" : "false");
+        first = false;
+    }
+    outs(r, "]}");
+    wt_db_close(&db);
+}
+
 static void route_stamp(lan_req *r)
 {
     r->ctype = "text/plain; charset=utf-8";
@@ -1686,6 +1755,13 @@ void lan_dispatch(lan_req *r)
         redirect(r, need ? "/logon" : "/tickets");
         return;
     }
+    if (need && !lan_logged_on(r) && strncmp(r->path, "/api/", 5) == 0) {
+        wt_db_close(&db);
+        r->status = 401;
+        r->ctype = "application/json; charset=utf-8";
+        outs(r, "{\"error\":\"logon\"}");
+        return;
+    }
     if (need && !lan_logged_on(r)) {
         r->post = false; /* a form sent after the log-on ran out isn't saved */
         route_logon(r, &db);
@@ -1718,6 +1794,8 @@ void lan_dispatch(lan_req *r)
         route_charge(r);
     else if (strcmp(r->path, "/notify") == 0)
         route_notify(r);
+    else if (strcmp(r->path, "/api/tickets") == 0)
+        route_api_tickets(r);
     else
         lan_error_page(r, 404, "There is no page %s.", r->path);
 }

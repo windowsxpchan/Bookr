@@ -3,13 +3,13 @@
 Bookr is a work ticket tracker for repair shops, written in modern portable
 C (C17, no third-party dependencies).
 
-**Status: version 0.18.** Work tickets, quotations, customers, stock, stock orders
+**Status: version 0.19.** Work tickets, quotations, customers, stock, stock orders
 to suppliers, the work scheduler, the employee time clock, counter sales,
 lay-bys, accounts, invoices and statements, service contracts, reports,
 booking slips on an 80 mm receipt printer, a setup password, backup and
 restore, customer notifications by email, WhatsApp or text, import from the
 old WorkTracer, WebLink pages for the shop website that Bookr can keep up
-to date by FTP, and a network ticket view so technicians on other PCs can
+to date by FTP, and a network ticket view, with an Android app, so technicians on other PCs and phones can
 work on tickets in a web browser.
 
 Two programs share the same `wtcore` library and data folder:
@@ -22,8 +22,9 @@ Two programs share the same `wtcore` library and data folder:
 Ready-built copies are on the
 [releases page](https://github.com/windowsxpchan/Bookr/releases): a 64-bit
 and a 32-bit zip (each with both programs, the HTML manual and the PDF
-manual), and a zip of the WebLink PHP pages for the website. Unzip anywhere
-and run `Bookr.exe`; nothing is installed.
+manual), a zip of the WebLink PHP pages for the website, and `Bookr-android.apk`,
+the Android app for technicians' phones. Unzip anywhere and run `Bookr.exe`;
+nothing is installed.
 
 ## Manual
 
@@ -712,6 +713,17 @@ fields changed in its window, so a technician's note added meanwhile is kept. Wi
 may ask to let Bookr through the firewall the first time: allow it on private
 networks.
 
+## Android app
+
+The Android app (`Bookr-android.apk` in the release, source in `android/`) gives
+technicians the network ticket view on their phones and notifies them about new repairs,
+and about repairs still In progress after an hour (then hourly; the time can be
+changed). Turn on the network ticket view first, then in the app type the address Bookr
+shows, the password and the technician's name. It checks Bookr every 30 seconds while
+the phone is on the shop's Wi-Fi; tapping a notification opens the ticket. Android 8 or
+later. It reads `/api/tickets`, a small JSON list of the open tickets that needs the
+same log-on. Building it is described in `android/README.md`.
+
 ## WebLink (the shop website)
 
 WebLink lets customers check a repair on the shop website (ticket number and
@@ -792,6 +804,7 @@ src/cli/    bookr-cli command-line program
 src/gui/    Bookr Windows program (Win32, common controls; theme.c is dark
             mode, compat.c the Windows 7 fallbacks; lan_*.c the network
             ticket view)
+android/    the Android app (Kotlin; see android/README.md)
 weblink/    the WebLink PHP pages for the shop website
 tests/      unit tests (wt_tests)
 docs/manual/ the user manual (HTML)

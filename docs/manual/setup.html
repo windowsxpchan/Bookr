@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.18.3</span></div>
+<div class="top"><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.19.0</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -101,8 +101,23 @@
 </ul>
 <p>Every change is saved straight to the data folder, as if it were made in Bookr, and uploads the WebLink files when automatic upload is on, so the repair status on your website follows. The pages update by themselves within a few seconds when a ticket changes, and so do Bookr's own window and ticket list. If someone has a ticket open in Bookr while a technician adds a note, saving the ticket keeps the note: Bookr only saves the boxes changed in its window. Taking payment, closing tickets and everything else are still done in Bookr itself.</p>
 
+<h2 id="android">The Bookr app for Android phones</h2>
+<p>Technicians can also carry the tickets on an Android phone (Android 8 or later). The app uses the network ticket view, so turn that on first. It does everything the network ticket view does, and it notifies the phone:</p>
+<ul>
+<li><b>New repairs:</b> as soon as a ticket is booked in, for example <code>New repair 00000005: Won't charge (Grace Hopper)</code>. A priority ticket says <code>Priority repair</code>.</li>
+<li><b>Repairs still In progress:</b> when a ticket has been In progress for an hour, and again every hour after that until its status changes or the work is marked complete. A new ticket counts from the time it was booked in; one changed back to In progress counts from then. The hour can be changed in the app's settings.</li>
+</ul>
+<p>Tap a notification to open that ticket. To set it up:</p>
+<ol>
+<li>Copy <code>Bookr-android.apk</code> from the download to the phone and open it. Android asks to allow installing apps from that source the first time.</li>
+<li>Open Bookr on the phone and type the address shown in Bookr under <span class="ui">Setup &gt; Network ticket view</span> (such as <code>192.168.1.20:8080</code>), the password, and the technician's name.</li>
+<li>Press <span class="ui">Save and connect</span>, and allow notifications when Android asks.</li>
+<li>Press <span class="ui">Let Bookr run in the background</span> and allow it, so Android doesn't stop the checks while the phone is idle.</li>
+</ol>
+<p>The phone checks Bookr every 30 seconds while it is on the shop's Wi-Fi, and shows a quiet notification saying how many tickets are open. Away from the shop it can't reach Bookr and waits until it can. Calls, texts, WhatsApp and email from the <span class="ui">Notify customer</span> page open in the phone's own apps. The menu has <span class="ui">Tickets</span>, <span class="ui">Refresh</span> and <span class="ui">Settings</span>.</p>
+
 <div class="pager"><a class="prev" href="timeclock.html">&larr; Time clock</a> <a class="next" href="printing.html">Receipt printer &rarr;</a></div>
-<div class="foot">Bookr 0.18.3</div>
+<div class="foot">Bookr 0.19.0</div>
   </div>
 </div>
 </body>
