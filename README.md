@@ -90,9 +90,9 @@ menu and the shop name (Setup > Settings) written across the background:
 | QUOTATIONS | Open, expired, declined or converted quotations |
 
 The toolbar has the same jobs plus new quotation, stock orders, the scheduler, the
-time clock, account payment, invoice, service contracts, reports and settings. Its icons are drawn from the Windows icon
-font (Segoe Fluent Icons, or Segoe MDL2 Assets on Windows 10); Windows 7
-and 8 have neither, so there the buttons show their labels only. Every list window has a search box: type a number, part
+time clock, account payment, invoice, service contracts, reports and settings. Its icons come from the Windows icon
+font on Windows 10 and 11; on Windows 7 and 8, which don't have it, Bookr draws
+the icons itself. Every list window has a search box: type a number, part
 of a name, an email, or the last 4 digits of a phone number. Double-click a
 row or press Enter to open it. Click a column heading to sort.
 

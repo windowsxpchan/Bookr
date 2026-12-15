@@ -1,8 +1,8 @@
 /* Bookr GUI - the toolbar under the menu: a row of icon buttons for the
  * everyday jobs, like the original's. The icons are our own, drawn at run
  * time from the Windows icon font (Segoe Fluent Icons on Windows 11, Segoe
- * MDL2 Assets on Windows 10), coloured to match the home screen buttons.
- * Without either font the buttons show their labels only. */
+MDL2 Assets on Windows 10), coloured to match the home screen buttons.
+ * Without either font (Windows 7 and 8) the icons are drawn by hand. */
 #include "gui.h"
 
 #include <math.h>
