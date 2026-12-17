@@ -9,6 +9,10 @@ import android.provider.Settings
 import android.text.InputType
 import android.view.View
 import android.widget.LinearLayout
+import android.content.res.Configuration
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -129,9 +133,15 @@ class SetupActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
             addView(toolbar, LinearLayout.LayoutParams(-1, -2))
-            addView(ScrollView(this@SetupActivity).apply { addView(col) },
-                LinearLayout.LayoutParams(-1, -1))
+            addView(ScrollView(this@SetupActivity).apply {
+                // On a tablet the form stays a readable width, centred.
+                addView(FrameLayout(this@SetupActivity).apply {
+                    addView(col, FrameLayout.LayoutParams(-1, -2, Gravity.CENTER_HORIZONTAL))
+                }, FrameLayout.LayoutParams(-1, -2))
+            }, LinearLayout.LayoutParams(-1, -1))
         }
+        form = col
+        fitForm()
         setContentView(page)
         setSupportActionBar(toolbar)
         // Back is only offered once there is somewhere to go back to.
@@ -148,6 +158,22 @@ class SetupActivity : AppCompatActivity() {
         super.onResume()
         battery.visibility = if (getSystemService(PowerManager::class.java)
                 .isIgnoringBatteryOptimizations(packageName)) View.GONE else View.VISIBLE
+    }
+
+    private var form: View? = null
+
+    /** Caps the form at 640dp wide, so it doesn't stretch across a tablet. */
+    private fun fitForm() {
+        val f = form ?: return
+        val w = resources.configuration.screenWidthDp
+        f.layoutParams = (f.layoutParams as FrameLayout.LayoutParams).apply {
+            width = if (w > 680) dp(640) else ViewGroup.LayoutParams.MATCH_PARENT
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        fitForm()
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()

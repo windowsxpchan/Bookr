@@ -2,6 +2,7 @@ package app.bookr
 
 import android.Manifest
 import android.content.Intent
+import android.content.res.Configuration
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -20,7 +21,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.appbar.MaterialToolbar
@@ -71,7 +72,8 @@ class MainActivity : AppCompatActivity() {
         problemText = findViewById(R.id.problem_text)
 
         val list = findViewById<RecyclerView>(R.id.list)
-        list.layoutManager = LinearLayoutManager(this)
+        grid = GridLayoutManager(this, columns())
+        list.layoutManager = grid
         list.adapter = adapter
         swipe.setColorSchemeColors(ContextCompat.getColor(this, R.color.accent))
         swipe.setProgressBackgroundColorSchemeColor(ContextCompat.getColor(this, R.color.surface))
@@ -82,6 +84,16 @@ class MainActivity : AppCompatActivity() {
 
         askForNotifications()
         openFromIntent(intent)
+    }
+
+    private lateinit var grid: GridLayoutManager
+
+    /** One column on a phone, two or more on a tablet or in landscape. */
+    private fun columns() = (resources.configuration.screenWidthDp / 520).coerceIn(1, 3)
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        grid.spanCount = columns()
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -33,7 +33,7 @@ class TicketActivity : AppCompatActivity() {
 
     /** Hides the page's own header and tabs: the app's toolbar takes their place. */
     private val css = """
-        .top,.tabs{display:none!important}
+        .top,.tabs,a[href="/tickets"]{display:none!important}
         body{padding-top:0!important;background:#1c1c1e!important}
         .main{padding-top:6px!important}
         h1{font-size:20px!important;margin-top:4px!important}
@@ -90,6 +90,9 @@ class TicketActivity : AppCompatActivity() {
                     "(function(){var s=document.getElementById('app-css');" +
                     "if(!s){s=document.createElement('style');s.id='app-css';" +
                     "document.head.appendChild(s);}s.textContent=${quote(css)};" +
+                    // The top bar already says "Ticket 0000…": drop it from the heading.
+                    "var h=document.querySelector('.head h1');" +
+                    "if(h&&h.firstChild&&h.firstChild.nodeType==3)h.firstChild.textContent='';" +
                     "})()", null)
                 // The log-on page means Bookr was restarted: log on again, once.
                 view.evaluateJavascript("document.querySelector('input[name=pw]')!=null") {
