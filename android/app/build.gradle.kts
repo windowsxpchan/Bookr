@@ -18,8 +18,8 @@ android {
         applicationId = "app.bookr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2001
-        versionName = "0.20.1"
+        versionCode = 2002
+        versionName = "0.20.2"
     }
 
     signingConfigs {
@@ -37,6 +37,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (signing.getProperty("storeFile") != null)
                 signingConfig = signingConfigs.getByName("release")
         }
