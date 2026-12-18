@@ -368,12 +368,13 @@ static bool track_url(const wt_settings *s, const wt_ticket *t, const wt_custome
 {
     if (!s->receipt_qr || !s->weblink_url[0] || t->sale)
         return false;
-    char tel[5] = "";
-    if (c && !(wt_last_digits(c->phone, 4, tel) || wt_last_digits(c->mobile, 4, tel)))
-        tel[0] = 0;
-    int n = snprintf(out, size, "%s%cticket=%s%s%s", s->weblink_url,
-                     strchr(s->weblink_url, '?') ? '&' : '?', t->number, tel[0] ? "&tel=" : "",
-                     tel);
+    /* the status page needs the last 4 digits of the phone number: without one
+     * the customer couldn't see their repair, so leave the code off */
+    char tel[5];
+    if (!c || !(wt_last_digits(c->phone, 4, tel) || wt_last_digits(c->mobile, 4, tel)))
+        return false;
+    int n = snprintf(out, size, "%s%cticket=%s&tel=%s", s->weblink_url,
+                     strchr(s->weblink_url, '?') ? '&' : '?', t->number, tel);
     return n > 0 && (size_t)n < size;
 }
 

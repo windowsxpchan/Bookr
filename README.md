@@ -529,7 +529,8 @@ your terms. Set it up in
   and type the WebLink status page address (setting `weblink_url`, e.g.
   `https://www.myshop.co.uk/repairs/`). The code opens
   `<address>?ticket=<number>&tel=<last 4 digits>`, so the customer's repair
-  shows straight away. Sales get no QR code.
+  shows straight away. Sales, and customers with no phone number, get no QR
+  code.
 - **Print test slip** checks the set-up before you save it.
 
 On a new ticket, **Create and print** saves it and prints the slip in one

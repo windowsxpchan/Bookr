@@ -997,12 +997,24 @@ static void test_receipt(void)
     CHECK(wt_receipt_ticket(&db, t, WT_RECEIPT_ESCPOS, &b) == WT_OK);
     CHECK(buf_has(&b, "\x1D(k\x04\0" "1A2", 8));               /* QR model 2 */
     CHECK(buf_has(&b, "1P0https://shop.example/repairs/?ticket=", 40));
+    CHECK(buf_has(&b, "&tel=0123", 9));
     CHECK(buf_has(&b, "\x1D(k\x03\0" "1Q0", 8));               /* print it */
     CHECK(buf_has(&b, "Scan to track your repair", 25));
     wt_buf_free(&b);
     b = (wt_buf){0};
     CHECK(wt_receipt_ticket(&db, t, WT_RECEIPT_TEXT, &b) == WT_OK);
     CHECK(buf_has(&b, "Track your repair:", 18) && longest_line(&b) <= 48);
+    wt_buf_free(&b);
+    /* no phone number: the status page couldn't find it, so no code */
+    for (size_t i = 0; i < db.ncustomers; i++)
+        if (db.customers[i].number == t->customer_no) {
+            CHECK(strcmp(db.customers[i].phone, "07700 900123") == 0);
+            db.customers[i].phone[0] = 0;
+            db.customers[i].mobile[0] = 0;
+        }
+    b = (wt_buf){0};
+    CHECK(wt_receipt_ticket(&db, t, WT_RECEIPT_ESCPOS, &b) == WT_OK);
+    CHECK(!buf_has(&b, "\x1D(k", 3) && !buf_has(&b, "Scan to track", 13));
     wt_buf_free(&b);
     CHECK(wt_settings_set(&db.settings, "receipt_qr", "no") == WT_OK);
 
