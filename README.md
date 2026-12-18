@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/windowsxpchan/Bookr/releases/latest">Download</a> ·
-  <a href="docs/manual/index.html">Manual</a> ·
+  <a href="https://windowsxpchan.github.io/Bookr/manual/">Manual</a> ·
   <a href="docs/Bookr-manual.pdf">PDF manual</a>
 </p>
 
@@ -115,7 +115,8 @@ switch back to Bookr, or with Ctrl+R.
 
 ## Manual
 
-The user manual is in `docs/manual`: open `index.html` in any browser,
+The user manual is online at https://windowsxpchan.github.io/Bookr/manual/,
+and in `docs/manual`: open `index.html` in any browser,
 Internet Explorer 8 included. **Help > Bookr manual** (F1) opens it from the
 program. `docs/Bookr-manual.pdf` is the same manual as an A4 PDF for printing
 (a booklet printer can fold it into a booklet).
