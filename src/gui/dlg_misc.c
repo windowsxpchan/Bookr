@@ -665,6 +665,7 @@ static void receipt_init(HWND dlg, const wt_settings *s)
     ui_set_check(dlg, IDC_ST_RCUT, s->receipt_cut);
     ui_set_multiline(dlg, IDC_ST_RFOOTER, s->receipt_footer, sizeof s->receipt_footer - 1);
     ui_set_check(dlg, IDC_ST_RQR, s->receipt_qr);
+    ui_set_check(dlg, IDC_ST_RIMAGE, s->receipt_image);
     ui_set_text(dlg, IDC_ST_RQRURL, s->weblink_url);
 }
 
@@ -704,6 +705,7 @@ static bool receipt_read(HWND dlg, wt_settings *f)
                           "The slip footer"))
         return false;
     f->receipt_qr = ui_get_check(dlg, IDC_ST_RQR);
+    f->receipt_image = ui_get_check(dlg, IDC_ST_RIMAGE);
     char url[256];
     if (!ui_get_text(dlg, IDC_ST_RQRURL, url, sizeof url, "The WebLink page"))
         return false;

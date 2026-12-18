@@ -111,15 +111,27 @@ size_t wt_to_cp437(const char *utf8, char *out, size_t outsz)
     out[o] = 0;
     return o;
 }
-
 /* ----------------------------------------------------------------- output */
 
 enum { LEFT = 0, CENTRE = 1, RIGHT = 2 };
+enum { LINE_MAX_CELLS = 160 };
 
+/* A slip is built line by line. Each character is one cell of the line, so
+ * wrapping and lining up columns work the same in every output: code page
+ * 437 bytes for the printer, UTF-8 for previews, or pictures of the text
+ * (settings receipt_image), which the printer prints as dots. */
 typedef struct {
     wt_buf *b;
-    bool pos;  /* ESC/POS, else plain text */
-    int width; /* characters per line at normal size */
+    bool pos;   /* ESC/POS, else plain text */
+    bool image; /* ESC/POS with the text drawn as pictures */
+    bool unicode; /* cells keep every character (pictures, or their preview) */
+    int width;  /* characters per line at normal size */
+    int align;  /* the current style, from style() */
+    bool big, bold;
+    uint32_t line[LINE_MAX_CELLS];
+    int ln;
+    wt_buf band; /* picture rows not yet sent: dots/8 bytes a row */
+    int band_rows;
     wt_status st;
 } slip;
 
@@ -129,82 +141,252 @@ static void raw(slip *r, const void *p, size_t n)
         r->st = wt_buf_append(r->b, p, n);
 }
 
-/* Code page 437 bytes: as they are for the printer, as UTF-8 in text. */
-static void put437(slip *r, const char *s, size_t n)
+/* UTF-8 to cells: the characters as they will print. Without pictures,
+ * that is what code page 437 can show (EUR for the euro sign and so on). */
+static uint32_t *to_cells(const slip *r, const char *utf8, size_t *count)
 {
-    if (r->pos) {
-        raw(r, s, n);
-        return;
-    }
-    for (size_t i = 0; i < n; i++) {
-        unsigned char c = (unsigned char)s[i];
-        uint32_t cp = c < 0x80 ? c : k_cp437[c - 0x80];
-        char u[4];
-        size_t k;
-        if (cp < 0x80) {
-            u[0] = (char)cp;
-            k = 1;
-        } else if (cp < 0x800) {
-            u[0] = (char)(0xC0 | (cp >> 6));
-            u[1] = (char)(0x80 | (cp & 0x3F));
-            k = 2;
-        } else {
-            u[0] = (char)(0xE0 | (cp >> 12));
-            u[1] = (char)(0x80 | ((cp >> 6) & 0x3F));
-            u[2] = (char)(0x80 | (cp & 0x3F));
-            k = 3;
+    size_t n = strlen(utf8);
+    uint32_t *c = malloc((n + 1) * sizeof *c);
+    if (!c)
+        return NULL;
+    size_t k = 0;
+    if (r->unicode) {
+        const unsigned char *s = (const unsigned char *)utf8;
+        while (*s) {
+            uint32_t cp;
+            s += utf8_next(s, &cp);
+            if (cp == '\t' || cp == '\r')
+                cp = ' ';
+            else if (cp != '\n' && (cp < 0x20 || (cp >= 0x7F && cp < 0xA0)))
+                continue;
+            c[k++] = cp;
         }
-        raw(r, u, k);
+    } else {
+        char *b = malloc(n + 1);
+        if (!b) {
+            free(c);
+            return NULL;
+        }
+        size_t bn = wt_to_cp437(utf8, b, n + 1);
+        for (size_t i = 0; i < bn; i++) {
+            unsigned char ch = (unsigned char)b[i];
+            c[k++] = ch < 0x80 ? ch : k_cp437[ch - 0x80];
+        }
+        free(b);
     }
+    *count = k;
+    return c;
+}
+
+static unsigned char cp437_byte(uint32_t cp)
+{
+    if (cp < 0x80)
+        return (unsigned char)cp;
+    for (int i = 0; i < 128; i++)
+        if (k_cp437[i] == cp)
+            return (unsigned char)(0x80 + i);
+    return '?';
+}
+
+static void put_utf8(slip *r, uint32_t cp)
+{
+    char u[4];
+    size_t k;
+    if (cp < 0x80) {
+        u[0] = (char)cp;
+        k = 1;
+    } else if (cp < 0x800) {
+        u[0] = (char)(0xC0 | (cp >> 6));
+        u[1] = (char)(0x80 | (cp & 0x3F));
+        k = 2;
+    } else if (cp < 0x10000) {
+        u[0] = (char)(0xE0 | (cp >> 12));
+        u[1] = (char)(0x80 | ((cp >> 6) & 0x3F));
+        u[2] = (char)(0x80 | (cp & 0x3F));
+        k = 3;
+    } else {
+        u[0] = (char)(0xF0 | (cp >> 18));
+        u[1] = (char)(0x80 | ((cp >> 12) & 0x3F));
+        u[2] = (char)(0x80 | ((cp >> 6) & 0x3F));
+        u[3] = (char)(0x80 | (cp & 0x3F));
+        k = 4;
+    }
+    raw(r, u, k);
+}
+
+static void put(slip *r, const uint32_t *c, size_t n)
+{
+    for (size_t i = 0; i < n && r->ln < LINE_MAX_CELLS; i++)
+        r->line[r->ln++] = c[i];
 }
 
 static void spaces(slip *r, int n)
 {
-    for (int i = 0; i < n; i++)
-        raw(r, " ", 1);
+    for (int i = 0; i < n && r->ln < LINE_MAX_CELLS; i++)
+        r->line[r->ln++] = ' ';
 }
 
 static void style(slip *r, int align, bool big, bool bold)
 {
+    r->align = align;
+    r->big = big;
+    r->bold = bold;
     if (!r->pos)
         return;
-    const char cmd[] = {0x1B, 'a', (char)align, 0x1D, '!', (char)(big ? 0x11 : 0x00),
-                        0x1B, 'E', (char)(bold ? 1 : 0)};
+    const char cmd[] = {0x1B, 'a', (char)(r->image ? LEFT : align), 0x1D, '!',
+                        (char)(big && !r->image ? 0x11 : 0x00), 0x1B, 'E', (char)(bold ? 1 : 0)};
     raw(r, cmd, sizeof cmd);
 }
 
-/* One output line of len bytes, aligned within the line width. */
-static void emit(slip *r, const char *s, size_t len, int align, bool big)
+/* ---- text as pictures (Windows only: drawn with GDI) */
+
+/* Printable width in dots: 576 on 80 mm paper, 384 on 58 mm. */
+static int dots_wide(const slip *r)
 {
-    if (!r->pos) {
-        int w = r->width, used = (int)len * (big ? 2 : 1);
-        int pad = align == CENTRE ? (w - used) / 2 : align == RIGHT ? w - used : 0;
-        spaces(r, pad > 0 ? pad : 0);
-        if (big) { /* spread out so the preview shows the double width */
-            for (size_t i = 0; i < len; i++) {
-                put437(r, s + i, 1);
-                if (i + 1 < len)
-                    raw(r, " ", 1);
-            }
-        } else {
-            put437(r, s, len);
-        }
-    } else {
-        put437(r, s, len);
+    return r->width <= 32 ? 384 : 576;
+}
+
+/* Send the picture rows gathered so far, as GS v 0 raster images. */
+static void flush_band(slip *r)
+{
+    if (!r->image || r->band_rows == 0)
+        return;
+    int wb = dots_wide(r) / 8;
+    const unsigned char *p = (const unsigned char *)r->band.data;
+    for (int row = 0; row < r->band_rows;) {
+        int h = r->band_rows - row > 960 ? 960 : r->band_rows - row;
+        const char cmd[] = {0x1D, 'v', '0', 0, (char)(wb & 0xFF), (char)(wb >> 8),
+                            (char)(h & 0xFF), (char)(h >> 8)};
+        raw(r, cmd, sizeof cmd);
+        raw(r, p + (size_t)row * (size_t)wb, (size_t)h * (size_t)wb);
+        row += h;
     }
-    raw(r, "\n", 1);
+    r->band.len = 0;
+    r->band_rows = 0;
+}
+
+#ifdef _WIN32
+static void blank_rows(slip *r, int rows)
+{
+    int wb = dots_wide(r) / 8;
+    for (int i = 0; i < rows * wb && r->st == WT_OK; i++)
+        r->st = wt_buf_append(&r->band, "\0", 1);
+    r->band_rows += rows;
+}
+
+/* Draw the current line into new rows of the band: each cell in its own
+ * column, so lines up as on a text slip, with Windows' fonts for any letter. */
+static void draw_line(slip *r)
+{
+    int dots = dots_wide(r), wb = dots / 8;
+    int scale = r->big ? 2 : 1;
+    int cw = dots / r->width * scale; /* a cell's width in dots */
+    int fh = cw * 9 / 5, rows = fh + 6 * scale; /* Consolas is about 0.55 em wide */
+    if (r->ln == 0) {
+        blank_rows(r, rows);
+        return;
+    }
+    struct {
+        BITMAPINFOHEADER h;
+        RGBQUAD pal[2];
+    } bi;
+    memset(&bi, 0, sizeof bi);
+    bi.h.biSize = sizeof bi.h;
+    bi.h.biWidth = dots;
+    bi.h.biHeight = -rows; /* top row first */
+    bi.h.biPlanes = 1;
+    bi.h.biBitCount = 1;
+    bi.h.biCompression = BI_RGB;
+    bi.pal[1].rgbRed = bi.pal[1].rgbGreen = bi.pal[1].rgbBlue = 255; /* 1: paper, 0: ink */
+    void *bits = NULL;
+    HDC dc = CreateCompatibleDC(NULL);
+    HBITMAP bmp = dc ? CreateDIBSection(dc, (BITMAPINFO *)&bi, DIB_RGB_COLORS, &bits, NULL, 0) : NULL;
+    if (!bmp || !bits) {
+        if (dc)
+            DeleteDC(dc);
+        r->st = WT_ERR_IO;
+        return;
+    }
+    HGDIOBJ old = SelectObject(dc, bmp);
+    PatBlt(dc, 0, 0, dots, rows, WHITENESS);
+    HFONT f = CreateFontW(-fh, 0, 0, 0, r->bold ? FW_BOLD : FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET,
+                          OUT_TT_PRECIS, CLIP_DEFAULT_PRECIS, NONANTIALIASED_QUALITY,
+                          FIXED_PITCH | FF_MODERN, L"Consolas");
+    HGDIOBJ oldf = f ? SelectObject(dc, f) : NULL;
+    SetTextColor(dc, RGB(0, 0, 0));
+    SetBkMode(dc, TRANSPARENT);
+    wchar_t w[LINE_MAX_CELLS];
+    INT dx[LINE_MAX_CELLS];
+    int n = 0;
+    for (int i = 0; i < r->ln; i++) {
+        uint32_t cp = r->line[i];
+        w[n] = cp > 0xFFFF ? L'?' : (wchar_t)cp;
+        dx[n++] = cw;
+    }
+    int used = n * cw, x = r->align == CENTRE ? (dots - used) / 2 : r->align == RIGHT ? dots - used : 0;
+    if (x < 0)
+        x = 0;
+    /* each glyph centred in its cell */
+    SIZE one;
+    int nudge = GetTextExtentPoint32W(dc, L"M", 1, &one) && one.cx < cw ? (cw - one.cx) / 2 : 0;
+    ExtTextOutW(dc, x + nudge, (rows - fh) / 2, 0, NULL, w, (UINT)n, dx);
+    GdiFlush();
+    int stride = ((dots + 31) / 32) * 4;
+    for (int y = 0; y < rows && r->st == WT_OK; y++) {
+        char row[LINE_MAX_CELLS];
+        const unsigned char *src = (const unsigned char *)bits + (size_t)y * (size_t)stride;
+        for (int i = 0; i < wb; i++)
+            row[i] = (char)~src[i]; /* the printer wants 1 for a black dot */
+        r->st = wt_buf_append(&r->band, row, (size_t)wb);
+    }
+    r->band_rows += rows;
+    if (oldf)
+        SelectObject(dc, oldf);
+    if (f)
+        DeleteObject(f);
+    SelectObject(dc, old);
+    DeleteObject(bmp);
+    DeleteDC(dc);
+}
+#endif
+
+/* End the line being built, and send it. */
+static void endline(slip *r)
+{
+    if (r->image) {
+#ifdef _WIN32
+        draw_line(r);
+#endif
+    } else if (r->pos) {
+        for (int i = 0; i < r->ln; i++) {
+            unsigned char b = cp437_byte(r->line[i]);
+            raw(r, &b, 1);
+        }
+        raw(r, "\n", 1);
+    } else {
+        int used = r->ln * (r->big ? 2 : 1), w = r->width;
+        int pad = r->align == CENTRE ? (w - used) / 2 : r->align == RIGHT ? w - used : 0;
+        for (int i = 0; i < pad; i++)
+            raw(r, " ", 1);
+        for (int i = 0; i < r->ln; i++) {
+            put_utf8(r, r->line[i]);
+            if (r->big && i + 1 < r->ln)
+                raw(r, " ", 1); /* spread out so the preview shows the double width */
+        }
+        raw(r, "\n", 1);
+    }
+    r->ln = 0;
 }
 
 /* Word-wrapped text; newlines in it start new lines. */
 static void text(slip *r, const char *utf8, int align, bool big, bool bold)
 {
-    size_t n = strlen(utf8);
-    char *s = malloc(n + 1);
+    size_t len;
+    uint32_t *s = to_cells(r, utf8, &len);
     if (!s) {
         r->st = WT_ERR_NOMEM;
         return;
     }
-    size_t len = wt_to_cp437(utf8, s, n + 1);
     int w = big ? r->width / 2 : r->width;
     style(r, align, big, bold);
     size_t i = 0;
@@ -226,7 +408,8 @@ static void text(slip *r, const char *utf8, int align, bool big, bool bold)
         }
         while (end > i && s[end - 1] == ' ')
             end--;
-        emit(r, s + i, end - i, align, big);
+        put(r, s + i, end - i);
+        endline(r);
         i = next;
         while (i < len && s[i] == ' ')
             i++;
@@ -238,8 +421,16 @@ static void text(slip *r, const char *utf8, int align, bool big, bool bold)
 /* "label .... value" on one line, the label wrapping if it must. */
 static void pair(slip *r, const char *label, const char *value, bool bold)
 {
-    char l[512], v[128];
-    size_t ln = wt_to_cp437(label, l, sizeof l), vn = wt_to_cp437(value, v, sizeof v);
+    size_t ln, vn;
+    uint32_t *l = to_cells(r, label, &ln), *v = to_cells(r, value, &vn);
+    if (!l || !v) {
+        free(l);
+        free(v);
+        r->st = WT_ERR_NOMEM;
+        return;
+    }
+    if (vn > 64)
+        vn = 64;
     int w = r->width;
     int room = w - (int)vn - 1;
     if (room < 8)
@@ -256,31 +447,33 @@ static void pair(slip *r, const char *label, const char *value, bool bold)
             if (k > i)
                 end = k;
         }
-        put437(r, l + i, end - i);
+        put(r, l + i, end - i);
         if (first) {
             spaces(r, w - (int)(end - i) - (int)vn);
-            put437(r, v, vn);
+            put(r, v, vn);
         }
-        raw(r, "\n", 1);
+        endline(r);
         first = false;
         i = end;
         while (i < ln && l[i] == ' ')
             i++;
     }
     style(r, LEFT, false, false);
+    free(l);
+    free(v);
 }
 
 static void rule(slip *r)
 {
-    for (int i = 0; i < r->width; i++)
-        raw(r, "-", 1);
-    raw(r, "\n", 1);
+    for (int i = 0; i < r->width && r->ln < LINE_MAX_CELLS; i++)
+        r->line[r->ln++] = '-';
+    endline(r);
 }
 
 static void feed(slip *r, int lines)
 {
     for (int i = 0; i < lines; i++)
-        raw(r, "\n", 1);
+        endline(r);
 }
 
 /* CODE39 barcode of a ticket number, centred (printer only). */
@@ -296,6 +489,7 @@ static void barcode(slip *r, const char *number)
             return; /* not encodable: skip the barcode */
         data[n++] = c;
     }
+    flush_band(r);
     const char setup[] = {0x1B, 'a', 1,      /* centre */
                           0x1D, 'h', 64,     /* height in dots */
                           0x1D, 'w', 2,      /* module width */
@@ -322,11 +516,30 @@ static void finish(slip *r, bool cut)
     if (cut) {
         const char c[] = {0x1D, 'V', 66, 0}; /* feed to the cutter, partial cut */
         feed(r, 1);
+        flush_band(r);
         raw(r, c, sizeof c);
     } else {
         feed(r, 5); /* enough to tear off */
+        flush_band(r);
     }
 }
+
+static void slip_init(slip *r, wt_buf *out, const wt_settings *s, wt_receipt_format fmt)
+{
+    memset(r, 0, sizeof *r);
+    r->b = out;
+    r->pos = fmt == WT_RECEIPT_ESCPOS;
+#ifdef _WIN32
+    r->image = r->pos && s->receipt_image;
+#endif
+    /* a preview of a picture slip shows every character, as the picture will */
+    r->width = s->receipt_width;
+    if (r->width < 24 || r->width > 64)
+        r->width = 48;
+    r->unicode = r->image || (!r->pos && s->receipt_image);
+    r->st = WT_OK;
+}
+
 
 static void fmt_date(const wt_settings *s, wt_date d, char out[11])
 {
@@ -389,6 +602,7 @@ static void qr_code(slip *r, const char *url)
         return;
     }
     text(r, "Scan to track your repair", CENTRE, false, true);
+    flush_band(r);
     size_t n = strlen(url) + 3;
     const char model[] = {0x1B, 'a', 1,                                  /* centre */
                           0x1D, '(', 'k', 4, 0, 49, 65, 50, 0,           /* model 2 */
@@ -529,9 +743,8 @@ wt_status wt_receipt_ticket(const wt_db *db, const wt_ticket *t, wt_receipt_form
                             wt_buf *out)
 {
     const wt_settings *s = &db->settings;
-    slip r = {out, fmt == WT_RECEIPT_ESCPOS, s->receipt_width, WT_OK};
-    if (r.width < 24 || r.width > 64)
-        r.width = 48;
+    slip r;
+    slip_init(&r, out, s, fmt);
     int copies = r.pos ? s->receipt_copies : 1;
     if (copies < 1 || copies > 5)
         copies = 1;
@@ -541,14 +754,14 @@ wt_status wt_receipt_ticket(const wt_db *db, const wt_ticket *t, wt_receipt_form
         one_slip(&r, db, t, label);
         finish(&r, s->receipt_cut);
     }
+    wt_buf_free(&r.band);
     return r.st;
 }
 
 wt_status wt_receipt_test(const wt_settings *s, wt_receipt_format fmt, wt_buf *out)
 {
-    slip r = {out, fmt == WT_RECEIPT_ESCPOS, s->receipt_width, WT_OK};
-    if (r.width < 24 || r.width > 64)
-        r.width = 48;
+    slip r;
+    slip_init(&r, out, s, fmt);
     begin(&r);
     shop_header(&r, s);
     rule(&r);
@@ -560,13 +773,15 @@ wt_status wt_receipt_test(const wt_settings *s, wt_receipt_format fmt, wt_buf *o
     text(&r, "The next line should just fit:", LEFT, false, false);
     text(&r, ruler, LEFT, false, false);
     char money_line[80];
-    snprintf(money_line, sizeof money_line, "Currency: %s12.34  Accents: \xC3\xA9 \xC3\xBC \xC3\xB1",
-             s->currency);
+    snprintf(money_line, sizeof money_line, "Currency: %s12.34  Euro: \xE2\x82\xAC" "5.00", s->currency);
+    text(&r, money_line, LEFT, false, false);
+    snprintf(money_line, sizeof money_line, "Accents: \xC3\xA9 \xC3\xBC \xC3\xB1 \xC3\xA7 \xC3\xB8 \xC5\x82 \xC5\x91 \xC5\x9F \xC4\x9F \xCE\xA9 \xD0\x96");
     text(&r, money_line, LEFT, false, false);
     text(&r, "00000001", CENTRE, true, true);
     barcode(&r, "00000001");
     rule(&r);
     finish(&r, s->receipt_cut);
+    wt_buf_free(&r.band);
     return r.st;
 }
 

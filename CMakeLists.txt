@@ -51,7 +51,7 @@ add_library(wtcore STATIC
 )
 target_include_directories(wtcore PUBLIC src/core)
 if(WIN32)
-    target_link_libraries(wtcore PUBLIC winspool bcrypt ws2_32 secur32 crypt32 wininet) # raw printing to receipt printers
+    target_link_libraries(wtcore PUBLIC winspool bcrypt ws2_32 secur32 crypt32 wininet gdi32) # raw printing; gdi32 draws picture slips
 endif()
 
 add_executable(bookr-cli src/cli/main.c src/cli/args.c src/cli/bookr-cli.rc)

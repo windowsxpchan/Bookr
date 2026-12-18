@@ -82,7 +82,7 @@ static const char *const SETTING_KEYS[] = {
     "contract_text", "report_csv", "backup_prompt", "backup_folder", "notify_subject", "notify_ready", "notify_update", "notify_country", "smtp_host", "smtp_port", "smtp_security", "smtp_user", "smtp_from",
     "ftp_host", "ftp_port", "ftp_user", "ftp_folder", "ftp_auto",
     "lan_on", "lan_port", "lan_hash",
-    "receipt_qr", "weblink_url",
+    "receipt_qr", "weblink_url", "receipt_image",
 };
 
 static wt_status set_text(char *dst, size_t sz, const char *v)
@@ -313,9 +313,10 @@ wt_status wt_settings_set(wt_settings *s, const char *key, const char *value)
         return set_text(s->weblink_url, sizeof s->weblink_url, value);
     }
     if (strcmp(key, "receipt_auto") == 0 || strcmp(key, "receipt_cut") == 0 ||
-        strcmp(key, "receipt_qr") == 0) {
+        strcmp(key, "receipt_qr") == 0 || strcmp(key, "receipt_image") == 0) {
         bool *b = strcmp(key, "receipt_auto") == 0 ? &s->receipt_auto
-                  : strcmp(key, "receipt_cut") == 0 ? &s->receipt_cut : &s->receipt_qr;
+                  : strcmp(key, "receipt_cut") == 0 ? &s->receipt_cut
+                  : strcmp(key, "receipt_qr") == 0 ? &s->receipt_qr : &s->receipt_image;
         if (strcmp(value, "yes") == 0)
             *b = true;
         else if (strcmp(value, "no") == 0)
@@ -389,6 +390,7 @@ bool wt_settings_get(const wt_settings *s, size_t index, const char **key,
     case 46: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->lan_hash); break;
     case 47: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->receipt_qr ? "yes" : "no"); break;
     case 48: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->weblink_url); break;
+    case 49: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->receipt_image ? "yes" : "no"); break;
     default: return false;
     }
     return true;

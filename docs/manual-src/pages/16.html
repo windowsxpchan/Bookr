@@ -8,6 +8,7 @@
   <li>Choose the <span class="ui">Paper</span>: 80 mm (48 characters a line), 80 mm (42 characters a line) or 58 mm (32).</li>
   <li>Set <span class="ui">Copies</span>. With 2, one is marked "CUSTOMER COPY" and the other "SHOP COPY".</li>
   <li>Tick <span class="ui">Print a slip when a new ticket is saved</span> to print automatically, and <span class="ui">Cut the paper</span> if the printer has a cutter.</li>
+  <li>Tick <span class="ui">Print the text as a picture</span> if your slips need the euro sign, or letters such as &#322;, &#337;, &#351;, Greek or Cyrillic. Bookr then draws each line with a Windows font and sends it as a picture, so every character prints as typed. Barcodes and QR codes are unchanged. Picture slips take a moment longer to print.</li>
   <li>Type your terms and conditions in the <span class="ui">Footer</span> box.</li>
   <li>To print a QR code customers can scan to track their repair, tick <span class="ui">Print a QR code customers scan to track their repair</span> and type the address of your WebLink repair status page in <span class="ui">WebLink page</span>, for example <code>https://www.myshop.co.uk/repairs/</code>. The code opens that page with the ticket number and the last 4 digits of the customer's phone number already filled in, so their repair shows straight away. Tickets whose customer has no phone number get no QR code, because the status page needs those digits.</li>
   <li>Press <span class="ui">Print test slip</span>.</li>
@@ -23,4 +24,4 @@
 <p>If a slip can't print (the printer is off or out of paper, say), Bookr tells you, but the ticket is saved either way. Press <span class="ui">Print slip</span> once the printer is ready.</p>
 
 <h2>Which printers work?</h2>
-<p>Almost any thermal receipt printer: Bookr sends standard ESC/POS commands, which Epson TM, Star, Xprinter, Rongta, Munbyn and most others understand. £ and most accented letters print correctly; the euro sign prints as "EUR".</p>
+<p>Almost any thermal receipt printer: Bookr sends standard ESC/POS commands, which Epson TM, Star, Xprinter, Rongta, Munbyn and most others understand. Normally the text uses the printer's own characters, so £ and the common accented letters print but the euro sign prints as "EUR". Tick <span class="ui">Print the text as a picture</span> to print every character, the euro sign included; the printer needs to support ESC/POS raster pictures (GS v 0), which nearly all thermal printers made in the last 15 years do.</p>

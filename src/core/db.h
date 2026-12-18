@@ -90,6 +90,7 @@ typedef struct {
     char lan_hash[WT_HASH_TEXT_MAX]; /* hash of its password; "" = none */
     /* a QR code on booking slips that opens the WebLink repair status page */
     bool receipt_qr;
+    bool receipt_image;           /* draw the text as a picture: every accent and the euro sign */
     char weblink_url[201];        /* the status page, e.g. https://shop.example/repairs/ */
 } wt_settings;
 

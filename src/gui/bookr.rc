@@ -562,13 +562,14 @@ BEGIN
     LTEXT           "(2 = customer's and shop's copy)", -1, 394, 55, 151, 8
     AUTOCHECKBOX    "Print a slip when a new ticket is saved", IDC_ST_RAUTO, 295, 72, 250, 10
     AUTOCHECKBOX    "Cut the paper after each slip (auto cutter)", IDC_ST_RCUT, 295, 86, 250, 10
-    LTEXT           "Footer printed on every slip (terms and conditions):", -1, 295, 102, 250, 8
-    EDITTEXT        IDC_ST_RFOOTER, 295, 113, 250, 36, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
-    AUTOCHECKBOX    "Print a &QR code customers scan to track their repair", IDC_ST_RQR, 295, 154, 250, 10
-    LTEXT           "WebLink page:", -1, 295, 170, 60, 8
-    EDITTEXT        IDC_ST_RQRURL, 358, 168, 187, 13, ES_AUTOHSCROLL
-    PUSHBUTTON      "Print test slip", IDC_ST_RTEST, 295, 186, 70, 14
-    LTEXT           "For ESC/POS printers: almost all 58 and 80 mm thermal printers.", -1, 371, 185, 174, 18
+    AUTOCHECKBOX    "Print the text as a &picture (all accents and the € sign)", IDC_ST_RIMAGE, 295, 100, 250, 10
+    LTEXT           "Footer printed on every slip (terms and conditions):", -1, 295, 115, 250, 8
+    EDITTEXT        IDC_ST_RFOOTER, 295, 126, 250, 25, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    AUTOCHECKBOX    "Print a &QR code customers scan to track their repair", IDC_ST_RQR, 295, 155, 250, 10
+    LTEXT           "WebLink page:", -1, 295, 171, 60, 8
+    EDITTEXT        IDC_ST_RQRURL, 358, 169, 187, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "Print test slip", IDC_ST_RTEST, 295, 187, 70, 14
+    LTEXT           "For ESC/POS printers: almost all 58 and 80 mm thermal printers.", -1, 371, 186, 174, 18
     GROUPBOX        "Service contracts and reports", -1, 287, 213, 266, 106
     LTEXT           "Te&xt printed on service contracts (terms):", -1, 295, 227, 250, 8
     EDITTEXT        IDC_ST_CTEXT, 295, 238, 250, 52, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL

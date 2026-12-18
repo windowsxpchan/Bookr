@@ -231,6 +231,9 @@ Set it up in **Setup > Settings**, under **Receipt printer**:
 - **Copies**: 2 prints a "CUSTOMER COPY" and a "SHOP COPY".
 - **Print a slip when a new ticket is saved**, and **Cut the paper** if the
   printer has an auto cutter.
+- **Print the text as a picture**: draws each line with a Windows font and
+  sends it as a picture (ESC/POS GS v 0), so the euro sign and every accented,
+  Greek or Cyrillic letter print as typed. Barcodes and QR codes are unchanged.
 - **Footer**: terms and conditions for every slip.
 - **QR code**: tick **Print a QR code customers scan to track their repair**
   and type the address of your WebLink status page, such as
@@ -244,7 +247,8 @@ On a new ticket, **Create and print** saves it and prints the slip in one
 step; after that the same button is **Print slip**. Slips are sent as ESC/POS
 commands, which almost every thermal receipt printer understands (Epson TM,
 Star, Xprinter, Rongta, Munbyn and others). Text uses code page 437, so £ and
-most accented letters print, and the euro sign prints as "EUR". If a slip
+the common accented letters print, and the euro sign prints as "EUR", unless
+**Print the text as a picture** is ticked. If a slip
 can't be printed, the ticket is still saved.
 
 ### Customers

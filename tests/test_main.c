@@ -1024,6 +1024,25 @@ static void test_receipt(void)
     CHECK(buf_has(&b, "\n123456789012345678901234567890123456789012345678\n", 50));
     CHECK(longest_line(&b) <= 48);
     wt_buf_free(&b);
+    CHECK(wt_receipt_test(&db.settings, WT_RECEIPT_TEXT, &b) == WT_OK);
+    CHECK(buf_has(&b, "Euro: EUR5.00", 13)); /* code page 437 has no euro sign */
+    wt_buf_free(&b);
+
+    /* text as pictures: the preview shows every character as typed */
+    CHECK(wt_settings_set(&db.settings, "receipt_image", "maybe") == WT_ERR_INVALID);
+    CHECK(wt_settings_set(&db.settings, "receipt_image", "yes") == WT_OK && db.settings.receipt_image);
+    CHECK(wt_receipt_test(&db.settings, WT_RECEIPT_TEXT, &b) == WT_OK);
+    CHECK(buf_has(&b, "Euro: \xE2\x82\xAC" "5.00", 13) && buf_has(&b, "\xC5\x82 \xC5\x91", 5));
+    CHECK(longest_line(&b) <= 48 * 2);
+    wt_buf_free(&b);
+    CHECK(wt_receipt_ticket(&db, t, WT_RECEIPT_ESCPOS, &b) == WT_OK);
+#ifdef _WIN32
+    /* GS v 0 pictures, 72 bytes (576 dots) a row; no text bytes; barcode stays a command */
+    CHECK(buf_has(&b, "\x1D" "v0\0\x48\0", 6) && buf_has(&b, "\x1D" "k\x04", 3));
+    CHECK(!buf_has(&b, "Booked in", 9));
+#endif
+    wt_buf_free(&b);
+    CHECK(wt_settings_set(&db.settings, "receipt_image", "no") == WT_OK);
 
     CHECK(wt_print_raw("", "x", "a", 1) == WT_ERR_INVALID);
 #ifdef _WIN32

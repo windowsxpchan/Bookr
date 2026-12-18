@@ -8,7 +8,11 @@
  *
  * Text is printed in code page 437 (the printers' default), which has the
  * pound sign and the common accented letters; characters it lacks are
- * replaced (EUR for the euro sign, plain letters for others). */
+ * replaced (EUR for the euro sign, plain letters for others).
+ *
+ * With settings.receipt_image the text is drawn instead, with a Windows font,
+ * and sent as pictures (GS v 0): every accented letter, the euro sign, Greek
+ * and Cyrillic print as typed. Barcodes and QR codes stay printer commands. */
 #ifndef WT_RECEIPT_H
 #define WT_RECEIPT_H
 
