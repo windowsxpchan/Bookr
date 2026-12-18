@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/windowsxpchan/Bookr/releases/latest">Download</a> Â·
-  <a href="https://windowsxpchan.github.io/Bookr/manual/">Manual</a> Â·
+  <a href="https://github.com/windowsxpchan/Bookr/releases/latest">Download</a> ·
+  <a href="https://windowsxpchan.github.io/Bookr/manual/">Manual</a> ·
   <a href="docs/Bookr-manual.pdf">PDF manual</a>
 </p>
 
@@ -208,7 +208,7 @@ before any charges are added.
 Ticket numbers are 8 characters, and typing `178` finds `00000178`. You can
 use your own 8-character numbers instead, such as `M0000001`. The labels
 "Serial number", "Collect on" and "Collected on" can be renamed in Settings,
-and the currency symbol is Â£ unless changed there.
+and the currency symbol is £ unless changed there.
 
 ### Booking slips
 
@@ -247,7 +247,7 @@ Set it up in **Setup > Settings**, under **Receipt printer**:
 On a new ticket, **Create and print** saves it and prints the slip in one
 step; after that the same button is **Print slip**. Slips are sent as ESC/POS
 commands, which almost every thermal receipt printer understands (Epson TM,
-Star, Xprinter, Rongta, Munbyn and others). Text uses code page 437, so Â£ and
+Star, Xprinter, Rongta, Munbyn and others). Text uses code page 437, so £ and
 the common accented letters print, and the euro sign prints as "EUR", unless
 **Print the text as a picture** is ticked. If a slip
 can't be printed, the ticket is still saved.
@@ -386,7 +386,7 @@ across the working day in 15-minute, 30-minute or 1-hour slots.
 - **Click a name** for that employee's week.
 - **Colours**: blue is free; red is work on a ticket still in progress; green,
   completed; grey, closed; yellow, work not on a ticket. Days off, holidays and
-  breaks are shaded grey. â¶ means more work on that ticket is booked on a
+  breaks are shaded grey. ▶ means more work on that ticket is booked on a
   later day.
 - Work can't be booked over another booking, a break, a holiday or a day off.
 - **Print worksheet**: an employee's day as a page to print.
