@@ -5,5 +5,6 @@
         android:icon="@drawable/ic_search"
         app:showAsAction="always|collapseActionView"
         app:actionViewClass="androidx.appcompat.widget.SearchView" />
+    <item android:id="@+id/check_update" android:title="Check for app updates" app:showAsAction="never" />
     <item android:id="@+id/settings" android:title="Settings" app:showAsAction="never" />
 </menu>

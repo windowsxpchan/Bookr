@@ -742,7 +742,7 @@ changed). Turn on the network ticket view first. The app finds Bookr on the shop
 itself (Bookr answers a broadcast on UDP port 48270), or you can type the address
 Bookr shows; then type the password and the technician's name. It checks Bookr every 30 seconds while
 the phone is on the shop's Wi-Fi; tapping a notification opens the ticket. Android 8 or
-later. The app shows the open tickets as a native list with search and status filters; tapping one opens its ticket page. On a tablet or in landscape the list shows two or three columns. It reads `/api/tickets`, a small JSON list of the open tickets that needs the
+later. The app shows the open tickets as a native list with search and status filters; tapping one opens its ticket page. On a tablet or in landscape the list shows two or three columns. The round button in the bottom right scans the barcode on a booking slip and opens that ticket. The app checks GitHub for a newer version each time it opens and offers to install it (menu: Check for app updates). It reads `/api/tickets`, a small JSON list of the open tickets that needs the
 same log-on. Building it is described in `android/README.md`.
 
 ## WebLink (the shop website)

@@ -18,6 +18,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
@@ -27,6 +28,10 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.ChipGroup
+import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.mlkit.vision.barcode.common.Barcode
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import org.json.JSONObject
 
 /** The open tickets, as a native list. Tapping one opens it in TicketActivity. */
@@ -78,12 +83,14 @@ class MainActivity : AppCompatActivity() {
         swipe.setColorSchemeColors(ContextCompat.getColor(this, R.color.accent))
         swipe.setProgressBackgroundColorSchemeColor(ContextCompat.getColor(this, R.color.surface))
         swipe.setOnRefreshListener { load(quiet = false) }
+        findViewById<FloatingActionButton>(R.id.scan).setOnClickListener { scan() }
         filters.setOnCheckedStateChangeListener { _, _ -> show() }
         findViewById<View>(R.id.retry).setOnClickListener { load(quiet = false) }
         findViewById<View>(R.id.open_settings).setOnClickListener { openSettings() }
 
         askForNotifications()
         openFromIntent(intent)
+        AppUpdate.check(this)
     }
 
     private lateinit var grid: GridLayoutManager
@@ -200,6 +207,32 @@ class MainActivity : AppCompatActivity() {
         toolbar.subtitle = "${shown.size} ticket${if (shown.size == 1) "" else "s"}"
     }
 
+    /** Scans the barcode on a booking slip (CODE39 of the ticket number) and opens that ticket.
+     *  Uses Google's code scanner, which needs no camera permission. */
+    private fun scan() {
+        val opts = GmsBarcodeScannerOptions.Builder()
+            .setBarcodeFormats(Barcode.FORMAT_CODE_39, Barcode.FORMAT_CODE_128, Barcode.FORMAT_QR_CODE,
+                Barcode.FORMAT_CODE_93, Barcode.FORMAT_ITF)
+            .enableAutoZoom()
+            .build()
+        GmsBarcodeScanning.getClient(this, opts).startScan()
+            .addOnSuccessListener { b -> scanned(b.rawValue ?: "") }
+            .addOnFailureListener {
+                Toast.makeText(this, "The scanner couldn't start. It needs Google Play services; " +
+                        "if this is the first scan, check the phone is online and try again.",
+                    Toast.LENGTH_LONG).show()
+            }
+    }
+
+    private fun scanned(raw: String) {
+        val digits = raw.filter { it.isDigit() }
+        if (digits.isEmpty() || digits.length > 8) {
+            Toast.makeText(this, "That barcode isn't a Bookr ticket number.", Toast.LENGTH_LONG).show()
+            return
+        }
+        openTicket(digits.padStart(8, '0'))
+    }
+
     private fun openTicket(no: String) =
         startActivity(Intent(this, TicketActivity::class.java).putExtra(EXTRA_TICKET, no))
 
@@ -227,6 +260,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.check_update) {
+            AppUpdate.check(this, loud = true)
+            return true
+        }
         if (item.itemId == R.id.settings) {
             openSettings()
             return true
