@@ -525,6 +525,11 @@ your terms. Set it up in
 - **Print a slip when a new ticket is saved**, and **Cut the paper** if the
   printer has an auto cutter.
 - **Footer**: terms and conditions printed on every slip.
+- **QR code**: tick **Print a QR code customers scan to track their repair**
+  and type the WebLink status page address (setting `weblink_url`, e.g.
+  `https://www.myshop.co.uk/repairs/`). The code opens
+  `<address>?ticket=<number>&tel=<last 4 digits>`, so the customer's repair
+  shows straight away. Sales get no QR code.
 - **Print test slip** checks the set-up before you save it.
 
 On a new ticket, **Create and print** saves it and prints the slip in one
@@ -713,6 +718,11 @@ demand, and **Help > Install updates automatically** turns it off for that PC
 not `Program Files`. Only the programs are replaced; the manual updates with a
 release zip.
 
+GitHub only accepts TLS 1.2 or newer. Bookr asks Windows for it, but Windows 7
+also needs Windows Update KB3140245 and **Use TLS 1.2** ticked in Internet
+Options > Advanced; otherwise the update check says it couldn't make a secure
+connection.
+
 Every release must carry those four plain `.exe` files as assets, or older
 copies can't update to it.
 
@@ -742,7 +752,7 @@ changed). Turn on the network ticket view first. The app finds Bookr on the shop
 itself (Bookr answers a broadcast on UDP port 48270), or you can type the address
 Bookr shows; then type the password and the technician's name. It checks Bookr every 30 seconds while
 the phone is on the shop's Wi-Fi; tapping a notification opens the ticket. Android 8 or
-later. The app shows the open tickets as a native list with search and status filters; tapping one opens its ticket page. On a tablet or in landscape the list shows two or three columns. The round button in the bottom right scans the barcode on a booking slip and opens that ticket. The app checks GitHub for a newer version each time it opens and offers to install it (menu: Check for app updates). It reads `/api/tickets`, a small JSON list of the open tickets that needs the
+later. The app shows the open tickets as a native list with search and status filters; tapping one opens its ticket page. On a tablet or in landscape the list shows two or three columns. The round button in the bottom right scans the CODE39 barcode on a booking slip (ZXing, Apache-2.0) and opens that ticket once it has read the same ticket number twice. The app checks GitHub for a newer version each time it opens and offers to install it (menu: Check for app updates). It reads `/api/tickets`, a small JSON list of the open tickets that needs the
 same log-on. Building it is described in `android/README.md`.
 
 ## WebLink (the shop website)

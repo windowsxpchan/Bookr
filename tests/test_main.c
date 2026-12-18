@@ -987,6 +987,25 @@ static void test_receipt(void)
     CHECK(!buf_has(&b, "\x1DV", 2) && !buf_has(&b, "SHOP COPY", 9));
     wt_buf_free(&b);
 
+    /* QR code to the WebLink status page */
+    CHECK(!buf_has(&b, "ticket=", 7));
+    CHECK(wt_settings_set(&db.settings, "weblink_url", "ftp://x") == WT_ERR_INVALID);
+    CHECK(wt_settings_set(&db.settings, "weblink_url", "https://a b") == WT_ERR_INVALID);
+    CHECK(wt_settings_set(&db.settings, "weblink_url", "https://shop.example/repairs/") == WT_OK);
+    CHECK(wt_settings_set(&db.settings, "receipt_qr", "yes") == WT_OK);
+    b = (wt_buf){0};
+    CHECK(wt_receipt_ticket(&db, t, WT_RECEIPT_ESCPOS, &b) == WT_OK);
+    CHECK(buf_has(&b, "\x1D(k\x04\0" "1A2", 8));               /* QR model 2 */
+    CHECK(buf_has(&b, "1P0https://shop.example/repairs/?ticket=", 40));
+    CHECK(buf_has(&b, "\x1D(k\x03\0" "1Q0", 8));               /* print it */
+    CHECK(buf_has(&b, "Scan to track your repair", 25));
+    wt_buf_free(&b);
+    b = (wt_buf){0};
+    CHECK(wt_receipt_ticket(&db, t, WT_RECEIPT_TEXT, &b) == WT_OK);
+    CHECK(buf_has(&b, "Track your repair:", 18) && longest_line(&b) <= 48);
+    wt_buf_free(&b);
+    CHECK(wt_settings_set(&db.settings, "receipt_qr", "no") == WT_OK);
+
     /* test slip: the ruler fills exactly one line */
     b = (wt_buf){0};
     CHECK(wt_receipt_test(&db.settings, WT_RECEIPT_TEXT, &b) == WT_OK);

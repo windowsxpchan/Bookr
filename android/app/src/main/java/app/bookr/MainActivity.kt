@@ -29,9 +29,6 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
-import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import org.json.JSONObject
 
 /** The open tickets, as a native list. Tapping one opens it in TicketActivity. */
@@ -207,30 +204,19 @@ class MainActivity : AppCompatActivity() {
         toolbar.subtitle = "${shown.size} ticket${if (shown.size == 1) "" else "s"}"
     }
 
-    /** Scans the barcode on a booking slip (CODE39 of the ticket number) and opens that ticket.
-     *  Uses Google's code scanner, which needs no camera permission. */
-    private fun scan() {
-        val opts = GmsBarcodeScannerOptions.Builder()
-            .setBarcodeFormats(Barcode.FORMAT_CODE_39, Barcode.FORMAT_CODE_128, Barcode.FORMAT_QR_CODE,
-                Barcode.FORMAT_CODE_93, Barcode.FORMAT_ITF)
-            .enableAutoZoom()
-            .build()
-        GmsBarcodeScanning.getClient(this, opts).startScan()
-            .addOnSuccessListener { b -> scanned(b.rawValue ?: "") }
-            .addOnFailureListener {
-                Toast.makeText(this, "The scanner couldn't start. It needs Google Play services; " +
-                        "if this is the first scan, check the phone is online and try again.",
-                    Toast.LENGTH_LONG).show()
-            }
+    /** Scans the barcode on a booking slip (see ScanActivity) and opens that ticket. */
+    private val scanner = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { r ->
+        val no = r.data?.getStringExtra(EXTRA_TICKET)
+        if (r.resultCode == RESULT_OK && no != null) openScanned(no)
     }
 
-    private fun scanned(raw: String) {
-        val digits = raw.filter { it.isDigit() }
-        if (digits.isEmpty() || digits.length > 8) {
-            Toast.makeText(this, "That barcode isn't a Bookr ticket number.", Toast.LENGTH_LONG).show()
-            return
-        }
-        openTicket(digits.padStart(8, '0'))
+    private fun scan() = scanner.launch(Intent(this, ScanActivity::class.java))
+
+    private fun openScanned(no: String) {
+        Toast.makeText(this, "Opening ticket $no", Toast.LENGTH_SHORT).show()
+        openTicket(no)
     }
 
     private fun openTicket(no: String) =

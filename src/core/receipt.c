@@ -1,4 +1,5 @@
 #include "receipt.h"
+#include "strutil.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -360,6 +361,50 @@ static void shop_header(slip *r, const wt_settings *s)
         text(r, s->shop_email, CENTRE, false, false);
 }
 
+/* The address of the WebLink status page for this ticket, filled in so the
+ * customer's phone opens their repair straight away; false if not set up. */
+static bool track_url(const wt_settings *s, const wt_ticket *t, const wt_customer *c,
+                      char *out, size_t size)
+{
+    if (!s->receipt_qr || !s->weblink_url[0] || t->sale)
+        return false;
+    char tel[5] = "";
+    if (c && !(wt_last_digits(c->phone, 4, tel) || wt_last_digits(c->mobile, 4, tel)))
+        tel[0] = 0;
+    int n = snprintf(out, size, "%s%cticket=%s%s%s", s->weblink_url,
+                     strchr(s->weblink_url, '?') ? '&' : '?', t->number, tel[0] ? "&tel=" : "",
+                     tel);
+    return n > 0 && (size_t)n < size;
+}
+
+/* A QR code (model 2, error correction M), centred, with a line saying what
+ * it is for. ESC/POS printers only; plain text gets the address instead. */
+static void qr_code(slip *r, const char *url)
+{
+    if (!r->pos) {
+        char line[300];
+        snprintf(line, sizeof line, "Track your repair: %s", url);
+        text(r, line, LEFT, false, false);
+        return;
+    }
+    text(r, "Scan to track your repair", CENTRE, false, true);
+    size_t n = strlen(url) + 3;
+    const char model[] = {0x1B, 'a', 1,                                  /* centre */
+                          0x1D, '(', 'k', 4, 0, 49, 65, 50, 0,           /* model 2 */
+                          0x1D, '(', 'k', 3, 0, 49, 67, 0,               /* module size */
+                          0x1D, '(', 'k', 3, 0, 49, 69, 49};             /* correction M */
+    char cmd[sizeof model];
+    memcpy(cmd, model, sizeof model);
+    cmd[19] = (char)(r->width >= 42 ? 6 : 4);
+    raw(r, cmd, sizeof cmd);
+    const char store[] = {0x1D, '(', 'k', (char)(n & 0xFF), (char)(n >> 8), 49, 80, 48};
+    raw(r, store, sizeof store);
+    raw(r, url, strlen(url));
+    const char print[] = {0x1D, '(', 'k', 3, 0, 49, 81, 48, '\n'};
+    raw(r, print, sizeof print);
+    style(r, LEFT, false, false);
+}
+
 /* ------------------------------------------------------------ booking slip */
 
 static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *copy_label)
@@ -470,6 +515,11 @@ static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *c
     rule(r);
     if (s->receipt_footer[0]) {
         text(r, s->receipt_footer, CENTRE, false, false);
+        feed(r, 1);
+    }
+    char url[300];
+    if (track_url(s, t, c, url, sizeof url)) {
+        qr_code(r, url);
         feed(r, 1);
     }
 }

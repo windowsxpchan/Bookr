@@ -348,6 +348,8 @@
 #define IDC_ST_RTEST 3723
 #define IDC_ST_CTEXT 3724
 #define IDC_ST_RCSV 3725
+#define IDC_ST_RQR 4804
+#define IDC_ST_RQRURL 4805
 
 /* account dialogs (shared ids) */
 #define IDC_AC_HEADER 3901

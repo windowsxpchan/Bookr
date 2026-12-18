@@ -515,7 +515,7 @@ END
 
 // --------------------------------------------------------------- settings
 
-IDD_SETTINGS DIALOGEX 0, 0, 560, 336
+IDD_SETTINGS DIALOGEX 0, 0, 560, 350
 STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Settings"
 FONT 9, "Segoe UI"
@@ -552,7 +552,7 @@ BEGIN
     EDITTEXT        IDC_ST_EMAIL, 100, 275, 173, 13, ES_AUTOHSCROLL
     LTEXT           "Ta&x registration no.:", -1, 7, 295, 90, 8
     EDITTEXT        IDC_ST_TAXNO, 100, 293, 100, 13, ES_AUTOHSCROLL
-    GROUPBOX        "Receipt printer (booking slips)", -1, 287, 3, 266, 190
+    GROUPBOX        "Receipt printer (booking slips)", -1, 287, 3, 266, 204
     LTEXT           "Printer:", -1, 295, 19, 60, 8
     COMBOBOX        IDC_ST_RPRINTER, 358, 17, 187, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT           "Paper:", -1, 295, 37, 60, 8
@@ -563,15 +563,18 @@ BEGIN
     AUTOCHECKBOX    "Print a slip when a new ticket is saved", IDC_ST_RAUTO, 295, 72, 250, 10
     AUTOCHECKBOX    "Cut the paper after each slip (auto cutter)", IDC_ST_RCUT, 295, 86, 250, 10
     LTEXT           "Footer printed on every slip (terms and conditions):", -1, 295, 102, 250, 8
-    EDITTEXT        IDC_ST_RFOOTER, 295, 113, 250, 52, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
-    PUSHBUTTON      "Print test slip", IDC_ST_RTEST, 295, 172, 70, 14
-    LTEXT           "For ESC/POS printers: almost all 58 and 80 mm thermal printers.", -1, 371, 171, 174, 18
-    GROUPBOX        "Service contracts and reports", -1, 287, 199, 266, 106
-    LTEXT           "Te&xt printed on service contracts (terms):", -1, 295, 213, 250, 8
-    EDITTEXT        IDC_ST_CTEXT, 295, 224, 250, 52, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
-    AUTOCHECKBOX    "Also save each report as a spreadsheet (.csv) file", IDC_ST_RCSV, 295, 284, 250, 10
-    DEFPUSHBUTTON   "Save", IDOK, 449, 315, 50, 14
-    PUSHBUTTON      "Cancel", IDCANCEL, 503, 315, 50, 14
+    EDITTEXT        IDC_ST_RFOOTER, 295, 113, 250, 36, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    AUTOCHECKBOX    "Print a &QR code customers scan to track their repair", IDC_ST_RQR, 295, 154, 250, 10
+    LTEXT           "WebLink page:", -1, 295, 170, 60, 8
+    EDITTEXT        IDC_ST_RQRURL, 358, 168, 187, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "Print test slip", IDC_ST_RTEST, 295, 186, 70, 14
+    LTEXT           "For ESC/POS printers: almost all 58 and 80 mm thermal printers.", -1, 371, 185, 174, 18
+    GROUPBOX        "Service contracts and reports", -1, 287, 213, 266, 106
+    LTEXT           "Te&xt printed on service contracts (terms):", -1, 295, 227, 250, 8
+    EDITTEXT        IDC_ST_CTEXT, 295, 238, 250, 52, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    AUTOCHECKBOX    "Also save each report as a spreadsheet (.csv) file", IDC_ST_RCSV, 295, 298, 250, 10
+    DEFPUSHBUTTON   "Save", IDOK, 449, 329, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 503, 329, 50, 14
 END
 
 // ------------------------------------------------------------- version

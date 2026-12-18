@@ -664,6 +664,8 @@ static void receipt_init(HWND dlg, const wt_settings *s)
     ui_set_check(dlg, IDC_ST_RAUTO, s->receipt_auto);
     ui_set_check(dlg, IDC_ST_RCUT, s->receipt_cut);
     ui_set_multiline(dlg, IDC_ST_RFOOTER, s->receipt_footer, sizeof s->receipt_footer - 1);
+    ui_set_check(dlg, IDC_ST_RQR, s->receipt_qr);
+    ui_set_text(dlg, IDC_ST_RQRURL, s->weblink_url);
 }
 
 /* The receipt fields into f; false (after saying why) if one is wrong. */
@@ -698,8 +700,27 @@ static bool receipt_read(HWND dlg, wt_settings *f)
     f->receipt_copies = (int)copies;
     f->receipt_auto = ui_get_check(dlg, IDC_ST_RAUTO);
     f->receipt_cut = ui_get_check(dlg, IDC_ST_RCUT);
-    return ui_get_multiline(dlg, IDC_ST_RFOOTER, f->receipt_footer, sizeof f->receipt_footer,
-                            "The slip footer");
+    if (!ui_get_multiline(dlg, IDC_ST_RFOOTER, f->receipt_footer, sizeof f->receipt_footer,
+                          "The slip footer"))
+        return false;
+    f->receipt_qr = ui_get_check(dlg, IDC_ST_RQR);
+    char url[256];
+    if (!ui_get_text(dlg, IDC_ST_RQRURL, url, sizeof url, "The WebLink page"))
+        return false;
+    if (wt_settings_set(f, "weblink_url", url) != WT_OK) {
+        ui_msg(dlg, MB_ICONWARNING,
+               "The WebLink page must be a web address starting with http:// or https://, "
+               "with no spaces, such as https://www.myshop.co.uk/repairs/");
+        SetFocus(GetDlgItem(dlg, IDC_ST_RQRURL));
+        return false;
+    }
+    if (f->receipt_qr && !f->weblink_url[0]) {
+        ui_msg(dlg, MB_ICONWARNING,
+               "Type the address of your WebLink repair status page, so the QR code knows where to go.");
+        SetFocus(GetDlgItem(dlg, IDC_ST_RQRURL));
+        return false;
+    }
+    return true;
 }
 
 static INT_PTR CALLBACK settings_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)

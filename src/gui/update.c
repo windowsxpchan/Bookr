@@ -93,6 +93,13 @@ static void inet_err(const char *what, char *err, size_t size)
         e == ERROR_INTERNET_TIMEOUT)
         snprintf(err, size, "%s: GitHub couldn't be reached. Is this computer on the internet?",
                  what);
+    else if (e == 12157 || e == 12045 || e == 12169 || e == 12037 || e == 12038 || e == 12044 ||
+             e == 12175)
+        snprintf(err, size,
+                 "%s: this computer couldn't make a secure connection to GitHub (error %lu). "
+                 "On Windows 7, install Windows Update KB3140245, tick \"Use TLS 1.2\" in "
+                 "Internet Options > Advanced, and check the date and time are right.",
+                 what, (unsigned long)e);
     else if (e >= 12000 && e <= 12200)
         snprintf(err, size, "%s (internet error %lu).", what, (unsigned long)e);
     else
@@ -395,8 +402,13 @@ static int run_check(char *msg, size_t msgsize, char *newver, size_t vsize)
 #ifndef INTERNET_OPTION_SECURE_PROTOCOLS
 #  define INTERNET_OPTION_SECURE_PROTOCOLS 151
 #endif
-    DWORD protos = 0x00000800 | 0x00002000; /* TLS 1.2 and 1.3; Windows 7 needs telling */
-    InternetSetOptionW(net, INTERNET_OPTION_SECURE_PROTOCOLS, &protos, sizeof protos);
+    /* GitHub needs TLS 1.2, which Windows 7 leaves off unless asked. Windows 7 also
+     * refuses the whole request if it names TLS 1.3, so fall back to 1.2 alone. */
+    DWORD protos = 0x00000800 | 0x00002000; /* TLS 1.2 and 1.3 */
+    if (!InternetSetOptionW(net, INTERNET_OPTION_SECURE_PROTOCOLS, &protos, sizeof protos)) {
+        protos = 0x00000800;
+        InternetSetOptionW(net, INTERNET_OPTION_SECURE_PROTOCOLS, &protos, sizeof protos);
+    }
 
     if (!http_get(net, BOOKR_UPDATE_API, MAX_JSON, &json, &jlen, msg, msgsize))
         goto done;

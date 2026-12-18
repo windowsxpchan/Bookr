@@ -82,6 +82,7 @@ static const char *const SETTING_KEYS[] = {
     "contract_text", "report_csv", "backup_prompt", "backup_folder", "notify_subject", "notify_ready", "notify_update", "notify_country", "smtp_host", "smtp_port", "smtp_security", "smtp_user", "smtp_from",
     "ftp_host", "ftp_port", "ftp_user", "ftp_folder", "ftp_auto",
     "lan_on", "lan_port", "lan_hash",
+    "receipt_qr", "weblink_url",
 };
 
 static wt_status set_text(char *dst, size_t sz, const char *v)
@@ -303,8 +304,18 @@ wt_status wt_settings_set(wt_settings *s, const char *key, const char *value)
         *(width ? &s->receipt_width : &s->receipt_copies) = (int)n;
         return WT_OK;
     }
-    if (strcmp(key, "receipt_auto") == 0 || strcmp(key, "receipt_cut") == 0) {
-        bool *b = strcmp(key, "receipt_auto") == 0 ? &s->receipt_auto : &s->receipt_cut;
+    if (strcmp(key, "weblink_url") == 0) {
+        if (*value && strncmp(value, "http://", 7) != 0 && strncmp(value, "https://", 8) != 0)
+            return WT_ERR_INVALID;
+        for (const char *p = value; *p; p++)
+            if ((unsigned char)*p <= 32 || (unsigned char)*p >= 127)
+                return WT_ERR_INVALID; /* no spaces or other characters a QR reader would choke on */
+        return set_text(s->weblink_url, sizeof s->weblink_url, value);
+    }
+    if (strcmp(key, "receipt_auto") == 0 || strcmp(key, "receipt_cut") == 0 ||
+        strcmp(key, "receipt_qr") == 0) {
+        bool *b = strcmp(key, "receipt_auto") == 0 ? &s->receipt_auto
+                  : strcmp(key, "receipt_cut") == 0 ? &s->receipt_cut : &s->receipt_qr;
         if (strcmp(value, "yes") == 0)
             *b = true;
         else if (strcmp(value, "no") == 0)
@@ -376,6 +387,8 @@ bool wt_settings_get(const wt_settings *s, size_t index, const char **key,
     case 44: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->lan_on ? "yes" : "no"); break;
     case 45: snprintf(value, WT_SETTING_VALUE_MAX, "%d", s->lan_port); break;
     case 46: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->lan_hash); break;
+    case 47: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->receipt_qr ? "yes" : "no"); break;
+    case 48: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->weblink_url); break;
     default: return false;
     }
     return true;

@@ -88,6 +88,9 @@ typedef struct {
     bool lan_on;
     int lan_port;
     char lan_hash[WT_HASH_TEXT_MAX]; /* hash of its password; "" = none */
+    /* a QR code on booking slips that opens the WebLink repair status page */
+    bool receipt_qr;
+    char weblink_url[201];        /* the status page, e.g. https://shop.example/repairs/ */
 } wt_settings;
 
 #define WT_SETTING_VALUE_MAX 256 /* longest setting value, with its NUL */
