@@ -3,7 +3,7 @@ use strict; use warnings;
 use FindBin;
 my $VER = do { open my $c, "<", "$FindBin::Bin/../../CMakeLists.txt" or die "CMakeLists.txt: $!"; local $/; (<$c> =~ /project\([^)]*VERSION\s+([0-9.]+)/)[0] or die "no version" };
 my ($src, $out, $img) = @ARGV;
-my @order = qw(index getting-started tickets customers notifications quotations stock selling orders
+my @order = qw(index getting-started tickets customers notifications quotations phone-app stock selling orders
                accounts contracts reports scheduler timeclock setup printing data command-line faq);
 my (%title, %lead, %body);
 opendir my $d, $src or die;

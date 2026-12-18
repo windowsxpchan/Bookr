@@ -120,6 +120,43 @@ ol.steps li:before {
 .pager a { text-decoration: none; }
 .foot { color: #5a6577; font-size: 13px; margin-top: 30px; }
 
+/* search: the box in the top bar, its suggestions, and the results page */
+.hide { position: absolute; left: -9999px; }
+.search { float: right; position: relative; margin: 3px 0 0 20px; }
+.search input {
+  width: 260px; padding: 5px 10px; font: 15px "Segoe UI", Tahoma, Arial, sans-serif;
+  border: 1px solid #1f5aa0; border-radius: 6px 0 0 6px; color: #1d2430; background: #fff;
+  vertical-align: middle;
+}
+.search input.empty { color: #8a93a3; }
+.search button {
+  padding: 5px 12px; font: bold 14px "Segoe UI", Tahoma, Arial, sans-serif;
+  border: 1px solid #1f5aa0; border-left: 0; border-radius: 0 6px 6px 0;
+  color: #fff; background: #183e78; cursor: pointer; vertical-align: middle;
+}
+.search button:hover { background: #10305f; }
+.suggest {
+  position: absolute; z-index: 10; left: 0; top: 36px; width: 380px;
+  margin: 0; padding: 4px 0; list-style: none; text-align: left;
+  background: #fff; border: 1px solid #c9d1dd; border-radius: 8px;
+}
+.suggest li { margin: 0; }
+.suggest a {
+  display: block; padding: 6px 12px; color: #1d2430; text-decoration: none;
+  font-weight: normal; font-size: 15px; line-height: 1.35;
+}
+.suggest a b { color: #2f6fbd; }
+.suggest small { display: block; color: #5a6577; font-size: 12px; }
+.suggest li.on a, .suggest a:hover { background: #e6eef9; }
+.suggest li.none { padding: 6px 12px; color: #5a6577; font-size: 15px; }
+.suggest li.all a { color: #2f6fbd; font-size: 14px; border-top: 1px solid #dde2ea; }
+.count { color: #5a6577; }
+ol.results { padding-left: 0; list-style: none; }
+ol.results li { margin: 0 0 18px; }
+ol.results a { font-size: 18px; font-weight: bold; text-decoration: none; }
+ol.results small { display: block; color: #5a6577; font-size: 13px; }
+ol.results p { margin: 4px 0 0; font-size: 15px; }
+
 /* ---- the rest is for newer browsers; IE8 ignores it ---- */
 
 /* sizes in the box, not added to it */
@@ -129,6 +166,7 @@ ol.steps li:before {
   .main { margin-left: 240px; }
   .top { background: linear-gradient(#2f6fbd, #183e78); }
   .figure img { box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  .suggest { box-shadow: 0 6px 20px rgba(0,0,0,.18); }
 }
 
 /* dark mode */
@@ -146,6 +184,13 @@ ol.steps li:before {
   .warn { background: #3d2424; border-left-color: #8a4a4a; }
   .tip { border-left-color: #7fb0ee; }
   ol.steps li:before { background: #7fb0ee; color: #1c1f24; }
+  .search input { background: #23272e; color: #e4e7ec; border-color: #353b45; }
+  .suggest { background: #23272e; border-color: #353b45; }
+  .suggest a { color: #e4e7ec; }
+  .suggest a b, ol.results a { color: #7fb0ee; }
+  .suggest li.on a, .suggest a:hover { background: #263445; }
+  .suggest small, .suggest li.none, .count, ol.results small { color: #9aa3b2; }
+  .suggest li.all a { border-color: #353b45; }
 }
 
 /* narrow screens */
@@ -155,11 +200,14 @@ ol.steps li:before {
   .side a { display: inline-block; padding: 3px 8px; }
   .main { margin-left: 0; border-left: 0; padding: 20px; }
   .cards a { float: none; display: block; width: auto; height: auto; margin-right: 0; }
+  .search { float: none; margin: 0 0 8px; }
+  .search input { width: 70%; }
+  .suggest { width: 100%; }
 }
 
 /* printing */
 @media print {
-  .top, .side, .pager { display: none; }
+  .top, .side, .pager, .search { display: none; }
   .main { margin: 0; max-width: none; padding: 0; border: 0; }
   h2 { page-break-after: avoid; }
   .figure, table, pre { page-break-inside: avoid; }

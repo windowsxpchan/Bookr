@@ -117,7 +117,8 @@ switch back to Bookr, or with Ctrl+R.
 
 The user manual is online at https://windowsxpchan.github.io/Bookr/manual/,
 and in `docs/manual`: open `index.html` in any browser,
-Internet Explorer 8 included. **Help > Bookr manual** (F1) opens it from the
+Internet Explorer 8 included. Every page has a search box that suggests
+sections as you type. **Help > Bookr manual** (F1) opens it from the
 program. `docs/Bookr-manual.pdf` is the same manual as an A4 PDF for printing
 (a booklet printer can fold it into a booklet).
 
