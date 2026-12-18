@@ -1,4 +1,21 @@
-# Bookr
+<p align="center">
+  <img src="docs/manual/img/bookr.png" alt="Bookr icon" width="128" height="128">
+</p>
+
+<h1 align="center">Bookr</h1>
+
+<p align="center">
+  <b>Repair shop ticket tracking for Windows, with a phone app for technicians.</b><br>
+  Book repairs in, print slips, track the work and get paid.
+</p>
+
+<p align="center">
+  <a href="https://github.com/windowsxpchan/Bookr/releases/latest">Download</a> ·
+  <a href="docs/manual/index.html">Manual</a> ·
+  <a href="docs/Bookr-manual.pdf">PDF manual</a>
+</p>
+
+---
 
 Bookr is a work ticket tracker for repair shops: book repairs in, print a
 booking slip, track the work, tell the customer when it's ready, and take
