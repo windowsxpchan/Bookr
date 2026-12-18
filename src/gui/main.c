@@ -21,6 +21,8 @@ static struct {
 } W;
 
 static char g_lan_err[300]; /* why the network ticket view didn't start */
+static bool g_restart;    /* start the updated Bookr once this one closes */
+static bool g_ask_update; /* an update is in, and the user hasn't been asked yet */
 
 /* Start, restart or stop the network ticket view to match the settings. */
 static void apply_lan(bool loud)
@@ -62,6 +64,11 @@ static void update_status(void)
         size_t n = strlen(buf);
         snprintf(buf + n, sizeof buf - n, "   |   %s", up);
     }
+    if (update_installed()[0]) {
+        size_t n = strlen(buf);
+        snprintf(buf + n, sizeof buf - n, "   |   Bookr %s installed: restart Bookr to use it",
+                 update_installed());
+    }
     int port;
     if (lan_running(&port)) {
         char addr[600];
@@ -82,6 +89,24 @@ static void update_status(void)
     else
         snprintf(buf, sizeof buf, "Bookr");
     ui_set_window_text(g_app.main, buf);
+}
+
+/* After an update is installed: ask once whether to restart now, when no
+ * other window of Bookr's is open (else the timer asks later). */
+static void offer_restart(HWND hwnd)
+{
+    if (!g_ask_update || !IsWindowEnabled(hwnd) || GetLastActivePopup(hwnd) != hwnd)
+        return;
+    g_ask_update = false;
+    if (ui_msg(hwnd, MB_ICONINFORMATION | MB_YESNO,
+               "Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using "
+               "it? If not, it starts the next time Bookr opens.",
+               update_installed()) != IDYES)
+        return;
+    g_restart = true;
+    SendMessageW(hwnd, WM_CLOSE, 0, 0);
+    if (IsWindow(hwnd))
+        g_restart = false; /* closing was cancelled */
 }
 
 static void refresh_view(void)
@@ -267,6 +292,15 @@ static void on_command(HWND hwnd, int id)
         refresh_view();
         break;
     case IDM_MANUAL: open_manual(hwnd); break;
+    case IDM_UPDATE_NOW:
+        if (!update_start(hwnd, true))
+            ui_msg(hwnd, MB_ICONINFORMATION, "Bookr is already checking for updates.");
+        break;
+    case IDM_UPDATE_AUTO:
+        update_set_auto(!update_auto());
+        CheckMenuItem(GetMenu(hwnd), IDM_UPDATE_AUTO,
+                      MF_BYCOMMAND | (update_auto() ? MF_CHECKED : 0));
+        break;
     case IDM_ABOUT:
         ui_msg(hwnd, MB_ICONINFORMATION,
                "Bookr " WT_GUI_VERSION "\n\nWork tickets, quotations, customers, stock, stock "
@@ -408,8 +442,19 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         if (toolbar_customdraw((NMHDR *)lp, &themed))
             return themed;
         break;
+    case WM_BOOKR_UPDATE:
+        if (wp == UPDATE_INSTALLED) {
+            update_status();
+            g_ask_update = true;
+            offer_restart(hwnd);
+        } else if (lp) {
+            ui_msg(hwnd, wp == UPDATE_LATEST ? MB_ICONINFORMATION : MB_ICONWARNING, "%s",
+                   update_message());
+        }
+        return 0;
     case WM_TIMER:
         if (wp == 77) {
+            offer_restart(hwnd);
             static char last[400];
             char now[400];
             wt_weblink_publish_status(now, sizeof now);
@@ -528,6 +573,10 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
     theme_menu(g_app.main);
     CheckMenuItem(GetMenu(g_app.main), IDM_DARK_MODE, MF_BYCOMMAND | (theme_dark() ? MF_CHECKED : 0));
 
+    CheckMenuItem(GetMenu(g_app.main), IDM_UPDATE_AUTO,
+                  MF_BYCOMMAND | (update_auto() ? MF_CHECKED : 0));
+    update_cleanup();
+
     initial_folder();
     if (!app_set_folder(g_app.dir, false)) /* a command-line folder is a one-off */
         app_reload();
@@ -538,6 +587,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
     ui_startup_password(g_app.main);
     apply_lan(true);
     update_status();
+    if (update_auto())
+        update_start(g_app.main, false);
 
     HACCEL accel = LoadAcceleratorsW(inst, MAKEINTRESOURCEW(IDR_ACCEL));
     MSG msg;
@@ -555,5 +606,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
         wt_db_close(&g_app.snap);
     CoUninitialize();
     theme_shutdown();
+    if (g_restart)
+        update_relaunch();
     return (int)msg.wParam;
 }

@@ -157,6 +157,18 @@ bool dlg_passwords(HWND owner);
 
 /* backup and restore (dlg_backup.c) */
 #define WT_GUI_VERSION "0.19.3"
+
+/* updates from GitHub (update.c) */
+#define WM_BOOKR_UPDATE (WM_APP + 40) /* wParam: UPDATE_*, lParam: asked by the user */
+enum { UPDATE_LATEST, UPDATE_INSTALLED, UPDATE_FAILED };
+bool update_auto(void);
+void update_set_auto(bool on);
+void update_cleanup(void);                /* removes files left by the last update */
+bool update_start(HWND notify, bool loud); /* false: a check is already running */
+const char *update_message(void);
+const char *update_installed(void);       /* version waiting for a restart, or "" */
+void update_relaunch(void);
+
 bool ui_pick_folder(HWND owner, const wchar_t *title, char *out, size_t size);
 void dlg_backup(HWND owner);
 bool dlg_restore(HWND owner); /* true if the data changed */

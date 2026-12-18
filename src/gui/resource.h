@@ -57,6 +57,8 @@
 #define IDM_TIMECLOCK 1096
 #define IDM_WEBLINK_SETUP 1097
 #define IDM_LAN_SETUP 1098
+#define IDM_UPDATE_NOW 1099
+#define IDM_UPDATE_AUTO 1100
 
 /* main window controls */
 #define IDC_TOOLBAR 2001

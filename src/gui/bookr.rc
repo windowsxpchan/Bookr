@@ -112,6 +112,9 @@ BEGIN
     BEGIN
         MENUITEM "Bookr &manual\tF1", IDM_MANUAL
         MENUITEM SEPARATOR
+        MENUITEM "Check for &updates now", IDM_UPDATE_NOW
+        MENUITEM "&Install updates automatically", IDM_UPDATE_AUTO
+        MENUITEM SEPARATOR
         MENUITEM "&About Bookr", IDM_ABOUT
     END
 END

@@ -24,7 +24,9 @@ Ready-built copies are on the
 and a 32-bit zip (each with both programs, the HTML manual and the PDF
 manual), a zip of the WebLink PHP pages for the website, and `Bookr-android.apk`,
 the Android app for technicians' phones. Unzip anywhere and run `Bookr.exe`;
-nothing is installed.
+nothing is installed. After that, Bookr keeps itself up to date: each time it opens it
+checks GitHub for a newer release, downloads and checks it, and installs it
+(see **Updates** below).
 
 ## Manual
 
@@ -695,6 +697,24 @@ Run `bookr-cli help` for every command. The data folder is `./data`, or
 - Numbering on a network: numbers are reserved when a ticket starts
   (`counter.tsv`, locked). Saving takes a folder lock (`data.lock`), so
   workstations sharing the folder don't overwrite each other.
+
+## Updates
+
+At start Bookr asks the GitHub API for the latest release in the background.
+If it is newer, Bookr downloads `Bookr-windows-x64.exe` or
+`Bookr-windows-x86.exe` (and `bookr-cli-windows-...exe` when `bookr-cli.exe`
+sits beside it), checks the size and SHA-256 that GitHub lists for the file
+and that it is a Windows program for the right processor, then renames the
+running `Bookr.exe` to `Bookr.exe.old` and puts the new file in its place.
+Bookr offers to restart; otherwise the new version runs from the next start,
+which also deletes the `.old` files. **Help > Check for updates now** checks on
+demand, and **Help > Install updates automatically** turns it off for that PC
+(`HKCU\Software\Bookr\AutoUpdate`). The program folder must be writable, so
+not `Program Files`. Only the programs are replaced; the manual updates with a
+release zip.
+
+Every release must carry those four plain `.exe` files as assets, or older
+copies can't update to it.
 
 ## Network ticket view
 

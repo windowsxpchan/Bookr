@@ -111,6 +111,11 @@
 <h2>Dark and light</h2>
 <p>Bookr starts dark. <span class="ui">Setup &gt; Dark mode</span> switches between dark and light, and each PC remembers its own choice. If Windows is set to a high-contrast theme, Bookr uses that instead. Printed pages (invoices, quotations and so on) are always black on white.</p>
 
+<h2 id="updates">Updates</h2>
+<p>Each time Bookr opens it asks GitHub, in the background, whether a newer version is out. If one is, Bookr downloads it, checks it is the genuine file GitHub lists, and installs it over the old <code>Bookr.exe</code> (and <code>bookr-cli.exe</code>, if it's in the same folder). Nothing you're doing is interrupted. Bookr then asks whether to restart now; if you say no, the new version starts the next time Bookr opens. Your data isn't touched.</p>
+<p><span class="ui">Help &gt; Check for updates now</span> checks straight away and tells you what it found. To stop Bookr updating itself on a PC, untick <span class="ui">Help &gt; Install updates automatically</span>; each PC remembers its own choice.</p>
+<p>Bookr can only update itself if it can write to its own folder. If it's in <code>Program Files</code>, it says so and you install new versions by hand. The update replaces the programs only: the manual in the <code>manual</code> folder and the PDF are updated when you install a release zip by hand. If the PC is offline, Bookr carries on as normal and tries again next time.</p>
+
 <div class="pager"><a class="prev" href="index.html">&larr; Welcome</a> <a class="next" href="faq.html">Questions and fixes &rarr;</a></div>
 <div class="foot">Bookr 0.19.3</div>
   </div>
