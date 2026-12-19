@@ -225,6 +225,12 @@ Every list has a search box: type a number, part of a name, an email, or the
 last 4 digits of a phone number. Double-click a row or press Enter to open
 it; click a column heading to sort.
 
+**Setup > Settings** lists its sections down the left: Shop details, Prices
+and tax, Tickets and numbering, Receipt printer, Repair tracking, Contracts
+and reports, and More settings (buttons for passwords, email, WebLink upload
+and the network ticket view). Click one to see its settings; **Save** keeps
+the changes in every section.
+
 The program starts in a **dark theme**. **Setup > Dark mode** switches between
 dark and light on that PC, and a Windows high-contrast theme is followed
 instead. Printed pages stay black on white.
@@ -312,7 +318,7 @@ Set it up in **Setup > Settings**, under **Receipt printer**:
   sends it as a picture (ESC/POS GS v 0), so the euro sign and every accented,
   Greek or Cyrillic letter print as typed. Barcodes and QR codes are unchanged.
 - **Footer**: terms and conditions for every slip.
-- **QR code**: tick **Print a QR code customers scan to track their repair**
+- **QR code** (in the **Repair tracking** section): tick **Print a QR code customers scan to track their repair**
   and type the address of your WebLink status page, such as
   `https://www.myshop.co.uk/repairs/`. The code opens that page with the
   ticket number and the last 4 digits of the customer's phone number filled

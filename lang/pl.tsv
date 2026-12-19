@@ -717,7 +717,6 @@ OK	OK
 OPEN\nTICKETS	OTWARTE\nZLECENIA
 Off	Wył.
 On	Wł.
-On invoices and statements:	Na fakturach i wyciągach:
 On the other PCs, open this address in a web browser:	Na pozostałych komputerach otwórz ten adres w przeglądarce:
 On ticket	Na zleceniu
 Only %lld of %s in stock. Sell %lld anyway?	W magazynie tylko %lld z %s. Mimo to sprzedać %lld?
@@ -1275,3 +1274,20 @@ Old customers file (customers.dat)	Stary plik klientów (customers.dat)
 Old tickets file (ticket.dat)	Stary plik zleceń (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	Nie znaleziono instrukcji. Umieść folder „manual” obok Bookr.exe.
 WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	Pliki WebLink zapisano w:\n%s\n\nPrześlij upload.dat, sname.dat, webstock.dat i currency.dat obok stron PHP WebLink na swojej stronie.
+Shop details	Dane sklepu
+Prices and tax	Ceny i podatki
+Tickets and numbering	Zlecenia i numeracja
+Receipt printer	Drukarka paragonów
+Repair tracking	Śledzenie napraw
+Contracts and reports	Umowy i raporty
+More settings	Więcej ustawień
+Your shop's name and contact details. They are printed on booking slips, invoices and statements.	Nazwa i dane kontaktowe sklepu. Są drukowane na potwierdzeniach przyjęcia, fakturach i zestawieniach.
+Rename fields on the ticket to suit your shop, and choose how numbers are given out.	Zmień nazwy pól zlecenia na pasujące do sklepu i wybierz, jak nadawane są numery.
+Repair tracking (QR code and WebLink)	Śledzenie napraw (kod QR i WebLink)
+Customers can follow their repair on your shop's website with the WebLink pages.	Klienci mogą śledzić naprawę na stronie sklepu dzięki stronom WebLink.
+Upload the WebLink files to your website by itself.	Sam wysyła pliki WebLink na Twoją stronę.
+These have windows of their own:	Te mają własne okna:
+The setup password, staff passwords and what needs one.	Hasło ustawień, hasła pracowników i to, co wymaga hasła.
+Email, WhatsApp and text messages to customers.	E-mail, WhatsApp i SMS do klientów.
+Tickets in a browser on the shop's other PCs, and the Android app.	Zlecenia w przeglądarce na innych komputerach w sklepie oraz aplikacja na Androida.
+Language and dark mode are in the Setup menu.	Język i tryb ciemny są w menu Ustawienia.

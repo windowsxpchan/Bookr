@@ -464,6 +464,7 @@ Contract number, customer or description
 Contract payment
 Contract:
 Contracts
+Contracts and reports
 Converted
 Converting the quotation failed
 Converting the quotation failed: %s.
@@ -494,6 +495,7 @@ Customer:
 Customer: %s (%u)
 Customer: walk-in
 Customers
+Customers can follow their repair on your shop's website with the WebLink pages.
 Customers file
 Cut the paper after each slip (auto cutter)
 D&eposit:
@@ -550,6 +552,7 @@ Edit supplier
 Edit ticket
 Email
 Email and notifications
+Email, WhatsApp and text messages to customers.
 Emailed %s at %s.
 Employee
 Employee &time clock...
@@ -622,6 +625,7 @@ Labour (fixed)
 Labour (hourly)
 Labour rate
 Language
+Language and dark mode are in the Setup menu.
 Last month
 Last notified
 Last notified %s %s: %s (%s).
@@ -669,6 +673,7 @@ Modify stock item
 Mon
 Money owing
 Month/day/year
+More settings
 More than one stock item matches that: type more of its name or its stock number.
 NEW\nCUSTOMER
 NEW\nSTOCK ITEM
@@ -723,7 +728,6 @@ Old WorkTracer data
 Old customers file (customers.dat)
 Old tickets file (ticket.dat)
 On
-On invoices and statements:
 On the other PCs, open this address in a web browser:
 On ticket
 Only %lld of %s in stock. Sell %lld anyway?
@@ -787,6 +791,7 @@ Post to account
 Postcode
 Price
 Price: %s\nPaid: %s\nStill to pay: %s
+Prices and tax
 Print
 Print &invoice...
 Print &statement
@@ -822,6 +827,7 @@ Re&move item
 Re&set database...
 Ready for collection
 Ready to collect message
+Receipt printer
 Receipt printer (booking slips)
 Receive
 Receive a&ll...
@@ -859,10 +865,13 @@ Removing the line failed
 Removing the quotation failed
 Removing the stock item failed
 Removing the supplier failed
+Rename fields on the ticket to suit your shop, and choose how numbers are given out.
 Reo&pen
 Reopen this ticket?
 Reorder at
 Reorder level
+Repair tracking
+Repair tracking (QR code and WebLink)
 Repair u&pdate:
 Repair update message
 Report
@@ -955,6 +964,7 @@ Shop &phone:
 Shop a&ddress:
 Shop address
 Shop closed
+Shop details
 Shop details, tax, printer...
 Shop email
 Shop email:
@@ -1116,6 +1126,7 @@ The receipt printer "%s" was not found.\nCheck its name in Setup > Settings.
 The scheduler's day
 The serial number
 The service contract text
+The setup password, staff passwords and what needs one.
 The shop's email account, as your email provider gives it (Gmail and others need an app password).
 The shop's email address isn't valid.
 The slip could not be sent to "%s" (%s).\nCheck that the printer is switched on and connected.
@@ -1137,6 +1148,7 @@ There is no setup password yet, so nothing is locked. Setup > Passwords sets one
 There is no setup password: nothing is protected. Type one to set it.
 There is no stock yet: add items with Stock > Add stock item (F4).
 There is no ticket %s, or that employee has gone.
+These have windows of their own:
 Third parties who pay for some work, such as a manufacturer paying for warranty repairs.
 This
 This account has no tickets on account.
@@ -1172,7 +1184,9 @@ Ticket details saved.
 Ticket number
 Ticket, customer, phone or device
 Tickets
+Tickets and numbering
 Tickets file
+Tickets in a browser on the shop's other PCs, and the Android app.
 Time
 Time clock
 Time clock entries
@@ -1205,6 +1219,7 @@ Unit cost
 Untick the date for every day
 Upload &automatically after every change (new or edited tickets, stock...)
 Upload &now
+Upload the WebLink files to your website by itself.
 Uploaded the WebLink files at %s.
 Uploading...
 User name
@@ -1240,6 +1255,7 @@ Yes
 You have the latest version of Bookr (%s).
 Your name
 Your name (for notes)
+Your shop's name and contact details. They are printed on booking slips, invoices and statements.
 \n(some has been received: the quantity cannot go below that)
 \nThe stock goes back into inventory.
 \n\nAnother workstation is saving. Try again in a moment.

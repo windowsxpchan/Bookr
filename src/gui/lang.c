@@ -337,7 +337,8 @@ static LRESULT CALLBACK hook_proc(int code, WPARAM wp, LPARAM lp)
         if (r->message == WM_INITDIALOG) {
             wchar_t cls[16];
             GetClassNameW(r->hwnd, cls, 16);
-            if (wcscmp(cls, L"#32770") == 0)
+            /* a window that translated itself early (Settings) sets BookrLangDone */
+            if (wcscmp(cls, L"#32770") == 0 && !GetPropW(r->hwnd, L"BookrLangDone"))
                 lang_window(r->hwnd);
         }
     }

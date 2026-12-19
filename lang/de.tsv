@@ -717,7 +717,6 @@ OK	OK
 OPEN\nTICKETS	OFFENE\nAUFTRÄGE
 Off	Aus
 On	Ein
-On invoices and statements:	Auf Rechnungen und Auszügen:
 On the other PCs, open this address in a web browser:	Öffnen Sie auf den anderen PCs diese Adresse in einem Browser:
 On ticket	Auf Auftrag
 Only %lld of %s in stock. Sell %lld anyway?	Nur %lld von %s im Lager. Trotzdem %lld verkaufen?
@@ -1275,3 +1274,20 @@ Old customers file (customers.dat)	Alte Kundendatei (customers.dat)
 Old tickets file (ticket.dat)	Alte Auftragsdatei (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	Das Handbuch wurde nicht gefunden. Legen Sie den Ordner „manual“ neben Bookr.exe.
 WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	WebLink-Dateien gespeichert in:\n%s\n\nLaden Sie upload.dat, sname.dat, webstock.dat und currency.dat neben die WebLink-PHP-Seiten auf Ihrer Website hoch.
+Shop details	Geschäftsdaten
+Prices and tax	Preise und Steuern
+Tickets and numbering	Aufträge und Nummern
+Receipt printer	Belegdrucker
+Repair tracking	Reparaturverfolgung
+Contracts and reports	Verträge und Berichte
+More settings	Weitere Einstellungen
+Your shop's name and contact details. They are printed on booking slips, invoices and statements.	Name und Kontaktdaten Ihres Geschäfts. Sie stehen auf Annahmebelegen, Rechnungen und Kontoauszügen.
+Rename fields on the ticket to suit your shop, and choose how numbers are given out.	Benennen Sie Felder im Auftrag passend für Ihr Geschäft um und legen Sie fest, wie Nummern vergeben werden.
+Repair tracking (QR code and WebLink)	Reparaturverfolgung (QR-Code und WebLink)
+Customers can follow their repair on your shop's website with the WebLink pages.	Kunden können ihre Reparatur mit den WebLink-Seiten auf der Website Ihres Geschäfts verfolgen.
+Upload the WebLink files to your website by itself.	Lädt die WebLink-Dateien selbstständig auf Ihre Website hoch.
+These have windows of their own:	Diese haben eigene Fenster:
+The setup password, staff passwords and what needs one.	Das Einrichtungspasswort, Mitarbeiterpasswörter und wofür eines nötig ist.
+Email, WhatsApp and text messages to customers.	E-Mail, WhatsApp und SMS an Kunden.
+Tickets in a browser on the shop's other PCs, and the Android app.	Aufträge im Browser auf den anderen PCs im Geschäft und die Android-App.
+Language and dark mode are in the Setup menu.	Sprache und Dunkelmodus finden Sie im Menü Einrichtung.

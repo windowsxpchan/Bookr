@@ -717,7 +717,6 @@ OK	OK
 OPEN\nTICKETS	FICHAS\nABERTAS
 Off	Desligado
 On	Ligado
-On invoices and statements:	Em faturas e extratos:
 On the other PCs, open this address in a web browser:	Nos outros PCs, abra este endereço num browser:
 On ticket	Na ficha
 Only %lld of %s in stock. Sell %lld anyway?	Só %lld de %s em stock. Vender %lld na mesma?
@@ -1275,3 +1274,20 @@ Old customers file (customers.dat)	Ficheiro antigo de clientes (customers.dat)
 Old tickets file (ticket.dat)	Ficheiro antigo de fichas (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	O manual não foi encontrado. Coloque a pasta "manual" junto ao Bookr.exe.
 WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	Ficheiros WebLink gravados em:\n%s\n\nCarregue upload.dat, sname.dat, webstock.dat e currency.dat junto às páginas PHP do WebLink no seu site.
+Shop details	Dados da loja
+Prices and tax	Preços e impostos
+Tickets and numbering	Fichas e numeração
+Receipt printer	Impressora de talões
+Repair tracking	Acompanhamento de reparações
+Contracts and reports	Contratos e relatórios
+More settings	Mais definições
+Your shop's name and contact details. They are printed on booking slips, invoices and statements.	O nome e os contactos da loja. São impressos nos talões de entrada, faturas e extratos.
+Rename fields on the ticket to suit your shop, and choose how numbers are given out.	Mude o nome dos campos da ficha ao gosto da loja e escolha como os números são atribuídos.
+Repair tracking (QR code and WebLink)	Acompanhamento de reparações (código QR e WebLink)
+Customers can follow their repair on your shop's website with the WebLink pages.	Os clientes podem acompanhar a reparação no site da loja com as páginas WebLink.
+Upload the WebLink files to your website by itself.	Envia sozinho os ficheiros WebLink para o seu site.
+These have windows of their own:	Estas têm janela própria:
+The setup password, staff passwords and what needs one.	A palavra-passe de configuração, as do pessoal e o que precisa de uma.
+Email, WhatsApp and text messages to customers.	E-mail, WhatsApp e SMS para os clientes.
+Tickets in a browser on the shop's other PCs, and the Android app.	As fichas num navegador nos outros PCs da loja, e a app Android.
+Language and dark mode are in the Setup menu.	O idioma e o modo escuro estão no menu Configuração.

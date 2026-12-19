@@ -717,7 +717,6 @@ OK	OK
 OPEN\nTICKETS	OPEN\nBONNEN
 Off	Uit
 On	Aan
-On invoices and statements:	Op facturen en overzichten:
 On the other PCs, open this address in a web browser:	Open dit adres in een browser op de andere pc's:
 On ticket	Op bon
 Only %lld of %s in stock. Sell %lld anyway?	Slechts %lld van %s op voorraad. Toch %lld verkopen?
@@ -1275,3 +1274,20 @@ Old customers file (customers.dat)	Oud klantenbestand (customers.dat)
 Old tickets file (ticket.dat)	Oud bonnenbestand (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	De handleiding is niet gevonden. Zet de map "manual" naast Bookr.exe.
 WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	WebLink-bestanden opgeslagen in:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat en currency.dat naast de WebLink-PHP-pagina's op uw website.
+Shop details	Winkelgegevens
+Prices and tax	Prijzen en btw
+Tickets and numbering	Bonnen en nummering
+Receipt printer	Bonnetjesprinter
+Repair tracking	Reparaties volgen
+Contracts and reports	Contracten en rapporten
+More settings	Meer instellingen
+Your shop's name and contact details. They are printed on booking slips, invoices and statements.	De naam en contactgegevens van uw winkel. Ze staan op ontvangstbewijzen, facturen en overzichten.
+Rename fields on the ticket to suit your shop, and choose how numbers are given out.	Geef velden op de bon een naam die bij uw winkel past en kies hoe nummers worden uitgedeeld.
+Repair tracking (QR code and WebLink)	Reparaties volgen (QR-code en WebLink)
+Customers can follow their repair on your shop's website with the WebLink pages.	Klanten kunnen hun reparatie volgen op de website van uw winkel met de WebLink-pagina's.
+Upload the WebLink files to your website by itself.	Zet de WebLink-bestanden zelf op uw website.
+These have windows of their own:	Deze hebben een eigen venster:
+The setup password, staff passwords and what needs one.	Het instellingenwachtwoord, de wachtwoorden van medewerkers en wat er een nodig heeft.
+Email, WhatsApp and text messages to customers.	E-mail, WhatsApp en sms naar klanten.
+Tickets in a browser on the shop's other PCs, and the Android app.	Bonnen in een browser op de andere pc's in de winkel, en de Android-app.
+Language and dark mode are in the Setup menu.	Taal en donkere modus staan in het menu Instellingen.

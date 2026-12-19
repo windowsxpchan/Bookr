@@ -717,7 +717,6 @@ OK	Tamam
 OPEN\nTICKETS	AÇIK\nFİŞLER
 Off	Kapalı
 On	Açık
-On invoices and statements:	Faturalarda ve ekstrelerde:
 On the other PCs, open this address in a web browser:	Diğer bilgisayarlarda bu adresi bir tarayıcıda açın:
 On ticket	Fişte
 Only %lld of %s in stock. Sell %lld anyway?	Stokta yalnızca %lld adet var (%s). Yine de %lld satılsın mı?
@@ -1275,3 +1274,20 @@ Old customers file (customers.dat)	Eski müşteri dosyası (customers.dat)
 Old tickets file (ticket.dat)	Eski iş emri dosyası (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	Kılavuz bulunamadı. "manual" klasörünü Bookr.exe'nin yanına koyun.
 WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	WebLink dosyaları şuraya yazıldı:\n%s\n\nupload.dat, sname.dat, webstock.dat ve currency.dat dosyalarını web sitenizdeki WebLink PHP sayfalarının yanına yükleyin.
+Shop details	Dükkân bilgileri
+Prices and tax	Fiyatlar ve vergi
+Tickets and numbering	Fişler ve numaralandırma
+Receipt printer	Fiş yazıcısı
+Repair tracking	Onarım takibi
+Contracts and reports	Sözleşmeler ve raporlar
+More settings	Diğer ayarlar
+Your shop's name and contact details. They are printed on booking slips, invoices and statements.	Dükkânınızın adı ve iletişim bilgileri. Teslim alma fişlerine, faturalara ve hesap özetlerine basılır.
+Rename fields on the ticket to suit your shop, and choose how numbers are given out.	Fişteki alanları dükkânınıza göre yeniden adlandırın ve numaraların nasıl verileceğini seçin.
+Repair tracking (QR code and WebLink)	Onarım takibi (QR kod ve WebLink)
+Customers can follow their repair on your shop's website with the WebLink pages.	Müşteriler WebLink sayfalarıyla onarımlarını dükkânınızın web sitesinden takip edebilir.
+Upload the WebLink files to your website by itself.	WebLink dosyalarını web sitenize kendisi yükler.
+These have windows of their own:	Bunların kendi pencereleri var:
+The setup password, staff passwords and what needs one.	Kurulum parolası, personel parolaları ve hangi işlerin parola istediği.
+Email, WhatsApp and text messages to customers.	Müşterilere e-posta, WhatsApp ve SMS.
+Tickets in a browser on the shop's other PCs, and the Android app.	Dükkândaki diğer bilgisayarlarda tarayıcıda fişler ve Android uygulaması.
+Language and dark mode are in the Setup menu.	Dil ve koyu mod Kurulum menüsündedir.

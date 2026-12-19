@@ -517,3 +517,12 @@
 #define IDC_CL_TEXT 4825
 
 #endif
+
+/* Settings window: its list of sections, page headings and More settings buttons */
+#define IDC_ST_PAGES 4830
+#define IDC_ST_HEAD0 4831 /* 4831-4837: one heading for each page */
+#define IDC_ST_GO_PW 4840
+#define IDC_ST_GO_EMAIL 4841
+#define IDC_ST_GO_FTP 4842
+#define IDC_ST_GO_LAN 4843
+#define IDC_ST_GO_FTP2 4844

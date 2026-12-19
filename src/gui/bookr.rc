@@ -524,67 +524,110 @@ END
 
 // --------------------------------------------------------------- settings
 
-IDD_SETTINGS DIALOGEX 0, 0, 560, 350
+IDD_SETTINGS DIALOGEX 0, 0, 420, 1720
 STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Settings"
 FONT 9, "Segoe UI"
 BEGIN
-    LTEXT           "&Shop name:", -1, 7, 9, 90, 8
-    EDITTEXT        IDC_ST_SHOP, 100, 7, 173, 13, ES_AUTOHSCROLL
-    LTEXT           "&Tax rate %:", -1, 7, 27, 90, 8
-    EDITTEXT        IDC_ST_TAX, 100, 25, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
-    LTEXT           "&Labour rate per hour:", -1, 7, 45, 90, 8
-    EDITTEXT        IDC_ST_LABOUR, 100, 43, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
-    LTEXT           "Standard stock &markup %:", -1, 7, 63, 90, 8
-    EDITTEXT        IDC_ST_MARKUP, 100, 61, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
-    LTEXT           "Currency &symbol:", -1, 7, 81, 90, 8
-    EDITTEXT        IDC_ST_CURRENCY, 100, 79, 30, 13, ES_AUTOHSCROLL
-    AUTOCHECKBOX    "Charge stock used on &repairs at cost price", IDC_ST_ATCOST, 100, 97, 173, 10
-    LTEXT           "Serial number &label:", -1, 7, 115, 90, 8
-    EDITTEXT        IDC_ST_SERIAL, 100, 113, 100, 13, ES_AUTOHSCROLL
-    LTEXT           """C&ollect on"" label:", -1, 7, 133, 90, 8
-    EDITTEXT        IDC_ST_COLLECT, 100, 131, 100, 13, ES_AUTOHSCROLL
-    LTEXT           """Coll&ected on"" label:", -1, 7, 151, 90, 8
-    EDITTEXT        IDC_ST_COLLECTED, 100, 149, 100, 13, ES_AUTOHSCROLL
-    LTEXT           "Ticket &numbering:", -1, 7, 169, 90, 8
-    COMBOBOX        IDC_ST_NUMMODE, 100, 167, 173, 60, CBS_DROPDOWNLIST | WS_TABSTOP
-    LTEXT           "S&ales numbering:", -1, 7, 187, 90, 8
-    COMBOBOX        IDC_ST_SALENUM, 100, 185, 173, 60, CBS_DROPDOWNLIST | WS_TABSTOP
-    LTEXT           "&WebLink date order:", -1, 7, 205, 90, 8
-    COMBOBOX        IDC_ST_DATEORDER, 100, 203, 173, 60, CBS_DROPDOWNLIST | WS_TABSTOP
-    LTEXT           "On invoices and statements:", -1, 7, 225, 266, 8
-    LTEXT           "Shop a&ddress:", -1, 7, 241, 90, 8
-    EDITTEXT        IDC_ST_ADDRESS, 100, 239, 173, 13, ES_AUTOHSCROLL
-    LTEXT           "Shop &phone:", -1, 7, 259, 90, 8
-    EDITTEXT        IDC_ST_PHONE, 100, 257, 100, 13, ES_AUTOHSCROLL
-    LTEXT           "Shop email:", -1, 7, 277, 90, 8
-    EDITTEXT        IDC_ST_EMAIL, 100, 275, 173, 13, ES_AUTOHSCROLL
-    LTEXT           "Ta&x registration no.:", -1, 7, 295, 90, 8
-    EDITTEXT        IDC_ST_TAXNO, 100, 293, 100, 13, ES_AUTOHSCROLL
-    GROUPBOX        "Receipt printer (booking slips)", -1, 287, 3, 266, 204
-    LTEXT           "Printer:", -1, 295, 19, 60, 8
-    COMBOBOX        IDC_ST_RPRINTER, 358, 17, 187, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    LTEXT           "Paper:", -1, 295, 37, 60, 8
-    COMBOBOX        IDC_ST_RWIDTH, 358, 35, 187, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    LTEXT           "Copies:", -1, 295, 55, 60, 8
-    EDITTEXT        IDC_ST_RCOPIES, 358, 53, 30, 13, ES_AUTOHSCROLL | ES_NUMBER
-    LTEXT           "(2 = customer's and shop's copy)", -1, 394, 55, 151, 8
-    AUTOCHECKBOX    "Print a slip when a new ticket is saved", IDC_ST_RAUTO, 295, 72, 250, 10
-    AUTOCHECKBOX    "Cut the paper after each slip (auto cutter)", IDC_ST_RCUT, 295, 86, 250, 10
-    AUTOCHECKBOX    "Print the text as a &picture (all accents and the € sign)", IDC_ST_RIMAGE, 295, 100, 250, 10
-    LTEXT           "Footer printed on every slip (terms and conditions):", -1, 295, 115, 250, 8
-    EDITTEXT        IDC_ST_RFOOTER, 295, 126, 250, 25, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
-    AUTOCHECKBOX    "Print a &QR code customers scan to track their repair", IDC_ST_RQR, 295, 155, 250, 10
-    LTEXT           "WebLink page:", -1, 295, 171, 60, 8
-    EDITTEXT        IDC_ST_RQRURL, 358, 169, 187, 13, ES_AUTOHSCROLL
-    PUSHBUTTON      "Print test slip", IDC_ST_RTEST, 295, 187, 70, 14
-    LTEXT           "For ESC/POS printers: almost all 58 and 80 mm thermal printers.", -1, 371, 186, 174, 18
-    GROUPBOX        "Service contracts and reports", -1, 287, 213, 266, 106
-    LTEXT           "Te&xt printed on service contracts (terms):", -1, 295, 227, 250, 8
-    EDITTEXT        IDC_ST_CTEXT, 295, 238, 250, 52, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
-    AUTOCHECKBOX    "Also save each report as a spreadsheet (.csv) file", IDC_ST_RCSV, 295, 298, 250, 10
-    DEFPUSHBUTTON   "Save", IDOK, 449, 329, 50, 14
-    PUSHBUTTON      "Cancel", IDCANCEL, 503, 329, 50, 14
+    // The sections on the left; each page below is 240 units tall in this
+    // file, and settings_proc moves them all to the top and shows one at a time.
+    LISTBOX         IDC_ST_PAGES, 7, 7, 100, 236, LBS_NOTIFY | LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOINTEGRALHEIGHT | WS_TABSTOP
+    DEFPUSHBUTTON   "Save", IDOK, 309, 1700, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 363, 1700, 50, 14
+
+    // page 0: shop details (y 7)
+    LTEXT           "Shop details", IDC_ST_HEAD0, 118, 7, 295, 12
+    LTEXT           "", -1, 118, 21, 295, 1, SS_ETCHEDHORZ
+    LTEXT           "Your shop's name and contact details. They are printed on booking slips, invoices and statements.", -1, 118, 27, 295, 18
+    LTEXT           "&Shop name:", -1, 118, 51, 90, 8
+    EDITTEXT        IDC_ST_SHOP, 212, 49, 200, 13, ES_AUTOHSCROLL
+    LTEXT           "Shop a&ddress:", -1, 118, 69, 90, 8
+    EDITTEXT        IDC_ST_ADDRESS, 212, 67, 200, 13, ES_AUTOHSCROLL
+    LTEXT           "Shop &phone:", -1, 118, 87, 90, 8
+    EDITTEXT        IDC_ST_PHONE, 212, 85, 100, 13, ES_AUTOHSCROLL
+    LTEXT           "Shop email:", -1, 118, 105, 90, 8
+    EDITTEXT        IDC_ST_EMAIL, 212, 103, 200, 13, ES_AUTOHSCROLL
+    LTEXT           "Ta&x registration no.:", -1, 118, 123, 90, 8
+    EDITTEXT        IDC_ST_TAXNO, 212, 121, 100, 13, ES_AUTOHSCROLL
+
+    // page 1: prices and tax (y 247)
+    LTEXT           "Prices and tax", 4832, 118, 247, 295, 12
+    LTEXT           "", -1, 118, 261, 295, 1, SS_ETCHEDHORZ
+    LTEXT           "&Tax rate %:", -1, 118, 273, 90, 8
+    EDITTEXT        IDC_ST_TAX, 212, 271, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "&Labour rate per hour:", -1, 118, 291, 90, 8
+    EDITTEXT        IDC_ST_LABOUR, 212, 289, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Standard stock &markup %:", -1, 118, 309, 90, 8
+    EDITTEXT        IDC_ST_MARKUP, 212, 307, 50, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "Currency &symbol:", -1, 118, 327, 90, 8
+    EDITTEXT        IDC_ST_CURRENCY, 212, 325, 30, 13, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "Charge stock used on &repairs at cost price", IDC_ST_ATCOST, 118, 345, 294, 10
+
+    // page 2: tickets (y 487)
+    LTEXT           "Tickets and numbering", 4833, 118, 487, 295, 12
+    LTEXT           "", -1, 118, 501, 295, 1, SS_ETCHEDHORZ
+    LTEXT           "Rename fields on the ticket to suit your shop, and choose how numbers are given out.", -1, 118, 507, 295, 18
+    LTEXT           "Serial number &label:", -1, 118, 531, 90, 8
+    EDITTEXT        IDC_ST_SERIAL, 212, 529, 100, 13, ES_AUTOHSCROLL
+    LTEXT           """C&ollect on"" label:", -1, 118, 549, 90, 8
+    EDITTEXT        IDC_ST_COLLECT, 212, 547, 100, 13, ES_AUTOHSCROLL
+    LTEXT           """Coll&ected on"" label:", -1, 118, 567, 90, 8
+    EDITTEXT        IDC_ST_COLLECTED, 212, 565, 100, 13, ES_AUTOHSCROLL
+    LTEXT           "Ticket &numbering:", -1, 118, 585, 90, 8
+    COMBOBOX        IDC_ST_NUMMODE, 212, 583, 200, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "S&ales numbering:", -1, 118, 603, 90, 8
+    COMBOBOX        IDC_ST_SALENUM, 212, 601, 200, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+
+    // page 3: receipt printer (y 727)
+    LTEXT           "Receipt printer (booking slips)", 4834, 118, 727, 295, 12
+    LTEXT           "", -1, 118, 741, 295, 1, SS_ETCHEDHORZ
+    LTEXT           "Printer:", -1, 118, 753, 90, 8
+    COMBOBOX        IDC_ST_RPRINTER, 212, 751, 200, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Paper:", -1, 118, 771, 90, 8
+    COMBOBOX        IDC_ST_RWIDTH, 212, 769, 200, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Copies:", -1, 118, 789, 90, 8
+    EDITTEXT        IDC_ST_RCOPIES, 212, 787, 30, 13, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "(2 = customer's and shop's copy)", -1, 248, 789, 164, 8
+    AUTOCHECKBOX    "Print a slip when a new ticket is saved", IDC_ST_RAUTO, 118, 807, 294, 10
+    AUTOCHECKBOX    "Cut the paper after each slip (auto cutter)", IDC_ST_RCUT, 118, 821, 294, 10
+    AUTOCHECKBOX    "Print the text as a &picture (all accents and the € sign)", IDC_ST_RIMAGE, 118, 835, 294, 10
+    LTEXT           "Footer printed on every slip (terms and conditions):", -1, 118, 851, 294, 8
+    EDITTEXT        IDC_ST_RFOOTER, 118, 862, 294, 40, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    PUSHBUTTON      "Print test slip", IDC_ST_RTEST, 118, 909, 70, 14
+    LTEXT           "For ESC/POS printers: almost all 58 and 80 mm thermal printers.", -1, 194, 908, 218, 18
+
+    // page 4: repair tracking (y 967)
+    LTEXT           "Repair tracking (QR code and WebLink)", 4835, 118, 967, 295, 12
+    LTEXT           "", -1, 118, 981, 295, 1, SS_ETCHEDHORZ
+    LTEXT           "Customers can follow their repair on your shop's website with the WebLink pages.", -1, 118, 987, 295, 18
+    AUTOCHECKBOX    "Print a &QR code customers scan to track their repair", IDC_ST_RQR, 118, 1009, 294, 10
+    LTEXT           "WebLink page:", -1, 118, 1027, 90, 8
+    EDITTEXT        IDC_ST_RQRURL, 212, 1025, 200, 13, ES_AUTOHSCROLL
+    LTEXT           "&WebLink date order:", -1, 118, 1045, 90, 8
+    COMBOBOX        IDC_ST_DATEORDER, 212, 1043, 200, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    PUSHBUTTON      "&WebLink upload (FTP)...", IDC_ST_GO_FTP2, 118, 1067, 132, 14
+    LTEXT           "Upload the WebLink files to your website by itself.", -1, 256, 1070, 156, 18
+
+    // page 5: contracts and reports (y 1207)
+    LTEXT           "Service contracts and reports", 4836, 118, 1207, 295, 12
+    LTEXT           "", -1, 118, 1221, 295, 1, SS_ETCHEDHORZ
+    LTEXT           "Te&xt printed on service contracts (terms):", -1, 118, 1229, 294, 8
+    EDITTEXT        IDC_ST_CTEXT, 118, 1240, 294, 70, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    AUTOCHECKBOX    "Also save each report as a spreadsheet (.csv) file", IDC_ST_RCSV, 118, 1318, 294, 10
+
+    // page 6: more settings (y 1447)
+    LTEXT           "More settings", 4837, 118, 1447, 295, 12
+    LTEXT           "", -1, 118, 1461, 295, 1, SS_ETCHEDHORZ
+    LTEXT           "These have windows of their own:", -1, 118, 1469, 294, 8
+    PUSHBUTTON      "&Passwords...", IDC_ST_GO_PW, 118, 1483, 132, 14
+    LTEXT           "The setup password, staff passwords and what needs one.", -1, 256, 1486, 156, 18
+    PUSHBUTTON      "&Email and notifications...", IDC_ST_GO_EMAIL, 118, 1505, 132, 14
+    LTEXT           "Email, WhatsApp and text messages to customers.", -1, 256, 1508, 156, 18
+    PUSHBUTTON      "&WebLink upload (FTP)...", IDC_ST_GO_FTP, 118, 1527, 132, 14
+    LTEXT           "Upload the WebLink files to your website by itself.", -1, 256, 1530, 156, 18
+    PUSHBUTTON      "&Network ticket view...", IDC_ST_GO_LAN, 118, 1549, 132, 14
+    LTEXT           "Tickets in a browser on the shop's other PCs, and the Android app.", -1, 256, 1552, 156, 18
+    LTEXT           "Language and dark mode are in the Setup menu.", -1, 118, 1577, 294, 8
 END
 
 // ------------------------------------------------------------- version
