@@ -66,6 +66,7 @@ void wt_settings_defaults(wt_settings *s)
     s->smtp_security = WT_SMTP_STARTTLS;
     s->ftp_port = 21;
     s->lan_port = 8080;
+    s->receipt_qr = true; /* prints once a WebLink page is given */
     s->day_start = 9 * 60;
     s->day_end = 18 * 60;
     s->slot_minutes = 30;

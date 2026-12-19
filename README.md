@@ -304,6 +304,8 @@ shows:
 - the fault, the work required, the estimated cost, the deposit and any
   charges
 - your terms
+- a QR code the customer scans with their phone to follow the repair on your
+  website (on unless turned off; it needs your WebLink page, see below)
 
 Set it up in **Setup > Settings**, under **Receipt printer**:
 
@@ -318,8 +320,8 @@ Set it up in **Setup > Settings**, under **Receipt printer**:
   sends it as a picture (ESC/POS GS v 0), so the euro sign and every accented,
   Greek or Cyrillic letter print as typed. Barcodes and QR codes are unchanged.
 - **Footer**: terms and conditions for every slip.
-- **QR code** (in the **Repair tracking** section): tick **Print a QR code customers scan to track their repair**
-  and type the address of your WebLink status page, such as
+- **QR code** (in the **Repair tracking** section): **Print a QR code customers
+  scan to track their repair** is ticked to start with; type the address of your WebLink status page, such as
   `https://www.myshop.co.uk/repairs/`. The code opens that page with the
   ticket number and the last 4 digits of the customer's phone number filled
   in, so their repair shows straight away. Sales, and customers with no phone

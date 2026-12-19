@@ -988,6 +988,7 @@ static void test_receipt(void)
     wt_buf_free(&b);
 
     /* QR code to the WebLink status page */
+    { wt_settings d; wt_settings_defaults(&d); CHECK(d.receipt_qr && !d.weblink_url[0]); } /* on, no page yet */
     CHECK(!buf_has(&b, "ticket=", 7));
     CHECK(wt_settings_set(&db.settings, "weblink_url", "ftp://x") == WT_ERR_INVALID);
     CHECK(wt_settings_set(&db.settings, "weblink_url", "https://a b") == WT_ERR_INVALID);
