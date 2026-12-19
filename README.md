@@ -1,12 +1,9 @@
 <p align="center">
-  <img src="docs/manual/img/bookr.png" alt="Bookr icon" width="128" height="128">
+  <img src="res/banner.png" alt="Bookr: repair shop ticket tracking for Windows, with a phone app for technicians" width="100%">
 </p>
 
-<h1 align="center">Bookr</h1>
-
 <p align="center">
-  <b>Repair shop ticket tracking for Windows, with a phone app for technicians.</b><br>
-  Book repairs in, print slips, track the work and get paid.
+  <b>Book repairs in, print slips, track the work and get paid.</b>
   <br><i>Made with love for the repair community.</i> ❤️
 </p>
 
@@ -27,10 +24,6 @@
   <a href="https://github.com/windowsxpchan/Bookr/releases/latest"><b>⬇️ Download</b></a> ·
   <a href="https://windowsxpchan.github.io/Bookr/manual/"><b>📖 Manual</b></a> ·
   <a href="docs/Bookr-manual.pdf"><b>🖨️ PDF manual</b></a>
-</p>
-
-<p align="center">
-  <img src="docs/manual/img/home.png" alt="Bookr's home screen" width="820">
 </p>
 
 ---
