@@ -30,7 +30,7 @@
     <string name="status_work_complete">Arbeit erledigt</string>
     <string name="status_ready">Abholbereit</string>
     <string name="filter_all">Alle offenen</string>
-    <string name="filter_pending">Offen</string>
+    <string name="filter_pending">Unerledigt</string>
     <string name="filter_completed">Erledigt</string>
     <string name="priority">Priorität</string>
     <string name="try_again">Erneut versuchen</string>

@@ -314,7 +314,7 @@ All of %s has been received.	%s wurde vollständig erhalten.
 All orders	Alle Bestellungen
 All quotations	Alle Angebote
 All tickets	Alle Aufträge
-All, completed and pending tickets (Ctrl+T)	Aufträge: alle, erledigte und offene (Strg+T)
+All, completed and pending tickets (Ctrl+T)	Aufträge: alle, erledigte und unerledigte (Strg+T)
 Amount	Betrag
 An employee needs at least one working day.	Ein Mitarbeiter braucht mindestens einen Arbeitstag.
 B&rowse...	Du&rchsuchen...
@@ -766,8 +766,8 @@ Payments	Zahlungen
 Payments have been taken on this contract, so it is kept as a record. Open it to cancel it instead.	Auf diesen Vertrag wurden Zahlungen angenommen, er bleibt daher als Nachweis. Öffnen Sie ihn, um ihn zu kündigen.
 Payments have been taken on this lay-by. Refund them and cancel each payment first, then cancel the lay-by.	Auf diese Reservierung wurden Zahlungen angenommen. Erstatten Sie sie, stornieren Sie zuerst jede Zahlung und dann die Reservierung.
 Payments:	Zahlungen:
-Pending	Offen
-Pending tickets (work not complete)	Offene Aufträge (Arbeit nicht erledigt)
+Pending	Unerledigt
+Pending tickets (work not complete)	Unerledigte Aufträge (Arbeit nicht erledigt)
 Per&centage...	Pro&zentsatz...
 Percent	Prozent
 Percentage	Prozentsatz
