@@ -44,13 +44,13 @@ static INT_PTR CALLBACK pay_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         wt_cents due = wt_db_contract_due(&g_app.snap, k);
         char due_s[24], info[200];
         wt_format_fixed2(due, due_s);
-        snprintf(info, sizeof info, "Contract %s for %s.\nStill to pay: %s%s.", k->number,
+        snprintf(info, sizeof info, TR("Contract %s for %s.\nStill to pay: %s%s."), k->number,
                  c ? c->name : "?", g_app.snap.settings.currency, due_s);
         ui_set_text(dlg, IDC_KP_INFO, info);
         ui_set_money(dlg, IDC_KP_AMOUNT, due);
         ui_combo_fill_payment(dlg, IDC_KP_METHOD);
         LRESULT acct = SendDlgItemMessageW(dlg, IDC_KP_METHOD, CB_FINDSTRINGEXACT, (WPARAM)-1,
-                                           (LPARAM)L"Post to account");
+                                           (LPARAM)trw(L"Post to account"));
         if (acct >= 0) /* a contract is paid, not posted to an account */
             SendDlgItemMessageW(dlg, IDC_KP_METHOD, CB_DELETESTRING, (WPARAM)acct, 0);
         SendDlgItemMessageW(dlg, IDC_KP_METHOD, CB_SETCURSEL, 0, 0);
@@ -77,15 +77,15 @@ static INT_PTR CALLBACK pay_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 wt_cents due = k ? wt_db_contract_due(&db, k) : 0;
                 app_abort(&db);
                 if (st == WT_ERR_CONFLICT) {
-                    ui_msg(dlg, MB_ICONWARNING, "This contract has been cancelled.");
+                    ui_msg(dlg, MB_ICONWARNING, TR("This contract has been cancelled."));
                 } else if (st == WT_ERR_INVALID) {
                     char m[24];
                     wt_format_fixed2(due, m);
                     ui_msg(dlg, MB_ICONWARNING,
-                           "Enter an amount from 0.01 up to what is still to pay (%s).", m);
+                           TR("Enter an amount from 0.01 up to what is still to pay (%s)."), m);
                     SetFocus(GetDlgItem(dlg, IDC_KP_AMOUNT));
                 } else {
-                    ui_error(dlg, "Taking the payment failed", st);
+                    ui_error(dlg, TR("Taking the payment failed"), st);
                 }
                 return TRUE;
             }
@@ -105,12 +105,12 @@ bool dlg_contract_payment(HWND owner, const char *number)
     if (!k)
         return false;
     if (k->cancelled) {
-        ui_msg(owner, MB_ICONINFORMATION, "Contract %s has been cancelled: nothing more is owed "
-                                          "on it.", k->number);
+        ui_msg(owner, MB_ICONINFORMATION, TR("Contract %s has been cancelled: nothing more is owed "
+                                          "on it."), k->number);
         return false;
     }
     if (wt_db_contract_due(&g_app.snap, k) <= 0) {
-        ui_msg(owner, MB_ICONINFORMATION, "Contract %s is paid in full.", k->number);
+        ui_msg(owner, MB_ICONINFORMATION, TR("Contract %s is paid in full."), k->number);
         return false;
     }
     pay_ctx cx = {0};
@@ -125,7 +125,8 @@ bool dlg_contract_payment(HWND owner, const char *number)
 static void show_customer(HWND dlg, contract_ctx *cx)
 {
     const wt_customer *c = customer_of(cx->customer);
-    char t[120] = "(choose the customer)";
+    char t[120];
+    WT_SET(t, TR("(choose the customer)"));
     if (c)
         snprintf(t, sizeof t, "%u  %s%s%s", (unsigned)c->number, c->name,
                  c->phone[0] ? "  " : "", c->phone);
@@ -146,7 +147,7 @@ static void fill_payments(HWND dlg, contract_ctx *cx)
         snprintf(id, sizeof id, "%u", (unsigned)p->id);
         wt_date_format(p->date, date);
         wt_format_fixed2(p->amount, amount);
-        const char *cells[] = {id, date, amount, p->method, p->cancelled ? "Cancelled" : ""};
+        const char *cells[] = {id, date, amount, p->method, p->cancelled ? TR("Cancelled") : ""};
         ui_lv_add(lv, (LPARAM)p->id, cells, 5);
     }
     char t[200] = "";
@@ -156,7 +157,7 @@ static void fill_payments(HWND dlg, contract_ctx *cx)
         wt_format_fixed2(wt_db_contract_paid(db, k), paid);
         wt_format_fixed2(wt_db_contract_due(db, k), due);
         wt_format_fixed2(wt_db_contract_cost(db, k), cost);
-        snprintf(t, sizeof t, "Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s", fee,
+        snprintf(t, sizeof t, TR("Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s"), fee,
                  paid, due, cost);
     } else {
         WT_SET(t, "Save the contract to take payments.");
@@ -169,16 +170,17 @@ static void refresh_state(HWND dlg, contract_ctx *cx)
 {
     const wt_contract *k = cx->number[0] ? wt_db_contract(&g_app.snap, cx->number) : NULL;
     bool cancelled = k && k->cancelled;
-    char title[64], state[160] = "New contract";
-    snprintf(title, sizeof title, "Service contract %s", k ? k->number : "(new)");
+    char title[64], state[160];
+    WT_SET(state, TR("New contract"));
+    snprintf(title, sizeof title, TR("Service contract %s"), k ? k->number : TR("(new)"));
     ui_set_window_text(dlg, title);
-    ui_set_text(dlg, IDC_K_NUMBER, k ? k->number : "(new)");
+    ui_set_text(dlg, IDC_K_NUMBER, k ? k->number : TR("(new)"));
     if (k) {
         wt_contract_state s = wt_contract_state_on(k, wt_date_today());
         if (s == WT_CONTRACT_CANCELLED) {
             char d[11];
             wt_date_format(k->cancelled_on, d);
-            snprintf(state, sizeof state, "Cancelled from %s: it can no longer be changed.", d);
+            snprintf(state, sizeof state, TR("Cancelled from %s: it can no longer be changed."), d);
         } else {
             WT_SET(state, wt_contract_state_name(s));
         }
@@ -229,7 +231,7 @@ static bool read_percent(HWND dlg, int id, int64_t *bp, const char *what)
     if (!ui_get_money(dlg, id, 0, bp, what))
         return false;
     if (*bp < 0 || *bp > 10000) {
-        ui_msg(dlg, MB_ICONWARNING, "%s must be a percentage from 0 to 100.", what);
+        ui_msg(dlg, MB_ICONWARNING, TR("%s must be a percentage from 0 to 100."), what);
         SetFocus(GetDlgItem(dlg, id));
         return false;
     }
@@ -249,7 +251,7 @@ static bool save(HWND dlg, contract_ctx *cx)
     }
     k.customer_no = cx->customer;
     if (!k.customer_no) {
-        ui_msg(dlg, MB_ICONWARNING, "Choose the customer first.");
+        ui_msg(dlg, MB_ICONWARNING, TR("Choose the customer first."));
         SetFocus(GetDlgItem(dlg, IDC_K_CHOOSE));
         return false;
     }
@@ -261,19 +263,19 @@ static bool save(HWND dlg, contract_ctx *cx)
         return false;
     wt_trim(k.description);
     if (!k.description[0]) {
-        ui_msg(dlg, MB_ICONWARNING, "Describe the contract, e.g. \"Annual care plan\".");
+        ui_msg(dlg, MB_ICONWARNING, TR("Describe the contract, e.g. \"Annual care plan\"."));
         SetFocus(GetDlgItem(dlg, IDC_K_DESC));
         return false;
     }
     if (k.fee < 0) {
-        ui_msg(dlg, MB_ICONWARNING, "The fee can't be negative.");
+        ui_msg(dlg, MB_ICONWARNING, TR("The fee can't be negative."));
         SetFocus(GetDlgItem(dlg, IDC_K_FEE));
         return false;
     }
     k.start = ui_get_date(dlg, IDC_K_START);
     k.end = ui_get_date(dlg, IDC_K_END);
     if (wt_date_compare(k.start, k.end) > 0) {
-        ui_msg(dlg, MB_ICONWARNING, "The contract must end on or after the day it starts.");
+        ui_msg(dlg, MB_ICONWARNING, TR("The contract must end on or after the day it starts."));
         SetFocus(GetDlgItem(dlg, IDC_K_END));
         return false;
     }
@@ -292,15 +294,15 @@ static bool save(HWND dlg, contract_ctx *cx)
     if (st != WT_OK) {
         app_abort(&db);
         if (st == WT_ERR_CONFLICT) {
-            ui_msg(dlg, MB_ICONWARNING, "This contract has been cancelled.");
+            ui_msg(dlg, MB_ICONWARNING, TR("This contract has been cancelled."));
         } else if (st == WT_ERR_INVALID && k.fee < paid) {
             char m[24];
             wt_format_fixed2(paid, m);
-            ui_msg(dlg, MB_ICONWARNING, "%s has already been paid: the fee can't be less.", m);
+            ui_msg(dlg, MB_ICONWARNING, TR("%s has already been paid: the fee can't be less."), m);
         } else if (st == WT_ERR_NOT_FOUND) {
-            ui_msg(dlg, MB_ICONWARNING, "That customer no longer exists.");
+            ui_msg(dlg, MB_ICONWARNING, TR("That customer no longer exists."));
         } else {
-            ui_error(dlg, "Saving the contract failed", st);
+            ui_error(dlg, TR("Saving the contract failed"), st);
         }
         return false;
     }
@@ -322,7 +324,7 @@ static void cancel_payment(HWND dlg, contract_ctx *cx)
     HWND lv = GetDlgItem(dlg, IDC_K_PAYMENTS);
     int sel = ui_lv_selected(lv);
     if (sel < 0) {
-        ui_msg(dlg, MB_ICONINFORMATION, "Select the payment in the list first.");
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Select the payment in the list first."));
         return;
     }
     uint32_t id = (uint32_t)ui_lv_tag(lv, sel);
@@ -330,14 +332,14 @@ static void cancel_payment(HWND dlg, contract_ctx *cx)
     if (!p)
         return;
     if (p->cancelled) {
-        ui_msg(dlg, MB_ICONINFORMATION, "That payment is already cancelled.");
+        ui_msg(dlg, MB_ICONINFORMATION, TR("That payment is already cancelled."));
         return;
     }
     char m[24];
     wt_format_fixed2(p->amount, m);
     if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2,
-               "Cancel payment %u of %s (%s)?\n\nIt is kept in the list, marked cancelled, and "
-               "the amount is owed again.",
+               TR("Cancel payment %u of %s (%s)?\n\nIt is kept in the list, marked cancelled, and "
+               "the amount is owed again."),
                (unsigned)id, m, p->method) != IDYES)
         return;
     wt_db db;
@@ -346,7 +348,7 @@ static void cancel_payment(HWND dlg, contract_ctx *cx)
     wt_status st = wt_db_cancel_contract_payment(&db, id);
     if (st != WT_OK) {
         app_abort(&db);
-        ui_error(dlg, "Cancelling the payment failed", st);
+        ui_error(dlg, TR("Cancelling the payment failed"), st);
         return;
     }
     if (app_commit(&db))
@@ -357,8 +359,8 @@ static void cancel_payment(HWND dlg, contract_ctx *cx)
 static void cancel_contract(HWND dlg, contract_ctx *cx)
 {
     if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2,
-               "Cancel contract %s from today?\n\nRepairs booked in from today on no longer get "
-               "its discounts, nothing more is owed on it, and it can't be changed again.",
+               TR("Cancel contract %s from today?\n\nRepairs booked in from today on no longer get "
+               "its discounts, nothing more is owed on it, and it can't be changed again."),
                cx->number) != IDYES)
         return;
     wt_db db;
@@ -367,7 +369,7 @@ static void cancel_contract(HWND dlg, contract_ctx *cx)
     wt_status st = wt_db_cancel_contract(&db, cx->number, wt_date_today());
     if (st != WT_OK) {
         app_abort(&db);
-        ui_error(dlg, "Cancelling the contract failed", st);
+        ui_error(dlg, TR("Cancelling the contract failed"), st);
         return;
     }
     if (app_commit(&db))

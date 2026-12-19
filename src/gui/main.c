@@ -36,8 +36,8 @@ static void apply_lan(bool loud)
     bool fresh = strcmp(err, g_lan_err) != 0;
     WT_SET(g_lan_err, err);
     if (loud && fresh)
-        ui_msg(g_app.main, MB_ICONWARNING, "The network ticket view couldn't start.\n\n%s\n\n"
-               "Change the port in Setup > Network ticket view.", err);
+        ui_msg(g_app.main, MB_ICONWARNING, TR("The network ticket view couldn't start.\n\n%s\n\n"
+               "Change the port in Setup > Network ticket view."), err);
 }
 
 static void update_status(void)
@@ -54,9 +54,9 @@ static void update_status(void)
     for (size_t i = 0; i < db->norders; i++)
         orders += wt_order_state_of(&db->orders[i]) != WT_ORDER_COMPLETE;
     char buf[MAX_PATH * 3 + 200];
-    snprintf(buf, sizeof buf, "%s%s   |   %zu open tickets   |   %zu open quotations   |   "
-             "%zu customers   |   %zu stock items (%zu low)   |   %zu stock orders due",
-             g_app.setup_ok && wt_db_has_setup_password(db) ? "Setup: logged on   |   " : "",
+    snprintf(buf, sizeof buf, TR("%s%s   |   %zu open tickets   |   %zu open quotations   |   "
+             "%zu customers   |   %zu stock items (%zu low)   |   %zu stock orders due"),
+             g_app.setup_ok && wt_db_has_setup_password(db) ? TR("Setup: logged on   |   ") : "",
              g_app.dir, open, quotes, db->ncustomers, db->nstock, low, orders);
     char up[400];
     wt_weblink_publish_status(up, sizeof up);
@@ -66,7 +66,7 @@ static void update_status(void)
     }
     if (update_installed()[0]) {
         size_t n = strlen(buf);
-        snprintf(buf + n, sizeof buf - n, "   |   Bookr %s installed: restart Bookr to use it",
+        snprintf(buf + n, sizeof buf - n, TR("   |   Bookr %s installed: restart Bookr to use it"),
                  update_installed());
     }
     int port;
@@ -75,11 +75,11 @@ static void update_status(void)
         lan_addresses(port, addr, sizeof addr);
         addr[strcspn(addr, "\r")] = 0;
         size_t n = strlen(buf);
-        snprintf(buf + n, sizeof buf - n, "   |   Network view: %s",
+        snprintf(buf + n, sizeof buf - n, TR("   |   Network view: %s"),
                  addr[0] ? addr : "on");
     } else if (g_lan_err[0]) {
         size_t n = strlen(buf);
-        snprintf(buf + n, sizeof buf - n, "   |   Network view is off: port %d is in use",
+        snprintf(buf + n, sizeof buf - n, TR("   |   Network view is off: port %d is in use"),
                  db->settings.lan_port);
     }
     ui_set_window_text(W.status, buf);
@@ -99,10 +99,19 @@ static void offer_restart(HWND hwnd)
         return;
     g_ask_update = false;
     if (ui_msg(hwnd, MB_ICONINFORMATION | MB_YESNO,
-               "Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using "
-               "it? If not, it starts the next time Bookr opens.",
+               TR("Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using "
+               "it? If not, it starts the next time Bookr opens."),
                update_installed()) != IDYES)
         return;
+    g_restart = true;
+    SendMessageW(hwnd, WM_CLOSE, 0, 0);
+    if (IsWindow(hwnd))
+        g_restart = false; /* closing was cancelled */
+}
+
+/* Closes Bookr and starts the new version. */
+static void restart_now(HWND hwnd)
+{
     g_restart = true;
     SendMessageW(hwnd, WM_CLOSE, 0, 0);
     if (IsWindow(hwnd))
@@ -121,7 +130,7 @@ static void choose_folder(HWND hwnd)
 {
     BROWSEINFOW bi = {0};
     bi.hwndOwner = hwnd;
-    bi.lpszTitle = L"Choose the Bookr data folder (a shared network folder works too):";
+    bi.lpszTitle = trw(L"Choose the Bookr data folder (a shared network folder works too):");
     bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
     theme_suspend(true); /* Windows' own folder picker keeps its look */
     PIDLIST_ABSOLUTE pidl = SHBrowseForFolderW(&bi);
@@ -145,7 +154,7 @@ static void export_weblink(HWND hwnd)
         return;
     wt_status st = wt_weblink_export(&g_app.snap, out);
     if (st != WT_OK)
-        ui_error(hwnd, "WebLink export failed", st);
+        ui_error(hwnd, TR("WebLink export failed"), st);
     else
         ui_msg(hwnd, MB_ICONINFORMATION,
                "WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and "
@@ -158,7 +167,7 @@ static void set_dark(HWND hwnd, bool dark)
 {
     if (!theme_set_dark(dark)) {
         ui_msg(hwnd, MB_ICONINFORMATION,
-               "Windows is using a high-contrast theme, so Bookr uses its colours.");
+               TR("Windows is using a high-contrast theme, so Bookr uses its colours."));
         return;
     }
     CheckMenuItem(GetMenu(hwnd), IDM_DARK_MODE, MF_BYCOMMAND | (dark ? MF_CHECKED : 0));
@@ -208,7 +217,7 @@ static void open_manual(HWND hwnd)
             wchar_t skip[4];
             if (GetEnvironmentVariableW(L"BOOKR_NO_OPEN", skip, 4) > 0) { /* tests */
                 char *u = ui_utf8(path);
-                ui_msg(hwnd, MB_ICONINFORMATION, "Manual: %s", u);
+                ui_msg(hwnd, MB_ICONINFORMATION, TR("Manual: %s"), u);
                 free(u);
                 return;
             }
@@ -293,8 +302,8 @@ static void on_command(HWND hwnd, int id)
         break;
     case IDM_MANUAL: open_manual(hwnd); break;
     case IDM_UPDATE_NOW:
-        if (!update_start(hwnd, true))
-            ui_msg(hwnd, MB_ICONINFORMATION, "Bookr is already checking for updates.");
+        if (update_window(hwnd, true))
+            restart_now(hwnd);
         break;
     case IDM_UPDATE_AUTO:
         update_set_auto(!update_auto());
@@ -303,7 +312,7 @@ static void on_command(HWND hwnd, int id)
         break;
     case IDM_ABOUT:
         ui_msg(hwnd, MB_ICONINFORMATION,
-               "Bookr " WT_GUI_VERSION "\n\nWork tickets, quotations, customers, stock, stock "
+               "%s\n\n%s", "Bookr " WT_GUI_VERSION, TR("Work tickets, quotations, customers, stock, stock "
                "orders, accounts, service contracts, reports, the work scheduler and the "
                "employee time clock.\n\n"
                "F2 new ticket   F3 edit ticket   Ctrl+T ticket list\n"
@@ -314,9 +323,12 @@ static void on_command(HWND hwnd, int id)
                "Ctrl+O stock orders   Ctrl+Shift+O new stock order\n"
                "Ctrl+L employee time clock\n"
                "Ctrl+J service contracts   F12 reports\n"
-               "Ctrl+R refresh   Ctrl+U WebLink files");
+               "Ctrl+R refresh   Ctrl+U WebLink files"));
         break;
-    default: break;
+    default:
+        if (id >= IDM_LANG_FIRST && id < IDM_LANG_FIRST + 20)
+            lang_choose(hwnd, (UINT)id);
+        break;
     }
     if (changed)
         refresh_view();
@@ -442,8 +454,16 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         if (toolbar_customdraw((NMHDR *)lp, &themed))
             return themed;
         break;
+    case WM_BOOKR_UPDATE_FOUND:
+        /* the check at start found a new version: show it downloading, when
+           nothing else is open */
+        if (IsWindowEnabled(hwnd) && GetLastActivePopup(hwnd) == hwnd && update_window(hwnd, false))
+            restart_now(hwnd);
+        return 0;
     case WM_BOOKR_UPDATE:
-        if (wp == UPDATE_INSTALLED) {
+        if (lp == 2) { /* the update window showed it */
+            update_status();
+        } else if (wp == UPDATE_INSTALLED) {
             update_status();
             g_ask_update = true;
             offer_restart(hwnd);
@@ -509,7 +529,7 @@ static void initial_folder(void)
     if (!g_app.dir[0]) {
         wchar_t buf[MAX_PATH * 2];
         DWORD sz = sizeof buf;
-        if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Bookr", L"DataFolder",
+        if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Bookr", trw(L"DataFolder"),
                          RRF_RT_REG_SZ, NULL, buf, &sz) == ERROR_SUCCESS) {
             char *dir = ui_utf8(buf);
             wt_strcpy(g_app.dir, sizeof g_app.dir, dir);
@@ -546,6 +566,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
                                                 ICC_BAR_CLASSES | ICC_DATE_CLASSES |
                                                 ICC_STANDARD_CLASSES};
     InitCommonControlsEx(&icc);
+    lang_init();
     theme_init();
 
     WNDCLASSEXW wc = {0};
@@ -559,10 +580,10 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
                                    GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), 0);
     wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
     wc.lpszMenuName = MAKEINTRESOURCEW(IDR_MENU);
-    wc.lpszClassName = L"BookrMain";
+    wc.lpszClassName = trw(L"BookrMain");
     RegisterClassExW(&wc);
 
-    g_app.main = CreateWindowExW(0, wc.lpszClassName, L"Bookr", WS_OVERLAPPEDWINDOW,
+    g_app.main = CreateWindowExW(0, wc.lpszClassName, trw(L"Bookr"), WS_OVERLAPPEDWINDOW,
                                  CW_USEDEFAULT, CW_USEDEFAULT, 1040, 660, NULL, NULL, inst, NULL);
     if (!g_app.main)
         return 1;
@@ -570,6 +591,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
     SetWindowPos(g_app.main, NULL, 0, 0, ui_scale(g_app.main, 1040), ui_scale(g_app.main, 660),
                  SWP_NOMOVE | SWP_NOZORDER);
     theme_titlebar(g_app.main);
+    lang_add_menu(GetMenu(g_app.main));
+    lang_menu(GetMenu(g_app.main));
     theme_menu(g_app.main);
     CheckMenuItem(GetMenu(g_app.main), IDM_DARK_MODE, MF_BYCOMMAND | (theme_dark() ? MF_CHECKED : 0));
 
@@ -606,6 +629,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
         wt_db_close(&g_app.snap);
     CoUninitialize();
     theme_shutdown();
+    lang_shutdown();
     if (g_restart)
         update_relaunch();
     return (int)msg.wParam;

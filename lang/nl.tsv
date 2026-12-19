@@ -1,0 +1,1277 @@
+# Bookr - nl. English<TAB>translation, one per line; \n \t \\ as in C.
+# Missing lines show in English. Check with: perl tools/lang_check.pl
+   -   service contract %s: %s%% off labour, %s%% off parts	   -   servicecontract %s: %s%% korting op arbeid, %s%% op onderdelen
+   |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s geïnstalleerd: start Bookr opnieuw om het te gebruiken
+   |   CLOSED	   |   GESLOTEN
+   |   CONVERTED to ticket %s	   |   OMGEZET in bon %s
+   |   DECLINED	   |   AFGEWEZEN
+   |   Network view is off: port %d is in use	   |   Netwerkweergave uit: poort %d is in gebruik
+   |   Network view: %s	   |   Netwerkweergave: %s
+ (stock 	 (voorraad 
+ + stock	 + voorraad
+ The item goes back into stock.	 Het artikel gaat terug naar de voorraad.
+ Your data is unchanged.	 Uw gegevens zijn niet veranderd.
+ less %s%%	 min %s%%
+"Collect on" label	Label "Ophalen op"
+"Collected on" label	Label "Opgehaald op"
+%d characters a line	%d tekens per regel
+%d completed ticket	%d voltooide bon
+%d completed tickets	%d voltooide bonnen
+%d contract	%d contract
+%d contracts	%d contracten
+%d customer	%d klant
+%d customers	%d klanten
+%d lay-by	%d reservering
+%d lay-bys	%d reserveringen
+%d order	%d bestelling
+%d orders	%d bestellingen
+%d pending ticket	%d openstaande bon
+%d pending tickets	%d openstaande bonnen
+%d quotation	%d offerte
+%d quotations	%d offertes
+%d stock item	%d voorraadartikel
+%d stock items	%d voorraadartikelen
+%d supplier	%d leverancier
+%d suppliers	%d leveranciers
+%d ticket	%d bon
+%d tickets	%d bonnen
+%s  %s\nIn stock: %lld	%s  %s\nOp voorraad: %lld
+%s  %s\nNow in stock: %lld %s	%s  %s\nNu op voorraad: %lld %s
+%s  %s\nOrdered %lld, received %lld so far.	%s  %s\n%lld besteld, tot nu toe %lld ontvangen.
+%s %s   |   Customer %u: %s%s%s   |   Received %s%s	%s %s   |   Klant %u: %s%s%s   |   Ontvangen %s%s
+%s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?	%s %s %s aan bon %s.\n\nToevoegen aan de bon als arbeid: %s van %s tegen %s per uur?
+%s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.	%s %s %s aan bon %s.\n\nDe bon is %s, dus de tijd kan niet worden toegevoegd.
+%s %s less than a minute on ticket %s, so there is no labour to add.	%s %s minder dan een minuut aan bon %s, dus er is geen arbeid toe te voegen.
+%s %s no longer exists (removed on another computer?).	%s %s bestaat niet meer (verwijderd op een andere computer?).
+%s (account holder %u)	%s (rekeninghouder %u)
+%s (error %lu).	%s (fout %lu).
+%s (internet error %lu).	%s (internetfout %lu).
+%s has a flexible price: enter the price.	%s heeft een vrije prijs: vul de prijs in.
+%s has already been paid: the fee can't be less.	%s is al betaald: het bedrag kan niet lager zijn.
+%s has no email address. Add one on the customer's details, or use WhatsApp or a text.	%s heeft geen e-mailadres. Voeg er een toe bij de klantgegevens, of gebruik WhatsApp of een sms.
+%s has no usable contact number for WhatsApp.	%s heeft geen nummer dat WhatsApp kan gebruiken.
+%s has time clock entries, so they can't be removed. Their entries are kept for the time clock reports.	%s heeft prikklokregels, dus kan niet worden verwijderd. De regels blijven voor de rapporten.
+%s is already clocked on to another job (on another computer, perhaps).	%s is al ingeklokt op een ander werk (misschien op een andere computer).
+%s is already on this order: change its line instead.	%s staat al op deze bestelling: wijzig de regel.
+%s is clocked on to another job, so this one must be clocked off.	%s is ingeklokt op een ander werk, dus dat moet worden uitgeklokt.
+%s is clocked on to ticket %s (%s) since %s: %s so far.	%s is ingeklokt op bon %s (%s) sinds %s: tot nu toe %s.
+%s is no longer clocked on (on another computer, perhaps).	%s is niet meer ingeklokt (misschien op een andere computer).
+%s is not clocked on.	%s is niet ingeklokt.
+%s is now oversold: %lld in stock.	%s is nu oververkocht: %lld op voorraad.
+%s is too long (at most %u characters).	%s is te lang (hoogstens %u tekens).
+%s is too long (at most %zu characters).	%s is te lang (hoogstens %zu tekens).
+%s must be a percentage from 0 to 100.	%s moet een percentage van 0 tot 100 zijn.
+%s must be a whole number of at least %lld.	%s moet een geheel getal van minstens %lld zijn.
+%s needs the setup password.	%s heeft het instellingenwachtwoord nodig.
+%s on %s	%s op %s
+%s shows %lld in stock.	%s geeft %lld op voorraad.
+%s today	%s vandaag
+%s%% of labour%s	%s%% van de arbeid%s
+%s%s   |   %zu open tickets   |   %zu open quotations   |   %zu customers   |   %zu stock items (%zu low)   |   %zu stock orders due	%s%s   |   %zu open bonnen   |   %zu open offertes   |   %zu klanten   |   %zu voorraadartikelen (%zu bijna op)   |   %zu bestellingen onderweg
+%s, record %zu:\n\n%s\n\nNothing was changed.	%s, record %zu:\n\n%s\n\nEr is niets veranderd.
+%s, started %s: %s\n%s%s%s\n%s%s%s%s	%s, gestart %s: %s\n%s%s%s\n%s%s%s%s
+%s.  %zu booked.	%s.  %zu geboekt.
+%s: "%s" is not a valid amount.	%s: "%s" is geen geldig bedrag.
+%s: %lld%s%s in stock, price %s%s	%s: %lld%s%s op voorraad, prijs %s%s
+%s: GitHub couldn't be reached. Is this computer on the internet?	%s: GitHub is niet bereikbaar. Is deze computer met internet verbonden?
+%s: the week of %s	%s: de week van %s
+%s: this computer couldn't make a secure connection to GitHub (error %lu). On Windows 7, install Windows Update KB3140245, tick "Use TLS 1.2" in Internet Options > Advanced, and check the date and time are right.	%s: deze computer kon geen veilige verbinding met GitHub maken (fout %lu). Installeer op Windows 7 update KB3140245, vink "TLS 1.2 gebruiken" aan bij Internetopties > Geavanceerd en controleer de datum en tijd.
+%s\n\n%s\n\nNothing was changed.	%s\n\n%s\n\nEr is niets veranderd.
+%zu line%s could not be received because the stock item has been removed.	%zu regel(s)%.0s konden niet worden ontvangen omdat het voorraadartikel is verwijderd.
+&About Bookr	&Over Bookr
+&Accept payment...	&Betaling ontvangen...
+&Accounts	&Rekeningen
+&Add holiday...	&Vakantie toevoegen...
+&Add item...	&Artikel toevoegen...
+&Add stock item...	&Voorraadartikel toevoegen...
+&Add the time to the ticket as labour	&Tijd als arbeid aan de bon toevoegen
+&Add to ticket	&Aan bon toevoegen
+&Add...	&Toevoegen...
+&Address:	&Adres:
+&Amount for the selected ticket:	&Bedrag voor de gekozen bon:
+&Amount:	&Bedrag:
+&Back up data...	&Back-up van gegevens...
+&Bill to:	&Factuur aan:
+&Book work...	Werk &inplannen...
+&Browse...	&Bladeren...
+&Cancel contract...	Contract &opzeggen...
+&Cancel payment...	Betaling &annuleren...
+&Category:	&Categorie:
+&Change...	&Wijzigen...
+&Choose	&Kiezen
+&Closes:	&Sluit:
+&Commission %:	&Commissie %:
+&Contact:	&Contact:
+&Continue	&Doorgaan
+&Convert to ticket...	&Omzetten in bon...
+&Copy for a text	&Kopiëren voor sms
+&Customer list...	&Klantenlijst...
+&Customer:	&Klant:
+&Customers	&Klanten
+&Dark mode	&Donkere modus
+&Date received:	&Ontvangstdatum:
+&Date:	&Datum:
+&Delete	&Verwijderen
+&Delete order	Bestelling &verwijderen
+&Delete...	&Verwijderen...
+&Description:	&Omschrijving:
+&Discount %:	&Korting %:
+&Discount amount:	&Kortingsbedrag:
+&Edit ticket...	Bon &bewerken...
+&Edit...	&Bewerken...
+&Email and notifications...	&E-mail en meldingen...
+&Email:	&E-mail:
+&Employee:	&Medewerker:
+&Employees...	&Medewerkers...
+&Export WebLink files	WebLink-bestanden &exporteren
+&File	&Bestand
+&First payment:	&Eerste betaling:
+&Folder:	&Map:
+&From:	&Van:
+&Help	&Help
+&Holidays and breaks...	&Vakanties en pauzes...
+&Import old WorkTracer data...	Oude WorkTracer-gegevens &importeren...
+&Install updates automatically	Updates automatisch &installeren
+&Item:	&Artikel:
+&Keep the current price	Huidige prijs &behouden
+&Labour rate per hour:	&Uurtarief arbeid:
+&Language	&Taal
+&Lay-bys (payments, release)...	&Reserveringen (betalingen, afgifte)...
+&Log on / log off setup...	Instellingen &aanmelden / afmelden...
+&Manufacturer:	&Fabrikant:
+&Message:	&Bericht:
+&Mobile:	&Mobiel:
+&Modify...	&Wijzigen...
+&Name:	&Naam:
+&Network ticket view...	&Netwerkweergave van bonnen...
+&New contract...	&Nieuw contract...
+&New customer...	&Nieuwe klant...
+&New item...	&Nieuw artikel...
+&New lay-by...	&Nieuwe reservering...
+&New order...	&Nieuwe bestelling...
+&New quotation...	&Nieuwe offerte...
+&New service contract...	&Nieuw servicecontract...
+&New setup password:	&Nieuw instellingenwachtwoord:
+&New stock order...	&Nieuwe voorraadbestelling...
+&New supplier...	&Nieuwe leverancier...
+&New ticket...	&Nieuwe bon...
+&New...	&Nieuw...
+&Next day >	&Volgende dag >
+&Note:	&Notitie:
+&Notes (not printed):	&Notities (niet afgedrukt):
+&Notes:	&Notities:
+&Notify...	&Melden...
+&Offer a backup each time Bookr closes	&Een back-up aanbieden telkens als Bookr sluit
+&Only accounts that owe money	&Alleen rekeningen met schuld
+&Open	&Openen
+&Open data folder...	Gegevensmap &openen...
+&Open scheduler...	Planning &openen...
+&Open ticket	Bon &openen
+&Open tickets...	&Open bonnen...
+&Opens:	&Opent:
+&Orders...	&Bestellingen...
+&Passwords...	&Wachtwoorden...
+&Payment method:	&Betaalmethode:
+&Percentage:	&Percentage:
+&Period:	&Periode:
+&Postcode / zip:	&Postcode:
+&Price each:	&Stukprijs:
+&Price:	&Prijs:
+&Print order	Bestelling &afdrukken
+&Print quotation	Offerte &afdrukken
+&Print slip	Bon&briefje afdrukken
+&Print worksheet...	Werkblad &afdrukken...
+&Priority	&Prioriteit
+&Quantity received:	Ontvangen &aantal:
+&Quantity:	&Aantal:
+&Quotations	&Offertes
+&Rate per hour:	&Tarief:
+&Ready to collect:	&Klaar om op te halen:
+&Receive...	&Ontvangen...
+&Refresh	&Vernieuwen
+&Release item	Artikel &afgeven
+&Remove	&Verwijderen
+&Remove item	Artikel &verwijderen
+&Remove password	Wachtwoord &verwijderen
+&Reorder level:	&Bestelniveau:
+&Reports	&Rapporten
+&Reports...	&Rapporten...
+&Restart now	Nu &opnieuw starten
+&Restore backup...	Back-up &terugzetten...
+&Retrieve quotation...	Offerte &ophalen...
+&Sales price:	&Verkoopprijs:
+&Server:	&Server:
+&Service contracts...	&Servicecontracten...
+&Set the price to:	Prijs &instellen op:
+&Settings...	&Instellingen...
+&Shop name:	&Winkelnaam:
+&Show:	&Tonen:
+&Slots:	&Tijdvakken:
+&Status:	&Status:
+&Stock	&Voorraad
+&Stock item...	&Voorraadartikel...
+&Stock list...	&Voorraadlijst...
+&Stock orders...	&Voorraadbestellingen...
+&Tax rate %:	&Btw-tarief %:
+&Taxable	&Btw-plichtig
+&Ticket number:	&Bonnummer:
+&Ticket:	&Bon:
+&Tickets	&Bonnen
+&Time:	&Tijd:
+&To:	&Tot:
+&Today	&Vandaag
+&Turn on the network ticket view	Netwerkweergave van bonnen &aanzetten
+&Unit:	&Eenheid:
+&User name:	&Gebruikersnaam:
+&View and print	&Bekijken en afdrukken
+&Walk-in customer	&Passant
+&WebLink date order:	&WebLink-datumvolgorde:
+&WebLink upload (FTP)...	&WebLink-upload (FTP)...
+&WhatsApp...	&WhatsApp...
+&Who:	&Wie:
+&Work required (printed on the quotation):	&Benodigd werk (op de offerte afgedrukt):
+&Work required:	&Benodigd werk:
+(2 = customer's and shop's copy)	(2 = klantexemplaar en winkelexemplaar)
+(add any lay-by surcharge)	(voeg eventuele reserveringskosten toe)
+(blank = next number)	(leeg = volgend nummer)
+(blank = none)	(leeg = geen)
+(choose the customer)	(kies de klant)
+(clocked on)	(ingeklokt)
+(given when saved)	(toegekend bij opslaan)
+(kept on this PC only)	(alleen op deze pc bewaard)
+(new)	(nieuw)
+(no notes for this version)	(geen notities bij deze versie)
+(no ticket)	(geen bon)
+(none)	(geen)
+(removed)	(verwijderd)
+(turned off)	(uitgeschakeld)
+(usually 8080)	(meestal 8080)
+(walk-in)	(passant)
+*** PRIORITY ***	*** PRIORITEIT ***
+, made %s	, gemaakt %s
+, serial %s	, serienr. %s
+- new	- nieuw
+1 hour	1 uur
+15 minutes	15 minuten
+30 minutes	30 minuten
+58 mm (32 characters a line)	58 mm (32 tekens per regel)
+80 mm (42 characters a line)	80 mm (42 tekens per regel)
+80 mm (48 characters a line)	80 mm (48 tekens per regel)
+< Pre&vious day	< &Vorige dag
+A password is 4 to 64 characters.	Een wachtwoord heeft 4 tot 64 tekens.
+A setup password is set. Type a new one only to change it.	Er is een instellingenwachtwoord ingesteld. Typ alleen een nieuw om het te wijzigen.
+A stock item comes out of stock now, kept for the customer until it's paid for.	Het voorraadartikel gaat nu uit de voorraad en wordt voor de klant bewaard tot het betaald is.
+A test message was sent to %s.	Er is een testbericht naar %s gestuurd.
+A walk-in sale can only be posted to an account holder: add one under Accounts > Account holders first.	Een passantverkoop kan alleen op een rekeninghouder worden gezet: voeg er eerst een toe via Rekeningen > Rekeninghouders.
+A walk-in sale can't be posted to an account: choose the customer first.	Een passantverkoop kan niet op rekening: kies eerst de klant.
+Accents:	Accenten:
+Accept account payment	Betaling op rekening ontvangen
+Accept an account payment (F7)	Een betaling op rekening ontvangen (F7)
+Accept payment	Betaling ontvangen
+Accept payment: choose account	Betaling ontvangen: kies de rekening
+Account	Rekening
+Account &holders...	&Rekeninghouders...
+Account &statement...	Rekening&overzicht...
+Account holder	Rekeninghouder
+Account holders	Rekeninghouders
+Account payments have been taken for this ticket, so it can't be reopened.\nCancel them first (Accounts > Cancel payment).	Voor deze bon zijn betalingen op rekening ontvangen, dus hij kan niet worden heropend.\nAnnuleer ze eerst (Rekeningen > Betaling annuleren).
+Account statement	Rekeningoverzicht
+Account statement: choose account	Rekeningoverzicht: kies de rekening
+Account: %s\nBalance owed: %s	Rekening: %s\nTe betalen: %s
+Add	Toevoegen
+Add &break...	&Pauze toevoegen...
+Add &labour...	&Arbeid toevoegen...
+Add a customer	Een klant toevoegen
+Add a note	Een notitie toevoegen
+Add as &labour	Als &arbeid toevoegen
+Add charge	Regel toevoegen
+Add hourly labour	Arbeid per uur toevoegen
+Add non-inventory part	Onderdeel buiten voorraad toevoegen
+Add note	Notitie toevoegen
+Add p&art...	&Onderdeel...
+Add percentage charge	Procentregel toevoegen
+Add s&tock...	&Voorraad...
+Add stock item	Voorraadartikel toevoegen
+Add this time to ticket %s as labour, at the standard rate?	Deze tijd als arbeid aan bon %s toevoegen, tegen het standaardtarief?
+Add to the order	Aan bestelling toevoegen
+Add your employees first: Scheduler > Employees, or the Employees button.	Voeg eerst uw medewerkers toe: Planning > Medewerkers, of de knop Medewerkers.
+Add your employees first: Scheduler > Employees.	Voeg eerst uw medewerkers toe: Planning > Medewerkers.
+Added to the ticket as labour.	Als arbeid aan de bon toegevoegd.
+Adding the charge failed: %s.	De regel kon niet worden toegevoegd: %s.
+Adding the item failed	Het artikel kon niet worden toegevoegd
+Adding the labour failed	De arbeid kon niet worden toegevoegd
+Adding the stock failed: %s.	De voorraad kon niet worden toegevoegd: %s.
+Address	Adres
+All &customers, with their tickets, quotations, contracts and lay-bys	Alle &klanten, met hun bonnen, offertes, contracten en reserveringen
+All &tickets, with their payments and time clock entries	Alle &bonnen, met hun betalingen en prikklokregels
+All contracts	Alle contracten
+All dates	Alle datums
+All employees	Alle medewerkers
+All entries	Alle regels
+All items	Alle artikelen
+All lay-bys	Alle reserveringen
+All of %s has been received.	Alles van %s is ontvangen.
+All orders	Alle bestellingen
+All quotations	Alle offertes
+All tickets	Alle bonnen
+All, completed and pending tickets (Ctrl+T)	Bonnen: alle, voltooide en openstaande (Ctrl+T)
+Amount	Bedrag
+An employee needs at least one working day.	Een medewerker heeft minstens één werkdag nodig.
+B&rowse...	Blade&ren...
+Back &up now	Nu &back-up maken
+Back up &to:	Back-up &naar:
+Back up the data to %s before closing?	Een back-up van de gegevens naar %s maken voor het sluiten?
+Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s	Back-up van %zu gegevensbestanden (%zu bonnen, %zu klanten, %zu voorraadartikelen) gemaakt naar:\n\n%s
+Backing up to %s failed: %s.	De back-up naar %s is mislukt: %s.
+Balance	Saldo
+Balance due: %s%s\nThe ticket will be marked collected and closed.	Te betalen: %s%s\nDe bon wordt als opgehaald gemarkeerd en gesloten.
+Bank transfer	Bankoverschrijving
+Based on labour &and stock (not labour only)	Op arbeid &en voorraad (niet alleen arbeid)
+Before import	Voor de import
+Before reset	Voor het leegmaken
+Book work	Werk inplannen
+Book work for your employees (F11)	Werk inplannen voor uw medewerkers (F11)
+Booked in	Ontvangen
+Booked work	Ingepland werk
+Booking	Afspraak
+Booking the work failed	Het werk kon niet worden ingepland
+Bookr %s  (%s)	Bookr %s  (%s)
+Bookr %s has been downloaded and installed. Restart Bookr to start using it; if not, it starts the next time Bookr opens.	Bookr %s is gedownload en geïnstalleerd. Start Bookr opnieuw om het te gebruiken; anders start het de volgende keer dat Bookr opent.
+Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using it? If not, it starts the next time Bookr opens.	Bookr %s is gedownload en geïnstalleerd.\n\nBookr nu opnieuw starten om het te gebruiken? Anders start het de volgende keer dat Bookr opent.
+Bookr %s has been installed.	Bookr %s is geïnstalleerd.
+Bookr %s is out, but it can't be installed automatically. Download it from github.com/windowsxpchan/Bookr/releases.	Bookr %s is uit, maar kan niet automatisch worden geïnstalleerd. Download het van github.com/windowsxpchan/Bookr/releases.
+Bookr &manual	&Handleiding van Bookr
+Bookr can send the WebLink files to the shop website itself, to the folder holding the WebLink pages. Your web host gives the FTP details.	Bookr kan de WebLink-bestanden zelf naar de website van de winkel sturen, in de map met de WebLink-pagina's. Uw webhost geeft u de FTP-gegevens.
+Bookr shows the new language after it restarts. Restart now?	Bookr toont de nieuwe taal na een herstart. Nu opnieuw starten?
+Bookr test message	Testbericht van Bookr
+Bookr update	Bookr-update
+Bookr's program folder can't be written to, so the update couldn't be installed. Move Bookr to a folder you can change (not Program Files), or install the new version by hand.	Er kan niet in de programmamap van Bookr worden geschreven, dus de update is niet geïnstalleerd. Verplaats Bookr naar een map die u kunt wijzigen (niet Program Files), of installeer de nieuwe versie met de hand.
+Bookr's program folder couldn't be found.	De programmamap van Bookr is niet gevonden.
+Break	Pauze
+Brief &description:	&Korte omschrijving:
+Brief description	Korte omschrijving
+C&hange...	&Wijzigen...
+C&hoose...	&Kiezen...
+C&ollected	&Opgehaald
+C&ontact number:	C&ontactnummer:
+C&ost price:	&Inkoopprijs:
+CUSTOMER COPY	KLANTEXEMPLAAR
+CUSTOMERS	KLANTEN
+Ca&ncel payment	Betaling a&nnuleren
+Cancel	Annuleren
+Cancel &lay-by	&Reservering annuleren
+Cancel &payment	&Betaling annuleren
+Cancel account payment	Betaling op rekening annuleren
+Cancel contract %s from today?\n\nRepairs booked in from today on no longer get its discounts, nothing more is owed on it, and it can't be changed again.	Contract %s per vandaag opzeggen?\n\nReparaties vanaf vandaag krijgen de kortingen niet meer, er is niets meer verschuldigd en het kan niet meer worden gewijzigd.
+Cancel lay-by %s?%s	Reservering %s annuleren?%s
+Cancel pa&yment	Betaling annu&leren
+Cancel payment %u of %s (%s)?\n\nIt is kept in the list, marked cancelled, and the amount is owed again.	Betaling %u van %s (%s) annuleren?\n\nZe blijft in de lijst, gemarkeerd als geannuleerd, en het bedrag is weer verschuldigd.
+Cancel payment %u: %s by %s for ticket %s?\n\nThe amount goes back on the account.	Betaling %u annuleren: %s per %s voor bon %s?\n\nHet bedrag gaat terug op de rekening.
+Cancel payment: choose account	Betaling annuleren: kies de rekening
+Cancel this sale?	Deze verkoop annuleren?
+Cancelled	Geannuleerd
+Cancelled from %s: it can no longer be changed.	Geannuleerd per %s: kan niet meer worden gewijzigd.
+Cancelling the contract failed	Het contract kon niet worden opgezegd
+Cancelling the lay-by failed	De reservering kon niet worden geannuleerd
+Cancelling the payment failed	De betaling kon niet worden geannuleerd
+Cannot open the data folder	Kan de gegevensmap niet openen
+Cannot read %s, line %zu: %s.\n\nData folder: %s	Kan %s, regel %zu niet lezen: %s.\n\nGegevensmap: %s
+Cannot read %s: %s.\n\nData folder: %s	Kan %s niet lezen: %s.\n\nGegevensmap: %s
+Cannot use %s as the data folder: %s.	Kan %s niet als gegevensmap gebruiken: %s.
+Cash	Contant
+Category	Categorie
+Change	Wijzigen
+Change the order line	Bestelregel wijzigen
+Changing the line failed	De regel kon niet worden gewijzigd
+Charge stock used on &repairs at cost price	Voorraad gebruikt bij &reparaties tegen inkoopprijs rekenen
+Charges	Regels
+Charges (saved as soon as you add or remove them; * = not taxed):	Regels (opgeslagen zodra u ze toevoegt of verwijdert; * = btw-vrij):
+Charges:	Regels:
+Check for &updates now	Nu op &updates controleren
+Checking for updates failed	Controleren op updates is mislukt
+Checking for updates...	Controleren op updates...
+Cheque	Cheque
+Choose a customer from the list, or click New customer.	Kies een klant uit de lijst, of klik op Nieuwe klant.
+Choose a folder other than the data folder itself, such as a flash drive.	Kies een andere map dan de gegevensmap, zoals een usb-stick.
+Choose a report	Kies een rapport
+Choose a status.	Kies een status.
+Choose a stock item from the list.	Kies een voorraadartikel uit de lijst.
+Choose account	Kies rekening
+Choose an account in the list.	Kies een rekening in de lijst.
+Choose customer	Kies klant
+Choose dates	Kies datums
+Choose how it was paid.	Kies hoe er is betaald.
+Choose how the first payment was made.	Kies hoe de eerste betaling is gedaan.
+Choose how the money was paid (cash, card, cheque...).	Kies hoe het geld is betaald (contant, kaart, cheque...).
+Choose stock item	Kies voorraadartikel
+Choose the Bookr data folder (a shared network folder works too):	Kies de gegevensmap van Bookr (een gedeelde netwerkmap kan ook):
+Choose the backup to restore: a "Bookr backup" folder (or the "Before restore" folder in the data folder's backups folder, to undo a restore).	Kies de back-up om terug te zetten: een map "Bookr backup" (of de map "Before restore" in de back-upmap van de gegevensmap, om een terugzetting ongedaan te maken).
+Choose the customer first.	Kies eerst de klant.
+Choose the customer for this report.	Kies de klant voor dit rapport.
+Choose the customer.	Kies de klant.
+Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.	Kies de bestanden uit de gegevensmap van de oude WorkTracer. De klanten en bonnen hier worden vervangen door die uit de bestanden, met hun nummers. Dubbele nummers worden overgeslagen.
+Choose the folder to back up to, so Bookr knows where to put the backup when it closes.	Kies de back-upmap, zodat Bookr weet waar de back-up bij het sluiten heen moet.
+Choose the folder to back up to.	Kies de back-upmap.
+Choose the kind of charge.	Kies het soort regel.
+Choose the payment method.	Kies de betaalmethode.
+Choose the payment to cancel.	Kies de betaling om te annuleren.
+Choose the stock item or type the item.	Kies het voorraadartikel of typ het artikel.
+Choose the supplier	Kies leverancier
+Choose the ticket first.	Kies eerst de bon.
+Choose the ticket to clock on to, or make a new one.	Kies de bon om op in te klokken, of maak een nieuwe.
+Choose the ticket to delete first.	Kies eerst de bon om te verwijderen.
+Choose where to keep backups (a flash drive is best):	Kies waar back-ups worden bewaard (liefst een usb-stick):
+Clear	Wissen
+Click a free time to book work, booked work to change it, a name for their week.   F10 / F12: previous / next day.   Red: in progress   Green: done   Grey: closed   Yellow: no ticket   ▶ more later	Klik op een vrije tijd om in te plannen, op ingepland werk om het te wijzigen, op een naam voor diens week.   F10 / F12: vorige / volgende dag.   Rood: bezig   Groen: klaar   Grijs: gesloten   Geel: geen bon   ▶ later meer
+Clock &on	&Inklokken
+Clock employees on and off tickets (Ctrl+L)	Medewerkers in- en uitklokken op bonnen (Ctrl+L)
+Clock o&ff	&Uitklokken
+Clocked o&ff:	&Uitgeklokt:
+Clocked o&n:	&Ingeklokt:
+Clocked on now	Nu ingeklokt
+Clocking off failed	Uitklokken is mislukt
+Clocking on failed	Inklokken is mislukt
+Close	Sluiten
+Close Bookr without a backup?	Bookr sluiten zonder back-up?
+Close tic&ket...	Bon &sluiten...
+Close ticket	Bon sluiten
+Closed	Gesloten
+Closing the ticket failed: %s.	De bon kon niet worden gesloten: %s.
+Co&ntracts	Co&ntracten
+Collect on	Ophalen op
+Collect on:	Ophalen op:
+Collected on	Opgehaald op
+Commission	Commissie
+Commission is a percentage, up to 100.	De commissie is een percentage, tot 100.
+Complete	Voltooien
+Complete sale	Verkoop voltooien
+Completed	Voltooid
+Completed, waiting for collection	Voltooid, wacht op ophalen
+Con&vert to ticket	&Omzetten in bon
+Contact	Contact
+Contact number	Contactnummer
+Contract	Contract
+Contract %s for %s.\nStill to pay: %s%s.	Contract %s voor %s.\nNog te betalen: %s%s.
+Contract %s has been cancelled: nothing more is owed on it.	Contract %s is opgezegd: er is niets meer verschuldigd.
+Contract %s is paid in full.	Contract %s is volledig betaald.
+Contract &payment...	Contract&betaling...
+Contract f&ee:	Contract&bedrag:
+Contract fee	Contractbedrag
+Contract number, customer or description	Contractnummer, klant of omschrijving
+Contract payment	Contractbetaling
+Contract:	Contract:
+Contracts	Contracten
+Converted	Omgezet
+Converting the quotation failed	De offerte kon niet worden omgezet
+Converting the quotation failed: %s.	De offerte kon niet worden omgezet: %s.
+Copies	Exemplaren
+Copies:	Exemplaren:
+Cost plus &markup %:	Inkoop plus &opslag %:
+Cost price	Inkoopprijs
+Country code	Landcode
+Create	Aanmaken
+Create and &print	Aanmaken en &afdrukken
+Create invoice	Factuur maken
+Create statement	Overzicht maken
+Creating the page failed	De pagina kon niet worden gemaakt
+Creating the quotation failed	De offerte kon niet worden gemaakt
+Creating the ticket failed	De bon kon niet worden gemaakt
+Credit card	Creditcard
+Currency &symbol:	&Valutasymbool:
+Currency symbol	Valutasymbool
+Currency:	Valuta:
+Current	Huidig
+Customer	Klant
+Customer %u removed.	Klant %u verwijderd.
+Customer declin&ed	Klant heeft &afgewezen
+Customer details saved.	Klantgegevens opgeslagen.
+Customer no.:	Klantnr.:
+Customer number	Klantnummer
+Customer:	Klant:
+Customer: %s (%u)	Klant: %s (%u)
+Customer: walk-in	Klant: passant
+Customers	Klanten
+Customers file	Klantenbestand
+Cut the paper after each slip (auto cutter)	Papier afsnijden na elk bonnetje (automatische snijder)
+D&eposit:	&Aanbetaling:
+D&iscount %:	Ko&rting %:
+Data backup	Back-up van gegevens
+Date	Datum
+Day	Dag
+Day off	Vrije dag
+Day/month/year	Dag/maand/jaar
+Days off	Vrije dagen
+Days off every week	Vrije dagen elke week
+Debit card	Pinpas
+Declined	Afgewezen
+Delete	Verwijderen
+Delete all %zu customers and all %zu tickets, with their quotations, contracts, lay-bys, payments and time clock entries?\n\nThis applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Alle %zu klanten en alle %zu bonnen verwijderen, met hun offertes, contracten, reserveringen, betalingen en prikklokregels?\n\nDit geldt op elke computer die de gegevensmap deelt. Eerst wordt een kopie van de gegevens in de back-upmap van de gegevensmap gezet.
+Delete all %zu tickets, with their payments, notifications, time clock entries and scheduled work?\n\nCustomers stay. This applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Alle %zu bonnen verwijderen, met hun betalingen, meldingen, prikklokregels en ingepland werk?\n\nKlanten blijven. Dit geldt op elke computer die de gegevensmap deelt. Eerst wordt een kopie van de gegevens in de back-upmap van de gegevensmap gezet.
+Delete stock order %s?	Voorraadbestelling %s verwijderen?
+Delete this note?	Deze notitie verwijderen?
+Delete ticket %s (%s)?\n\nIts charges, notices sent, time clock entries and scheduled work go with it, and any stock it used goes back into stock. This can't be undone.	Bon %s (%s) verwijderen?\n\nDe regels, verstuurde meldingen, prikklokregels en ingepland werk gaan mee, en gebruikte voorraad gaat terug naar de voorraad. Dit kan niet ongedaan worden gemaakt.
+Delete...	Verwijderen...
+Delete:	Verwijderen:
+Deleting the order failed	De bestelling kon niet worden verwijderd
+Deposit	Aanbetaling
+Deposit method	Methode aanbetaling
+Deposit paid	Aanbetaling voldaan
+Deposit paid%s%s%s	Aanbetaling voldaan%s%s%s
+Describe the contract, e.g. "Annual care plan".	Omschrijf het contract, bijv. "Jaarlijks onderhoudsplan".
+Description	Omschrijving
+Detail	Detail
+Device	Apparaat
+Disc.	Krt.
+Discount	Korting
+Discount on &labour %:	Korting op &arbeid %:
+Discount\t-	Korting\t-
+Done. The data as it was before is kept in:\n%s\n\nTo undo, use File > Restore backup and choose that folder.	Klaar. De eerdere gegevens staan in:\n%s\n\nOm het ongedaan te maken: Bestand > Back-up terugzetten en kies die map.
+Double-click a line to go to that day.	Dubbelklik op een regel om naar die dag te gaan.
+Downloading Bookr %s...  %.1f MB	Bookr %s downloaden...  %.1f MB
+Downloading Bookr %s...  %.1f MB of %.1f MB	Bookr %s downloaden...  %.1f MB van %.1f MB
+Due	Verwacht
+E&dit...	Be&werken...
+E&mployee:	&Medewerker:
+E&xit	&Afsluiten
+EDIT\nTICKET	BON\nBEWERKEN
+Each	St.
+Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Elke back-up is een nieuwe map met datum hierin. Liefst een usb-stick: een kopie op dezelfde computer helpt niet als de schijf kapotgaat.
+Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Elke back-up blijft tot u hem verwijdert, dus een oudere goede wordt nooit overschreven. Vertrouw niet op een back-up gemaakt na een probleem.
+Edit	Bewerken
+Edit account holder	Rekeninghouder bewerken
+Edit customer	Klant bewerken
+Edit details	Gegevens bewerken
+Edit employee	Medewerker bewerken
+Edit note	Notitie bewerken
+Edit supplier	Leverancier bewerken
+Edit ticket	Bon bewerken
+Email	E-mail
+Email and notifications	E-mail en meldingen
+Emailed %s at %s.	E-mail naar %s gestuurd om %s.
+Employee	Medewerker
+Employee &time clock...	&Prikklok...
+Employee time clock	Prikklok
+Employees	Medewerkers
+Enter a description and a percentage above 0.	Vul een omschrijving en een percentage boven 0 in.
+Enter a description and a price.	Vul een omschrijving en een prijs in.
+Enter a quantity from 1 to %lld.	Vul een aantal van 1 tot %lld in.
+Enter an amount from 0.01 up to what is still to pay (%s).	Vul een bedrag in van 0,01 tot wat nog openstaat (%s).
+Enter how many to order.	Vul in hoeveel te bestellen.
+Enter the employee's name.	Vul de naam van de medewerker in.
+Enter the markup, e.g. 40 for 40%%.	Vul de opslag in, bijv. 40 voor 40%%.
+Enter the new sales price.	Vul de nieuwe verkoopprijs in.
+Enter the quantity received.	Vul het ontvangen aantal in.
+Enter the time spent.	Vul de bestede tijd in.
+Equipment	Toebehoren
+Equipment: %s%s%s	Toebehoren: %s%s%s
+Estimate	Schatting
+Estimated cost	Geschatte kosten
+Estimated cost:	Geschatte kosten:
+Euro:	Euro:
+Every day	Elke dag
+Everyone	Iedereen
+Everyone (the shop)	Iedereen (de winkel)
+Expired	Verlopen
+Fault	Klacht
+Fault: %s	Klacht: %s
+Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s	Bedrag: %s\nBetaald: %s\nNog te betalen: %s\nGegeven korting: %s
+Find	Zoeken
+Find and edit a ticket (F3)	Een bon zoeken en bewerken (F3)
+Find, edit or remove customers (Ctrl+K)	Klanten zoeken, bewerken of verwijderen (Ctrl+K)
+First payment	Eerste betaling
+Folder	Map
+Footer printed on every slip (terms and conditions):	Voettekst op elk bonnetje (algemene voorwaarden):
+For ESC/POS printers: almost all 58 and 80 mm thermal printers.	Voor ESC/POS-printers: bijna alle thermische printers van 58 en 80 mm.
+Fri	Vr
+From	Van
+GitHub answered with error %lu.	GitHub antwoordde met fout %lu.
+GitHub's answer didn't name a version.	Het antwoord van GitHub noemde geen versie.
+GitHub's answer listed no versions.	Het antwoord van GitHub bevatte geen versies.
+Give a description.	Geef een omschrijving op.
+Give a stock number or name.	Geef een voorraadnummer of naam op.
+Give the FTP server to upload automatically.	Geef de FTP-server voor de automatische upload op.
+Give the time, such as 1:30 or 1.5 hours.	Geef de tijd op, bijv. 1:30 of 1.5 uur.
+Go back	Terug
+Group	Groep
+Holder	Houder
+Holder no.:	Houdernr.:
+Holiday	Vakantie
+Holidays and breaks	Vakanties en pauzes
+Holidays: days when an employee is away, or the whole shop is closed	Vakantie: dagen dat een medewerker afwezig is, of de hele winkel dicht is
+Hours	Uren
+I &phoned them	Ik heb &gebeld
+Import	Importeren
+Import old WorkTracer data	Oude WorkTracer-gegevens importeren
+Imported %zu customers and %zu tickets (%zu of them closed).%s\n\nThe data as it was before is kept in:\n%s	%zu klanten en %zu bonnen geïmporteerd (%zu daarvan gesloten).%s\n\nDe eerdere gegevens staan in:\n%s
+Importing failed: %s. Nothing was changed.	De import is mislukt: %s. Er is niets veranderd.
+Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?	De import verwijdert eerst alle klanten en bonnen hier, met hun offertes, contracten, reserveringen en betalingen op rekening, en voegt daarna die uit de oude bestanden toe.\n\nVoorraad, leveranciers, medewerkers en instellingen blijven. Eerst wordt een kopie van de huidige gegevens gemaakt.\n\nDoorgaan?
+In progress	Bezig
+In stock	Op voorraad
+Include each ticket's &details (work required, notes)	&Gegevens van elke bon opnemen (werk, notities)
+Installing Bookr %s...	Bookr %s installeren...
+Invoice	Factuur
+It must be clocked off after it was clocked on.	Uitklokken moet na inklokken liggen.
+Item	Artikel
+Items	Artikelen
+Keep Bookr open on this PC while the others use it. The first time, Windows may ask whether to let Bookr through the firewall: allow it on private networks.	Laat Bookr open op deze pc terwijl de anderen het gebruiken. De eerste keer kan Windows vragen of Bookr door de firewall mag: sta het toe op privénetwerken.
+Labour	Arbeid
+Labour (fixed)	Arbeid (vast)
+Labour (hourly)	Arbeid (per uur)
+Labour rate	Arbeidstarief
+Language	Taal
+Last month	Vorige maand
+Last notified	Laatst gemeld
+Last notified %s %s: %s (%s).	Laatst gemeld %s %s: %s (%s).
+Last year	Vorig jaar
+Lay-&bys	Re&serveringen
+Lay-by	Reservering
+Lay-by %s	Reservering %s
+Lay-by %s for %s: %s.\nStill to pay: %s%s.	Reservering %s voor %s: %s.\nNog te betalen: %s%s.
+Lay-by %s has been %s: nothing more is owed on it.	Reservering %s is %s: er is niets meer verschuldigd.
+Lay-by %s is paid in full: release the item.	Reservering %s is volledig betaald: geef het artikel af.
+Lay-by number, customer or item	Reserveringsnummer, klant of artikel
+Lay-by payment	Reserveringsbetaling
+Lay-bys	Reserveringen
+Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Regels (opgeslagen zodra u ze toevoegt of verwijdert; * = btw-vrij). Voorraad op een offerte blijft in de voorraad tot de offerte een bon wordt:
+Lines:	Regels:
+List	Lijst
+Loading the changes failed	De wijzigingen konden niet worden geladen
+Loading the changes failed.	De wijzigingen konden niet worden geladen.
+Loading the recent changes from GitHub...	De laatste wijzigingen laden van GitHub...
+Log off	Afmelden
+Log on	Aanmelden
+Log on to the setup commands, or log off	Aanmelden voor de instellingsopdrachten, of afmelden
+Logged off: the setup commands need the password again.	Afgemeld: de instellingsopdrachten vragen weer om het wachtwoord.
+Logging on	Aanmelden
+Low stock only	Alleen bijna op
+Lunch	Lunch
+M&odel:	M&odel:
+Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory now.	Een bon maken van offerte %s, %s?\n\nDe voorraad op de offerte gaat nu uit de voorraad.
+Making the report failed	Het rapport kon niet worden gemaakt
+Manual: %s	Handleiding: %s
+Manufacturer	Fabrikant
+Mark not complete	Als niet voltooid markeren
+Mark work complete	Werk als voltooid markeren
+Marked as not complete.	Als niet voltooid gemarkeerd.
+Marked as work complete.	Werk als voltooid gemarkeerd.
+Markup	Opslag
+Merchandise sale	Verkoop van artikelen
+Message	Bericht
+Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.	Berichten kunnen {name} {ticket} {item} {status} {balance} {shop} {shop_phone} gebruiken.
+Method	Methode
+Minutes	Minuten
+Mobile	Mobiel
+Model	Model
+Modify stock item	Voorraadartikel wijzigen
+Mon	Ma
+Money owing	Openstaand
+Month/day/year	Maand/dag/jaar
+More than one stock item matches that: type more of its name or its stock number.	Meer dan één artikel past: typ meer van de naam of het voorraadnummer.
+NEW\nCUSTOMER	NIEUWE\nKLANT
+NEW\nSTOCK ITEM	NIEUW\nARTIKEL
+NEW\nTICKET	NIEUWE\nBON
+Name	Naam
+Name or number	Naam of nummer
+Ne&w ticket...	Nie&uwe bon...
+Network ticket view	Netwerkweergave van bonnen
+New &cost price:	Nieuwe &inkoopprijs:
+New account holder	Nieuwe rekeninghouder
+New contract	Nieuw contract
+New customer	Nieuwe klant
+New employee	Nieuwe medewerker
+New lay-by	Nieuwe reservering
+New quotation (F9)	Nieuwe offerte (F9)
+New quote	Nieuwe offerte
+New supplier	Nieuwe leverancier
+New ticket	Nieuwe bon
+New work ticket (F2)	Nieuwe reparatiebon (F2)
+No account matches. Untick "Only accounts that owe money" to see them all.	Geen rekening past. Vink "Alleen rekeningen met schuld" uit om ze allemaal te zien.
+No accounts yet. A ticket goes on account when it is closed with the payment method "Post to account".	Nog geen rekeningen. Een bon komt op een rekening als u hem sluit met de betaalmethode "Op rekening".
+No employees yet: press Employees... to add them.	Nog geen medewerkers: klik op Medewerkers... om ze toe te voegen.
+No notes yet.	Nog geen notities.
+No payments have been taken on this account.	Er zijn geen betalingen op deze rekening ontvangen.
+No receipt printer is set up yet.\nChoose it in Setup > Settings, under Receipt printer.	Er is nog geen bonnetjesprinter ingesteld.\nKies hem in Instellingen > Instellingen, bij Bonnetjesprinter.
+No stock item matches that.	Geen voorraadartikel past.
+No.	Nr.
+None (local network only)	Geen (alleen lokaal netwerk)
+None yet.	Nog geen.
+Not notified yet.	Nog niet gemeld.
+Not yet	Nog niet
+Note	Notitie
+Note added.	Notitie toegevoegd.
+Note deleted.	Notitie verwijderd.
+Note saved.	Notitie opgeslagen.
+Notes	Notities
+Noti&fy...	Mel&den...
+Notify a &customer...	&Klant melden...
+Notify a customer: choose the ticket	Klant melden: kies de bon
+Notify customer	Klant melden
+Notify the customer	Klant melden
+Number	Nummer
+Number when saved (single computer)	Nummer bij opslaan (één pc)
+Number, description, make or customer	Nummer, omschrijving, merk of klant
+Number, name, email, or the last 4 digits of the phone number:	Nummer, naam, e-mail of laatste 4 cijfers van de telefoon:
+Number, name, phone or email	Nummer, naam, telefoon of e-mail
+O&pen ticket	Bon o&penen
+OK	OK
+OPEN\nTICKETS	OPEN\nBONNEN
+Off	Uit
+On	Aan
+On invoices and statements:	Op facturen en overzichten:
+On the other PCs, open this address in a web browser:	Open dit adres in een browser op de andere pc's:
+On ticket	Op bon
+Only %lld of %s in stock. Sell %lld anyway?	Slechts %lld van %s op voorraad. Toch %lld verkopen?
+Open	Open
+Open in WhatsApp	Openen in WhatsApp
+Open tickets	Open bonnen
+Or&ders	Bestel&lingen
+Order	Bestelling
+Order %s has been deleted on another computer.	Bestelling %s is op een andere computer verwijderd.
+Order %s to %s (supplier %u)\nCreated %s	Bestelling %s bij %s (leverancier %u)\nGemaakt %s
+Order %s was not found.	Bestelling %s niet gevonden.
+Order line	Bestelregel
+Order number, supplier or item	Bestelnummer, leverancier of artikel
+Order qt&y:	&Te bestellen aantal:
+Order quantity	Te bestellen aantal
+Ordered	Besteld
+Orders	Bestellingen
+Out of memory making the slip.	Te weinig geheugen om het bonnetje te maken.
+Out of memory.	Te weinig geheugen.
+Outstanding	Onbetaald
+Owes	Verschuldigd
+P&hone:	&Telefoon:
+P&ort:	P&oort:
+P&rint contract	Contract &afdrukken
+PRINTER TEST	PRINTERTEST
+Paid &by:	&Betaald door:
+Paid by	Betaald door
+Paper:	Papier:
+Part	Onderdeel
+Part &number:	&Onderdeelnummer:
+Part number	Onderdeelnummer
+Pass&word:	&Wachtwoord:
+Password	Wachtwoord
+Password / PIN	Wachtwoord / pincode
+Password for setup commands	Wachtwoord voor de instellingsopdrachten
+Password:	Wachtwoord:
+Password: %s	Wachtwoord: %s
+Passwords	Wachtwoorden
+Paying	Betaling bezig
+Payment	Betaling
+Payment &method:	&Betaalmethode:
+Payment method	Betaalmethode
+Payment of %s by %s recorded for %d ticket%s.	Betaling van %s per %s geboekt voor %d bon(nen)%.0s.
+Payment: %s\nfor %d ticket%s	Betaling: %s\nvoor %d bon(nen)%.0s
+Payments	Betalingen
+Payments have been taken on this contract, so it is kept as a record. Open it to cancel it instead.	Voor dit contract zijn betalingen ontvangen, dus het blijft als registratie. Open het om het op te zeggen.
+Payments have been taken on this lay-by. Refund them and cancel each payment first, then cancel the lay-by.	Voor deze reservering zijn betalingen ontvangen. Betaal ze terug en annuleer eerst elke betaling, en annuleer daarna de reservering.
+Payments:	Betalingen:
+Pending	Openstaand
+Pending tickets (work not complete)	Openstaande bonnen (werk niet voltooid)
+Per&centage...	Per&centage...
+Percent	Percentage
+Percentage	Percentage
+Phone	Telefoon
+Phone: %s	Telefoon: %s
+Phoned them	Gebeld
+Plain FTP: the password is sent unencrypted, as with most FTP.	Gewone FTP: het wachtwoord gaat onversleuteld mee, zoals bij de meeste FTP.
+Please enter the setup &password:	Voer het &instellingenwachtwoord in:
+Port	Poort
+Post to account	Op rekening
+Postcode	Postcode
+Price	Prijs
+Price: %s\nPaid: %s\nStill to pay: %s	Prijs: %s\nBetaald: %s\nNog te betalen: %s
+Print	Afdrukken
+Print &invoice...	&Factuur afdrukken...
+Print &statement	&Overzicht afdrukken
+Print a &QR code customers scan to track their repair	Een &QR-code afdrukken die de klant scant om de reparatie te volgen
+Print a s&tatement	&Overzicht afdrukken
+Print a slip when a new ticket is saved	Een bonnetje afdrukken bij het opslaan van een nieuwe bon
+Print an invoice (F8)	Een factuur afdrukken (F8)
+Print at most 5 copies of a slip.	Druk hoogstens 5 exemplaren van het bonnetje af.
+Print invoice	Factuur afdrukken
+Print invoice: choose account	Factuur afdrukken: kies de rekening
+Print slip	Bonnetje afdrukken
+Print test slip	Testbonnetje afdrukken
+Print the text as a &picture (all accents and the € sign)	Tekst als &afbeelding afdrukken (alle accenten en het €-teken)
+Print worksheet	Werkblad afdrukken
+Printer test	Printertest
+Printer:	Printer:
+Priority	Prioriteit
+Priority job	Werk met prioriteit
+Problem	Probleem
+QUOTATIONS	OFFERTES
+Qty	Aantal
+Quantity	Aantal
+Quantity received	Ontvangen aantal
+Quotation	Offerte
+Quotation %s	Offerte %s
+Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Offerte %s   |   Klant %u: %s%s%s   |   Gemaakt %s%s
+Quotation %s is already ticket %s.	Offerte %s is al bon %s.
+Quotations	Offertes
+Rate	Tarief
+Rate per hour	Uurtarief
+Re&move	Ver&wijderen
+Re&move item	Artikel ver&wijderen
+Re&set database...	Database &leegmaken...
+Ready for collection	Klaar om op te halen
+Ready to collect message	Bericht klaar om op te halen
+Receipt printer (booking slips)	Bonnetjesprinter (ontvangstbewijzen)
+Receive	Ontvangen
+Receive a&ll...	&Alles ontvangen...
+Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the order.	Alles ontvangen wat nog moet komen: %lld eenhe(i)d(en)%.0s op %zu regel(s)%.0s, tegen de kosten van de bestelling.
+Receive stock	Voorraad ontvangen
+Receive the whole order	Hele bestelling ontvangen
+Received	Ontvangen
+Receiving the item failed	De voorraad kon niet worden ontvangen
+Receiving the order failed	De bestelling kon niet worden ontvangen
+Recording the notification failed	De melding kon niet worden geboekt
+Recording the sale failed	De verkoop kon niet worden geboekt
+Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	%s aan de klant afgeven? Het is volledig betaald; daarna kunnen de betalingen niet meer worden geannuleerd.
+Releasing the item failed	Het artikel kon niet worden afgegeven
+Reload it	Opnieuw laden
+Remove	Verwijderen
+Remove %s, with their own holidays and breaks?	%s verwijderen, samen met diens vakanties en pauzes?
+Remove account holder %u, %s?	Rekeninghouder %u, %s verwijderen?
+Remove customer %u, %s?	Klant %u, %s verwijderen?
+Remove quotation %s, %s?%s	Offerte %s, %s verwijderen?%s
+Remove service contract %s?	Servicecontract %s verwijderen?
+Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the description and price.	Voorraadartikel %s, %s verwijderen?\n\nBonnen die het gebruikten houden hun eigen kopie van de omschrijving en prijs.
+Remove supplier %u, %s?	Leverancier %u, %s verwijderen?
+Remove the setup password? Everyone will be able to use every part of Bookr.	Het instellingenwachtwoord verwijderen? Iedereen kan dan alle onderdelen van Bookr gebruiken.
+Remove this %s?	%s verwijderen?
+Remove this booked work?	Dit ingeplande werk verwijderen?
+Remove this charge?	Deze regel verwijderen?
+Remove this charge?%s	Deze regel verwijderen?%s
+Remove this time clock entry?%s	Deze prikklokregel verwijderen?%s
+Removing the account holder failed	De rekeninghouder kon niet worden verwijderd
+Removing the charge failed: %s.	De regel kon niet worden verwijderd: %s.
+Removing the contract failed	Het contract kon niet worden verwijderd
+Removing the customer failed	De klant kon niet worden verwijderd
+Removing the employee failed	De medewerker kon niet worden verwijderd
+Removing the line failed	De regel kon niet worden verwijderd
+Removing the quotation failed	De offerte kon niet worden verwijderd
+Removing the stock item failed	Het artikel kon niet worden verwijderd
+Removing the supplier failed	De leverancier kon niet worden verwijderd
+Reo&pen	&Heropenen
+Reopen this ticket?	Deze bon heropenen?
+Reorder at	Nabestellen bij
+Reorder level	Bestelniveau
+Repair u&pdate:	&Reparatie-info:
+Repair update message	Bericht over de voortgang van de reparatie
+Report	Rapport
+Reports	Rapporten
+Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.	Rapporten openen in uw browser, klaar om af te drukken. Een spreadsheetkopie opent in uw spreadsheetprogramma.
+Reports to view, print or open as a spreadsheet (F12)	Rapporten om te bekijken, af te drukken of als spreadsheet te openen (F12)
+Reserve number when a ticket starts (network)	Een nummer reserveren bij het openen van een bon (netwerk)
+Reset database	Database leegmaken
+Resetting failed: %s. Nothing was deleted.	Leegmaken is mislukt: %s. Er is niets verwijderd.
+Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\nIt replaces all the current data, on every computer that shares the data folder. The data as it is now is kept in the data folder's backups folder first.	Deze back-up terugzetten%s?\n\n%s\n%zu bonnen, %zu klanten, %zu voorraadartikelen.\n\nDit vervangt alle huidige gegevens, op elke computer die de gegevensmap deelt. Eerst worden de huidige gegevens in de back-upmap van de gegevensmap gezet.
+Restored. The data as it was before is kept in:\n\n%s\n\nTo undo, restore that folder.	Teruggezet. De eerdere gegevens staan in:\n\n%s\n\nZet die map terug om het ongedaan te maken.
+Restoring failed: %s.%s	Terugzetten is mislukt: %s.%s
+Retrieve a quotation (Ctrl+Q)	Een offerte ophalen (Ctrl+Q)
+S&ales numbering:	&Verkoopnummering:
+S&ell stock...	Voorraad &verkopen...
+S&erial number:	&Serienummer:
+S&etup	&Instellingen
+S&uppliers...	&Leveranciers...
+SALE	VERKOOP
+SELL\nSTOCK	VOORRAAD\nVERKOPEN
+SHOP COPY	WINKELEXEMPLAAR
+STARTTLS (usually port 587)	STARTTLS (meestal poort 587)
+STOCK	VOORRAAD
+Sale	Verkoop
+Sale %s recorded: %s%s paid by %s.	Verkoop %s geboekt: %s%s betaald per %s.
+Sales price	Verkoopprijs
+Same numbers as tickets	Dezelfde nummers als de bonnen
+Sat	Za
+Save	Opslaan
+Save and con&vert to ticket	Opslaan en &omzetten in bon
+Save changes	Wijzigingen opslaan
+Save customer	Klant opslaan
+Save note	Notitie opslaan
+Save the contract to take payments.	Sla het contract op om betalingen te ontvangen.
+Save this quotation and make a work ticket from it?\n\nStock on it comes out of inventory now.	Deze offerte opslaan en er een bon van maken?\n\nDe voorraad op de offerte gaat nu uit de voorraad.
+Saved	Opgeslagen
+Saved %s	%s opgeslagen
+Saved %s\n\nIt could not be opened: open it in a web browser to print it.	%s opgeslagen\n\nHet kon niet worden geopend: open het in uw browser om af te drukken.
+Saving failed	Opslaan is mislukt
+Saving failed; your change was not saved	Opslaan is mislukt; de wijziging is niet opgeslagen
+Saving the account holder failed	De rekeninghouder kon niet worden opgeslagen
+Saving the contract failed	Het contract kon niet worden opgeslagen
+Saving the customer failed	De klant kon niet worden opgeslagen
+Saving the employee failed	De medewerker kon niet worden opgeslagen
+Saving the entry failed	De regel kon niet worden opgeslagen
+Saving the spreadsheet copy failed	De spreadsheetkopie kon niet worden opgeslagen
+Saving the stock item failed	Het voorraadartikel kon niet worden opgeslagen
+Saving the supplier failed	De leverancier kon niet worden opgeslagen
+Sc&heduler	&Planning
+Scan to track your repair	Scan om uw reparatie te volgen
+Scheduled break	Ingeplande pauze
+Scheduled breaks: every day (a lunch hour) or on one date	Ingeplande pauzes: elke dag (lunchpauze) of op een bepaalde dag
+Scheduler	Planning
+Searc&h:	&Zoeken:
+Search	Zoeken
+Search:	Zoeken:
+Securit&y:	Bevei&liging:
+Select a charge to remove.	Selecteer een regel om te verwijderen.
+Select a line first.	Selecteer eerst een regel.
+Select one in the list first.	Selecteer eerst een item in de lijst.
+Select the payment in the list first.	Selecteer eerst een betaling in de lijst.
+Sell	Verkopen
+Sell stock	Voorraad verkopen
+Sell stock over the counter (F6)	Verkoop aan de balie (F6)
+Send &email	&E-mail sturen
+Send &test	&Test sturen
+Send a test to	Test sturen naar
+Send email	E-mail sturen
+Sent a text	Sms gestuurd
+Sent by WhatsApp	Via WhatsApp gestuurd
+Sent it by WhatsApp, a text from the shop phone, or rang them? Record it:	Via WhatsApp gestuurd, per sms van de winkeltelefoon, of gebeld? Leg het vast:
+Separate: M0000001, M0000002...	Apart: M0000001, M0000002...
+Serial &no.:	&Serienr.:
+Serial number	Serienummer
+Serial number &label:	&Label serienummer:
+Serial number label	Label serienummer
+Serial number:	Serienummer:
+Server	Server
+Service contract	Servicecontract
+Service contract %s	Servicecontract %s
+Service contracts	Servicecontracten
+Service contracts (Ctrl+J)	Servicecontracten (Ctrl+J)
+Service contracts and reports	Servicecontracten en rapporten
+Set	Instellen
+Set up the email account first: Setup > Email and notifications.	Stel eerst het e-mailaccount in: Instellingen > E-mail en meldingen.
+Setting the password failed	Het wachtwoord kon niet worden ingesteld
+Settings	Instellingen
+Setup: logged on   |   	Instellingen: aangemeld   |   
+Shop &phone:	&Winkeltelefoon:
+Shop a&ddress:	&Winkeladres:
+Shop address	Winkeladres
+Shop closed	Winkel dicht
+Shop details, tax, printer...	Winkelgegevens, btw, printer...
+Shop email	E-mail winkel
+Shop email:	E-mail winkel:
+Shop name	Winkelnaam
+Shop phone	Winkeltelefoon
+Shop supplies	Winkelbenodigdheden
+Shop's &address:	&Winkeladres:
+Shop's email address	E-mailadres van de winkel
+Show &low stock...	Bijna &uitverkochte voorraad tonen...
+Show on &WebLink	Tonen op &WebLink
+Some of that line has already been received, so it stays on the order.	Een deel van deze regel is al ontvangen, dus hij blijft op de bestelling.
+Standard stock &markup %:	Standaard&opslag op voorraad %:
+Start lay-by	Reserveren
+Started	Gestart
+Starting the lay-by failed	De reservering kon niet worden gestart
+Starting the order failed	De bestelling kon niet worden gestart
+State	Staat
+State: %s	Staat: %s
+Statement for &month:	Overzicht van de &maand:
+Status	Status
+Std labour	Std. arb.
+Still to pay	Nog te betalen
+Stock	Voorraad
+Stock &number:	&Voorraadnummer:
+Stock has already been received on this order, so it is kept as a record.	Op deze bestelling is al voorraad ontvangen, dus ze blijft als registratie.
+Stock item	Voorraadartikel
+Stock item %s no longer exists.	Voorraadartikel %s bestaat niet meer.
+Stock items: add, modify, receive (F5)	Voorraadartikelen: toevoegen, wijzigen, ontvangen (F5)
+Stock no.	Vrd.nr.
+Stock number	Voorraadnummer
+Stock number or name	Voorraadnummer of naam
+Stock number, description or category	Voorraadnummer, omschrijving of categorie
+Stock number, description or category:	Voorraadnummer, omschrijving of categorie:
+Stock numbers are 1-14 letters or digits, without spaces or the characters " ' < > & / \\ : * ? |	Voorraadnummers hebben 1-14 letters of cijfers, zonder spaties en zonder " ' < > & / \\ : * ? |
+Stock order	Voorraadbestelling
+Stock order %s	Voorraadbestelling %s
+Stock orders	Voorraadbestellingen
+Stock orders to suppliers (Ctrl+O)	Voorraadbestellingen bij uw leveranciers (Ctrl+O)
+Stock orders: %s	Voorraadbestellingen: %s
+Stock, account holders, suppliers, employees and settings stay.	Voorraad, rekeninghouders, leveranciers, medewerkers en instellingen blijven.
+Su&bject:	&Onderwerp:
+Subject	Onderwerp
+Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s%s\n\n* not taxed	Subtotaal\t%s\nBtw\t%s\n%s%s%sTotaal\t%s%s\n\n* btw-vrij
+Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s\nDeposit\t%s\nBalance\t%s%s\n\n* not taxed	Subtotaal\t%s\nBtw\t%s\n%s%s%sTotaal\t%s\nAanbetaling\t%s\nTe betalen\t%s%s\n\n* btw-vrij
+Subtotal\t%s\nTax\t%s\nTotal\t%s%s	Subtotaal\t%s\nBtw\t%s\nTotaal\t%s%s
+Sun	Zo
+Supplier	Leverancier
+Supplier no.:	Leveranciernr.:
+Supplier's c&ode:	Code &leverancier:
+Supplier's code	Code leverancier
+Suppliers	Leveranciers
+TLS (usually port 465)	TLS (meestal poort 465)
+Ta&x registration no.:	&Btw-nummer:
+Take %s off the order?	%s van de bestelling halen?
+Take &payment...	&Betaling ontvangen...
+Taking the payment failed	De betaling kon niet worden ontvangen
+Tax	Btw
+Tax rate	Btw-tarief
+Tax registration number	Btw-nummer
+Te&xt printed on service contracts (terms):	&Tekst op servicecontracten (voorwaarden):
+Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.	Technici op andere pc's in het winkelnetwerk kunnen bonnen in een browser openen: lezen, notities toevoegen, de status wijzigen, werk als voltooid markeren en de klant melden. Wijzigingen worden hier opgeslagen, zoals in Bookr, en sturen de WebLink-bestanden mee als dat aanstaat.
+Tel. %s	Tel. %s
+Test &to:	Test &naar:
+Test slip sent to %s.	Testbonnetje naar %s gestuurd.
+That backup can't be read (%s), so it was not restored. Your data is unchanged.	Die back-up is niet te lezen (%s), dus hij is niet teruggezet. Uw gegevens zijn niet veranderd.
+That charge has changed on another computer. Check the list and try again.	Dat item is op een andere computer gewijzigd. Bekijk de lijst en probeer het opnieuw.
+That customer no longer exists.	Die klant bestaat niet meer.
+That customer number is already in use	Dat klantnummer is al in gebruik
+That customer or employee no longer exists.	Die klant of medewerker bestaat niet meer.
+That email address does not look right.	Dat e-mailadres lijkt niet juist.
+That employee or ticket no longer exists.	Die medewerker of bon bestaat niet meer.
+That is as many lines as one sale can hold.	Meer regels passen niet in één verkoop.
+That is more than is still to come on this line (another computer may have received some).	Dat is meer dan er nog op die regel moet komen (een andere computer heeft misschien al iets ontvangen).
+That is not the setup password.	Dat is niet het instellingenwachtwoord.
+That is the data folder itself: choose a backup.	Dat is de gegevensmap zelf: kies een back-up.
+That isn't a ticket number.	Dat is geen bonnummer.
+That isn't a way of notifying the customer.	Dat is geen manier om de klant te melden.
+That isn't the password.	Dat is niet het wachtwoord.
+That item has no set price: give one.	Dat artikel heeft geen vaste prijs: geef er een op.
+That item is already on this order: change its line instead.	Dat artikel staat al op deze bestelling: wijzig de regel.
+That note has changed on another computer. Check the notes and try again.	Die notitie is op een andere computer gewijzigd. Bekijk de notities en probeer het opnieuw.
+That payment is already cancelled.	Die betaling is al geannuleerd.
+That printer name is too long.	Die printernaam is te lang.
+That stock item has been removed from stock.	Dat voorraadartikel is uit de voorraad verwijderd.
+That stock item no longer exists.	Dat voorraadartikel bestaat niet meer.
+That stock number is already in use	Dat voorraadnummer is al in gebruik
+That ticket has been closed.	Die bon is gesloten.
+That time is already on the ticket.	Die tijd staat al op de bon.
+That time is not free.	Die tijd is niet vrij.
+The Setup menu	Het menu Instellingen
+The Setup menu always needs it. These need it too:	Het menu Instellingen vraagt er altijd om. Deze ook:
+The WebLink files weren't uploaded.\n\n%s	De WebLink-bestanden zijn niet geüpload.\n\n%s
+The WebLink page	De WebLink-pagina
+The amount is not a valid amount of money.	Het bedrag is geen geldig geldbedrag.
+The backup folder	De back-upmap
+The break must end after it starts.	De pauze moet eindigen na het begin.
+The brief description of the work is required.	De korte omschrijving van het werk is verplicht.
+The clock-on time is later than now. Check this computer's clock, or correct the entry with Change.	De inkloktijd ligt later dan nu. Controleer de klok van deze computer of corrigeer de regel met Wijzigen.
+The collection date should look like 2026-12-24.	De ophaaldatum moet eruitzien als 2026-12-24.
+The collection time should look like 14:30.	De ophaaltijd moet eruitzien als 14:30.
+The contact number	Het contactnummer
+The contract must end on or after the day it starts.	Het contract moet op of na de begindag eindigen.
+The country code is digits only, such as 44.	De landcode bestaat alleen uit cijfers, bijv. 31.
+The customer	De klant
+The customer has no email address. Use WhatsApp, a text or a call.	De klant heeft geen e-mailadres. Gebruik WhatsApp, sms of bel.
+The customer number is too large.	Het klantnummer is te groot.
+The customer's own account	De eigen rekening van de klant
+The customer's repairs booked in while the contract runs get these discounts.	De reparaties van de klant die tijdens het contract binnenkomen krijgen deze kortingen.
+The day must close after it opens; the hours were not changed.	De dag moet eindigen na de opening; de uren zijn niet gewijzigd.
+The description	De omschrijving
+The description is required.	De omschrijving is verplicht.
+The discount can be at most 100%%.	De korting kan niet meer dan 100%% zijn.
+The discount on labour	De korting op arbeid
+The discount on parts	De korting op onderdelen
+The download didn't match its checksum, so it wasn't used.	Het gedownloade bestand kwam niet overeen met de controlesom, dus het is niet gebruikt.
+The download is larger than expected.	Het gedownloade bestand is groter dan verwacht.
+The download isn't a %s Windows program, so it wasn't used.	Het gedownloade bestand is geen Windows-programma %s, dus het is niet gebruikt.
+The download stopped	De download is afgebroken
+The download was incomplete (%zu of %lu bytes).	De download was onvolledig (%zu van %lu bytes).
+The email address	Het e-mailadres
+The email wasn't sent.\n\n%s	De e-mail is niet verstuurd.\n\n%s
+The fault	De klacht
+The fault can't be empty.	De klacht kan niet leeg zijn.
+The fee can't be negative.	Het bedrag kan niet negatief zijn.
+The first payment is more than the price.	De eerste betaling is hoger dan de prijs.
+The holiday must end on or after its first day.	De vakantie moet op of na de eerste dag eindigen.
+The item can be released once it is paid for in full. Still to pay: %s.	Het artikel kan worden afgegeven als het volledig betaald is. Nog te betalen: %s.
+The language couldn't be saved.	De taal kon niet worden opgeslagen.
+The manufacturer	De fabrikant
+The message	Het bericht
+The message couldn't be copied.	Het bericht kon niet worden gekopieerd.
+The message is copied: paste it into a text message. Record it as sent?	Het bericht is gekopieerd: plak het in een sms. Vastleggen als verstuurd?
+The model	Het model
+The name	De naam
+The name is required.	De naam is verplicht.
+The network ticket view couldn't start.\n\n%s\n\nChange the port in Setup > Network ticket view.	De netwerkweergave van bonnen kon niet starten.\n\n%s\n\nWijzig de poort in Instellingen > Netwerkweergave van bonnen.
+The network ticket view is on. On the other PCs, open:\n\n%s	De netwerkweergave van bonnen staat aan. Open op de andere pc's:\n\n%s
+The new program file couldn't be put in place (error %lu).	Het nieuwe programmabestand kon niet op zijn plaats worden gezet (fout %lu).
+The new program file couldn't be saved (error %lu).	Het nieuwe programmabestand kon niet worden opgeslagen (fout %lu).
+The new program file couldn't be saved. Is the disk full?	Het nieuwe programmabestand kon niet worden opgeslagen. Is de schijf vol?
+The next line should just fit:	De volgende regel zou net moeten passen:
+The note was empty, so nothing was added.	De notitie was leeg, dus er is niets toegevoegd.
+The notes	De notities
+The notes cannot contain tabs or line breaks.	Notities mogen geen tabs of regeleinden bevatten.
+The number	Het nummer
+The old program file couldn't be moved aside (error %lu).	Het oude programmabestand kon niet opzij worden gezet (fout %lu).
+The password	Het wachtwoord
+The password couldn't be saved on this PC.	Het wachtwoord kon niet op deze pc worden opgeslagen.
+The password needs 4 to 64 characters.	Het wachtwoord moet 4 tot 64 tekens hebben.
+The payment for ticket %s could not be recorded (%s): someone may have changed it on another computer. Nothing was recorded.	De betaling voor bon %s (%s) kon niet worden opgeslagen: misschien is hij op een andere computer gewijzigd. Er is niets geboekt.
+The period must start on or before the day it ends.	De periode moet op of voor de einddag beginnen.
+The port is a number from 1 to 65535 (usually 21).	De poort is een getal van 1 tot 65535 (meestal 21).
+The port is a number from 1 to 65535 (usually 587, or 465 with TLS).	De poort is een getal van 1 tot 65535 (meestal 587, of 465 met TLS).
+The port is a number from 1 to 65535 (usually 8080).	De poort is een getal van 1 tot 65535 (meestal 8080).
+The quantity cannot be less than what has already been received.	Het aantal kan niet lager zijn dan wat al is ontvangen.
+The quantity should be a whole number.	Het aantal moet een geheel getal zijn.
+The receipt printer "%s" was not found.\nCheck its name in Setup > Settings.	De bonnetjesprinter "%s" is niet gevonden.\nControleer de naam in Instellingen > Instellingen.
+The scheduler's day	De dag in de planning
+The serial number	Het serienummer
+The service contract text	De tekst van het servicecontract
+The shop's email account, as your email provider gives it (Gmail and others need an app password).	Het e-mailaccount van de winkel, zoals uw e-mailprovider het geeft (Gmail en anderen vragen een app-wachtwoord).
+The shop's email address isn't valid.	Het e-mailadres van de winkel is niet geldig.
+The slip could not be sent to "%s" (%s).\nCheck that the printer is switched on and connected.	Het bonnetje kon niet naar "%s" worden gestuurd (%s).\nControleer of de printer aan staat en is aangesloten.
+The slip footer	De voettekst van het bonnetje
+The tax rate can be at most 100%%.	Het btw-tarief kan niet meer dan 100%% zijn.
+The test message wasn't sent.\n\n%s	Het testbericht is niet verstuurd.\n\n%s
+The ticket could not be deleted: %s.	De bon kon niet worden verwijderd: %s.
+The ticket has been closed, so the time can't be added.	De bon is gesloten, dus de tijd kan niet worden toegevoegd.
+The ticket is closed.	De bon is gesloten.
+The two passwords are different. Type the same one in both boxes.	De wachtwoorden verschillen. Typ in beide vakken hetzelfde.
+The upload failed.	De upload is mislukt.
+The work must end after it starts.	Het werk moet eindigen na het begin.
+Their code	Hun code
+There are %zu customers and %zu tickets now.	Er zijn nu %zu klanten en %zu bonnen.
+There are no suppliers yet: add the supplier on the next screen.	Er zijn nog geen leveranciers: voeg er een toe in het volgende scherm.
+There is already an employee called %s.	Er is al een medewerker met de naam %s.
+There is no Bookr data in %s. Choose the "Bookr backup" folder itself.	Er staan geen Bookr-gegevens in %s. Kies de map "Bookr backup" zelf.
+There is no setup password yet, so nothing is locked. Setup > Passwords sets one.	Er is nog geen instellingenwachtwoord, dus niets is vergrendeld. Instellingen > Wachtwoorden stelt er een in.
+There is no setup password: nothing is protected. Type one to set it.	Er is geen instellingenwachtwoord: niets is beschermd. Typ een wachtwoord om er een in te stellen.
+There is no stock yet: add items with Stock > Add stock item (F4).	Er zijn nog geen voorraadartikelen: voeg ze toe via Voorraad > Voorraadartikel toevoegen (F4).
+There is no ticket %s, or that employee has gone.	Er is geen bon %s, of die medewerker is vertrokken.
+Third parties who pay for some work, such as a manufacturer paying for warranty repairs.	Derden die een deel van het werk betalen, zoals een fabrikant die garantiereparaties betaalt.
+This	Deze
+This account has no tickets on account.	Deze rekening heeft geen bonnen op rekening.
+This account holder still owes money, so it can't be removed.	Deze rekeninghouder is nog geld verschuldigd, dus kan niet worden verwijderd.
+This account owes nothing.	Deze rekening is niets verschuldigd.
+This contract has been cancelled.	Dit contract is opgezegd.
+This customer still has open tickets, quotations or service contracts, or owes money on account.	Deze klant heeft nog open bonnen, offertes of servicecontracten, of is geld verschuldigd op een rekening.
+This is a test message from Bookr at %s.\nThe email account is set up correctly.\n	Dit is een testbericht van Bookr bij %s.\nHet e-mailaccount is goed ingesteld.\n
+This lay-by has been released or cancelled.	Deze reservering is afgegeven of geannuleerd.
+This month	Deze maand
+This supplier still has stock orders. Delete those first, or keep the supplier.	Deze leverancier heeft nog voorraadbestellingen. Verwijder die eerst, of houd de leverancier.
+This ticket has been changed on another computer.	Deze bon is op een andere computer gewijzigd.
+This ticket has no customer to notify.	Deze bon heeft geen klant om te melden.
+This ticket is closed, so it can't be changed here.	Deze bon is gesloten, dus hij kan hier niet worden gewijzigd.
+This time is already on the ticket, so it can't be changed.	Deze tijd staat al op de bon, dus kan niet worden gewijzigd.
+This time is already on ticket %s as labour, so the entry can't be changed. Change the labour line on the ticket instead.	Deze tijd staat al op bon %s als arbeid, dus de regel kan niet worden gewijzigd. Wijzig in plaats daarvan de arbeidsregel op de bon.
+This week	Deze week
+This year	Dit jaar
+Thu	Do
+Tick the tickets being paid. For a part payment, select the ticket and change its amount.	Vink de betaalde bonnen aan. Bij een deelbetaling: selecteer een bon en wijzig het bedrag.
+Tick the tickets to invoice.	Vink de bonnen aan om te factureren.
+Tick the tickets to invoice. Two or more make one combined invoice.	Vink de bonnen aan om te factureren. Twee of meer maken een verzamelfactuur.
+Tick what to delete: customers, tickets, or both.	Vink aan wat moet worden verwijderd: klanten, bonnen, of beide.
+Tick&et number:	&Bonnummer:
+Ticket	Bon
+Ticket %s	Bon %s
+Ticket %s deleted. %zu stock item%s went back into stock.	Bon %s verwijderd. %zu voorraadartikel(en)%.0s gingen terug naar de voorraad.
+Ticket %s has an account payment against it. Cancel the payment first (Accounts > Cancel payment).	Bon %s heeft een betaling op rekening. Annuleer eerst die betaling (Rekeningen > Betaling annuleren).
+Ticket %s, %s\n%s%s%s%s%s	Bon %s, %s\n%s%s%s%s%s
+Ticket %s: the amount must be more than 0 and at most %s, the amount due.	Bon %s: het bedrag moet groter zijn dan 0 en hoogstens %s, het verschuldigde bedrag.
+Ticket &numbering:	&Bonnummering:
+Ticket details saved.	Bongegevens opgeslagen.
+Ticket number	Bonnummer
+Ticket, customer, phone or device	Bon, klant, telefoon of apparaat
+Tickets	Bonnen
+Tickets file	Bonnenbestand
+Time	Tijd
+Time clock	Prikklok
+Time clock entries	Prikklokregels
+Time clock entry	Prikklokregel
+Time clock entry %u	Prikklokregel %u
+Time, hours:minutes	Tijd, uren:minuten
+To	Tot
+To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.	Om Bookr te gebruiken zonder de instellingsopdrachten (bonnen, klanten, verkoop en de rest van het dagelijkse werk), klik op Doorgaan.
+Today	Vandaag
+Today, %s.  %zu booked.	Vandaag, %s.  %zu geboekt.
+Total	Totaal
+Total: %s%s	Totaal: %s%s
+Track your repair: %s	Volg uw reparatie: %s
+Tue	Di
+Type	Soort
+Type all or part of the serial number to look for.	Typ het serienummer, geheel of gedeeltelijk, om te zoeken.
+Type it &again:	&Opnieuw typen:
+Type of &labour:	&Soort arbeid:
+Type of labour	Soort arbeid
+Type the address of your WebLink repair status page, so the QR code knows where to go.	Typ het adres van uw WebLink-statuspagina, zodat de QR-code weet waarheen.
+Type the message first.	Typ eerst een bericht.
+Type the new setup password in both boxes.	Typ het nieuwe instellingenwachtwoord in beide vakken.
+Type the price.	Typ de prijs.
+Type the shop's email address: messages are sent from it.	Typ het e-mailadres van de winkel: berichten worden ervandaan gestuurd.
+Type the ticket number, for example 12 or 00000012.	Typ een bonnummer, bijvoorbeeld 12 of 00000012.
+Type the type of labour, for example Repair.	Typ het soort arbeid, bijvoorbeeld Reparatie.
+Unit	Eenheid
+Unit &cost:	&Kostprijs per eenheid:
+Unit cost	Kostprijs per eenheid
+Untick the date for every day	Vink de datum uit voor elke dag
+Upload &automatically after every change (new or edited tickets, stock...)	&Automatisch uploaden na elke wijziging (nieuwe of gewijzigde bonnen, voorraad...)
+Upload &now	Nu &uploaden
+Uploaded the WebLink files at %s.	WebLink-bestanden geüpload om %s.
+Uploading...	Uploaden...
+User name	Gebruikersnaam
+Valid &until:	Geldig &tot:
+View &changelog	Bekijk &wat er veranderd is
+WORK TICKET	REPARATIEBON
+Waiting for approval	Wacht op akkoord
+Waiting for parts	Wacht op onderdelen
+Walk-in	Passant
+WebLink export failed	WebLink-export mislukt
+WebLink page:	WebLink-pagina:
+WebLink upload (FTP)	WebLink-upload (FTP)
+Wed	Wo
+Week	Week
+What's new in Bookr	Wat is er nieuw in Bookr
+WhatsApp &country code:	&Landcode voor WhatsApp:
+WhatsApp couldn't be opened.	WhatsApp kon niet worden geopend.
+WhatsApp opens with the message for %s. Did you send it?	WhatsApp opent met het bericht voor %s. Is het verstuurd?
+Who	Wie
+Windows is using a high-contrast theme, so Bookr uses its colours.	Windows gebruikt een thema met hoog contrast, dus Bookr gebruikt de kleuren daarvan.
+With no password, anyone on the shop network can read and change the tickets. Use no password?	Zonder wachtwoord kan iedereen in het winkelnetwerk bonnen lezen en wijzigen. Gebruiken zonder wachtwoord?
+Wor&k / notes:	Wer&k / notities:
+Work	Werk
+Work / notes	Werk / notities
+Work complete	Werk voltooid
+Work is booked for %s. Remove or move it in the scheduler first.	Er is werk ingepland op %s. Verwijder of verplaats dat eerst in de planning.
+Work required	Benodigd werk
+Work required: %s	Benodigd werk: %s
+Work ticket	Reparatiebon
+Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Bonnen, offertes, klanten, voorraad, voorraadbestellingen, rekeningen, servicecontracten, rapporten, planning en prikklok.\n\nF2 nieuwe bon   F3 bon bewerken   Ctrl+T bonnenlijst\nF4 voorraad toevoegen   F5 voorraadlijst   F6 verkopen\nF7 betaling op rekening   F8 factuur afdrukken\nF9 nieuwe offerte   Ctrl+Q offertes   Ctrl+K klanten\nF11 planning (daarin F10 / F12: vorige / volgende dag)\nCtrl+O voorraadbestellingen   Ctrl+Shift+O nieuwe voorraadbestelling\nCtrl+L prikklok\nCtrl+J servicecontracten   F12 rapporten\nCtrl+R vernieuwen   Ctrl+U WebLink-bestanden
+Yes	Ja
+You have the latest version of Bookr (%s).	U hebt de nieuwste Bookr (%s).
+Your name	Uw naam
+Your name (for notes)	Uw naam (voor notities)
+\n(some has been received: the quantity cannot go below that)	\n(deels ontvangen: het aantal kan daar niet onder)
+\nThe stock goes back into inventory.	\nDe voorraad gaat terug op de plank.
+\n\nAnother workstation is saving. Try again in a moment.	\n\nEen andere werkplek slaat net op. Probeer het zo opnieuw.
+\n\nCheck the data folder is reachable and not read-only.	\n\nControleer of de gegevensmap bereikbaar is en niet alleen-lezen.
+\n\nLeft out: %zu repeated customer numbers, %zu repeated ticket numbers, %zu records that couldn't be read.	\n\nOvergeslagen: %zu dubbele klantnummers, %zu dubbele bonnummers, %zu onleesbare records.
+\n\nThe labour already added to the ticket stays there.	\n\nArbeid die al op de bon staat, blijft daar.
+\n\nThe work ticket made from it is kept.	\n\nDe bon die ervan is gemaakt, blijft bewaard.
+a data file couldn't be read or written	een gegevensbestand kon niet worden gelezen of geschreven
+a data file is damaged	een gegevensbestand is beschadigd
+a value isn't valid	een waarde is ongeldig
+account holder	rekeninghouder
+already exists	bestaat al
+back to the ticket	terug op een bon
+blank = cost + markup	leeg = kosten + opslag
+blank = flexible price	leeg = vrije prijs
+clocked off after	afgeklokt na
+e.g. /public_html/repairs (blank = the folder you log in to)	bijv. /public_html/reparaties (leeg = aanmeldmap)
+e.g. litre, set	bijv. liter, set
+estimated cost	geschatte kosten
+file input/output error	invoer/uitvoer-fout van bestand
+flexible - enter the price	vrij: typ de prijs
+invalid value	ongeldige waarde
+it wasn't found	niet gevonden
+locked by another user	vergrendeld door een andere gebruiker
+malformed data	onjuiste gegevens
+match that	past
+not allowed in the current state	niet toegestaan in de huidige staat
+not found	niet gevonden
+on p&arts %:	op o&nderdelen %:
+out of memory	te weinig geheugen
+the item no longer exists	het voorraadartikel bestaat niet meer
+to see the changes.	om de wijzigingen te zien.
+unknown error	onbekende fout
+"C&ollect on" label:	Tekst "&Ophalen op":
+"Coll&ected on" label:	Tekst "Opgehaald op" (&e):
+All files	Alle bestanden
+Also save each report as a spreadsheet (.csv) file	Elk rapport ook als spreadsheet (.csv) opslaan
+Choose the old customers.dat, ticket.dat, or both.	Kies het oude customers.dat, ticket.dat of beide.
+Old WorkTracer data	Oude WorkTracer-gegevens
+Old customers file (customers.dat)	Oud klantenbestand (customers.dat)
+Old tickets file (ticket.dat)	Oud bonnenbestand (ticket.dat)
+The manual wasn't found. Put the "manual" folder next to Bookr.exe.	De handleiding is niet gevonden. Zet de map "manual" naast Bookr.exe.
+WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	WebLink-bestanden opgeslagen in:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat en currency.dat naast de WebLink-PHP-pagina's op uw website.

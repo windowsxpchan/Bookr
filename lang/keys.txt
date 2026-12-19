@@ -1,0 +1,1275 @@
+   -   service contract %s: %s%% off labour, %s%% off parts
+   |   Bookr %s installed: restart Bookr to use it
+   |   CLOSED
+   |   CONVERTED to ticket %s
+   |   DECLINED
+   |   Network view is off: port %d is in use
+   |   Network view: %s
+ (stock 
+ + stock
+ The item goes back into stock.
+ Your data is unchanged.
+ less %s%%
+"C&ollect on" label:
+"Coll&ected on" label:
+"Collect on" label
+"Collected on" label
+%d characters a line
+%d completed ticket
+%d completed tickets
+%d contract
+%d contracts
+%d customer
+%d customers
+%d lay-by
+%d lay-bys
+%d order
+%d orders
+%d pending ticket
+%d pending tickets
+%d quotation
+%d quotations
+%d stock item
+%d stock items
+%d supplier
+%d suppliers
+%d ticket
+%d tickets
+%s  %s\nIn stock: %lld
+%s  %s\nNow in stock: %lld %s
+%s  %s\nOrdered %lld, received %lld so far.
+%s %s   |   Customer %u: %s%s%s   |   Received %s%s
+%s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?
+%s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.
+%s %s less than a minute on ticket %s, so there is no labour to add.
+%s %s no longer exists (removed on another computer?).
+%s (account holder %u)
+%s (error %lu).
+%s (internet error %lu).
+%s has a flexible price: enter the price.
+%s has already been paid: the fee can't be less.
+%s has no email address. Add one on the customer's details, or use WhatsApp or a text.
+%s has no usable contact number for WhatsApp.
+%s has time clock entries, so they can't be removed. Their entries are kept for the time clock reports.
+%s is already clocked on to another job (on another computer, perhaps).
+%s is already on this order: change its line instead.
+%s is clocked on to another job, so this one must be clocked off.
+%s is clocked on to ticket %s (%s) since %s: %s so far.
+%s is no longer clocked on (on another computer, perhaps).
+%s is not clocked on.
+%s is now oversold: %lld in stock.
+%s is too long (at most %u characters).
+%s is too long (at most %zu characters).
+%s must be a percentage from 0 to 100.
+%s must be a whole number of at least %lld.
+%s needs the setup password.
+%s on %s
+%s shows %lld in stock.
+%s today
+%s%% of labour%s
+%s%s   |   %zu open tickets   |   %zu open quotations   |   %zu customers   |   %zu stock items (%zu low)   |   %zu stock orders due
+%s, record %zu:\n\n%s\n\nNothing was changed.
+%s, started %s: %s\n%s%s%s\n%s%s%s%s
+%s.  %zu booked.
+%s: "%s" is not a valid amount.
+%s: %lld%s%s in stock, price %s%s
+%s: GitHub couldn't be reached. Is this computer on the internet?
+%s: the week of %s
+%s: this computer couldn't make a secure connection to GitHub (error %lu). On Windows 7, install Windows Update KB3140245, tick "Use TLS 1.2" in Internet Options > Advanced, and check the date and time are right.
+%s\n\n%s\n\nNothing was changed.
+%zu line%s could not be received because the stock item has been removed.
+&About Bookr
+&Accept payment...
+&Accounts
+&Add holiday...
+&Add item...
+&Add stock item...
+&Add the time to the ticket as labour
+&Add to ticket
+&Add...
+&Address:
+&Amount for the selected ticket:
+&Amount:
+&Back up data...
+&Bill to:
+&Book work...
+&Browse...
+&Cancel contract...
+&Cancel payment...
+&Category:
+&Change...
+&Choose
+&Closes:
+&Commission %:
+&Contact:
+&Continue
+&Convert to ticket...
+&Copy for a text
+&Customer list...
+&Customer:
+&Customers
+&Dark mode
+&Date received:
+&Date:
+&Delete
+&Delete order
+&Delete...
+&Description:
+&Discount %:
+&Discount amount:
+&Edit ticket...
+&Edit...
+&Email and notifications...
+&Email:
+&Employee:
+&Employees...
+&Export WebLink files
+&File
+&First payment:
+&Folder:
+&From:
+&Help
+&Holidays and breaks...
+&Import old WorkTracer data...
+&Install updates automatically
+&Item:
+&Keep the current price
+&Labour rate per hour:
+&Language
+&Lay-bys (payments, release)...
+&Log on / log off setup...
+&Manufacturer:
+&Message:
+&Mobile:
+&Modify...
+&Name:
+&Network ticket view...
+&New contract...
+&New customer...
+&New item...
+&New lay-by...
+&New order...
+&New quotation...
+&New service contract...
+&New setup password:
+&New stock order...
+&New supplier...
+&New ticket...
+&New...
+&Next day >
+&Note:
+&Notes (not printed):
+&Notes:
+&Notify...
+&Offer a backup each time Bookr closes
+&Only accounts that owe money
+&Open
+&Open data folder...
+&Open scheduler...
+&Open ticket
+&Open tickets...
+&Opens:
+&Orders...
+&Passwords...
+&Payment method:
+&Percentage:
+&Period:
+&Postcode / zip:
+&Price each:
+&Price:
+&Print order
+&Print quotation
+&Print slip
+&Print worksheet...
+&Priority
+&Quantity received:
+&Quantity:
+&Quotations
+&Rate per hour:
+&Ready to collect:
+&Receive...
+&Refresh
+&Release item
+&Remove
+&Remove item
+&Remove password
+&Reorder level:
+&Reports
+&Reports...
+&Restart now
+&Restore backup...
+&Retrieve quotation...
+&Sales price:
+&Server:
+&Service contracts...
+&Set the price to:
+&Settings...
+&Shop name:
+&Show:
+&Slots:
+&Status:
+&Stock
+&Stock item...
+&Stock list...
+&Stock orders...
+&Tax rate %:
+&Taxable
+&Ticket number:
+&Ticket:
+&Tickets
+&Time:
+&To:
+&Today
+&Turn on the network ticket view
+&Unit:
+&User name:
+&View and print
+&Walk-in customer
+&WebLink date order:
+&WebLink upload (FTP)...
+&WhatsApp...
+&Who:
+&Work required (printed on the quotation):
+&Work required:
+(2 = customer's and shop's copy)
+(add any lay-by surcharge)
+(blank = next number)
+(blank = none)
+(choose the customer)
+(clocked on)
+(given when saved)
+(kept on this PC only)
+(new)
+(no notes for this version)
+(no ticket)
+(none)
+(removed)
+(turned off)
+(usually 8080)
+(walk-in)
+*** PRIORITY ***
+, made %s
+, serial %s
+- new
+1 hour
+15 minutes
+30 minutes
+58 mm (32 characters a line)
+80 mm (42 characters a line)
+80 mm (48 characters a line)
+< Pre&vious day
+A password is 4 to 64 characters.
+A setup password is set. Type a new one only to change it.
+A stock item comes out of stock now, kept for the customer until it's paid for.
+A test message was sent to %s.
+A walk-in sale can only be posted to an account holder: add one under Accounts > Account holders first.
+A walk-in sale can't be posted to an account: choose the customer first.
+Accents:
+Accept account payment
+Accept an account payment (F7)
+Accept payment
+Accept payment: choose account
+Account
+Account &holders...
+Account &statement...
+Account holder
+Account holders
+Account payments have been taken for this ticket, so it can't be reopened.\nCancel them first (Accounts > Cancel payment).
+Account statement
+Account statement: choose account
+Account: %s\nBalance owed: %s
+Add
+Add &break...
+Add &labour...
+Add a customer
+Add a note
+Add as &labour
+Add charge
+Add hourly labour
+Add non-inventory part
+Add note
+Add p&art...
+Add percentage charge
+Add s&tock...
+Add stock item
+Add this time to ticket %s as labour, at the standard rate?
+Add to the order
+Add your employees first: Scheduler > Employees, or the Employees button.
+Add your employees first: Scheduler > Employees.
+Added to the ticket as labour.
+Adding the charge failed: %s.
+Adding the item failed
+Adding the labour failed
+Adding the stock failed: %s.
+Address
+All &customers, with their tickets, quotations, contracts and lay-bys
+All &tickets, with their payments and time clock entries
+All contracts
+All dates
+All employees
+All entries
+All files
+All items
+All lay-bys
+All of %s has been received.
+All orders
+All quotations
+All tickets
+All, completed and pending tickets (Ctrl+T)
+Also save each report as a spreadsheet (.csv) file
+Amount
+An employee needs at least one working day.
+B&rowse...
+Back &up now
+Back up &to:
+Back up the data to %s before closing?
+Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s
+Backing up to %s failed: %s.
+Balance
+Balance due: %s%s\nThe ticket will be marked collected and closed.
+Bank transfer
+Based on labour &and stock (not labour only)
+Before import
+Before reset
+Book work
+Book work for your employees (F11)
+Booked in
+Booked work
+Booking
+Booking the work failed
+Bookr %s  (%s)
+Bookr %s has been downloaded and installed. Restart Bookr to start using it; if not, it starts the next time Bookr opens.
+Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using it? If not, it starts the next time Bookr opens.
+Bookr %s has been installed.
+Bookr %s is out, but it can't be installed automatically. Download it from github.com/windowsxpchan/Bookr/releases.
+Bookr &manual
+Bookr can send the WebLink files to the shop website itself, to the folder holding the WebLink pages. Your web host gives the FTP details.
+Bookr shows the new language after it restarts. Restart now?
+Bookr test message
+Bookr update
+Bookr's program folder can't be written to, so the update couldn't be installed. Move Bookr to a folder you can change (not Program Files), or install the new version by hand.
+Bookr's program folder couldn't be found.
+Break
+Brief &description:
+Brief description
+C&hange...
+C&hoose...
+C&ollected
+C&ontact number:
+C&ost price:
+CUSTOMER COPY
+CUSTOMERS
+Ca&ncel payment
+Cancel
+Cancel &lay-by
+Cancel &payment
+Cancel account payment
+Cancel contract %s from today?\n\nRepairs booked in from today on no longer get its discounts, nothing more is owed on it, and it can't be changed again.
+Cancel lay-by %s?%s
+Cancel pa&yment
+Cancel payment %u of %s (%s)?\n\nIt is kept in the list, marked cancelled, and the amount is owed again.
+Cancel payment %u: %s by %s for ticket %s?\n\nThe amount goes back on the account.
+Cancel payment: choose account
+Cancel this sale?
+Cancelled
+Cancelled from %s: it can no longer be changed.
+Cancelling the contract failed
+Cancelling the lay-by failed
+Cancelling the payment failed
+Cannot open the data folder
+Cannot read %s, line %zu: %s.\n\nData folder: %s
+Cannot read %s: %s.\n\nData folder: %s
+Cannot use %s as the data folder: %s.
+Cash
+Category
+Change
+Change the order line
+Changing the line failed
+Charge stock used on &repairs at cost price
+Charges
+Charges (saved as soon as you add or remove them; * = not taxed):
+Charges:
+Check for &updates now
+Checking for updates failed
+Checking for updates...
+Cheque
+Choose a customer from the list, or click New customer.
+Choose a folder other than the data folder itself, such as a flash drive.
+Choose a report
+Choose a status.
+Choose a stock item from the list.
+Choose account
+Choose an account in the list.
+Choose customer
+Choose dates
+Choose how it was paid.
+Choose how the first payment was made.
+Choose how the money was paid (cash, card, cheque...).
+Choose stock item
+Choose the Bookr data folder (a shared network folder works too):
+Choose the backup to restore: a "Bookr backup" folder (or the "Before restore" folder in the data folder's backups folder, to undo a restore).
+Choose the customer first.
+Choose the customer for this report.
+Choose the customer.
+Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.
+Choose the folder to back up to, so Bookr knows where to put the backup when it closes.
+Choose the folder to back up to.
+Choose the kind of charge.
+Choose the old customers.dat, ticket.dat, or both.
+Choose the payment method.
+Choose the payment to cancel.
+Choose the stock item or type the item.
+Choose the supplier
+Choose the ticket first.
+Choose the ticket to clock on to, or make a new one.
+Choose the ticket to delete first.
+Choose where to keep backups (a flash drive is best):
+Clear
+Click a free time to book work, booked work to change it, a name for their week.   F10 / F12: previous / next day.   Red: in progress   Green: done   Grey: closed   Yellow: no ticket   ▶ more later
+Clock &on
+Clock employees on and off tickets (Ctrl+L)
+Clock o&ff
+Clocked o&ff:
+Clocked o&n:
+Clocked on now
+Clocking off failed
+Clocking on failed
+Close
+Close Bookr without a backup?
+Close tic&ket...
+Close ticket
+Closed
+Closing the ticket failed: %s.
+Co&ntracts
+Collect on
+Collect on:
+Collected on
+Commission
+Commission is a percentage, up to 100.
+Complete
+Complete sale
+Completed
+Completed, waiting for collection
+Con&vert to ticket
+Contact
+Contact number
+Contract
+Contract %s for %s.\nStill to pay: %s%s.
+Contract %s has been cancelled: nothing more is owed on it.
+Contract %s is paid in full.
+Contract &payment...
+Contract f&ee:
+Contract fee
+Contract number, customer or description
+Contract payment
+Contract:
+Contracts
+Converted
+Converting the quotation failed
+Converting the quotation failed: %s.
+Copies
+Copies:
+Cost plus &markup %:
+Cost price
+Country code
+Create
+Create and &print
+Create invoice
+Create statement
+Creating the page failed
+Creating the quotation failed
+Creating the ticket failed
+Credit card
+Currency &symbol:
+Currency symbol
+Currency:
+Current
+Customer
+Customer %u removed.
+Customer declin&ed
+Customer details saved.
+Customer no.:
+Customer number
+Customer:
+Customer: %s (%u)
+Customer: walk-in
+Customers
+Customers file
+Cut the paper after each slip (auto cutter)
+D&eposit:
+D&iscount %:
+Data backup
+Date
+Day
+Day off
+Day/month/year
+Days off
+Days off every week
+Debit card
+Declined
+Delete
+Delete all %zu customers and all %zu tickets, with their quotations, contracts, lay-bys, payments and time clock entries?\n\nThis applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.
+Delete all %zu tickets, with their payments, notifications, time clock entries and scheduled work?\n\nCustomers stay. This applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.
+Delete stock order %s?
+Delete this note?
+Delete ticket %s (%s)?\n\nIts charges, notices sent, time clock entries and scheduled work go with it, and any stock it used goes back into stock. This can't be undone.
+Delete...
+Delete:
+Deleting the order failed
+Deposit
+Deposit method
+Deposit paid
+Deposit paid%s%s%s
+Describe the contract, e.g. "Annual care plan".
+Description
+Detail
+Device
+Disc.
+Discount
+Discount on &labour %:
+Discount\t-
+Done. The data as it was before is kept in:\n%s\n\nTo undo, use File > Restore backup and choose that folder.
+Double-click a line to go to that day.
+Downloading Bookr %s...  %.1f MB
+Downloading Bookr %s...  %.1f MB of %.1f MB
+Due
+E&dit...
+E&mployee:
+E&xit
+EDIT\nTICKET
+Each
+Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.
+Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.
+Edit
+Edit account holder
+Edit customer
+Edit details
+Edit employee
+Edit note
+Edit supplier
+Edit ticket
+Email
+Email and notifications
+Emailed %s at %s.
+Employee
+Employee &time clock...
+Employee time clock
+Employees
+Enter a description and a percentage above 0.
+Enter a description and a price.
+Enter a quantity from 1 to %lld.
+Enter an amount from 0.01 up to what is still to pay (%s).
+Enter how many to order.
+Enter the employee's name.
+Enter the markup, e.g. 40 for 40%%.
+Enter the new sales price.
+Enter the quantity received.
+Enter the time spent.
+Equipment
+Equipment: %s%s%s
+Estimate
+Estimated cost
+Estimated cost:
+Euro:
+Every day
+Everyone
+Everyone (the shop)
+Expired
+Fault
+Fault: %s
+Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s
+Find
+Find and edit a ticket (F3)
+Find, edit or remove customers (Ctrl+K)
+First payment
+Folder
+Footer printed on every slip (terms and conditions):
+For ESC/POS printers: almost all 58 and 80 mm thermal printers.
+Fri
+From
+GitHub answered with error %lu.
+GitHub's answer didn't name a version.
+GitHub's answer listed no versions.
+Give a description.
+Give a stock number or name.
+Give the FTP server to upload automatically.
+Give the time, such as 1:30 or 1.5 hours.
+Go back
+Group
+Holder
+Holder no.:
+Holiday
+Holidays and breaks
+Holidays: days when an employee is away, or the whole shop is closed
+Hours
+I &phoned them
+Import
+Import old WorkTracer data
+Imported %zu customers and %zu tickets (%zu of them closed).%s\n\nThe data as it was before is kept in:\n%s
+Importing failed: %s. Nothing was changed.
+Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?
+In progress
+In stock
+Include each ticket's &details (work required, notes)
+Installing Bookr %s...
+Invoice
+It must be clocked off after it was clocked on.
+Item
+Items
+Keep Bookr open on this PC while the others use it. The first time, Windows may ask whether to let Bookr through the firewall: allow it on private networks.
+Labour
+Labour (fixed)
+Labour (hourly)
+Labour rate
+Language
+Last month
+Last notified
+Last notified %s %s: %s (%s).
+Last year
+Lay-&bys
+Lay-by
+Lay-by %s
+Lay-by %s for %s: %s.\nStill to pay: %s%s.
+Lay-by %s has been %s: nothing more is owed on it.
+Lay-by %s is paid in full: release the item.
+Lay-by number, customer or item
+Lay-by payment
+Lay-bys
+Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:
+Lines:
+List
+Loading the changes failed
+Loading the changes failed.
+Loading the recent changes from GitHub...
+Log off
+Log on
+Log on to the setup commands, or log off
+Logged off: the setup commands need the password again.
+Logging on
+Low stock only
+Lunch
+M&odel:
+Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory now.
+Making the report failed
+Manual: %s
+Manufacturer
+Mark not complete
+Mark work complete
+Marked as not complete.
+Marked as work complete.
+Markup
+Merchandise sale
+Message
+Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.
+Method
+Minutes
+Mobile
+Model
+Modify stock item
+Mon
+Money owing
+Month/day/year
+More than one stock item matches that: type more of its name or its stock number.
+NEW\nCUSTOMER
+NEW\nSTOCK ITEM
+NEW\nTICKET
+Name
+Name or number
+Ne&w ticket...
+Network ticket view
+New &cost price:
+New account holder
+New contract
+New customer
+New employee
+New lay-by
+New quotation (F9)
+New quote
+New supplier
+New ticket
+New work ticket (F2)
+No account matches. Untick "Only accounts that owe money" to see them all.
+No accounts yet. A ticket goes on account when it is closed with the payment method "Post to account".
+No employees yet: press Employees... to add them.
+No notes yet.
+No payments have been taken on this account.
+No receipt printer is set up yet.\nChoose it in Setup > Settings, under Receipt printer.
+No stock item matches that.
+No.
+None (local network only)
+None yet.
+Not notified yet.
+Not yet
+Note
+Note added.
+Note deleted.
+Note saved.
+Notes
+Noti&fy...
+Notify a &customer...
+Notify a customer: choose the ticket
+Notify customer
+Notify the customer
+Number
+Number when saved (single computer)
+Number, description, make or customer
+Number, name, email, or the last 4 digits of the phone number:
+Number, name, phone or email
+O&pen ticket
+OK
+OPEN\nTICKETS
+Off
+Old WorkTracer data
+Old customers file (customers.dat)
+Old tickets file (ticket.dat)
+On
+On invoices and statements:
+On the other PCs, open this address in a web browser:
+On ticket
+Only %lld of %s in stock. Sell %lld anyway?
+Open
+Open in WhatsApp
+Open tickets
+Or&ders
+Order
+Order %s has been deleted on another computer.
+Order %s to %s (supplier %u)\nCreated %s
+Order %s was not found.
+Order line
+Order number, supplier or item
+Order qt&y:
+Order quantity
+Ordered
+Orders
+Out of memory making the slip.
+Out of memory.
+Outstanding
+Owes
+P&hone:
+P&ort:
+P&rint contract
+PRINTER TEST
+Paid &by:
+Paid by
+Paper:
+Part
+Part &number:
+Part number
+Pass&word:
+Password
+Password / PIN
+Password for setup commands
+Password:
+Password: %s
+Passwords
+Paying
+Payment
+Payment &method:
+Payment method
+Payment of %s by %s recorded for %d ticket%s.
+Payment: %s\nfor %d ticket%s
+Payments
+Payments have been taken on this contract, so it is kept as a record. Open it to cancel it instead.
+Payments have been taken on this lay-by. Refund them and cancel each payment first, then cancel the lay-by.
+Payments:
+Pending
+Pending tickets (work not complete)
+Per&centage...
+Percent
+Percentage
+Phone
+Phone: %s
+Phoned them
+Plain FTP: the password is sent unencrypted, as with most FTP.
+Please enter the setup &password:
+Port
+Post to account
+Postcode
+Price
+Price: %s\nPaid: %s\nStill to pay: %s
+Print
+Print &invoice...
+Print &statement
+Print a &QR code customers scan to track their repair
+Print a s&tatement
+Print a slip when a new ticket is saved
+Print an invoice (F8)
+Print at most 5 copies of a slip.
+Print invoice
+Print invoice: choose account
+Print slip
+Print test slip
+Print the text as a &picture (all accents and the € sign)
+Print worksheet
+Printer test
+Printer:
+Priority
+Priority job
+Problem
+QUOTATIONS
+Qty
+Quantity
+Quantity received
+Quotation
+Quotation %s
+Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s
+Quotation %s is already ticket %s.
+Quotations
+Rate
+Rate per hour
+Re&move
+Re&move item
+Re&set database...
+Ready for collection
+Ready to collect message
+Receipt printer (booking slips)
+Receive
+Receive a&ll...
+Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the order.
+Receive stock
+Receive the whole order
+Received
+Receiving the item failed
+Receiving the order failed
+Recording the notification failed
+Recording the sale failed
+Release %s to the customer? It's paid in full; after this its payments can't be cancelled.
+Releasing the item failed
+Reload it
+Remove
+Remove %s, with their own holidays and breaks?
+Remove account holder %u, %s?
+Remove customer %u, %s?
+Remove quotation %s, %s?%s
+Remove service contract %s?
+Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the description and price.
+Remove supplier %u, %s?
+Remove the setup password? Everyone will be able to use every part of Bookr.
+Remove this %s?
+Remove this booked work?
+Remove this charge?
+Remove this charge?%s
+Remove this time clock entry?%s
+Removing the account holder failed
+Removing the charge failed: %s.
+Removing the contract failed
+Removing the customer failed
+Removing the employee failed
+Removing the line failed
+Removing the quotation failed
+Removing the stock item failed
+Removing the supplier failed
+Reo&pen
+Reopen this ticket?
+Reorder at
+Reorder level
+Repair u&pdate:
+Repair update message
+Report
+Reports
+Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.
+Reports to view, print or open as a spreadsheet (F12)
+Reserve number when a ticket starts (network)
+Reset database
+Resetting failed: %s. Nothing was deleted.
+Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\nIt replaces all the current data, on every computer that shares the data folder. The data as it is now is kept in the data folder's backups folder first.
+Restored. The data as it was before is kept in:\n\n%s\n\nTo undo, restore that folder.
+Restoring failed: %s.%s
+Retrieve a quotation (Ctrl+Q)
+S&ales numbering:
+S&ell stock...
+S&erial number:
+S&etup
+S&uppliers...
+SALE
+SELL\nSTOCK
+SHOP COPY
+STARTTLS (usually port 587)
+STOCK
+Sale
+Sale %s recorded: %s%s paid by %s.
+Sales price
+Same numbers as tickets
+Sat
+Save
+Save and con&vert to ticket
+Save changes
+Save customer
+Save note
+Save the contract to take payments.
+Save this quotation and make a work ticket from it?\n\nStock on it comes out of inventory now.
+Saved
+Saved %s
+Saved %s\n\nIt could not be opened: open it in a web browser to print it.
+Saving failed
+Saving failed; your change was not saved
+Saving the account holder failed
+Saving the contract failed
+Saving the customer failed
+Saving the employee failed
+Saving the entry failed
+Saving the spreadsheet copy failed
+Saving the stock item failed
+Saving the supplier failed
+Sc&heduler
+Scan to track your repair
+Scheduled break
+Scheduled breaks: every day (a lunch hour) or on one date
+Scheduler
+Searc&h:
+Search
+Search:
+Securit&y:
+Select a charge to remove.
+Select a line first.
+Select one in the list first.
+Select the payment in the list first.
+Sell
+Sell stock
+Sell stock over the counter (F6)
+Send &email
+Send &test
+Send a test to
+Send email
+Sent a text
+Sent by WhatsApp
+Sent it by WhatsApp, a text from the shop phone, or rang them? Record it:
+Separate: M0000001, M0000002...
+Serial &no.:
+Serial number
+Serial number &label:
+Serial number label
+Serial number:
+Server
+Service contract
+Service contract %s
+Service contracts
+Service contracts (Ctrl+J)
+Service contracts and reports
+Set
+Set up the email account first: Setup > Email and notifications.
+Setting the password failed
+Settings
+Setup: logged on   |   
+Shop &phone:
+Shop a&ddress:
+Shop address
+Shop closed
+Shop details, tax, printer...
+Shop email
+Shop email:
+Shop name
+Shop phone
+Shop supplies
+Shop's &address:
+Shop's email address
+Show &low stock...
+Show on &WebLink
+Some of that line has already been received, so it stays on the order.
+Standard stock &markup %:
+Start lay-by
+Started
+Starting the lay-by failed
+Starting the order failed
+State
+State: %s
+Statement for &month:
+Status
+Std labour
+Still to pay
+Stock
+Stock &number:
+Stock has already been received on this order, so it is kept as a record.
+Stock item
+Stock item %s no longer exists.
+Stock items: add, modify, receive (F5)
+Stock no.
+Stock number
+Stock number or name
+Stock number, description or category
+Stock number, description or category:
+Stock numbers are 1-14 letters or digits, without spaces or the characters " ' < > & / \\ : * ? |
+Stock order
+Stock order %s
+Stock orders
+Stock orders to suppliers (Ctrl+O)
+Stock orders: %s
+Stock, account holders, suppliers, employees and settings stay.
+Su&bject:
+Subject
+Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s%s\n\n* not taxed
+Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s\nDeposit\t%s\nBalance\t%s%s\n\n* not taxed
+Subtotal\t%s\nTax\t%s\nTotal\t%s%s
+Sun
+Supplier
+Supplier no.:
+Supplier's c&ode:
+Supplier's code
+Suppliers
+TLS (usually port 465)
+Ta&x registration no.:
+Take %s off the order?
+Take &payment...
+Taking the payment failed
+Tax
+Tax rate
+Tax registration number
+Te&xt printed on service contracts (terms):
+Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.
+Tel. %s
+Test &to:
+Test slip sent to %s.
+That backup can't be read (%s), so it was not restored. Your data is unchanged.
+That charge has changed on another computer. Check the list and try again.
+That customer no longer exists.
+That customer number is already in use
+That customer or employee no longer exists.
+That email address does not look right.
+That employee or ticket no longer exists.
+That is as many lines as one sale can hold.
+That is more than is still to come on this line (another computer may have received some).
+That is not the setup password.
+That is the data folder itself: choose a backup.
+That isn't a ticket number.
+That isn't a way of notifying the customer.
+That isn't the password.
+That item has no set price: give one.
+That item is already on this order: change its line instead.
+That note has changed on another computer. Check the notes and try again.
+That payment is already cancelled.
+That printer name is too long.
+That stock item has been removed from stock.
+That stock item no longer exists.
+That stock number is already in use
+That ticket has been closed.
+That time is already on the ticket.
+That time is not free.
+The Setup menu
+The Setup menu always needs it. These need it too:
+The WebLink files weren't uploaded.\n\n%s
+The WebLink page
+The amount is not a valid amount of money.
+The backup folder
+The break must end after it starts.
+The brief description of the work is required.
+The clock-on time is later than now. Check this computer's clock, or correct the entry with Change.
+The collection date should look like 2026-12-24.
+The collection time should look like 14:30.
+The contact number
+The contract must end on or after the day it starts.
+The country code is digits only, such as 44.
+The customer
+The customer has no email address. Use WhatsApp, a text or a call.
+The customer number is too large.
+The customer's own account
+The customer's repairs booked in while the contract runs get these discounts.
+The day must close after it opens; the hours were not changed.
+The description
+The description is required.
+The discount can be at most 100%%.
+The discount on labour
+The discount on parts
+The download didn't match its checksum, so it wasn't used.
+The download is larger than expected.
+The download isn't a %s Windows program, so it wasn't used.
+The download stopped
+The download was incomplete (%zu of %lu bytes).
+The email address
+The email wasn't sent.\n\n%s
+The fault
+The fault can't be empty.
+The fee can't be negative.
+The first payment is more than the price.
+The holiday must end on or after its first day.
+The item can be released once it is paid for in full. Still to pay: %s.
+The language couldn't be saved.
+The manual wasn't found. Put the "manual" folder next to Bookr.exe.
+The manufacturer
+The message
+The message couldn't be copied.
+The message is copied: paste it into a text message. Record it as sent?
+The model
+The name
+The name is required.
+The network ticket view couldn't start.\n\n%s\n\nChange the port in Setup > Network ticket view.
+The network ticket view is on. On the other PCs, open:\n\n%s
+The new program file couldn't be put in place (error %lu).
+The new program file couldn't be saved (error %lu).
+The new program file couldn't be saved. Is the disk full?
+The next line should just fit:
+The note was empty, so nothing was added.
+The notes
+The notes cannot contain tabs or line breaks.
+The number
+The old program file couldn't be moved aside (error %lu).
+The password
+The password couldn't be saved on this PC.
+The password needs 4 to 64 characters.
+The payment for ticket %s could not be recorded (%s): someone may have changed it on another computer. Nothing was recorded.
+The period must start on or before the day it ends.
+The port is a number from 1 to 65535 (usually 21).
+The port is a number from 1 to 65535 (usually 587, or 465 with TLS).
+The port is a number from 1 to 65535 (usually 8080).
+The quantity cannot be less than what has already been received.
+The quantity should be a whole number.
+The receipt printer "%s" was not found.\nCheck its name in Setup > Settings.
+The scheduler's day
+The serial number
+The service contract text
+The shop's email account, as your email provider gives it (Gmail and others need an app password).
+The shop's email address isn't valid.
+The slip could not be sent to "%s" (%s).\nCheck that the printer is switched on and connected.
+The slip footer
+The tax rate can be at most 100%%.
+The test message wasn't sent.\n\n%s
+The ticket could not be deleted: %s.
+The ticket has been closed, so the time can't be added.
+The ticket is closed.
+The two passwords are different. Type the same one in both boxes.
+The upload failed.
+The work must end after it starts.
+Their code
+There are %zu customers and %zu tickets now.
+There are no suppliers yet: add the supplier on the next screen.
+There is already an employee called %s.
+There is no Bookr data in %s. Choose the "Bookr backup" folder itself.
+There is no setup password yet, so nothing is locked. Setup > Passwords sets one.
+There is no setup password: nothing is protected. Type one to set it.
+There is no stock yet: add items with Stock > Add stock item (F4).
+There is no ticket %s, or that employee has gone.
+Third parties who pay for some work, such as a manufacturer paying for warranty repairs.
+This
+This account has no tickets on account.
+This account holder still owes money, so it can't be removed.
+This account owes nothing.
+This contract has been cancelled.
+This customer still has open tickets, quotations or service contracts, or owes money on account.
+This is a test message from Bookr at %s.\nThe email account is set up correctly.\n
+This lay-by has been released or cancelled.
+This month
+This supplier still has stock orders. Delete those first, or keep the supplier.
+This ticket has been changed on another computer.
+This ticket has no customer to notify.
+This ticket is closed, so it can't be changed here.
+This time is already on the ticket, so it can't be changed.
+This time is already on ticket %s as labour, so the entry can't be changed. Change the labour line on the ticket instead.
+This week
+This year
+Thu
+Tick the tickets being paid. For a part payment, select the ticket and change its amount.
+Tick the tickets to invoice.
+Tick the tickets to invoice. Two or more make one combined invoice.
+Tick what to delete: customers, tickets, or both.
+Tick&et number:
+Ticket
+Ticket %s
+Ticket %s deleted. %zu stock item%s went back into stock.
+Ticket %s has an account payment against it. Cancel the payment first (Accounts > Cancel payment).
+Ticket %s, %s\n%s%s%s%s%s
+Ticket %s: the amount must be more than 0 and at most %s, the amount due.
+Ticket &numbering:
+Ticket details saved.
+Ticket number
+Ticket, customer, phone or device
+Tickets
+Tickets file
+Time
+Time clock
+Time clock entries
+Time clock entry
+Time clock entry %u
+Time, hours:minutes
+To
+To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.
+Today
+Today, %s.  %zu booked.
+Total
+Total: %s%s
+Track your repair: %s
+Tue
+Type
+Type all or part of the serial number to look for.
+Type it &again:
+Type of &labour:
+Type of labour
+Type the address of your WebLink repair status page, so the QR code knows where to go.
+Type the message first.
+Type the new setup password in both boxes.
+Type the price.
+Type the shop's email address: messages are sent from it.
+Type the ticket number, for example 12 or 00000012.
+Type the type of labour, for example Repair.
+Unit
+Unit &cost:
+Unit cost
+Untick the date for every day
+Upload &automatically after every change (new or edited tickets, stock...)
+Upload &now
+Uploaded the WebLink files at %s.
+Uploading...
+User name
+Valid &until:
+View &changelog
+WORK TICKET
+Waiting for approval
+Waiting for parts
+Walk-in
+WebLink export failed
+WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.
+WebLink page:
+WebLink upload (FTP)
+Wed
+Week
+What's new in Bookr
+WhatsApp &country code:
+WhatsApp couldn't be opened.
+WhatsApp opens with the message for %s. Did you send it?
+Who
+Windows is using a high-contrast theme, so Bookr uses its colours.
+With no password, anyone on the shop network can read and change the tickets. Use no password?
+Wor&k / notes:
+Work
+Work / notes
+Work complete
+Work is booked for %s. Remove or move it in the scheduler first.
+Work required
+Work required: %s
+Work ticket
+Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files
+Yes
+You have the latest version of Bookr (%s).
+Your name
+Your name (for notes)
+\n(some has been received: the quantity cannot go below that)
+\nThe stock goes back into inventory.
+\n\nAnother workstation is saving. Try again in a moment.
+\n\nCheck the data folder is reachable and not read-only.
+\n\nLeft out: %zu repeated customer numbers, %zu repeated ticket numbers, %zu records that couldn't be read.
+\n\nThe labour already added to the ticket stays there.
+\n\nThe work ticket made from it is kept.
+a data file couldn't be read or written
+a data file is damaged
+a value isn't valid
+account holder
+already exists
+back to the ticket
+blank = cost + markup
+blank = flexible price
+clocked off after
+e.g. /public_html/repairs (blank = the folder you log in to)
+e.g. litre, set
+estimated cost
+file input/output error
+flexible - enter the price
+invalid value
+it wasn't found
+locked by another user
+malformed data
+match that
+not allowed in the current state
+not found
+on p&arts %:
+out of memory
+the item no longer exists
+to see the changes.
+unknown error

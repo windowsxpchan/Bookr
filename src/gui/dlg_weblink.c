@@ -22,13 +22,13 @@ static bool read_account(HWND dlg, wt_settings *s, char *pw, size_t pwsize)
         !ui_get_text(dlg, IDC_WL_FOLDER, s->ftp_folder, sizeof s->ftp_folder, "Folder"))
         return false;
     if (port > 65535) {
-        ui_msg(dlg, MB_ICONWARNING, "The port is a number from 1 to 65535 (usually 21).");
+        ui_msg(dlg, MB_ICONWARNING, TR("The port is a number from 1 to 65535 (usually 21)."));
         return false;
     }
     s->ftp_port = (int)port;
     s->ftp_auto = ui_get_check(dlg, IDC_WL_AUTO);
     if (s->ftp_auto && !s->ftp_host[0]) {
-        ui_msg(dlg, MB_ICONWARNING, "Give the FTP server to upload automatically.");
+        ui_msg(dlg, MB_ICONWARNING, TR("Give the FTP server to upload automatically."));
         return false;
     }
     return true;
@@ -68,7 +68,7 @@ static INT_PTR CALLBACK weblink_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (!read_account(dlg, &tmp.settings, pw, sizeof pw))
                 break;
             HCURSOR old = SetCursor(LoadCursorW(NULL, IDC_WAIT));
-            ui_set_text(dlg, IDC_WL_STATUS, "Uploading...");
+            ui_set_text(dlg, IDC_WL_STATUS, TR("Uploading..."));
             UpdateWindow(dlg);
             wt_status st = wt_weblink_publish(&tmp, strcmp(pw, PW_UNCHANGED) == 0 ? NULL : pw,
                                               err, sizeof err);
@@ -77,11 +77,11 @@ static INT_PTR CALLBACK weblink_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (st == WT_OK) {
                 char t[6], line[80];
                 wt_time_format(wt_time_now(), t);
-                snprintf(line, sizeof line, "Uploaded the WebLink files at %s.", t);
+                snprintf(line, sizeof line, TR("Uploaded the WebLink files at %s."), t);
                 ui_set_text(dlg, IDC_WL_STATUS, line);
             } else {
-                ui_set_text(dlg, IDC_WL_STATUS, "The upload failed.");
-                ui_msg(dlg, MB_ICONERROR, "The WebLink files weren't uploaded.\n\n%s",
+                ui_set_text(dlg, IDC_WL_STATUS, TR("The upload failed."));
+                ui_msg(dlg, MB_ICONERROR, TR("The WebLink files weren't uploaded.\n\n%s"),
                        err[0] ? err : wt_status_str(st));
             }
             break;
@@ -93,7 +93,7 @@ static INT_PTR CALLBACK weblink_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (!read_account(dlg, &s, pw, sizeof pw))
                 break;
             if (strcmp(pw, PW_UNCHANGED) != 0 && wt_ftp_password_save(pw) != WT_OK)
-                ui_msg(dlg, MB_ICONERROR, "The password couldn't be saved on this PC.");
+                ui_msg(dlg, MB_ICONERROR, TR("The password couldn't be saved on this PC."));
             SecureZeroMemory(pw, sizeof pw);
             if (!app_begin(&db))
                 break;

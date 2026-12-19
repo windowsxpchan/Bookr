@@ -475,10 +475,10 @@ HWND toolbar_create(HWND parent)
 {
     wchar_t compat[4]; /* tests: BOOKR_THEME_COMPAT=1 draws as on Windows 7 */
     bool forced_old = GetEnvironmentVariableW(L"BOOKR_THEME_COMPAT", compat, 4) > 0;
-    if (!forced_old && have_font(L"Segoe Fluent Icons"))
-        wcscpy(T.face, L"Segoe Fluent Icons");
-    else if (!forced_old && have_font(L"Segoe MDL2 Assets"))
-        wcscpy(T.face, L"Segoe MDL2 Assets");
+    if (!forced_old && have_font(trw(L"Segoe Fluent Icons")))
+        wcscpy(T.face, trw(L"Segoe Fluent Icons"));
+    else if (!forced_old && have_font(trw(L"Segoe MDL2 Assets")))
+        wcscpy(T.face, trw(L"Segoe MDL2 Assets"));
 
     T.wnd = CreateWindowExW(0, TOOLBARCLASSNAMEW, L"",
                             WS_CHILD | WS_VISIBLE | TBSTYLE_FLAT | TBSTYLE_TOOLTIPS |
@@ -501,7 +501,7 @@ HWND toolbar_create(HWND parent)
         b[i].idCommand = k_tools[i].id;
         b[i].fsState = TBSTATE_ENABLED;
         b[i].fsStyle = BTNS_BUTTON | BTNS_AUTOSIZE;
-        b[i].iString = (INT_PTR)k_tools[i].label;
+        b[i].iString = (INT_PTR)trw(k_tools[i].label);
     }
     apply_sizes();
     SendMessageW(T.wnd, TB_ADDBUTTONSW, NTOOLS, (LPARAM)b);
@@ -517,7 +517,7 @@ bool toolbar_tooltip(NMHDR *nm)
     NMTTDISPINFOW *di = (NMTTDISPINFOW *)nm;
     for (int i = 0; i < NTOOLS; i++) {
         if (k_tools[i].id && (UINT_PTR)k_tools[i].id == nm->idFrom) {
-            di->lpszText = (wchar_t *)k_tools[i].tip;
+            di->lpszText = (wchar_t *)trw(k_tools[i].tip);
             di->hinst = NULL;
             return true;
         }
@@ -599,6 +599,6 @@ void toolbar_logged_on(bool on)
     TBBUTTONINFOW bi = {0};
     bi.cbSize = sizeof bi;
     bi.dwMask = TBIF_TEXT;
-    bi.pszText = on ? L"Log off" : L"Log on";
+    bi.pszText = (LPWSTR)(on ? trw(L"Log off") : trw(L"Log on"));
     SendMessageW(T.wnd, TB_SETBUTTONINFOW, IDM_LOGON, (LPARAM)&bi);
 }

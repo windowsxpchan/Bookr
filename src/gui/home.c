@@ -17,15 +17,15 @@ typedef struct {
 #define BLUE RGB(120, 120, 228)
 
 static const tile k_tiles[] = {
-    {IDM_NEW_TICKET, L"NEW\nTICKET", YELLOW},
-    {IDM_FIND, L"EDIT\nTICKET", YELLOW},
-    {IDM_SELL, L"SELL\nSTOCK", RED},
-    {IDM_ADD_CUSTOMER, L"NEW\nCUSTOMER", BLUE},
-    {IDM_ADD_STOCK, L"NEW\nSTOCK ITEM", BLUE},
-    {IDM_TICKET_LIST, L"OPEN\nTICKETS", BLUE},
-    {IDM_CUSTOMER_LIST, L"CUSTOMERS", BLUE},
-    {IDM_STOCK_LIST, L"STOCK", BLUE},
-    {IDM_QUOTE_LIST, L"QUOTATIONS", BLUE},
+    {IDM_NEW_TICKET, TRW_NOOP(L"NEW\nTICKET"), YELLOW},
+    {IDM_FIND, TRW_NOOP(L"EDIT\nTICKET"), YELLOW},
+    {IDM_SELL, TRW_NOOP(L"SELL\nSTOCK"), RED},
+    {IDM_ADD_CUSTOMER, TRW_NOOP(L"NEW\nCUSTOMER"), BLUE},
+    {IDM_ADD_STOCK, TRW_NOOP(L"NEW\nSTOCK ITEM"), BLUE},
+    {IDM_TICKET_LIST, TRW_NOOP(L"OPEN\nTICKETS"), BLUE},
+    {IDM_CUSTOMER_LIST, TRW_NOOP(L"CUSTOMERS"), BLUE},
+    {IDM_STOCK_LIST, TRW_NOOP(L"STOCK"), BLUE},
+    {IDM_QUOTE_LIST, TRW_NOOP(L"QUOTATIONS"), BLUE},
 };
 #define NTILES ((int)(sizeof k_tiles / sizeof k_tiles[0]))
 
@@ -78,18 +78,30 @@ static void draw_tile(const DRAWITEMSTRUCT *di)
     FrameRect(di->hDC, &r, edge);
     DeleteObject(edge);
 
-    /* two centred lines of text */
-    HFONT old = SelectObject(di->hDC, H.tile_font);
+    /* two centred lines of text, smaller where a language's words would not fit */
+    HFONT old = SelectObject(di->hDC, H.tile_font), small = NULL;
     SetBkMode(di->hDC, TRANSPARENT);
     SetTextColor(di->hDC, RGB(20, 20, 20));
     RECT calc = r;
-    DrawTextW(di->hDC, t->text, -1, &calc, DT_CENTER | DT_CALCRECT | DT_NOPREFIX);
+    DrawTextW(di->hDC, trw(t->text), -1, &calc, DT_CENTER | DT_CALCRECT | DT_NOPREFIX);
+    int room = (r.right - r.left) - ui_scale(H.wnd, 12);
+    if (calc.right - calc.left > room && room > 0) {
+        LOGFONTW lf;
+        GetObjectW(H.tile_font, sizeof lf, &lf);
+        lf.lfHeight = MulDiv(lf.lfHeight, room, calc.right - calc.left);
+        small = CreateFontIndirectW(&lf);
+        SelectObject(di->hDC, small);
+        calc = r;
+        DrawTextW(di->hDC, trw(t->text), -1, &calc, DT_CENTER | DT_CALCRECT | DT_NOPREFIX);
+    }
     RECT text = r;
     int th = calc.bottom - calc.top;
     text.top = r.top + (r.bottom - r.top - th) / 2 + (pressed ? 1 : 0);
     text.bottom = text.top + th;
-    DrawTextW(di->hDC, t->text, -1, &text, DT_CENTER | DT_NOPREFIX);
+    DrawTextW(di->hDC, trw(t->text), -1, &text, DT_CENTER | DT_NOPREFIX);
     SelectObject(di->hDC, old);
+    if (small)
+        DeleteObject(small);
 
     if (di->itemState & ODS_FOCUS) {
         RECT f = r;
@@ -103,7 +115,7 @@ static void draw_tile(const DRAWITEMSTRUCT *di)
 static void draw_watermark(HDC dc, const RECT *rc)
 {
     const char *name = g_app.snap.settings.shop_name;
-    wchar_t *w = ui_wide(name[0] ? name : "Bookr");
+    wchar_t *w = ui_wide(name[0] ? name : TR("Bookr"));
     int len = (int)wcslen(w);
     int width = rc->right - rc->left, height = rc->bottom - rc->top;
     if (len == 0 || width <= 0 || height <= 0) {
@@ -117,7 +129,7 @@ static void draw_watermark(HDC dc, const RECT *rc)
     lf.lfWeight = FW_HEAVY;
     lf.lfItalic = TRUE;
     lf.lfQuality = ANTIALIASED_QUALITY;
-    wcscpy(lf.lfFaceName, L"Segoe UI");
+    wcscpy(lf.lfFaceName, trw(L"Segoe UI"));
     HFONT probe = CreateFontIndirectW(&lf);
     HFONT old = SelectObject(dc, probe);
     SIZE sz;
@@ -216,7 +228,7 @@ HWND home_create(HWND parent)
     wc.lpfnWndProc = home_proc;
     wc.hInstance = g_app.inst;
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
-    wc.lpszClassName = L"BookrHome";
+    wc.lpszClassName = trw(L"BookrHome");
     RegisterClassExW(&wc);
 
     H.wnd = CreateWindowExW(WS_EX_CONTROLPARENT, wc.lpszClassName, L"",
@@ -226,7 +238,7 @@ HWND home_create(HWND parent)
     for (int i = 0; i < NTILES; i++) {
         /* the accessible name is the label on one line, e.g. "NEW TICKET" */
         wchar_t name[32];
-        wcsncpy(name, k_tiles[i].text, 31);
+        wcsncpy(name, trw(k_tiles[i].text), 31);
         name[31] = 0;
         for (wchar_t *p = name; *p; p++)
             if (*p == L'\n')

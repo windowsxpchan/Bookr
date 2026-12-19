@@ -27,12 +27,13 @@ static const wt_customer *customer_of(const char *ticket_no)
 static void show_last(HWND dlg, const notify_ctx *cx)
 {
     const wt_notification *n = wt_db_last_notification(&g_app.snap, cx->number);
-    char text[160] = "Not notified yet.";
+    char text[160];
+    WT_SET(text, TR("Not notified yet."));
     if (n) {
         char d[11], t[6];
         wt_date_format(n->date, d);
         wt_time_format(n->time, t);
-        snprintf(text, sizeof text, "Last notified %s %s: %s (%s).", d, t,
+        snprintf(text, sizeof text, TR("Last notified %s %s: %s (%s)."), d, t,
                  wt_note_kind_label(n->kind), wt_note_method_label(n->method));
     }
     ui_set_text(dlg, IDC_NF_LAST, text);
@@ -59,7 +60,7 @@ static bool log_it(HWND dlg, notify_ctx *cx, wt_note_method m)
     wt_status st = wt_db_log_notification(&db, cx->number, k, m);
     if (st != WT_OK) {
         app_abort(&db);
-        ui_error(dlg, "Recording the notification failed", st);
+        ui_error(dlg, TR("Recording the notification failed"), st);
         return false;
     }
     if (!app_commit(&db))
@@ -94,14 +95,14 @@ static void send_email(HWND dlg, notify_ctx *cx, const char *msg)
     const wt_settings *s = &g_app.snap.settings;
     if (!c || !wt_email_valid(c->email)) {
         ui_msg(dlg, MB_ICONWARNING,
-               "%s has no email address. Add one on the customer's details, or use WhatsApp or a "
-               "text.",
-               c ? c->name : "The customer");
+               TR("%s has no email address. Add one on the customer's details, or use WhatsApp or a "
+               "text."),
+               c ? c->name : TR("The customer"));
         return;
     }
     if (!s->smtp_host[0] || !wt_email_valid(s->smtp_from)) {
-        ui_msg(dlg, MB_ICONWARNING, "Set up the email account first: Setup > Email and "
-                                    "notifications.");
+        ui_msg(dlg, MB_ICONWARNING, TR("Set up the email account first: Setup > Email and "
+                                    "notifications."));
         return;
     }
     const wt_ticket *t = wt_db_ticket(&g_app.snap, cx->number);
@@ -118,11 +119,11 @@ static void send_email(HWND dlg, notify_ctx *cx, const char *msg)
     SetCursor(old);
     SecureZeroMemory(pw, sizeof pw);
     if (st != WT_OK) {
-        ui_msg(dlg, MB_ICONERROR, "The email wasn't sent.\n\n%s", err[0] ? err : wt_status_str(st));
+        ui_msg(dlg, MB_ICONERROR, TR("The email wasn't sent.\n\n%s"), err[0] ? err : wt_status_str(st));
         return;
     }
     if (log_it(dlg, cx, WT_NOTE_EMAIL))
-        ui_msg(dlg, MB_ICONINFORMATION, "Emailed %s at %s.", c->name, c->email);
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Emailed %s at %s."), c->name, c->email);
 }
 
 static void send_whatsapp(HWND dlg, notify_ctx *cx, const char *msg)
@@ -131,8 +132,8 @@ static void send_whatsapp(HWND dlg, notify_ctx *cx, const char *msg)
     const char *phone = c ? (c->phone[0] ? c->phone : c->mobile) : "";
     char num[24];
     if (!wt_phone_international(phone, g_app.snap.settings.notify_country, num, sizeof num)) {
-        ui_msg(dlg, MB_ICONWARNING, "%s has no usable contact number for WhatsApp.",
-               c ? c->name : "The customer");
+        ui_msg(dlg, MB_ICONWARNING, TR("%s has no usable contact number for WhatsApp."),
+               c ? c->name : TR("The customer"));
         return;
     }
     size_t size = strlen(msg) * 6 + 64;
@@ -143,9 +144,9 @@ static void send_whatsapp(HWND dlg, notify_ctx *cx, const char *msg)
         INT_PTR r = (INT_PTR)ShellExecuteW(dlg, L"open", w, NULL, NULL, SW_SHOWNORMAL);
         free(w);
         if (r <= 32)
-            ui_msg(dlg, MB_ICONERROR, "WhatsApp couldn't be opened.");
+            ui_msg(dlg, MB_ICONERROR, TR("WhatsApp couldn't be opened."));
         else if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION,
-                        "WhatsApp opens with the message for %s. Did you send it?",
+                        TR("WhatsApp opens with the message for %s. Did you send it?"),
                         c->name) == IDYES)
             log_it(dlg, cx, WT_NOTE_WHATSAPP);
     }
@@ -163,7 +164,7 @@ static INT_PTR CALLBACK notify_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         const wt_ticket *t = wt_db_ticket(&g_app.snap, cx->number);
         const wt_customer *c = customer_of(cx->number);
         char head[400];
-        snprintf(head, sizeof head, "Ticket %s, %s\n%s%s%s%s%s", t->number, t->description,
+        snprintf(head, sizeof head, TR("Ticket %s, %s\n%s%s%s%s%s"), t->number, t->description,
                  c ? c->name : "", c && (c->phone[0] || c->mobile[0]) ? ", " : "",
                  c ? (c->phone[0] ? c->phone : c->mobile) : "", c && c->email[0] ? ", " : "",
                  c ? c->email : "");
@@ -188,7 +189,7 @@ static INT_PTR CALLBACK notify_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             !ui_get_multiline(dlg, IDC_NF_TEXT, text, sizeof text, "The message"))
             break;
         if ((id == IDC_NF_EMAIL || id == IDC_NF_WHATSAPP || id == IDC_NF_COPY) && !text[0]) {
-            ui_msg(dlg, MB_ICONWARNING, "Type the message first.");
+            ui_msg(dlg, MB_ICONWARNING, TR("Type the message first."));
             break;
         }
         switch (id) {
@@ -196,10 +197,10 @@ static INT_PTR CALLBACK notify_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         case IDC_NF_WHATSAPP: send_whatsapp(dlg, cx, text); break;
         case IDC_NF_COPY:
             if (!copy_text(dlg, text))
-                ui_msg(dlg, MB_ICONERROR, "The message couldn't be copied.");
+                ui_msg(dlg, MB_ICONERROR, TR("The message couldn't be copied."));
             else if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION,
-                            "The message is copied: paste it into a text message. Record it as "
-                            "sent?") == IDYES)
+                            TR("The message is copied: paste it into a text message. Record it as "
+                            "sent?")) == IDYES)
                 log_it(dlg, cx, WT_NOTE_TEXT);
             break;
         case IDC_NF_PHONED: log_it(dlg, cx, WT_NOTE_PHONED); break;
@@ -218,7 +219,7 @@ bool dlg_notify(HWND owner, const char *ticket_no)
     if (!t)
         return false;
     if (t->customer_no == WT_WALK_IN || !customer_of(ticket_no)) {
-        ui_msg(owner, MB_ICONINFORMATION, "This ticket has no customer to notify.");
+        ui_msg(owner, MB_ICONINFORMATION, TR("This ticket has no customer to notify."));
         return false;
     }
     WT_SET(cx.number, t->number);
@@ -255,13 +256,13 @@ static bool read_account(HWND dlg, wt_settings *s, char *pw, size_t pwsize)
     const char *bad = NULL;
     int focus = 0;
     if (wt_settings_set(&n, "smtp_port", port) != WT_OK)
-        bad = "The port is a number from 1 to 65535 (usually 587, or 465 with TLS).", focus = IDC_EM_PORT;
+        bad = TR("The port is a number from 1 to 65535 (usually 587, or 465 with TLS)."), focus = IDC_EM_PORT;
     else if (n.smtp_from[0] && !wt_email_valid(n.smtp_from))
-        bad = "The shop's email address isn't valid.", focus = IDC_EM_FROM;
+        bad = TR("The shop's email address isn't valid."), focus = IDC_EM_FROM;
     else if (n.smtp_host[0] && !n.smtp_from[0])
-        bad = "Type the shop's email address: messages are sent from it.", focus = IDC_EM_FROM;
+        bad = TR("Type the shop's email address: messages are sent from it."), focus = IDC_EM_FROM;
     else if (wt_settings_set(&n, "notify_country", n.notify_country) != WT_OK)
-        bad = "The country code is digits only, such as 44.", focus = IDC_EM_COUNTRY;
+        bad = TR("The country code is digits only, such as 44."), focus = IDC_EM_COUNTRY;
     if (bad) {
         ui_msg(dlg, MB_ICONWARNING, "%s", bad);
         SetFocus(GetDlgItem(dlg, focus));
@@ -284,9 +285,9 @@ static INT_PTR CALLBACK email_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         snprintf(port, sizeof port, "%d", s->smtp_port);
         ui_set_text(dlg, IDC_EM_HOST, s->smtp_host);
         ui_set_text(dlg, IDC_EM_PORT, port);
-        ui_combo_add(dlg, IDC_EM_SECURITY, "STARTTLS (usually port 587)");
-        ui_combo_add(dlg, IDC_EM_SECURITY, "TLS (usually port 465)");
-        ui_combo_add(dlg, IDC_EM_SECURITY, "None (local network only)");
+        ui_combo_add(dlg, IDC_EM_SECURITY, TR("STARTTLS (usually port 587)"));
+        ui_combo_add(dlg, IDC_EM_SECURITY, TR("TLS (usually port 465)"));
+        ui_combo_add(dlg, IDC_EM_SECURITY, TR("None (local network only)"));
         SendDlgItemMessageW(dlg, IDC_EM_SECURITY, CB_SETCURSEL, (WPARAM)s->smtp_security, 0);
         ui_set_text(dlg, IDC_EM_USER, s->smtp_user);
         /* the saved password is never shown: a placeholder stands for it */
@@ -317,17 +318,17 @@ static INT_PTR CALLBACK email_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                                  s.shop_name};
             char body[300];
             snprintf(body, sizeof body,
-                     "This is a test message from Bookr at %s.\nThe email account is set up "
-                     "correctly.\n",
+                     TR("This is a test message from Bookr at %s.\nThe email account is set up "
+                     "correctly.\n"),
                      s.shop_name);
             HCURSOR old = SetCursor(LoadCursorW(NULL, IDC_WAIT));
-            wt_status st = wt_smtp_send(&a, to, "Bookr test message", body, err, sizeof err);
+            wt_status st = wt_smtp_send(&a, to, TR("Bookr test message"), body, err, sizeof err);
             SetCursor(old);
             SecureZeroMemory(pw, sizeof pw);
             if (st == WT_OK)
-                ui_msg(dlg, MB_ICONINFORMATION, "A test message was sent to %s.", to);
+                ui_msg(dlg, MB_ICONINFORMATION, TR("A test message was sent to %s."), to);
             else
-                ui_msg(dlg, MB_ICONERROR, "The test message wasn't sent.\n\n%s",
+                ui_msg(dlg, MB_ICONERROR, TR("The test message wasn't sent.\n\n%s"),
                        err[0] ? err : wt_status_str(st));
             break;
         }
@@ -338,7 +339,7 @@ static INT_PTR CALLBACK email_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (!read_account(dlg, &s, pw, sizeof pw))
                 break;
             if (strcmp(pw, PW_UNCHANGED) != 0 && wt_smtp_password_save(pw) != WT_OK)
-                ui_msg(dlg, MB_ICONERROR, "The password couldn't be saved on this PC.");
+                ui_msg(dlg, MB_ICONERROR, TR("The password couldn't be saved on this PC."));
             SecureZeroMemory(pw, sizeof pw);
             if (!app_begin(&db))
                 break;

@@ -94,6 +94,9 @@ release zip.
 - **Help > Check for updates now** checks straight away.
 - **Help > Install updates automatically** turns updates off for that PC.
 
+While it downloads, the update window shows a progress bar; **View changelog**
+shows the recent changes from GitHub inside Bookr.
+
 GitHub only accepts TLS 1.2 or newer. On Windows 7, if Bookr says it couldn't
 make a secure connection, install Windows Update KB3140245, tick **Use TLS
 1.2** in Internet Options > Advanced, and check the PC's date and time.
@@ -122,6 +125,15 @@ Internet Explorer 8 included. Every page has a search box that suggests
 sections as you type. **Help > Bookr manual** (F1) opens it from the
 program. `docs/Bookr-manual.pdf` is the same manual as an A4 PDF for printing
 (a booklet printer can fold it into a booklet).
+
+### Languages
+
+Bookr comes in English, Deutsch, Español, Français, Italiano, Português,
+Polski, Nederlands and Türkçe. It starts in the language Windows uses, and
+**Setup > Language** changes it for that PC. The screens, booking slips,
+printed pages and network ticket view are translated; your own texts and the
+manual stay as they are. The Android app follows the phone's language. Each
+language is a small text file in [`lang/`](lang), built into `Bookr.exe`.
 
 ## Using Bookr
 
@@ -539,6 +551,8 @@ the network ticket view on their phones:
   slip and opens that ticket.
 - **Updates**: the app checks GitHub each time it opens and offers to install
   a newer version.
+- **Languages**: it follows the phone's language, with the same nine as
+  Bookr.
 
 Turn on the network ticket view first. The app finds Bookr on the shop's
 Wi-Fi by itself, or you can type the address Bookr shows; then type the
@@ -730,7 +744,12 @@ src/core/        wtcore library: the data model, storage and every feature,
 src/cli/         bookr-cli, the command line
 src/gui/         Bookr.exe (Win32: theme.c is dark mode, compat.c the
                  Windows 7 fallbacks, lan_*.c the network ticket view,
-                 update.c the updater)
+                 update.c the updater, lang.c the language menu)
+lang/            the translations: one English<TAB>translation file each,
+                 built into Bookr.exe
+tools/           lang_keys.pl lists the texts to translate, lang_check.pl
+                 checks the lang files, android_strings.pl writes the
+                 app's strings.xml files
 android/         the Android app (Kotlin)
 weblink/         the WebLink PHP pages
 tests/           unit tests (wt_tests)

@@ -1,4 +1,5 @@
 #include "receipt.h"
+#include "i18n.h"
 #include "strutil.h"
 
 #include <stdio.h>
@@ -567,7 +568,7 @@ static void shop_header(slip *r, const wt_settings *s)
         text(r, s->shop_address, CENTRE, false, false);
     if (s->shop_phone[0]) {
         char line[64];
-        snprintf(line, sizeof line, "Tel. %s", s->shop_phone);
+        snprintf(line, sizeof line, TR("Tel. %s"), s->shop_phone);
         text(r, line, CENTRE, false, false);
     }
     if (s->shop_email[0])
@@ -597,11 +598,11 @@ static void qr_code(slip *r, const char *url)
 {
     if (!r->pos) {
         char line[300];
-        snprintf(line, sizeof line, "Track your repair: %s", url);
+        snprintf(line, sizeof line, TR("Track your repair: %s"), url);
         text(r, line, LEFT, false, false);
         return;
     }
-    text(r, "Scan to track your repair", CENTRE, false, true);
+    text(r, TR("Scan to track your repair"), CENTRE, false, true);
     flush_band(r);
     size_t n = strlen(url) + 3;
     const char model[] = {0x1B, 'a', 1,                                  /* centre */
@@ -635,7 +636,7 @@ static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *c
     rule(r);
     if (copy_label)
         text(r, copy_label, CENTRE, false, true);
-    text(r, t->sale ? "SALE" : "WORK TICKET", CENTRE, false, true);
+    text(r, t->sale ? TR("SALE") : TR("WORK TICKET"), CENTRE, false, true);
     text(r, t->number, CENTRE, true, true);
     barcode(r, t->number);
     if (t->priority)
@@ -647,9 +648,9 @@ static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *c
         char bt[6];
         wt_time_format(t->received_time, bt);
         snprintf(buf, sizeof buf, "%s %s", d, bt);
-        pair(r, "Booked in", buf, false);
+        pair(r, TR("Booked in"), buf, false);
     } else {
-        pair(r, "Booked in", d, false);
+        pair(r, TR("Booked in"), d, false);
     }
     if (wt_date_is_set(t->collect_date)) {
         fmt_date(s, t->collect_date, d);
@@ -662,18 +663,18 @@ static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *c
     rule(r);
 
     if (c) {
-        snprintf(buf, sizeof buf, "Customer: %s (%u)", c->name, (unsigned)c->number);
+        snprintf(buf, sizeof buf, TR("Customer: %s (%u)"), c->name, (unsigned)c->number);
         text(r, buf, LEFT, false, true);
         const char *phone = c->phone[0] ? c->phone : c->mobile;
         if (phone[0]) {
-            snprintf(buf, sizeof buf, "Phone: %s", phone);
+            snprintf(buf, sizeof buf, TR("Phone: %s"), phone);
             text(r, buf, LEFT, false, false);
         }
     } else {
-        text(r, "Customer: walk-in", LEFT, false, true);
+        text(r, TR("Customer: walk-in"), LEFT, false, true);
     }
     if (t->manufacturer[0] || t->model[0]) {
-        snprintf(buf, sizeof buf, "Equipment: %s%s%s", t->manufacturer,
+        snprintf(buf, sizeof buf, TR("Equipment: %s%s%s"), t->manufacturer,
                  t->manufacturer[0] && t->model[0] ? " " : "", t->model);
         text(r, buf, LEFT, false, false);
     }
@@ -682,13 +683,13 @@ static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *c
         text(r, buf, LEFT, false, false);
     }
     if (t->device_password[0]) {
-        snprintf(buf, sizeof buf, "Password: %s", t->device_password);
+        snprintf(buf, sizeof buf, TR("Password: %s"), t->device_password);
         text(r, buf, LEFT, false, false);
     }
-    snprintf(buf, sizeof buf, "Fault: %s", t->description);
+    snprintf(buf, sizeof buf, TR("Fault: %s"), t->description);
     text(r, buf, LEFT, false, false);
     if (t->work_required[0]) {
-        snprintf(buf, sizeof buf, "Work required: %s", t->work_required);
+        snprintf(buf, sizeof buf, TR("Work required: %s"), t->work_required);
         text(r, buf, LEFT, false, false);
     }
 
@@ -696,7 +697,7 @@ static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *c
     if (t->estimate) {
         rule(r);
         money(s, t->estimate, m);
-        pair(r, "Estimated cost", m, true);
+        pair(r, TR("Estimated cost"), m, true);
     }
     if (t->ncharges || t->deposit) {
         rule(r);
@@ -707,23 +708,23 @@ static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *c
         if (t->ncharges) {
             if (tot.tax) {
                 money(s, tot.tax, m);
-                pair(r, "Tax", m, false);
+                pair(r, TR("Tax"), m, false);
             }
             if (tot.discount) {
                 money(s, -tot.discount, m);
-                pair(r, "Discount", m, false);
+                pair(r, TR("Discount"), m, false);
             }
             money(s, tot.total, m);
-            pair(r, "Total", m, true);
+            pair(r, TR("Total"), m, true);
         }
         if (t->deposit) {
             money(s, -t->deposit, m);
-            snprintf(buf, sizeof buf, "Deposit paid%s%s%s", t->deposit_method[0] ? " (" : "",
+            snprintf(buf, sizeof buf, TR("Deposit paid%s%s%s"), t->deposit_method[0] ? " (" : "",
                      t->deposit_method, t->deposit_method[0] ? ")" : "");
             pair(r, buf, m, false);
             if (t->ncharges) {
                 money(s, tot.balance, m);
-                pair(r, "Balance", m, true);
+                pair(r, TR("Balance"), m, true);
             }
         }
     }
@@ -749,7 +750,7 @@ wt_status wt_receipt_ticket(const wt_db *db, const wt_ticket *t, wt_receipt_form
     if (copies < 1 || copies > 5)
         copies = 1;
     for (int k = 0; k < copies; k++) {
-        const char *label = copies < 2 ? NULL : k == 0 ? "CUSTOMER COPY" : k == 1 ? "SHOP COPY" : NULL;
+        const char *label = copies < 2 ? NULL : k == 0 ? TR("CUSTOMER COPY") : k == 1 ? TR("SHOP COPY") : NULL;
         begin(&r);
         one_slip(&r, db, t, label);
         finish(&r, s->receipt_cut);
@@ -765,17 +766,17 @@ wt_status wt_receipt_test(const wt_settings *s, wt_receipt_format fmt, wt_buf *o
     begin(&r);
     shop_header(&r, s);
     rule(&r);
-    text(&r, "PRINTER TEST", CENTRE, false, true);
+    text(&r, TR("PRINTER TEST"), CENTRE, false, true);
     char ruler[72];
     for (int i = 0; i < r.width; i++)
         ruler[i] = (char)('0' + (i + 1) % 10);
     ruler[r.width] = 0;
-    text(&r, "The next line should just fit:", LEFT, false, false);
+    text(&r, TR("The next line should just fit:"), LEFT, false, false);
     text(&r, ruler, LEFT, false, false);
     char money_line[80];
-    snprintf(money_line, sizeof money_line, "Currency: %s12.34  Euro: \xE2\x82\xAC" "5.00", s->currency);
+    snprintf(money_line, sizeof money_line, "%s %s12.34  %s \xE2\x82\xAC" "5.00", TR("Currency:"), s->currency, TR("Euro:"));
     text(&r, money_line, LEFT, false, false);
-    snprintf(money_line, sizeof money_line, "Accents: \xC3\xA9 \xC3\xBC \xC3\xB1 \xC3\xA7 \xC3\xB8 \xC5\x82 \xC5\x91 \xC5\x9F \xC4\x9F \xCE\xA9 \xD0\x96");
+    snprintf(money_line, sizeof money_line, "%s \xC3\xA9 \xC3\xBC \xC3\xB1 \xC3\xA7 \xC3\xB8 \xC5\x82 \xC5\x91 \xC5\x9F \xC4\x9F \xCE\xA9 \xD0\x96", TR("Accents:"));
     text(&r, money_line, LEFT, false, false);
     text(&r, "00000001", CENTRE, true, true);
     barcode(&r, "00000001");

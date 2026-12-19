@@ -29,7 +29,7 @@ static void hhmm(int m, char out[6])
 static const char *emp_name(uint32_t n)
 {
     if (!n)
-        return "Everyone";
+        return TR("Everyone");
     const wt_employee *e = wt_db_employee(&g_app.snap, n);
     return e ? e->name : "?";
 }
@@ -42,7 +42,7 @@ static void fill_employees(HWND dlg, int id, bool everyone_first, uint32_t sel)
     SendMessageW(c, CB_RESETCONTENT, 0, 0);
     int pick = 0;
     if (everyone_first) {
-        int i = (int)SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)L"Everyone (the shop)");
+        int i = (int)SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)trw(L"Everyone (the shop)"));
         SendMessageW(c, CB_SETITEMDATA, (WPARAM)i, 0);
     }
     for (size_t k = 0; k < g_app.snap.nemployees; k++) {
@@ -77,7 +77,7 @@ static bool need_employees(HWND owner)
     if (g_app.snap.nemployees)
         return true;
     ui_msg(owner, MB_ICONINFORMATION,
-           "Add your employees first: Scheduler > Employees, or the Employees button.");
+           TR("Add your employees first: Scheduler > Employees, or the Employees button."));
     return false;
 }
 
@@ -98,7 +98,7 @@ static void fill_tickets(HWND dlg, const char *sel)
 {
     HWND c = GetDlgItem(dlg, IDC_P_TICKET);
     SendMessageW(c, CB_RESETCONTENT, 0, 0);
-    int i = (int)SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)L"(no ticket)");
+    int i = (int)SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)trw(L"(no ticket)"));
     SendMessageW(c, CB_SETITEMDATA, (WPARAM)i, 0);
     int pick = 0;
     for (size_t k = g_app.snap.ntickets; k-- > 0;) {
@@ -108,7 +108,7 @@ static void fill_tickets(HWND dlg, const char *sel)
             continue;
         const wt_customer *cu = wt_db_customer(&g_app.snap, t->customer_no);
         char line[200];
-        snprintf(line, sizeof line, "%s  %s - %s", t->number, cu ? cu->name : "Walk-in",
+        snprintf(line, sizeof line, "%s  %s - %s", t->number, cu ? cu->name : TR("Walk-in"),
                  t->description);
         wchar_t *w = ui_wide(line);
         i = (int)SendMessageW(c, CB_INSERTSTRING, (WPARAM)-1, (LPARAM)w);
@@ -149,7 +149,7 @@ static bool read_period(HWND dlg, wt_period *p)
     if (!ui_get_text(dlg, IDC_P_NOTES, p->notes, sizeof p->notes, "Work / notes"))
         return false;
     if (p->start < 0 || p->end <= p->start) {
-        ui_msg(dlg, MB_ICONWARNING, "The work must end after it starts.");
+        ui_msg(dlg, MB_ICONWARNING, TR("The work must end after it starts."));
         SetFocus(GetDlgItem(dlg, IDC_P_END));
         return false;
     }
@@ -184,9 +184,9 @@ static bool save_period(HWND dlg, period_form *f)
         if (why[0])
             ui_msg(dlg, MB_ICONWARNING, "%s", why);
         else if (st == WT_ERR_NOT_FOUND)
-            ui_msg(dlg, MB_ICONWARNING, "That employee or ticket no longer exists.");
+            ui_msg(dlg, MB_ICONWARNING, TR("That employee or ticket no longer exists."));
         else
-            ui_error(dlg, "Booking the work failed", st);
+            ui_error(dlg, TR("Booking the work failed"), st);
         return false;
     }
     if (!app_commit(&db))
@@ -211,7 +211,7 @@ static INT_PTR CALLBACK period_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             WT_SET(f->ticket, p->ticket_no);
             ui_set_text(dlg, IDC_P_NOTES, p->notes);
         }
-        ui_set_window_text(dlg, p ? "Booked work" : "Book work");
+        ui_set_window_text(dlg, p ? TR("Booked work") : TR("Book work"));
         fill_employees(dlg, IDC_P_EMPLOYEE, false, f->employee);
         ui_set_date(dlg, IDC_P_DATE, f->date);
         ui_set_time(dlg, IDC_P_START, f->start);
@@ -255,7 +255,7 @@ static INT_PTR CALLBACK period_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         }
         case IDC_P_ADD_LABOUR: {
             if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION,
-                       "Add this time to ticket %s as labour, at the standard rate?",
+                       TR("Add this time to ticket %s as labour, at the standard rate?"),
                        chosen_ticket(dlg)) != IDYES)
                 break;
             wt_db db;
@@ -265,17 +265,17 @@ static INT_PTR CALLBACK period_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (st != WT_OK) {
                 app_abort(&db);
                 if (st == WT_ERR_CONFLICT)
-                    ui_msg(dlg, MB_ICONWARNING, "The ticket is closed.");
+                    ui_msg(dlg, MB_ICONWARNING, TR("The ticket is closed."));
                 else
-                    ui_error(dlg, "Adding the labour failed", st);
+                    ui_error(dlg, TR("Adding the labour failed"), st);
             } else if (app_commit(&db)) {
                 f->changed = true;
-                ui_msg(dlg, MB_ICONINFORMATION, "Added to the ticket as labour.");
+                ui_msg(dlg, MB_ICONINFORMATION, TR("Added to the ticket as labour."));
             }
             break;
         }
         case IDC_P_DELETE: {
-            if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, "Remove this booked work?") != IDYES)
+            if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, TR("Remove this booked work?")) != IDYES)
                 break;
             wt_db db;
             if (!app_begin(&db))
@@ -381,7 +381,7 @@ static INT_PTR CALLBACK employee_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         SetWindowLongPtrW(dlg, DWLP_USER, lp);
         f = (emp_form *)lp;
         const wt_employee *e = f->number ? wt_db_employee(&g_app.snap, f->number) : NULL;
-        ui_set_window_text(dlg, e ? "Edit employee" : "New employee");
+        ui_set_window_text(dlg, e ? TR("Edit employee") : TR("New employee"));
         SendDlgItemMessageW(dlg, IDC_E_NAME, EM_SETLIMITTEXT, 30, 0);
         if (e) {
             ui_set_text(dlg, IDC_E_NAME, e->name);
@@ -406,16 +406,16 @@ static INT_PTR CALLBACK employee_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 if (ui_get_check(dlg, IDC_E_OFF0 + d))
                     e.off_days |= 1u << d;
             if (!e.name[0]) {
-                ui_msg(dlg, MB_ICONWARNING, "Enter the employee's name.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Enter the employee's name."));
                 SetFocus(GetDlgItem(dlg, IDC_E_NAME));
                 return TRUE;
             }
             if (e.off_days == 0x7F) {
-                ui_msg(dlg, MB_ICONWARNING, "An employee needs at least one working day.");
+                ui_msg(dlg, MB_ICONWARNING, TR("An employee needs at least one working day."));
                 return TRUE;
             }
             if (e.commission_bp > 10000) {
-                ui_msg(dlg, MB_ICONWARNING, "Commission is a percentage, up to 100.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Commission is a percentage, up to 100."));
                 SetFocus(GetDlgItem(dlg, IDC_E_COMMISSION));
                 return TRUE;
             }
@@ -432,10 +432,10 @@ static INT_PTR CALLBACK employee_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (st != WT_OK) {
                 app_abort(&db);
                 if (st == WT_ERR_DUPLICATE)
-                    ui_msg(dlg, MB_ICONWARNING, "There is already an employee called %s.",
+                    ui_msg(dlg, MB_ICONWARNING, TR("There is already an employee called %s."),
                            e.name);
                 else
-                    ui_error(dlg, "Saving the employee failed", st);
+                    ui_error(dlg, TR("Saving the employee failed"), st);
                 return TRUE;
             }
             if (app_commit(&db)) {
@@ -496,8 +496,8 @@ static void save_hours(HWND dlg, list_ctx *cx)
     if (start == s->day_start && end == s->day_end && slot == s->slot_minutes)
         return;
     if (end <= start) {
-        ui_msg(dlg, MB_ICONWARNING, "The day must close after it opens; the hours were not "
-                                    "changed.");
+        ui_msg(dlg, MB_ICONWARNING, TR("The day must close after it opens; the hours were not "
+                                    "changed."));
         return;
     }
     wt_db db;
@@ -525,9 +525,9 @@ static INT_PTR CALLBACK staff_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         ui_set_time(dlg, IDC_E_DAY_END, s->day_end % WT_DAY_MINUTES);
         static const int times[] = {IDC_E_DAY_START, IDC_E_DAY_END};
         hm_format(dlg, times, 2);
-        ui_combo_add(dlg, IDC_E_SLOT, "15 minutes");
-        ui_combo_add(dlg, IDC_E_SLOT, "30 minutes");
-        ui_combo_add(dlg, IDC_E_SLOT, "1 hour");
+        ui_combo_add(dlg, IDC_E_SLOT, TR("15 minutes"));
+        ui_combo_add(dlg, IDC_E_SLOT, TR("30 minutes"));
+        ui_combo_add(dlg, IDC_E_SLOT, TR("1 hour"));
         SendDlgItemMessageW(dlg, IDC_E_SLOT, CB_SETCURSEL,
                             s->slot_minutes == 15 ? 0 : s->slot_minutes == 60 ? 2 : 1, 0);
         return TRUE;
@@ -557,7 +557,7 @@ static INT_PTR CALLBACK staff_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         case IDC_E_REMOVE: {
             uint32_t n = selected_tag(dlg, IDC_E_LIST);
             if (!n || ui_msg(dlg, MB_YESNO | MB_ICONQUESTION,
-                             "Remove %s, with their own holidays and breaks?",
+                             TR("Remove %s, with their own holidays and breaks?"),
                              emp_name(n)) != IDYES)
                 break;
             wt_db db;
@@ -569,15 +569,15 @@ static INT_PTR CALLBACK staff_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 app_abort(&db);
                 if (st == WT_ERR_CONFLICT && clocked)
                     ui_msg(dlg, MB_ICONWARNING,
-                           "%s has time clock entries, so they can't be removed. Their "
-                           "entries are kept for the time clock reports.",
+                           TR("%s has time clock entries, so they can't be removed. Their "
+                           "entries are kept for the time clock reports."),
                            emp_name(n));
                 else if (st == WT_ERR_CONFLICT)
                     ui_msg(dlg, MB_ICONWARNING,
-                           "Work is booked for %s. Remove or move it in the scheduler first.",
+                           TR("Work is booked for %s. Remove or move it in the scheduler first."),
                            emp_name(n));
                 else
-                    ui_error(dlg, "Removing the employee failed", st);
+                    ui_error(dlg, TR("Removing the employee failed"), st);
                 break;
             }
             if (app_commit(&db)) {
@@ -628,7 +628,7 @@ static INT_PTR CALLBACK off_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             ui_set_time(dlg, IDC_B_END, b ? b->end % WT_DAY_MINUTES : 14 * 60);
             static const int times[] = {IDC_B_START, IDC_B_END};
             hm_format(dlg, times, 2);
-            ui_set_text(dlg, IDC_H_NOTE, b ? b->description : "Lunch");
+            ui_set_text(dlg, IDC_H_NOTE, b ? b->description : TR("Lunch"));
         } else {
             const wt_holiday *h = f->number ? wt_db_holiday(&g_app.snap, f->number) : NULL;
             fill_employees(dlg, IDC_H_WHO, true, h ? h->employee : 0);
@@ -669,7 +669,7 @@ static INT_PTR CALLBACK off_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                     b.end = WT_DAY_MINUTES;
                 WT_SET(b.description, note);
                 if (b.end <= b.start) {
-                    ui_msg(dlg, MB_ICONWARNING, "The break must end after it starts.");
+                    ui_msg(dlg, MB_ICONWARNING, TR("The break must end after it starts."));
                     return TRUE;
                 }
                 if (!app_begin(&db))
@@ -683,7 +683,7 @@ static INT_PTR CALLBACK off_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 h.to = ui_get_date(dlg, IDC_H_TO);
                 WT_SET(h.note, note);
                 if (wt_date_compare(h.to, h.from) < 0) {
-                    ui_msg(dlg, MB_ICONWARNING, "The holiday must end on or after its first day.");
+                    ui_msg(dlg, MB_ICONWARNING, TR("The holiday must end on or after its first day."));
                     return TRUE;
                 }
                 if (!app_begin(&db))
@@ -692,7 +692,7 @@ static INT_PTR CALLBACK off_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             }
             if (st != WT_OK) {
                 app_abort(&db);
-                ui_error(dlg, "Saving failed", st);
+                ui_error(dlg, TR("Saving failed"), st);
                 return TRUE;
             }
             if (app_commit(&db)) {
@@ -721,9 +721,11 @@ static void fill_timeoff(HWND dlg)
     ListView_DeleteAllItems(lv);
     for (size_t i = 0; i < g_app.snap.nbreaks; i++) {
         const wt_break *b = &g_app.snap.breaks[i];
-        char day[11] = "Every day", s[6], e[6], times[16];
+        char day[32], s[6], e[6], times[16];
         if (wt_date_is_set(b->date))
             wt_date_format(b->date, day);
+        else
+            WT_SET(day, TR("Every day"));
         hhmm(b->start, s);
         hhmm(b->end, e);
         snprintf(times, sizeof times, "%s-%s", s, e);
@@ -775,7 +777,7 @@ static INT_PTR CALLBACK timeoff_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         case IDC_B_EDIT: changed = sel && edit_off(dlg, is_break, sel); break;
         case IDC_H_REMOVE:
         case IDC_B_REMOVE: {
-            if (!sel || ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, "Remove this %s?",
+            if (!sel || ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, TR("Remove this %s?"),
                                is_break ? "break" : "holiday") != IDYES)
                 break;
             wt_db db;
@@ -898,14 +900,14 @@ static bool day_off(const wt_employee *e, wt_date date, char why[64])
 {
     int wd = wt_date_weekday(date);
     if (e->off_days & (1u << wd)) {
-        snprintf(why, 64, "Day off");
+        snprintf(why, 64, "%s", TR("Day off"));
         return true;
     }
     for (size_t i = 0; i < g_app.snap.nholidays; i++) {
         const wt_holiday *h = &g_app.snap.holidays[i];
         if ((h->employee == 0 || h->employee == e->number) &&
             wt_date_compare(date, h->from) >= 0 && wt_date_compare(date, h->to) <= 0) {
-            snprintf(why, 64, "%s%s%s", h->employee ? "Holiday" : "Shop closed",
+            snprintf(why, 64, "%s%s%s", h->employee ? TR("Holiday") : TR("Shop closed"),
                      h->note[0] ? ": " : "", h->note);
             return true;
         }
@@ -992,7 +994,7 @@ static void paint_grid(HDC dc)
                     continue;
                 fill(dc, &r, gcol(G_OFF));
                 SetTextColor(dc, theme_colour(TC_DIM));
-                draw_text_in(dc, b->description[0] ? b->description : "Break", r,
+                draw_text_in(dc, b->description[0] ? b->description : TR("Break"), r,
                              DT_CENTER | DT_VCENTER | DT_SINGLELINE);
             }
         }
@@ -1028,7 +1030,7 @@ static void paint_grid(HDC dc)
                 snprintf(label, sizeof label, "%s %s\n%s", t->number, cu ? cu->name : "",
                          p->notes[0] ? p->notes : t->description);
             else
-                snprintf(label, sizeof label, "%s", p->notes[0] ? p->notes : "Work");
+                snprintf(label, sizeof label, "%s", p->notes[0] ? p->notes : TR("Work"));
             bool later = t && wt_db_ticket_has_later_work(&g_app.snap, t->number, S.date);
             RECT tr = r;
             InflateRect(&tr, -4, -2);
@@ -1064,7 +1066,7 @@ static void paint_grid(HDC dc)
         RECT r = g.rc;
         r.top = g.header;
         SetTextColor(dc, theme_colour(TC_DIM));
-        DrawTextW(dc, L"No employees yet: press Employees... to add them.", -1, &r,
+        DrawTextW(dc, trw(L"No employees yet: press Employees... to add them."), -1, &r,
                   DT_CENTER | DT_VCENTER | DT_SINGLELINE);
     }
     /* now, on today's page */
@@ -1252,7 +1254,7 @@ static INT_PTR CALLBACK week_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         wt_date mon = wt_date_add_days(S.date, -wt_date_weekday(S.date));
         char title[120], from[11];
         wt_date_format(mon, from);
-        snprintf(title, sizeof title, "%s: the week of %s", emp_name(cx->employee), from);
+        snprintf(title, sizeof title, TR("%s: the week of %s"), emp_name(cx->employee), from);
         ui_set_window_text(dlg, title);
         const wt_employee *e = wt_db_employee(&g_app.snap, cx->employee);
         for (int d = 0; d < 7; d++) {
@@ -1341,10 +1343,10 @@ static void set_day(wt_date d)
             booked++;
     wt_date today = wt_date_today();
     if (wt_date_compare(d, today) == 0)
-        snprintf(line, sizeof line, "Today, %s.  %zu booked.", wt_weekday_long(wt_date_weekday(d)),
+        snprintf(line, sizeof line, TR("Today, %s.  %zu booked."), wt_weekday_long(wt_date_weekday(d)),
                  booked);
     else
-        snprintf(line, sizeof line, "%s.  %zu booked.", wt_weekday_long(wt_date_weekday(d)),
+        snprintf(line, sizeof line, TR("%s.  %zu booked."), wt_weekday_long(wt_date_weekday(d)),
                  booked);
     ui_set_text(S.dlg, IDC_SC_DAYNAME, line);
     InvalidateRect(S.grid, NULL, FALSE);
@@ -1381,9 +1383,9 @@ static INT_PTR CALLBACK sched_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         S.dlg = dlg;
         S.grid = GetDlgItem(dlg, IDC_SC_GRID);
         ui_set_text(dlg, IDC_SC_KEY,
-                    "Click a free time to book work, booked work to change it, a name for "
+                    TR("Click a free time to book work, booked work to change it, a name for "
                     "their week.   F10 / F12: previous / next day.   Red: in progress   "
-                    "Green: done   Grey: closed   Yellow: no ticket   \xE2\x96\xB6 more later");
+                    "Green: done   Grey: closed   Yellow: no ticket   \xE2\x96\xB6 more later"));
         refresh();
         g_keyhook = SetWindowsHookExW(WH_GETMESSAGE, key_hook, NULL, GetCurrentThreadId());
         SetFocus(S.grid);

@@ -32,14 +32,14 @@ static INT_PTR CALLBACK ask_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         SendDlgItemMessageW(dlg, IDC_SP_ICON, STM_SETICON,
                             (WPARAM)LoadIconW(NULL, IDI_INFORMATION), 0);
         if (a->startup) {
-            ui_set_text(dlg, IDCANCEL, "&Continue");
+            ui_set_text(dlg, IDCANCEL, TR("&Continue"));
             ui_set_text(dlg, IDC_SP_INFO,
-                        "To use Bookr without the setup commands (tickets, customers, "
-                        "sales and the rest of the everyday work), click Continue.");
+                        TR("To use Bookr without the setup commands (tickets, customers, "
+                        "sales and the rest of the everyday work), click Continue."));
         } else {
             char info[200];
-            snprintf(info, sizeof info, "%s needs the setup password.",
-                     a->why ? a->why : "This");
+            snprintf(info, sizeof info, TR("%s needs the setup password."),
+                     a->why ? a->why : TR("This"));
             ui_set_text(dlg, IDC_SP_INFO, info);
         }
         SetFocus(GetDlgItem(dlg, IDC_SP_PW));
@@ -59,7 +59,7 @@ static INT_PTR CALLBACK ask_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             wipe(dlg, IDC_SP_PW);
             if (!ok) {
                 Sleep(800); /* slows down guessing */
-                ui_msg(dlg, MB_ICONWARNING, "That is not the setup password.");
+                ui_msg(dlg, MB_ICONWARNING, TR("That is not the setup password."));
                 SetFocus(GetDlgItem(dlg, IDC_SP_PW));
                 break;
             }
@@ -88,7 +88,7 @@ bool ui_unlock(HWND owner, wt_area area)
     if (g_app.setup_ok || !wt_db_needs_setup(&g_app.snap, area))
         return true;
     char why[120];
-    snprintf(why, sizeof why, "%s", area == WT_AREA_SETUP ? "The Setup menu" : wt_area_label(area));
+    snprintf(why, sizeof why, "%s", area == WT_AREA_SETUP ? TR("The Setup menu") : wt_area_label(area));
     char *colon = strchr(why, ':'); /* "Accounts: payments..." -> "Accounts" */
     if (colon)
         *colon = '\0';
@@ -109,13 +109,13 @@ void ui_logon(HWND owner)
     if (g_app.setup_ok) {
         g_app.setup_ok = false;
         ui_msg(owner, MB_ICONINFORMATION,
-               "Logged off: the setup commands need the password again.");
+               TR("Logged off: the setup commands need the password again."));
     } else if (!wt_db_has_setup_password(&g_app.snap)) {
         ui_msg(owner, MB_ICONINFORMATION,
-               "There is no setup password yet, so nothing is locked. Setup > Passwords sets "
-               "one.");
+               TR("There is no setup password yet, so nothing is locked. Setup > Passwords sets "
+               "one."));
     } else {
-        ask(owner, false, "Logging on");
+        ask(owner, false, TR("Logging on"));
     }
 }
 
@@ -134,8 +134,8 @@ static void show_state(HWND dlg)
 {
     bool has = wt_db_has_setup_password(&g_app.snap);
     ui_set_text(dlg, IDC_PW_STATE,
-                has ? "A setup password is set. Type a new one only to change it."
-                    : "There is no setup password: nothing is protected. Type one to set it.");
+                has ? TR("A setup password is set. Type a new one only to change it.")
+                    : TR("There is no setup password: nothing is protected. Type one to set it."));
     ui_enable(dlg, IDC_PW_REMOVE, has);
 }
 
@@ -162,11 +162,11 @@ static INT_PTR CALLBACK pw_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             bool newpw = p1[0] || p2[0];
             const char *problem = NULL;
             if (newpw && strcmp(p1, p2) != 0)
-                problem = "The two passwords are different. Type the same one in both boxes.";
+                problem = TR("The two passwords are different. Type the same one in both boxes.");
             else if (newpw && wt_password_validate(p1) != WT_OK)
-                problem = "A password is 4 to 64 characters.";
+                problem = TR("A password is 4 to 64 characters.");
             else if (!newpw && !wt_db_has_setup_password(&g_app.snap))
-                problem = "Type the new setup password in both boxes.";
+                problem = TR("Type the new setup password in both boxes.");
             if (problem) {
                 SecureZeroMemory(p1, sizeof p1);
                 SecureZeroMemory(p2, sizeof p2);
@@ -186,7 +186,7 @@ static INT_PTR CALLBACK pw_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 db.protect = bits;
                 if (st != WT_OK) {
                     app_abort(&db);
-                    ui_error(dlg, "Setting the password failed", st);
+                    ui_error(dlg, TR("Setting the password failed"), st);
                 } else if (app_commit(&db)) {
                     *changed = true;
                     g_app.setup_ok = true; /* whoever set it knows it */
@@ -199,8 +199,8 @@ static INT_PTR CALLBACK pw_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         }
         case IDC_PW_REMOVE: {
             if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2,
-                       "Remove the setup password? Everyone will be able to use every part of "
-                       "Bookr.") != IDYES)
+                       TR("Remove the setup password? Everyone will be able to use every part of "
+                       "Bookr.")) != IDYES)
                 break;
             wt_db db;
             if (!app_begin(&db))

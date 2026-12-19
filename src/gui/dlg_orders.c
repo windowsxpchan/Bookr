@@ -58,7 +58,7 @@ static INT_PTR CALLBACK line_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 !ui_get_text(dlg, IDC_OL_CODE, f->code, sizeof f->code, "Supplier's code"))
                 return TRUE;
             if (f->qty < 1) {
-                ui_msg(dlg, MB_ICONWARNING, "Enter how many to order.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Enter how many to order."));
                 SetFocus(GetDlgItem(dlg, IDC_OL_QTY));
                 return TRUE;
             }
@@ -94,7 +94,7 @@ static INT_PTR CALLBACK receive_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     case WM_INITDIALOG: {
         SetWindowLongPtrW(dlg, DWLP_USER, lp);
         f = (receive_form *)lp;
-        ui_set_window_text(dlg, f->all ? "Receive the whole order" : "Receive");
+        ui_set_window_text(dlg, f->all ? TR("Receive the whole order") : TR("Receive"));
         ui_set_text(dlg, IDC_OL_ITEM, f->item);
         if (f->all) {
             int ids[] = {IDC_OL_QTY, IDC_OL_QTY_LBL, IDC_OL_COST, IDC_OL_COST_LBL};
@@ -128,7 +128,7 @@ static INT_PTR CALLBACK receive_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                     !ui_get_money(dlg, IDC_OL_COST, f->cost, &f->cost, "Unit cost"))
                     break;
                 if (f->qty < 1 || f->qty > outstanding) {
-                    ui_msg(dlg, MB_ICONWARNING, "Enter a quantity from 1 to %lld.",
+                    ui_msg(dlg, MB_ICONWARNING, TR("Enter a quantity from 1 to %lld."),
                            (long long)outstanding);
                     SetFocus(GetDlgItem(dlg, IDC_OL_QTY));
                     break;
@@ -141,7 +141,7 @@ static INT_PTR CALLBACK receive_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 if (!ui_get_money(dlg, IDC_OL_PRICE, -1, &p, "Sales price"))
                     break;
                 if (p < 0) {
-                    ui_msg(dlg, MB_ICONWARNING, "Enter the new sales price.");
+                    ui_msg(dlg, MB_ICONWARNING, TR("Enter the new sales price."));
                     SetFocus(GetDlgItem(dlg, IDC_OL_PRICE));
                     break;
                 }
@@ -152,7 +152,7 @@ static INT_PTR CALLBACK receive_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 if (!ui_get_money(dlg, IDC_OL_MARKUP_PCT, -1, &bp, "Markup"))
                     break;
                 if (bp < 0) {
-                    ui_msg(dlg, MB_ICONWARNING, "Enter the markup, e.g. 40 for 40%%.");
+                    ui_msg(dlg, MB_ICONWARNING, TR("Enter the markup, e.g. 40 for 40%%."));
                     SetFocus(GetDlgItem(dlg, IDC_OL_MARKUP_PCT));
                     break;
                 }
@@ -184,14 +184,14 @@ static void fill(HWND dlg, order_ctx *cx)
     const wt_supplier *s = wt_db_supplier((wt_db *)db, o->supplier_no);
     char date[11], text[400];
     wt_date_format(o->created, date);
-    snprintf(text, sizeof text, "Order %s to %s (supplier %u)\nCreated %s", o->number,
+    snprintf(text, sizeof text, TR("Order %s to %s (supplier %u)\nCreated %s"), o->number,
              s ? s->name : "?", (unsigned)o->supplier_no, date);
     ui_set_text(dlg, IDC_O_INFO, text);
     char title[64];
-    snprintf(title, sizeof title, "Stock order %s", o->number);
+    snprintf(title, sizeof title, TR("Stock order %s"), o->number);
     ui_set_window_text(dlg, title);
     wt_order_state st = wt_order_state_of(o);
-    snprintf(text, sizeof text, "State: %s", wt_order_state_name(st));
+    snprintf(text, sizeof text, TR("State: %s"), wt_order_state_name(st));
     ui_set_text(dlg, IDC_O_STATE, text);
 
     for (size_t i = 0; i < o->nlines; i++) {
@@ -211,7 +211,7 @@ static void fill(HWND dlg, order_ctx *cx)
 
     char total[24];
     wt_format_fixed2(wt_order_total(o), total);
-    snprintf(text, sizeof text, "Total: %s%s", db->settings.currency, total);
+    snprintf(text, sizeof text, TR("Total: %s%s"), db->settings.currency, total);
     ui_set_text(dlg, IDC_O_TOTAL, text);
 
     bool any_received = false, outstanding = false;
@@ -232,7 +232,7 @@ static int selected_line(HWND dlg, order_ctx *cx)
 {
     int i = ui_lv_selected(cx->list);
     if (i < 0) {
-        ui_msg(dlg, MB_ICONINFORMATION, "Select a line first.");
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Select a line first."));
         return -1;
     }
     return (int)ui_lv_tag(cx->list, i);
@@ -246,7 +246,7 @@ static bool begin(HWND dlg, order_ctx *cx, wt_db *db, wt_order **o)
     *o = wt_db_order(db, cx->number);
     if (!*o) {
         app_abort(db);
-        ui_msg(dlg, MB_ICONWARNING, "Order %s has been deleted on another computer.",
+        ui_msg(dlg, MB_ICONWARNING, TR("Order %s has been deleted on another computer."),
                cx->number);
         return false;
     }
@@ -258,13 +258,13 @@ static void finish(HWND dlg, order_ctx *cx, wt_db *db, wt_status st, const char 
     if (st != WT_OK) {
         app_abort(db);
         if (st == WT_ERR_DUPLICATE)
-            ui_msg(dlg, MB_ICONINFORMATION, "That item is already on this order: change its "
-                                            "line instead.");
+            ui_msg(dlg, MB_ICONINFORMATION, TR("That item is already on this order: change its "
+                                            "line instead."));
         else if (st == WT_ERR_CONFLICT)
-            ui_msg(dlg, MB_ICONWARNING, "Some of that line has already been received, so it "
-                                        "stays on the order.");
+            ui_msg(dlg, MB_ICONWARNING, TR("Some of that line has already been received, so it "
+                                        "stays on the order."));
         else if (st == WT_ERR_NOT_FOUND)
-            ui_msg(dlg, MB_ICONWARNING, "That stock item has been removed from stock.");
+            ui_msg(dlg, MB_ICONWARNING, TR("That stock item has been removed from stock."));
         else
             ui_error(dlg, what, st);
         return;
@@ -284,14 +284,14 @@ static void add_item(HWND dlg, order_ctx *cx)
         return;
     for (size_t i = 0; i < o->nlines; i++) {
         if (strcmp(o->lines[i].stock_no, stock_no) == 0) {
-            ui_msg(dlg, MB_ICONINFORMATION, "%s is already on this order: change its line "
-                                            "instead.", s->description);
+            ui_msg(dlg, MB_ICONINFORMATION, TR("%s is already on this order: change its line "
+                                            "instead."), s->description);
             return;
         }
     }
     line_form f = {0};
-    f.title = "Add to the order";
-    snprintf(f.item, sizeof f.item, "%s  %s\nIn stock: %lld", s->number, s->description,
+    f.title = TR("Add to the order");
+    snprintf(f.item, sizeof f.item, TR("%s  %s\nIn stock: %lld"), s->number, s->description,
              (long long)s->quantity);
     f.qty = s->order_qty > 0 ? s->order_qty : 1;
     f.cost = s->cost;
@@ -305,7 +305,7 @@ static void add_item(HWND dlg, order_ctx *cx)
     if (!begin(dlg, cx, &db, &w))
         return;
     finish(dlg, cx, &db, wt_db_order_add_item(&db, w, stock_no, f.qty, f.cost, f.code),
-           "Adding the item failed");
+           TR("Adding the item failed"));
 }
 
 static void change_line(HWND dlg, order_ctx *cx)
@@ -316,9 +316,9 @@ static void change_line(HWND dlg, order_ctx *cx)
         return;
     const wt_order_line *l = &o->lines[i];
     line_form f = {0};
-    f.title = "Change the order line";
+    f.title = TR("Change the order line");
     snprintf(f.item, sizeof f.item, "%s  %s%s", l->stock_no, l->description,
-             l->received ? "\n(some has been received: the quantity cannot go below that)"
+             l->received ? TR("\n(some has been received: the quantity cannot go below that)")
                          : "");
     f.qty = l->qty;
     f.cost = l->cost;
@@ -335,11 +335,11 @@ static void change_line(HWND dlg, order_ctx *cx)
                        : WT_ERR_NOT_FOUND;
     if (st == WT_ERR_INVALID) {
         app_abort(&db);
-        ui_msg(dlg, MB_ICONWARNING, "The quantity cannot be less than what has already been "
-                                    "received.");
+        ui_msg(dlg, MB_ICONWARNING, TR("The quantity cannot be less than what has already been "
+                                    "received."));
         return;
     }
-    finish(dlg, cx, &db, st, "Changing the line failed");
+    finish(dlg, cx, &db, st, TR("Changing the line failed"));
 }
 
 static void remove_line(HWND dlg, order_ctx *cx)
@@ -348,7 +348,7 @@ static void remove_line(HWND dlg, order_ctx *cx)
     const wt_order *o = current(cx);
     if (i < 0 || !o || (size_t)i >= o->nlines)
         return;
-    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, "Take %s off the order?",
+    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, TR("Take %s off the order?"),
                o->lines[i].description) != IDYES)
         return;
     wt_db db;
@@ -357,7 +357,7 @@ static void remove_line(HWND dlg, order_ctx *cx)
         return;
     finish(dlg, cx, &db,
            (size_t)i < w->nlines ? wt_db_order_remove_line(&db, w, (size_t)i) : WT_ERR_NOT_FOUND,
-           "Removing the line failed");
+           TR("Removing the line failed"));
 }
 
 static void receive(HWND dlg, order_ctx *cx, bool all)
@@ -378,8 +378,8 @@ static void receive(HWND dlg, order_ctx *cx, bool all)
             }
         }
         snprintf(f.item, sizeof f.item,
-                 "Receive everything still to come: %lld unit%s on %zu line%s, at the costs "
-                 "on the order.",
+                 TR("Receive everything still to come: %lld unit%s on %zu line%s, at the costs "
+                 "on the order."),
                  (long long)units, units == 1 ? "" : "s", lines, lines == 1 ? "" : "s");
     } else {
         i = selected_line(dlg, cx);
@@ -388,11 +388,11 @@ static void receive(HWND dlg, order_ctx *cx, bool all)
         const wt_order_line *l = &o->lines[i];
         f.qty = l->qty - l->received;
         if (f.qty <= 0) {
-            ui_msg(dlg, MB_ICONINFORMATION, "All of %s has been received.", l->description);
+            ui_msg(dlg, MB_ICONINFORMATION, TR("All of %s has been received."), l->description);
             return;
         }
         f.cost = l->cost;
-        snprintf(f.item, sizeof f.item, "%s  %s\nOrdered %lld, received %lld so far.",
+        snprintf(f.item, sizeof f.item, TR("%s  %s\nOrdered %lld, received %lld so far."),
                  l->stock_no, l->description, (long long)l->qty, (long long)l->received);
     }
     DialogBoxParamW(g_app.inst, MAKEINTRESOURCEW(IDD_ORDER_RECEIVE), dlg, receive_proc,
@@ -410,10 +410,10 @@ static void receive(HWND dlg, order_ctx *cx, bool all)
         size_t skipped = 0;
         for (size_t k = 0; st == WT_OK && k < w->nlines; k++)
             skipped += w->lines[k].received < w->lines[k].qty;
-        finish(dlg, cx, &db, st, "Receiving the order failed");
+        finish(dlg, cx, &db, st, TR("Receiving the order failed"));
         if (st == WT_OK && skipped)
             ui_msg(dlg, MB_ICONINFORMATION,
-                   "%zu line%s could not be received because the stock item has been removed.",
+                   TR("%zu line%s could not be received because the stock item has been removed."),
                    skipped, skipped == 1 ? "" : "s");
         return;
     }
@@ -422,11 +422,11 @@ static void receive(HWND dlg, order_ctx *cx, bool all)
                        : WT_ERR_NOT_FOUND;
     if (st == WT_ERR_INVALID) {
         app_abort(&db);
-        ui_msg(dlg, MB_ICONWARNING, "That is more than is still to come on this line (another "
-                                    "computer may have received some).");
+        ui_msg(dlg, MB_ICONWARNING, TR("That is more than is still to come on this line (another "
+                                    "computer may have received some)."));
         return;
     }
-    finish(dlg, cx, &db, st, "Receiving the item failed");
+    finish(dlg, cx, &db, st, TR("Receiving the item failed"));
 }
 
 static wt_status write_order_page(const void *arg, const char *path)
@@ -437,7 +437,7 @@ static wt_status write_order_page(const void *arg, const char *path)
 
 static bool delete_order(HWND dlg, order_ctx *cx)
 {
-    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, "Delete stock order %s?",
+    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, TR("Delete stock order %s?"),
                cx->number) != IDYES)
         return false;
     wt_db db;
@@ -447,10 +447,10 @@ static bool delete_order(HWND dlg, order_ctx *cx)
     if (st != WT_OK) {
         app_abort(&db);
         if (st == WT_ERR_CONFLICT)
-            ui_msg(dlg, MB_ICONWARNING, "Stock has already been received on this order, so it "
-                                        "is kept as a record.");
+            ui_msg(dlg, MB_ICONWARNING, TR("Stock has already been received on this order, so it "
+                                        "is kept as a record."));
         else
-            ui_error(dlg, "Deleting the order failed", st);
+            ui_error(dlg, TR("Deleting the order failed"), st);
         return false;
     }
     if (app_commit(&db))
@@ -477,7 +477,7 @@ static bool save_notes(HWND dlg, order_ctx *cx)
     wt_status st = wt_order_validate(w);
     if (st != WT_OK) {
         app_abort(&db);
-        ui_msg(dlg, MB_ICONWARNING, "The notes cannot contain tabs or line breaks.");
+        ui_msg(dlg, MB_ICONWARNING, TR("The notes cannot contain tabs or line breaks."));
         return false;
     }
     if (!app_commit(&db))
@@ -558,7 +558,7 @@ bool dlg_order(HWND owner, const char *number)
     order_ctx cx = {0};
     WT_SET(cx.number, number);
     if (!wt_db_order(&g_app.snap, number)) {
-        ui_msg(owner, MB_ICONWARNING, "Order %s was not found.", number);
+        ui_msg(owner, MB_ICONWARNING, TR("Order %s was not found."), number);
         return false;
     }
     DialogBoxParamW(g_app.inst, MAKEINTRESOURCEW(IDD_ORDER), owner, order_proc, (LPARAM)&cx);
@@ -572,7 +572,7 @@ bool dlg_new_order(HWND owner, uint32_t supplier)
     if (!supplier) {
         if (g_app.snap.nsuppliers == 0 &&
             ui_msg(owner, MB_ICONINFORMATION | MB_OKCANCEL,
-                   "There are no suppliers yet: add the supplier on the next screen.") != IDOK)
+                   TR("There are no suppliers yet: add the supplier on the next screen.")) != IDOK)
             return false;
         if (!dlg_pick_supplier(owner, &supplier))
             return true; /* suppliers may have been changed on the way */
@@ -588,7 +588,7 @@ bool dlg_new_order(HWND owner, uint32_t supplier)
     if (st != WT_OK) {
         wt_order_free(&o);
         app_abort(&db);
-        ui_error(owner, "Starting the order failed", st);
+        ui_error(owner, TR("Starting the order failed"), st);
         return changed;
     }
     char number[WT_ORDER_NO_LEN + 1];

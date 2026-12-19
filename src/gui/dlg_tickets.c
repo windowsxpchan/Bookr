@@ -79,10 +79,12 @@ static void fill(HWND dlg, list_ctx *cx)
     ui_lv_select(cx->list, pick);
     SendMessageW(cx->list, WM_SETREDRAW, TRUE, 0);
 
-    static const char *const what[] = {"", " completed", " pending"};
+    static const char *const what[3][2] = {
+        {TR_NOOP("%d tickets"), TR_NOOP("%d ticket")},
+        {TR_NOOP("%d completed tickets"), TR_NOOP("%d completed ticket")},
+        {TR_NOOP("%d pending tickets"), TR_NOOP("%d pending ticket")}};
     char text[64];
-    snprintf(text, sizeof text, "%d%s ticket%s", n, what[show < 0 ? 0 : show],
-             n == 1 ? "" : "s");
+    snprintf(text, sizeof text, TR(what[show < 0 ? 0 : show][n == 1]), n);
     ui_set_text(dlg, IDC_TL_COUNT, text);
     ui_enable(dlg, IDOK, n > 0);
 }
@@ -93,7 +95,7 @@ static void delete_selected(HWND dlg, list_ctx *cx)
     int i = ui_lv_selected(cx->list);
     size_t idx = i < 0 ? SIZE_MAX : (size_t)ui_lv_tag(cx->list, i);
     if (idx >= g_app.snap.ntickets) {
-        ui_msg(dlg, MB_ICONINFORMATION, "Choose the ticket to delete first.");
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Choose the ticket to delete first."));
         return;
     }
     if (!ui_unlock(dlg, WT_AREA_REMOVE))
@@ -102,9 +104,9 @@ static void delete_selected(HWND dlg, list_ctx *cx)
     WT_SET(num, g_app.snap.tickets[idx].number);
     WT_SET(desc, g_app.snap.tickets[idx].description);
     if (ui_msg(dlg, MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2,
-               "Delete ticket %s (%s)?\n\nIts charges, notices sent, time clock entries and "
+               TR("Delete ticket %s (%s)?\n\nIts charges, notices sent, time clock entries and "
                "scheduled work go with it, and any stock it used goes back into stock. "
-               "This can't be undone.",
+               "This can't be undone."),
                num, desc) != IDYES)
         return;
     wt_db db;
@@ -116,11 +118,11 @@ static void delete_selected(HWND dlg, list_ctx *cx)
         app_abort(&db);
         if (st == WT_ERR_CONFLICT)
             ui_msg(dlg, MB_ICONINFORMATION,
-                   "Ticket %s has an account payment against it. Cancel the payment first "
-                   "(Accounts > Cancel payment).",
+                   TR("Ticket %s has an account payment against it. Cancel the payment first "
+                   "(Accounts > Cancel payment)."),
                    num);
         else
-            ui_msg(dlg, MB_ICONERROR, "The ticket could not be deleted: %s.", wt_status_str(st));
+            ui_msg(dlg, MB_ICONERROR, TR("The ticket could not be deleted: %s."), wt_status_str(st));
         return;
     }
     if (!app_commit(&db))
@@ -128,7 +130,7 @@ static void delete_selected(HWND dlg, list_ctx *cx)
     cx->changed = true;
     fill(dlg, cx);
     if (back)
-        ui_msg(dlg, MB_ICONINFORMATION, "Ticket %s deleted. %zu stock item%s went back into stock.",
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Ticket %s deleted. %zu stock item%s went back into stock."),
                num, back, back == 1 ? "" : "s");
 }
 
@@ -179,15 +181,15 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         cx->sort_col = -1;
         for (int s = 0; s < 3; s++)
             cx->key_brush[s] = CreateSolidBrush(ui_ticket_colour((ui_ticket_state)s));
-        ui_combo_add(dlg, IDC_TL_FILTER, "All tickets");
-        ui_combo_add(dlg, IDC_TL_FILTER, "Completed");
-        ui_combo_add(dlg, IDC_TL_FILTER, "Pending");
+        ui_combo_add(dlg, IDC_TL_FILTER, TR("All tickets"));
+        ui_combo_add(dlg, IDC_TL_FILTER, TR("Completed"));
+        ui_combo_add(dlg, IDC_TL_FILTER, TR("Pending"));
         SendDlgItemMessageW(dlg, IDC_TL_FILTER, CB_SETCURSEL, cx->notify ? SHOW_COMPLETED : SHOW_ALL, 0);
         if (cx->notify)
-            SetWindowTextW(dlg, L"Notify a customer: choose the ticket");
+            SetWindowTextW(dlg, trw(L"Notify a customer: choose the ticket"));
         SendDlgItemMessageW(dlg, IDC_TL_SEARCH, EM_LIMITTEXT, 100, 0);
         SendDlgItemMessageW(dlg, IDC_TL_SEARCH, EM_SETCUEBANNER, TRUE,
-                            (LPARAM)L"Number, description, make or customer");
+                            (LPARAM)trw(L"Number, description, make or customer"));
         SetWindowSubclass(GetDlgItem(dlg, IDC_TL_SEARCH), search_proc, 1, (DWORD_PTR)cx);
         ui_lv_setup_tickets(cx->list);
         fill(dlg, cx);
@@ -241,7 +243,7 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             int i = ui_lv_selected(cx->list);
             size_t idx = i < 0 ? SIZE_MAX : (size_t)ui_lv_tag(cx->list, i);
             if (idx >= g_app.snap.ntickets) {
-                ui_msg(dlg, MB_ICONINFORMATION, "Choose the ticket first.");
+                ui_msg(dlg, MB_ICONINFORMATION, TR("Choose the ticket first."));
             } else {
                 char num[WT_TICKET_NO_LEN + 1];
                 WT_SET(num, g_app.snap.tickets[idx].number);

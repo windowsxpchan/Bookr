@@ -21,6 +21,7 @@
 #include <commctrl.h>
 
 #include "db.h"
+#include "i18n.h"
 #include "resource.h"
 
 typedef struct {
@@ -161,6 +162,9 @@ bool dlg_passwords(HWND owner);
 /* updates from GitHub (update.c) */
 #define WM_BOOKR_UPDATE (WM_APP + 40) /* wParam: UPDATE_*, lParam: asked by the user */
 enum { UPDATE_LATEST, UPDATE_INSTALLED, UPDATE_FAILED };
+#define WM_BOOKR_UPDATE_FOUND (WM_APP + 41) /* a newer version is downloading */
+#define WM_BOOKR_CHANGELOG (WM_APP + 42)    /* lParam: the changes as malloc'd text */
+enum { UPDATE_PHASE_IDLE, UPDATE_PHASE_CHECKING, UPDATE_PHASE_DOWNLOADING, UPDATE_PHASE_INSTALLING };
 bool update_auto(void);
 void update_set_auto(bool on);
 void update_cleanup(void);                /* removes files left by the last update */
@@ -168,6 +172,10 @@ bool update_start(HWND notify, bool loud); /* false: a check is already running 
 const char *update_message(void);
 const char *update_installed(void);       /* version waiting for a restart, or "" */
 void update_relaunch(void);
+int update_progress(long *done, long *total, char *ver, size_t vsize); /* UPDATE_PHASE_* */
+void update_set_notify(HWND notify);      /* where the end of a check is told */
+void update_changelog_start(HWND notify); /* fetches recent changes: WM_BOOKR_CHANGELOG */
+bool update_window(HWND owner, bool check); /* true: restart now was chosen */
 
 bool ui_pick_folder(HWND owner, const wchar_t *title, char *out, size_t size);
 void dlg_backup(HWND owner);
@@ -277,5 +285,15 @@ void theme_before_msgbox(void);
 
 /* compat.c: the menu font for w's DPI */
 void ui_menu_logfont(HWND w, LOGFONTW *lf);
+
+
+/* ---- the program's language (lang.c) ---- */
+void lang_init(void);                  /* before any window */
+void lang_shutdown(void);
+const wchar_t *trw(const wchar_t *en); /* TR() for wide text */
+void lang_window(HWND w);              /* translate a window's labels and buttons */
+void lang_menu(HMENU m);
+void lang_add_menu(HMENU bar);         /* Setup > Language */
+void lang_choose(HWND owner, UINT id);
 
 #endif

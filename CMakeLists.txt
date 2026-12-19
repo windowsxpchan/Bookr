@@ -14,6 +14,7 @@ endif()
 
 add_library(wtcore STATIC
     src/core/strutil.c
+    src/core/i18n.c
     src/core/money.c
     src/core/date.c
     src/core/fsutil.c

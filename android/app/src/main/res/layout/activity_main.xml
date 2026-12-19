@@ -21,19 +21,19 @@
             <com.google.android.material.chip.Chip android:id="@+id/f_all"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="All open" android:checked="true" />
+                android:text="@string/filter_all" android:checked="true" />
             <com.google.android.material.chip.Chip android:id="@+id/f_progress"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="In progress" />
+                android:text="@string/status_in_progress" />
             <com.google.android.material.chip.Chip android:id="@+id/f_pending"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Pending" />
+                android:text="@string/filter_pending" />
             <com.google.android.material.chip.Chip android:id="@+id/f_done"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Completed" />
+                android:text="@string/filter_completed" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -60,18 +60,18 @@
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
             <com.google.android.material.button.MaterialButton android:id="@+id/retry"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="24dp" android:text="Try again" />
+                android:layout_marginTop="24dp" android:text="@string/try_again" />
             <com.google.android.material.button.MaterialButton android:id="@+id/open_settings"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Settings" />
+                android:text="@string/settings" />
         </LinearLayout>
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/scan"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_gravity="bottom|end" android:layout_margin="20dp"
-            android:contentDescription="Scan a ticket barcode"
+            android:contentDescription="@string/scan_desc"
             android:src="@drawable/ic_scan"
             app:backgroundTint="@color/accent" app:tint="@color/bg"
             app:fabSize="normal" />

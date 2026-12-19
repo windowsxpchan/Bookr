@@ -42,17 +42,17 @@ static bool backup_now(HWND owner, const char *dest)
     SetCursor(old);
     if (st == WT_ERR_INVALID) {
         ui_msg(owner, MB_ICONWARNING,
-               "Choose a folder other than the data folder itself, such as a flash drive.");
+               TR("Choose a folder other than the data folder itself, such as a flash drive."));
         return false;
     }
     if (st != WT_OK) {
-        ui_msg(owner, MB_ICONERROR, "Backing up to %s failed: %s.", dest, wt_status_str(st));
+        ui_msg(owner, MB_ICONERROR, TR("Backing up to %s failed: %s."), dest, wt_status_str(st));
         return false;
     }
     wt_backup_info info;
     wt_backup_check(folder, &info);
     ui_msg(owner, MB_ICONINFORMATION,
-           "Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s",
+           TR("Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s"),
            info.files, info.tickets, info.customers, info.stock, folder);
     return true;
 }
@@ -84,7 +84,7 @@ static INT_PTR CALLBACK backup_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         switch (LOWORD(wp)) {
         case IDC_BK_BROWSE: {
             char folder[241];
-            if (ui_pick_folder(dlg, L"Choose where to keep backups (a flash drive is best):",
+            if (ui_pick_folder(dlg, trw(L"Choose where to keep backups (a flash drive is best):"),
                                folder, sizeof folder))
                 ui_set_text(dlg, IDC_BK_FOLDER, folder);
             break;
@@ -96,14 +96,14 @@ static INT_PTR CALLBACK backup_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 break;
             bool prompt = ui_get_check(dlg, IDC_BK_PROMPT);
             if (LOWORD(wp) == IDOK && !folder[0]) {
-                ui_msg(dlg, MB_ICONWARNING, "Choose the folder to back up to.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Choose the folder to back up to."));
                 SetFocus(GetDlgItem(dlg, IDC_BK_FOLDER));
                 break;
             }
             if (prompt && !folder[0]) {
                 ui_msg(dlg, MB_ICONWARNING,
-                       "Choose the folder to back up to, so Bookr knows where to put the "
-                       "backup when it closes.");
+                       TR("Choose the folder to back up to, so Bookr knows where to put the "
+                       "backup when it closes."));
                 break;
             }
             if (!save_choice(folder, prompt))
@@ -128,34 +128,34 @@ bool dlg_restore(HWND owner)
 {
     char folder[1024];
     if (!ui_pick_folder(owner,
-                        L"Choose the backup to restore: a \"Bookr backup\" folder (or the "
+                        trw(L"Choose the backup to restore: a \"Bookr backup\" folder (or the "
                         L"\"Before restore\" folder in the data folder's backups folder, to undo "
-                        L"a restore).",
+                        L"a restore)."),
                         folder, sizeof folder))
         return false;
     wt_backup_info info;
     wt_status st = wt_backup_check(folder, &info);
     if (st == WT_ERR_NOT_FOUND) {
         ui_msg(owner, MB_ICONWARNING,
-               "There is no Bookr data in %s. Choose the \"Bookr backup\" folder "
-               "itself.",
+               TR("There is no Bookr data in %s. Choose the \"Bookr backup\" folder "
+               "itself."),
                folder);
         return false;
     }
     if (st != WT_OK) {
         ui_msg(owner, MB_ICONERROR,
-               "That backup can't be read (%s), so it was not restored. Your data is "
-               "unchanged.",
+               TR("That backup can't be read (%s), so it was not restored. Your data is "
+               "unchanged."),
                wt_status_str(st));
         return false;
     }
     char made[80] = "";
     if (info.made[0])
-        snprintf(made, sizeof made, ", made %s", info.made);
+        snprintf(made, sizeof made, TR(", made %s"), info.made);
     if (ui_msg(owner, MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2,
-               "Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\n"
+               TR("Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\n"
                "It replaces all the current data, on every computer that shares the data folder. "
-               "The data as it is now is kept in the data folder's backups folder first.",
+               "The data as it is now is kept in the data folder's backups folder first."),
                made, folder, info.tickets, info.customers, info.stock) != IDYES)
         return false;
     char undo[1024];
@@ -164,17 +164,17 @@ bool dlg_restore(HWND owner)
     SetCursor(old);
     app_reload();
     if (st == WT_ERR_INVALID) {
-        ui_msg(owner, MB_ICONWARNING, "That is the data folder itself: choose a backup.");
+        ui_msg(owner, MB_ICONWARNING, TR("That is the data folder itself: choose a backup."));
         return false;
     }
     if (st != WT_OK) {
-        ui_msg(owner, MB_ICONERROR, "Restoring failed: %s.%s", wt_status_str(st),
-               undo[0] ? "" : " Your data is unchanged.");
+        ui_msg(owner, MB_ICONERROR, TR("Restoring failed: %s.%s"), wt_status_str(st),
+               undo[0] ? "" : TR(" Your data is unchanged."));
         return true;
     }
     ui_msg(owner, MB_ICONINFORMATION,
-           "Restored. The data as it was before is kept in:\n\n%s\n\nTo undo, restore that "
-           "folder.",
+           TR("Restored. The data as it was before is kept in:\n\n%s\n\nTo undo, restore that "
+           "folder."),
            undo);
     return true;
 }
@@ -185,7 +185,7 @@ bool ui_backup_on_close(HWND owner)
     if (!g_app.loaded || !s->backup_prompt || !s->backup_folder[0])
         return true;
     int r = ui_msg(owner, MB_YESNOCANCEL | MB_ICONQUESTION,
-                   "Back up the data to %s before closing?", s->backup_folder);
+                   TR("Back up the data to %s before closing?"), s->backup_folder);
     if (r == IDCANCEL)
         return false;
     if (r == IDNO)
@@ -195,5 +195,5 @@ bool ui_backup_on_close(HWND owner)
     if (backup_now(owner, dest))
         return true;
     return ui_msg(owner, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2,
-                  "Close Bookr without a backup?") == IDYES;
+                  TR("Close Bookr without a backup?")) == IDYES;
 }

@@ -79,13 +79,13 @@ static void enable_dates(HWND dlg, reports_ctx *cx)
 static void show_report(HWND dlg, reports_ctx *cx)
 {
     const wt_report_def *d = current(cx);
-    ui_set_text(dlg, IDC_R_TITLE, d ? d->name : "Choose a report");
+    ui_set_text(dlg, IDC_R_TITLE, d ? d->name : TR("Choose a report"));
     ui_set_text(dlg, IDC_R_ABOUT, d ? d->about : "");
     enable_dates(dlg, cx);
     ui_enable(dlg, IDC_R_CUSTOMER, d && (d->params & WT_RP_CUSTOMER));
     bool ticket = d && (d->params & WT_RP_TICKET);
     ui_enable(dlg, IDC_R_SEARCH, d && (d->params & (WT_RP_SEARCH | WT_RP_TICKET)));
-    ui_set_text(dlg, IDC_R_SEARCH_LBL, ticket ? "Tick&et number:" : "S&erial number:");
+    ui_set_text(dlg, IDC_R_SEARCH_LBL, ticket ? TR("Tick&et number:") : TR("S&erial number:"));
     ui_enable(dlg, IDC_R_EMPLOYEE, d && (d->params & WT_RP_EMPLOYEE));
     SendDlgItemMessageW(dlg, IDC_R_OPTION, CB_RESETCONTENT, 0, 0);
     char label[64];
@@ -100,7 +100,7 @@ static void show_report(HWND dlg, reports_ctx *cx)
 static void fill_employees(HWND dlg)
 {
     const wt_db *db = &g_app.snap;
-    ui_combo_add(dlg, IDC_R_EMPLOYEE, "All employees");
+    ui_combo_add(dlg, IDC_R_EMPLOYEE, TR("All employees"));
     for (size_t i = 0; i < db->nemployees; i++) {
         wchar_t *w = ui_wide(db->employees[i].name);
         LRESULT at = SendDlgItemMessageW(dlg, IDC_R_EMPLOYEE, CB_ADDSTRING, 0, (LPARAM)w);
@@ -158,7 +158,7 @@ static void run(HWND dlg, reports_ctx *cx, bool spreadsheet)
     if (d->params & WT_RP_CUSTOMER) {
         LRESULT c = SendDlgItemMessageW(dlg, IDC_R_CUSTOMER, CB_GETCURSEL, 0, 0);
         if (c < 0) {
-            ui_msg(dlg, MB_ICONINFORMATION, "Choose the customer for this report.");
+            ui_msg(dlg, MB_ICONINFORMATION, TR("Choose the customer for this report."));
             SetFocus(GetDlgItem(dlg, IDC_R_CUSTOMER));
             return;
         }
@@ -176,14 +176,14 @@ static void run(HWND dlg, reports_ctx *cx, bool spreadsheet)
     bool ticket = d->params & WT_RP_TICKET;
     if (d->params & (WT_RP_SEARCH | WT_RP_TICKET)) {
         if (!ui_get_text(dlg, IDC_R_SEARCH, a.search, sizeof a.search,
-                         ticket ? "Ticket number" : "Serial number"))
+                         ticket ? TR("Ticket number") : TR("Serial number")))
             return;
         wt_trim(a.search);
         char no[WT_TICKET_NO_LEN + 1];
         if (!a.search[0] || (ticket && wt_ticket_normalize_no(a.search, no) != WT_OK)) {
             ui_msg(dlg, MB_ICONINFORMATION,
-                   ticket ? "Type the ticket number, for example 12 or 00000012."
-                          : "Type all or part of the serial number to look for.");
+                   ticket ? TR("Type the ticket number, for example 12 or 00000012.")
+                          : TR("Type all or part of the serial number to look for."));
             SetFocus(GetDlgItem(dlg, IDC_R_SEARCH));
             return;
         }
@@ -197,11 +197,11 @@ static void run(HWND dlg, reports_ctx *cx, bool spreadsheet)
     if (st != WT_OK) {
         wt_report_free(&r);
         if (st == WT_ERR_INVALID)
-            ui_msg(dlg, MB_ICONWARNING, "The period must start on or before the day it ends.");
+            ui_msg(dlg, MB_ICONWARNING, TR("The period must start on or before the day it ends."));
         else if (st == WT_ERR_NOT_FOUND)
-            ui_msg(dlg, MB_ICONWARNING, "That customer or employee no longer exists.");
+            ui_msg(dlg, MB_ICONWARNING, TR("That customer or employee no longer exists."));
         else
-            ui_error(dlg, "Making the report failed", st);
+            ui_error(dlg, TR("Making the report failed"), st);
         return;
     }
     page_job job = {&r};
@@ -220,7 +220,7 @@ static void run(HWND dlg, reports_ctx *cx, bool spreadsheet)
             free(path);
             free(dir);
             if (cs != WT_OK)
-                ui_error(dlg, "Saving the spreadsheet copy failed", cs);
+                ui_error(dlg, TR("Saving the spreadsheet copy failed"), cs);
         }
         ui_make_page(dlg, "reports", name, write_html, &job);
     }
@@ -242,9 +242,9 @@ static INT_PTR CALLBACK reports_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             const char *cells[] = {cx->defs[i].group, cx->defs[i].name};
             ui_lv_add(cx->list, (LPARAM)i, cells, 2);
         }
-        static const char *const periods[] = {"Today",     "This week", "This month",
-                                              "Last month", "This year", "Last year",
-                                              "All dates", "Choose dates"};
+        static const char *const periods[] = {TR_NOOP("Today"),     TR_NOOP("This week"), TR_NOOP("This month"),
+                                              TR_NOOP("Last month"), TR_NOOP("This year"), TR_NOOP("Last year"),
+                                              TR_NOOP("All dates"), TR_NOOP("Choose dates")};
         for (size_t i = 0; i < WT_ARRAY_LEN(periods); i++)
             ui_combo_add(dlg, IDC_R_QUICK, periods[i]);
         SendDlgItemMessageW(dlg, IDC_R_QUICK, CB_SETCURSEL, P_MONTH, 0);

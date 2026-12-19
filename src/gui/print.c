@@ -14,12 +14,12 @@ static void print_failed(HWND owner, const char *printer, wt_status st)
 {
     if (st == WT_ERR_NOT_FOUND)
         ui_msg(owner, MB_ICONWARNING,
-               "The receipt printer \"%s\" was not found.\nCheck its name in Setup > Settings.",
+               TR("The receipt printer \"%s\" was not found.\nCheck its name in Setup > Settings."),
                printer);
     else
         ui_msg(owner, MB_ICONWARNING,
-               "The slip could not be sent to \"%s\" (%s).\nCheck that the printer is switched "
-               "on and connected.",
+               TR("The slip could not be sent to \"%s\" (%s).\nCheck that the printer is switched "
+               "on and connected."),
                printer, wt_status_str(st));
 }
 
@@ -27,8 +27,8 @@ static bool send(HWND owner, const wt_settings *s, const wt_buf *b, const char *
 {
     if (!s->receipt_printer[0]) {
         ui_msg(owner, MB_ICONINFORMATION,
-               "No receipt printer is set up yet.\nChoose it in Setup > Settings, under "
-               "Receipt printer.");
+               TR("No receipt printer is set up yet.\nChoose it in Setup > Settings, under "
+               "Receipt printer."));
         return false;
     }
     wt_status st = wt_print_raw(s->receipt_printer, doc, b->data, b->len);
@@ -53,10 +53,10 @@ bool ui_print_slip(HWND owner, const char *ticket_no, bool automatic)
     wt_buf b = {0};
     bool ok = false;
     if (wt_receipt_ticket(db, t, WT_RECEIPT_ESCPOS, &b) != WT_OK) {
-        ui_msg(owner, MB_ICONERROR, "Out of memory making the slip.");
+        ui_msg(owner, MB_ICONERROR, TR("Out of memory making the slip."));
     } else {
         char doc[40];
-        snprintf(doc, sizeof doc, "Ticket %s", t->number);
+        snprintf(doc, sizeof doc, TR("Ticket %s"), t->number);
         ok = send(owner, &db->settings, &b, doc);
     }
     wt_buf_free(&b);
@@ -68,7 +68,7 @@ bool ui_print_test(HWND owner, const wt_settings *s)
     wt_buf b = {0};
     bool ok = false;
     if (wt_receipt_test(s, WT_RECEIPT_ESCPOS, &b) == WT_OK)
-        ok = send(owner, s, &b, "Printer test");
+        ok = send(owner, s, &b, TR("Printer test"));
     wt_buf_free(&b);
     return ok;
 }
@@ -77,7 +77,7 @@ void ui_combo_fill_printers(HWND dlg, int id, const char *current)
 {
     HWND cb = GetDlgItem(dlg, id);
     SendMessageW(cb, CB_RESETCONTENT, 0, 0);
-    SendMessageW(cb, CB_ADDSTRING, 0, (LPARAM)L"(none)");
+    SendMessageW(cb, CB_ADDSTRING, 0, (LPARAM)trw(L"(none)"));
     DWORD need = 0, count = 0;
     EnumPrintersW(PRINTER_ENUM_LOCAL | PRINTER_ENUM_CONNECTIONS, NULL, 4, NULL, 0, &need,
                   &count);

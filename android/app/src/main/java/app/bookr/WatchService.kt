@@ -37,17 +37,17 @@ class WatchService : Service() {
 
         fun channels(context: Context) {
             val nm = context.getSystemService(NotificationManager::class.java)
-            nm.createNotificationChannel(NotificationChannel(CH_NEW, "New repairs",
+            nm.createNotificationChannel(NotificationChannel(CH_NEW, context.getString(R.string.ch_new),
                 NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "A repair has been booked in"
+                description = context.getString(R.string.ch_new_desc)
             })
-            nm.createNotificationChannel(NotificationChannel(CH_REMIND, "Repairs still in progress",
+            nm.createNotificationChannel(NotificationChannel(CH_REMIND, context.getString(R.string.ch_remind),
                 NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "A repair has been In progress for a while"
+                description = context.getString(R.string.ch_remind_desc)
             })
-            nm.createNotificationChannel(NotificationChannel(CH_WATCH, "Connection to Bookr",
+            nm.createNotificationChannel(NotificationChannel(CH_WATCH, context.getString(R.string.ch_watch),
                 NotificationManager.IMPORTANCE_MIN).apply {
-                description = "Shows that Bookr is being watched for new repairs"
+                description = context.getString(R.string.ch_watch_desc)
                 setShowBadge(false)
             })
         }
@@ -70,7 +70,7 @@ class WatchService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         channels(this)
-        val n = watchNotification("Connecting to Bookr…")
+        val n = watchNotification(getString(R.string.watch_connecting))
         if (Build.VERSION.SDK_INT >= 34)
             startForeground(ID_WATCH, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         else
@@ -121,11 +121,11 @@ class WatchService : Service() {
                 val data = client.tickets()
                 check(prefs, client.base, data)
             } catch (e: WrongPassword) {
-                setWatchText("Bookr didn't accept the password. Open the app's settings.")
+                setWatchText(getString(R.string.watch_bad_password))
             } catch (e: InterruptedException) {
                 break
             } catch (e: Exception) {
-                setWatchText("Can't reach Bookr at ${prefs.address}. Trying again…")
+                setWatchText(getString(R.string.watch_unreachable, prefs.address))
             }
             try {
                 Thread.sleep(POLL_MS)
@@ -203,8 +203,7 @@ class WatchService : Service() {
         edit.apply()
 
         val open = list.length()
-        setWatchText("$shop: $open open ticket${if (open == 1) "" else "s"}, " +
-                "$inProgress in progress")
+        setWatchText(resources.getQuantityString(R.plurals.watch_summary, open, shop, open, inProgress))
     }
 
     private fun booked(t: JSONObject): Long? {
@@ -230,7 +229,7 @@ class WatchService : Service() {
 
     private fun notifyNew(t: JSONObject, n: Long) {
         val no = t.getString("no")
-        val title = (if (t.optBoolean("priority")) "Priority repair " else "New repair ") + no
+        val title = getString(if (t.optBoolean("priority")) R.string.notify_priority else R.string.notify_new, no)
         val nb = Notification.Builder(this, CH_NEW)
             .setSmallIcon(R.drawable.ic_stat)
             .setContentTitle(title)
@@ -246,12 +245,13 @@ class WatchService : Service() {
     private fun notifyRemind(t: JSONObject, n: Long, forMs: Long) {
         val no = t.getString("no")
         val mins = forMs / 60_000
-        val how = if (mins >= 60) "${mins / 60} h ${mins % 60} min" else "$mins min"
+        val how = if (mins >= 60) getString(R.string.dur_hm, (mins / 60).toInt(), (mins % 60).toInt())
+                  else getString(R.string.dur_m, mins.toInt())
         val nb = Notification.Builder(this, CH_REMIND)
             .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle("Still in progress: $no")
+            .setContentTitle(getString(R.string.remind_title, no))
             .setContentText("$how · ${describe(t)}")
-            .setStyle(Notification.BigTextStyle().bigText("In progress for $how\n${describe(t)}"))
+            .setStyle(Notification.BigTextStyle().bigText(getString(R.string.remind_for, how) + "\n" + describe(t)))
             .setCategory(Notification.CATEGORY_REMINDER)
             .setAutoCancel(true)
             .setGroup("remind")

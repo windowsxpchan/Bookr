@@ -84,40 +84,38 @@ class SetupActivity : AppCompatActivity() {
             setPadding(dp(2), dp(6), 0, 0)
         })
 
-        heading("Bookr on the main PC")
-        address = field("Address", prefs.address,
+        heading(getString(R.string.setup_heading_pc))
+        address = field(getString(R.string.setup_address), prefs.address,
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI,
-            "Shown in Bookr under Setup > Network ticket view, such as 192.168.1.20:8080")
+            getString(R.string.setup_address_help))
         find = MaterialButton(this, null,
             com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            this.text = "Find Bookr on this Wi-Fi"
+            this.text = getString(R.string.setup_find)
             setOnClickListener { findBookr() }
         }
         col.addView(find, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
-        password = field("Password", prefs.password,
+        password = field(getString(R.string.setup_password), prefs.password,
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD, password = true)
-        who = field("Your name", prefs.who,
+        who = field(getString(R.string.setup_name), prefs.who,
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS,
-            "Stamped on the notes you add")
+            getString(R.string.setup_name_help))
 
-        heading("Notifications")
-        notifyNew = switch("New repairs", prefs.notifyNew)
-        remind = switch("Repairs still In progress", prefs.remind)
-        minutes = field("Remind after, and then every (minutes)", prefs.remindMinutes.toString(),
+        heading(getString(R.string.setup_heading_notify))
+        notifyNew = switch(getString(R.string.setup_new_repairs), prefs.notifyNew)
+        remind = switch(getString(R.string.setup_remind), prefs.remind)
+        minutes = field(getString(R.string.setup_minutes), prefs.remindMinutes.toString(),
             InputType.TYPE_CLASS_NUMBER)
-        note("A ticket counts from when it was booked in, or from when its status was changed " +
-                "back to In progress. Bookr is checked every 30 seconds while this phone is on " +
-                "the shop's Wi-Fi.")
+        note(getString(R.string.setup_note))
 
         battery = MaterialButton(this, null,
             com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            this.text = "Let Bookr run in the background"
+            this.text = getString(R.string.setup_battery)
             setOnClickListener { askBattery() }
         }
         col.addView(battery, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
 
         save = MaterialButton(this).apply {
-            this.text = "Save and connect"
+            this.text = getString(R.string.setup_save)
             setOnClickListener { save() }
         }
         col.addView(save, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(8) })
@@ -128,7 +126,7 @@ class SetupActivity : AppCompatActivity() {
         }
         col.addView(result)
 
-        val toolbar = MaterialToolbar(this).apply { title = "Settings" }
+        val toolbar = MaterialToolbar(this).apply { title = getString(R.string.settings) }
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
@@ -191,17 +189,17 @@ class SetupActivity : AppCompatActivity() {
 
     private fun findBookr() {
         find.isEnabled = false
-        find.text = "Looking for Bookr…"
+        find.text = getString(R.string.setup_looking)
         Thread {
             val got = try { Discovery.find() } catch (e: Exception) { null }
             runOnUiThread {
                 find.isEnabled = true
-                find.text = "Find Bookr on this Wi-Fi"
+                find.text = getString(R.string.setup_find)
                 if (got != null) {
                     address.setText(got.removePrefix("http://"))
-                    result.text = "Found Bookr at ${got.removePrefix("http://")}. Type the password and your name, then Save and connect."
+                    result.text = getString(R.string.setup_found, got.removePrefix("http://"))
                 } else {
-                    result.text = "Bookr didn't answer. Check this phone is on the shop's Wi-Fi and the network ticket view is turned on in Bookr, or type the address yourself."
+                    result.text = getString(R.string.setup_no_answer)
                 }
             }
         }.start()
@@ -211,15 +209,15 @@ class SetupActivity : AppCompatActivity() {
         val addr = address.text.toString().trim()
         val base = try { BookrClient.normalise(addr) } catch (e: Exception) { "" }
         if (base.isEmpty()) {
-            result.text = "Type the address shown in Bookr, such as 192.168.1.20:8080."
+            result.text = getString(R.string.setup_type_address)
             return
         }
         val mins = minutes.text.toString().toIntOrNull()
         if (mins == null || mins < 1 || mins > 24 * 60) {
-            result.text = "Remind after should be between 1 and 1440 minutes."
+            result.text = getString(R.string.setup_minutes_range)
             return
         }
-        result.text = "Connecting…"
+        result.text = getString(R.string.setup_connecting)
         save.isEnabled = false
         val pw = password.text.toString()
         val name = who.text.toString().trim()
@@ -239,10 +237,9 @@ class SetupActivity : AppCompatActivity() {
                 prefs.remindMinutes = mins
                 null
             } catch (e: WrongPassword) {
-                "Bookr didn't accept that password."
+                getString(R.string.setup_bad_password)
             } catch (e: Exception) {
-                "Can't reach Bookr at $base. Check the address, that this phone is on the " +
-                        "shop's Wi-Fi, and that the network ticket view is turned on in Bookr."
+                getString(R.string.setup_unreachable, base)
             }
             runOnUiThread {
                 save.isEnabled = true

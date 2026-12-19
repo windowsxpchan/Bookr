@@ -5,6 +5,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+#include "i18n.h"
 #include "lan.h"
 
 #include "money.h"
@@ -312,10 +313,118 @@ static void live_script(lan_req *r, bool guard)
         (unsigned long long)lan_stamp(r->dir), guard ? "typing()" : "false");
 }
 
+/* The page in the program's language: each piece of text between tags, and
+ * the placeholder, title and confirm('...') text in tags, is looked up whole.
+ * Text with numbers or names in it stays as it is. Scripts and styles are
+ * copied unchanged. */
+static void put_translated(wt_buf *o, const char *s, size_t n, char quote)
+{
+    char key[512];
+    if (n == 0 || n >= sizeof key) {
+        wt_buf_append(o, s, n);
+        return;
+    }
+    memcpy(key, s, n);
+    key[n] = '\0';
+    const char *t = wt_tr(key);
+    if (t == key) {
+        wt_buf_append(o, s, n);
+        return;
+    }
+    for (; *t; t++) {
+        if (quote == '"' && *t == '"')
+            wt_buf_puts(o, "&quot;");
+        else if (quote == '\'' && *t == '\'')
+            wt_buf_puts(o, "\\'");
+        else
+            wt_buf_append(o, t, 1);
+    }
+}
+
+/* copy s[0..n) translating the text but keeping the spaces around it */
+static void put_text_node(wt_buf *o, const char *s, size_t n)
+{
+    size_t a = 0, b = n;
+    while (a < b && isspace((unsigned char)s[a]))
+        a++;
+    while (b > a && isspace((unsigned char)s[b - 1]))
+        b--;
+    wt_buf_append(o, s, a);
+    put_translated(o, s + a, b - a, 0);
+    wt_buf_append(o, s + b, n - b);
+}
+
+static void put_tag(wt_buf *o, const char *s, size_t n)
+{
+    static const char *const attrs[] = {"placeholder=\"", "title=\"", "aria-label=\""};
+    size_t i = 0;
+    while (i < n) {
+        bool done = false;
+        for (size_t k = 0; k < WT_ARRAY_LEN(attrs) && !done; k++) {
+            size_t al = strlen(attrs[k]);
+            if (i + al <= n && memcmp(s + i, attrs[k], al) == 0 && (i == 0 || s[i - 1] == ' ')) {
+                const char *v = s + i + al, *e = memchr(v, '"', n - (i + al));
+                if (!e)
+                    break;
+                wt_buf_append(o, s + i, al);
+                put_translated(o, v, (size_t)(e - v), '"');
+                i = (size_t)(e - s);
+                done = true;
+            }
+        }
+        if (!done && i + 9 <= n && memcmp(s + i, "confirm('", 9) == 0) {
+            const char *v = s + i + 9, *e = v;
+            while (e < s + n && *e != '\'')
+                e += (*e == '\\' && e + 1 < s + n) ? 2 : 1;
+            wt_buf_append(o, s + i, 9);
+            put_translated(o, v, (size_t)(e - v), '\'');
+            i = (size_t)(e - s);
+            done = true;
+        }
+        if (!done)
+            wt_buf_append(o, s + i++, 1);
+    }
+}
+
+static void translate_page(wt_buf *body)
+{
+    if (!wt_lang_code()[0] || !body->data)
+        return;
+    wt_buf o = {0};
+    const char *s = body->data, *end = s + body->len;
+    while (s < end) {
+        if (*s == '<') {
+            const char *e = memchr(s, '>', (size_t)(end - s));
+            e = e ? e + 1 : end;
+            put_tag(&o, s, (size_t)(e - s));
+            bool script = (size_t)(e - s) >= 7 && _strnicmp(s, "<script", 7) == 0;
+            bool style = (size_t)(e - s) >= 6 && _strnicmp(s, "<style", 6) == 0;
+            s = e;
+            if (script || style) { /* copied as it is, up to its end tag */
+                const char *close = script ? "</script" : "</style";
+                const char *x = s;
+                while (x < end && _strnicmp(x, close, strlen(close)) != 0)
+                    x++;
+                wt_buf_append(&o, s, (size_t)(x - s));
+                s = x;
+            }
+        } else {
+            const char *e = memchr(s, '<', (size_t)(end - s));
+            e = e ? e : end;
+            put_text_node(&o, s, (size_t)(e - s));
+            s = e;
+        }
+    }
+    wt_buf_free(body);
+    *body = o;
+}
+
 static void page_end(lan_req *r)
 {
     out(r, "</div></body></html>");
+    translate_page(&r->body);
 }
+
 
 void lan_error_page(lan_req *r, int status, const char *fmt, ...)
 {
@@ -602,7 +711,8 @@ static void route_ticket(lan_req *r)
         for (size_t i = 0; i < WT_ARRAY_LEN(k_statuses); i++) {
             bool sel = _stricmp(t->status, k_statuses[i]) == 0;
             listed = listed || sel;
-            out(r, "<option%s>%s</option>", sel ? " selected" : "", k_statuses[i]);
+            out(r, "<option value=\"%s\"%s>%s</option>", k_statuses[i], sel ? " selected" : "",
+                k_statuses[i]);
         }
         if (!listed && t->status[0])
             out(r, "<option selected>%s</option>", E(t->status));

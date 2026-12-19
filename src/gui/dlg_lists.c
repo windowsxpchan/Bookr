@@ -126,7 +126,7 @@ static int fill_quotes(lists_ctx *cx, const char *q, int filter)
         wt_format_fixed2(wt_ticket_totals(&qt->t, db->settings.tax_rate_bp).total, total);
         wt_quote_state st = wt_quote_state_of(qt, today);
         if (st == WT_QUOTE_CONVERTED)
-            snprintf(state, sizeof state, "Ticket %s", qt->ticket_no);
+            snprintf(state, sizeof state, TR("Ticket %s"), qt->ticket_no);
         else
             WT_SET(state, wt_quote_state_name(st));
         const char *cells[] = {qt->t.number, date, c ? c->name : "?", qt->t.description, total,
@@ -311,11 +311,12 @@ static void fill(HWND dlg, lists_ctx *cx)
     SendMessageW(cx->list, WM_SETREDRAW, TRUE, 0);
 
     static const char *const nouns[][2] = {
-        {"customer", "customers"}, {"stock item", "stock items"}, {"quotation", "quotations"},
-        {"supplier", "suppliers"}, {"order", "orders"},
-        {"contract", "contracts"}, {"lay-by", "lay-bys"}};
+        {TR_NOOP("%d customer"), TR_NOOP("%d customers")},   {TR_NOOP("%d stock item"), TR_NOOP("%d stock items")},
+        {TR_NOOP("%d quotation"), TR_NOOP("%d quotations")}, {TR_NOOP("%d supplier"), TR_NOOP("%d suppliers")},
+        {TR_NOOP("%d order"), TR_NOOP("%d orders")},         {TR_NOOP("%d contract"), TR_NOOP("%d contracts")},
+        {TR_NOOP("%d lay-by"), TR_NOOP("%d lay-bys")}};
     char text[64];
-    snprintf(text, sizeof text, "%d %s", n, nouns[cx->kind][n != 1]);
+    snprintf(text, sizeof text, TR(nouns[cx->kind][n != 1]), n);
     ui_set_text(dlg, IDC_LS_COUNT, text);
     int ids[] = {IDOK, IDC_LS_B2, IDC_LS_B3};
     for (size_t i = 0; i < WT_ARRAY_LEN(ids); i++)
@@ -329,7 +330,7 @@ static long selected(HWND dlg, lists_ctx *cx)
 {
     int i = ui_lv_selected(cx->list);
     if (i < 0) {
-        ui_msg(dlg, MB_ICONINFORMATION, "Select one in the list first.");
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Select one in the list first."));
         return -1;
     }
     return (long)ui_lv_tag(cx->list, i);
@@ -340,7 +341,7 @@ static void remove_customer(HWND dlg, const wt_customer *c)
     if (!ui_unlock(dlg, WT_AREA_REMOVE))
         return;
     uint32_t n = c->number;
-    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, "Remove customer %u, %s?", n,
+    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, TR("Remove customer %u, %s?"), n,
                c->name) != IDYES)
         return;
     wt_db db;
@@ -350,14 +351,14 @@ static void remove_customer(HWND dlg, const wt_customer *c)
     if (st != WT_OK) {
         app_abort(&db);
         if (st == WT_ERR_CONFLICT)
-            ui_msg(dlg, MB_ICONWARNING, "This customer still has open tickets, quotations or "
-                                        "service contracts, or owes money on account.");
+            ui_msg(dlg, MB_ICONWARNING, TR("This customer still has open tickets, quotations or "
+                                        "service contracts, or owes money on account."));
         else
-            ui_error(dlg, "Removing the customer failed", st);
+            ui_error(dlg, TR("Removing the customer failed"), st);
         return;
     }
     if (app_commit(&db))
-        ui_msg(dlg, MB_ICONINFORMATION, "Customer %u removed.", n);
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Customer %u removed."), n);
 }
 
 static void remove_stock(HWND dlg, const wt_stock_item *s)
@@ -365,8 +366,8 @@ static void remove_stock(HWND dlg, const wt_stock_item *s)
     char num[WT_STOCK_NO_LEN + 1];
     WT_SET(num, s->number);
     if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2,
-               "Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the "
-               "description and price.",
+               TR("Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the "
+               "description and price."),
                num, s->description) != IDYES)
         return;
     wt_db db;
@@ -375,7 +376,7 @@ static void remove_stock(HWND dlg, const wt_stock_item *s)
     wt_status st = wt_db_remove_stock(&db, num);
     if (st != WT_OK) {
         app_abort(&db);
-        ui_error(dlg, "Removing the stock item failed", st);
+        ui_error(dlg, TR("Removing the stock item failed"), st);
         return;
     }
     app_commit(&db);
@@ -385,9 +386,9 @@ static void remove_quote(HWND dlg, const wt_quote *q)
 {
     char num[WT_TICKET_NO_LEN + 1];
     WT_SET(num, q->t.number);
-    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, "Remove quotation %s, %s?%s",
+    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, TR("Remove quotation %s, %s?%s"),
                num, q->t.description,
-               q->ticket_no[0] ? "\n\nThe work ticket made from it is kept." : "") != IDYES)
+               q->ticket_no[0] ? TR("\n\nThe work ticket made from it is kept.") : "") != IDYES)
         return;
     wt_db db;
     if (!app_begin(&db))
@@ -395,7 +396,7 @@ static void remove_quote(HWND dlg, const wt_quote *q)
     wt_status st = wt_db_remove_quote(&db, num);
     if (st != WT_OK) {
         app_abort(&db);
-        ui_error(dlg, "Removing the quotation failed", st);
+        ui_error(dlg, TR("Removing the quotation failed"), st);
         return;
     }
     app_commit(&db);
@@ -404,7 +405,7 @@ static void remove_quote(HWND dlg, const wt_quote *q)
 static void remove_supplier(HWND dlg, const wt_supplier *s)
 {
     uint32_t n = s->number;
-    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, "Remove supplier %u, %s?", n,
+    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, TR("Remove supplier %u, %s?"), n,
                s->name) != IDYES)
         return;
     wt_db db;
@@ -414,10 +415,10 @@ static void remove_supplier(HWND dlg, const wt_supplier *s)
     if (st != WT_OK) {
         app_abort(&db);
         if (st == WT_ERR_CONFLICT)
-            ui_msg(dlg, MB_ICONWARNING, "This supplier still has stock orders. Delete those "
-                                        "first, or keep the supplier.");
+            ui_msg(dlg, MB_ICONWARNING, TR("This supplier still has stock orders. Delete those "
+                                        "first, or keep the supplier."));
         else
-            ui_error(dlg, "Removing the supplier failed", st);
+            ui_error(dlg, TR("Removing the supplier failed"), st);
         return;
     }
     app_commit(&db);
@@ -425,7 +426,7 @@ static void remove_supplier(HWND dlg, const wt_supplier *s)
 
 static void remove_contract(HWND dlg, const char *num)
 {
-    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, "Remove service contract %s?",
+    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, TR("Remove service contract %s?"),
                num) != IDYES)
         return;
     wt_db db;
@@ -435,10 +436,10 @@ static void remove_contract(HWND dlg, const char *num)
     if (st != WT_OK) {
         app_abort(&db);
         if (st == WT_ERR_CONFLICT)
-            ui_msg(dlg, MB_ICONWARNING, "Payments have been taken on this contract, so it is "
-                                        "kept as a record. Open it to cancel it instead.");
+            ui_msg(dlg, MB_ICONWARNING, TR("Payments have been taken on this contract, so it is "
+                                        "kept as a record. Open it to cancel it instead."));
         else
-            ui_error(dlg, "Removing the contract failed", st);
+            ui_error(dlg, TR("Removing the contract failed"), st);
         return;
     }
     app_commit(&db);
@@ -448,7 +449,7 @@ static void remove_order(HWND dlg, const wt_order *o)
 {
     char num[WT_ORDER_NO_LEN + 1];
     WT_SET(num, o->number);
-    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, "Delete stock order %s?",
+    if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2, TR("Delete stock order %s?"),
                num) != IDYES)
         return;
     wt_db db;
@@ -458,10 +459,10 @@ static void remove_order(HWND dlg, const wt_order *o)
     if (st != WT_OK) {
         app_abort(&db);
         if (st == WT_ERR_CONFLICT)
-            ui_msg(dlg, MB_ICONWARNING, "Stock has already been received on this order, so it "
-                                        "is kept as a record.");
+            ui_msg(dlg, MB_ICONWARNING, TR("Stock has already been received on this order, so it "
+                                        "is kept as a record."));
         else
-            ui_error(dlg, "Deleting the order failed", st);
+            ui_error(dlg, TR("Deleting the order failed"), st);
         return;
     }
     app_commit(&db);
@@ -599,22 +600,22 @@ static void setup(HWND dlg, lists_ctx *cx)
     static const struct {
         const char *title, *hint, *open, *b1, *b2, *b3;
     } k[] = {
-        {"Customers", "Number, name, phone or email", "&Edit...", "&New customer...", "Re&move",
+        {TR_NOOP("Customers"), TR_NOOP("Number, name, phone or email"), TR_NOOP("&Edit..."), TR_NOOP("&New customer..."), TR_NOOP("Re&move"),
          NULL},
-        {"Stock", "Stock number, description or category", "&Modify...", "&New item...",
-         "&Receive...", "Re&move"},
-        {"Quotations", "Number, description, make or customer", "&Open", "&New quotation...",
-         "Con&vert to ticket", "Re&move"},
-        {"Suppliers", "Number, name, phone or email", "&Edit...", "&New supplier...", "Re&move",
-         "&Orders..."},
-        {"Stock orders", "Order number, supplier or item", "&Open", "&New order...", "&Delete",
+        {TR_NOOP("Stock"), TR_NOOP("Stock number, description or category"), TR_NOOP("&Modify..."), TR_NOOP("&New item..."),
+         TR_NOOP("&Receive..."), TR_NOOP("Re&move")},
+        {TR_NOOP("Quotations"), TR_NOOP("Number, description, make or customer"), TR_NOOP("&Open"), TR_NOOP("&New quotation..."),
+         TR_NOOP("Con&vert to ticket"), TR_NOOP("Re&move")},
+        {TR_NOOP("Suppliers"), TR_NOOP("Number, name, phone or email"), TR_NOOP("&Edit..."), TR_NOOP("&New supplier..."), TR_NOOP("Re&move"),
+         TR_NOOP("&Orders...")},
+        {TR_NOOP("Stock orders"), TR_NOOP("Order number, supplier or item"), TR_NOOP("&Open"), TR_NOOP("&New order..."), TR_NOOP("&Delete"),
          NULL},
-        {"Service contracts", "Contract number, customer or description", "&Open",
-         "&New contract...", "Take &payment...", "Re&move"},
-        {"Lay-bys", "Lay-by number, customer or item", "&Open", "&New lay-by...",
-         "Take &payment...", NULL},
+        {TR_NOOP("Service contracts"), TR_NOOP("Contract number, customer or description"), TR_NOOP("&Open"),
+         TR_NOOP("&New contract..."), TR_NOOP("Take &payment..."), TR_NOOP("Re&move")},
+        {TR_NOOP("Lay-bys"), TR_NOOP("Lay-by number, customer or item"), TR_NOOP("&Open"), TR_NOOP("&New lay-by..."),
+         TR_NOOP("Take &payment..."), NULL},
     };
-    const char *b[] = {k[cx->kind].b1, k[cx->kind].b2, k[cx->kind].b3};
+    const char *b[] = {TR(k[cx->kind].b1), TR(k[cx->kind].b2), TR(k[cx->kind].b3)};
     int ids[] = {IDC_LS_B1, IDC_LS_B2, IDC_LS_B3};
     for (int i = 0; i < 3; i++) {
         ui_show(dlg, ids[i], b[i] != NULL);
@@ -622,19 +623,19 @@ static void setup(HWND dlg, lists_ctx *cx)
             ui_set_text(dlg, ids[i], b[i]);
     }
     ui_show(dlg, IDC_LS_B4, false);
-    ui_set_text(dlg, IDOK, k[cx->kind].open);
-    ui_set_window_text(dlg, k[cx->kind].title);
+    ui_set_text(dlg, IDOK, TR(k[cx->kind].open));
+    ui_set_window_text(dlg, TR(k[cx->kind].title));
     if (cx->pick) {
-        ui_set_text(dlg, IDOK, "&Choose");
-        ui_set_window_text(dlg, "Choose the supplier");
+        ui_set_text(dlg, IDOK, TR("&Choose"));
+        ui_set_window_text(dlg, TR("Choose the supplier"));
     }
     if (cx->kind == LIST_ORDERS && cx->supplier) {
         const wt_supplier *s = wt_db_supplier(&g_app.snap, cx->supplier);
         char t[160];
-        snprintf(t, sizeof t, "Stock orders: %s", s ? s->name : "?");
+        snprintf(t, sizeof t, TR("Stock orders: %s"), s ? s->name : "?");
         ui_set_window_text(dlg, t);
     }
-    wchar_t *hint = ui_wide(k[cx->kind].hint);
+    wchar_t *hint = ui_wide(TR(k[cx->kind].hint));
     SendDlgItemMessageW(dlg, IDC_LS_SEARCH, EM_SETCUEBANNER, TRUE, (LPARAM)hint);
     free(hint);
     SendDlgItemMessageW(dlg, IDC_LS_SEARCH, EM_LIMITTEXT, 100, 0);
@@ -643,21 +644,21 @@ static void setup(HWND dlg, lists_ctx *cx)
     ui_show(dlg, IDC_LS_FILTER, filter);
     ui_show(dlg, IDC_LS_FILTER_LBL, filter);
     if (cx->kind == LIST_STOCK) {
-        ui_combo_add(dlg, IDC_LS_FILTER, "All items");
-        ui_combo_add(dlg, IDC_LS_FILTER, "Low stock only");
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("All items"));
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("Low stock only"));
     } else if (cx->kind == LIST_ORDERS) {
-        ui_combo_add(dlg, IDC_LS_FILTER, "Outstanding");
-        ui_combo_add(dlg, IDC_LS_FILTER, "All orders");
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("Outstanding"));
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("All orders"));
     } else if (cx->kind == LIST_CONTRACTS) {
-        ui_combo_add(dlg, IDC_LS_FILTER, "Current");
-        ui_combo_add(dlg, IDC_LS_FILTER, "Money owing");
-        ui_combo_add(dlg, IDC_LS_FILTER, "All contracts");
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("Current"));
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("Money owing"));
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("All contracts"));
     } else if (cx->kind == LIST_LAYBYS) {
-        ui_combo_add(dlg, IDC_LS_FILTER, "Open");
-        ui_combo_add(dlg, IDC_LS_FILTER, "All lay-bys");
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("Open"));
+        ui_combo_add(dlg, IDC_LS_FILTER, TR("All lay-bys"));
     } else if (cx->kind == LIST_QUOTES) {
-        static const char *const f[] = {"Open", "All quotations", "Expired", "Declined",
-                                        "Converted"};
+        static const char *const f[] = {TR_NOOP("Open"), TR_NOOP("All quotations"), TR_NOOP("Expired"), TR_NOOP("Declined"),
+                                        TR_NOOP("Converted")};
         for (size_t i = 0; i < WT_ARRAY_LEN(f); i++)
             ui_combo_add(dlg, IDC_LS_FILTER, f[i]);
     }

@@ -15,13 +15,13 @@ static uint64_t g_stamp; /* the data files when the snapshot was loaded */
 static void report_open_error(wt_status st, const wt_db_error *err)
 {
     if (err->file && err->line)
-        ui_msg(g_app.main, MB_ICONERROR, "Cannot read %s, line %zu: %s.\n\nData folder: %s",
+        ui_msg(g_app.main, MB_ICONERROR, TR("Cannot read %s, line %zu: %s.\n\nData folder: %s"),
                err->file, err->line, wt_status_str(st), g_app.dir);
     else if (err->file)
-        ui_msg(g_app.main, MB_ICONERROR, "Cannot read %s: %s.\n\nData folder: %s", err->file,
+        ui_msg(g_app.main, MB_ICONERROR, TR("Cannot read %s: %s.\n\nData folder: %s"), err->file,
                wt_status_str(st), g_app.dir);
     else
-        ui_error(g_app.main, "Cannot open the data folder", st);
+        ui_error(g_app.main, TR("Cannot open the data folder"), st);
 }
 
 bool app_reload(void)
@@ -64,7 +64,7 @@ bool app_commit(wt_db *db)
         wt_weblink_publish_async(db); /* the shop website, when set up */
     wt_db_close(db);
     if (st != WT_OK)
-        ui_error(g_app.main, "Saving failed; your change was not saved", st);
+        ui_error(g_app.main, TR("Saving failed; your change was not saved"), st);
     app_reload();
     return st == WT_OK;
 }
@@ -86,7 +86,7 @@ bool app_set_folder(const char *dir, bool remember)
 {
     wt_status st = wt_db_init_dir(dir);
     if (st != WT_OK) {
-        ui_msg(g_app.main, MB_ICONERROR, "Cannot use %s as the data folder: %s.", dir,
+        ui_msg(g_app.main, MB_ICONERROR, TR("Cannot use %s as the data folder: %s."), dir,
                wt_status_str(st));
         return false;
     }
@@ -99,7 +99,7 @@ bool app_set_folder(const char *dir, bool remember)
     if (remember && RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\Bookr", 0, NULL, 0, KEY_WRITE, NULL,
                         &key, NULL) == ERROR_SUCCESS) {
         wchar_t *w = ui_wide(dir);
-        RegSetValueExW(key, L"DataFolder", 0, REG_SZ, (const BYTE *)w,
+        RegSetValueExW(key, trw(L"DataFolder"), 0, REG_SZ, (const BYTE *)w,
                        (DWORD)((wcslen(w) + 1) * sizeof *w));
         free(w);
         RegCloseKey(key);

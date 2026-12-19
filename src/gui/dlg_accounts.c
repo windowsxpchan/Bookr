@@ -20,7 +20,7 @@ static void account_title(wt_account a, char *out, size_t outsz)
 {
     const wt_customer *r = wt_db_account_record(&g_app.snap, a);
     snprintf(out, outsz, "%s (%s %u)", r ? r->name : "(removed)",
-             a.kind == WT_ACCOUNT_HOLDER ? "account holder" : "customer", (unsigned)a.number);
+             a.kind == WT_ACCOUNT_HOLDER ? TR("account holder") : "customer", (unsigned)a.number);
 }
 
 static void money_text(wt_cents v, char out[40])
@@ -35,7 +35,7 @@ static void set_header(HWND dlg, wt_account a)
     char title[160], owed[40], text[256];
     account_title(a, title, sizeof title);
     money_text(wt_db_account_balance(&g_app.snap, a), owed);
-    snprintf(text, sizeof text, "Account: %s\nBalance owed: %s", title, owed);
+    snprintf(text, sizeof text, TR("Account: %s\nBalance owed: %s"), title, owed);
     ui_set_text(dlg, IDC_AC_HEADER, text);
 }
 
@@ -57,7 +57,7 @@ void ui_make_page(HWND owner, const char *sub, const char *name, ui_page_writer 
     if (st == WT_OK)
         st = fn(arg, path);
     if (st != WT_OK) {
-        ui_error(owner, "Creating the page failed", st);
+        ui_error(owner, TR("Creating the page failed"), st);
     } else {
         wchar_t skip[4];
         /* tests set BOOKR_NO_OPEN so no browser window pops up */
@@ -67,11 +67,11 @@ void ui_make_page(HWND owner, const char *sub, const char *name, ui_page_writer 
             free(w);
             if ((INT_PTR)r <= 32)
                 ui_msg(owner, MB_ICONWARNING,
-                       "Saved %s\n\nIt could not be opened: open it in a web browser to print "
-                       "it.",
+                       TR("Saved %s\n\nIt could not be opened: open it in a web browser to print "
+                       "it."),
                        path);
         } else {
-            ui_msg(owner, MB_ICONINFORMATION, "Saved %s", path);
+            ui_msg(owner, MB_ICONINFORMATION, TR("Saved %s"), path);
         }
     }
     free(path);
@@ -118,7 +118,7 @@ static void pick_fill(HWND dlg, pick_ctx *cx)
         if ((owing && owes == 0) || !r || (*q && !wt_customer_matches(r, q)))
             continue;
         char acct[40], m[40];
-        snprintf(acct, sizeof acct, "%s %u", a.kind == WT_ACCOUNT_HOLDER ? "Holder" : "Customer",
+        snprintf(acct, sizeof acct, "%s %u", a.kind == WT_ACCOUNT_HOLDER ? TR("Holder") : TR("Customer"),
                  (unsigned)a.number);
         money_text(owes, m);
         const char *cells[] = {acct, r->name, m};
@@ -138,7 +138,7 @@ static INT_PTR CALLBACK pick_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         ui_set_window_text(dlg, cx->title);
         ui_set_check(dlg, IDC_AC_OWING, cx->owing_default);
         SendDlgItemMessageW(dlg, IDC_AC_SEARCH, EM_LIMITTEXT, 90, 0);
-        SendDlgItemMessageW(dlg, IDC_AC_SEARCH, EM_SETCUEBANNER, TRUE, (LPARAM)L"Name or number");
+        SendDlgItemMessageW(dlg, IDC_AC_SEARCH, EM_SETCUEBANNER, TRUE, (LPARAM)trw(L"Name or number"));
         pick_fill(dlg, cx);
         return TRUE;
     case WM_NOTIFY: {
@@ -156,9 +156,9 @@ static INT_PTR CALLBACK pick_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             int sel = ui_lv_selected(lv);
             if (sel < 0) {
                 ui_msg(dlg, MB_ICONINFORMATION,
-                       ListView_GetItemCount(lv) ? "Choose an account in the list."
-                                                 : "No account matches. Untick \"Only accounts "
-                                                   "that owe money\" to see them all.");
+                       ListView_GetItemCount(lv) ? TR("Choose an account in the list.")
+                                                 : TR("No account matches. Untick \"Only accounts "
+                                                   "that owe money\" to see them all."));
                 return TRUE;
             }
             cx->chosen = cx->accounts[(size_t)ui_lv_tag(lv, sel)];
@@ -190,8 +190,8 @@ static bool pick_account(HWND owner, const char *title, bool owing_default, wt_a
     bool ok = false;
     if (cx.naccounts == 0) {
         ui_msg(owner, MB_ICONINFORMATION,
-               "No accounts yet. A ticket goes on account when it is closed with the payment "
-               "method \"Post to account\".");
+               TR("No accounts yet. A ticket goes on account when it is closed with the payment "
+               "method \"Post to account\"."));
     } else {
         ok = DialogBoxParamW(g_app.inst, MAKEINTRESOURCEW(IDD_PICK_ACCOUNT), owner, pick_proc,
                              (LPARAM)&cx) == IDOK;
@@ -269,7 +269,7 @@ static void pay_update_total(HWND dlg, pay_ctx *cx)
     }
     char m[40], text[96];
     money_text(total, m);
-    snprintf(text, sizeof text, "Payment: %s\nfor %d ticket%s", m, count, count == 1 ? "" : "s");
+    snprintf(text, sizeof text, TR("Payment: %s\nfor %d ticket%s"), m, count, count == 1 ? "" : "s");
     ui_set_text(dlg, IDC_AC_TOTAL, text);
     ui_enable(dlg, IDOK, count > 0 && total > 0);
 }
@@ -320,7 +320,7 @@ static bool pay_commit(HWND dlg, pay_ctx *cx)
         return false;
     wt_trim(method);
     if (!method[0] || wt_is_account_method(method)) {
-        ui_msg(dlg, MB_ICONWARNING, "Choose how the money was paid (cash, card, cheque...).");
+        ui_msg(dlg, MB_ICONWARNING, TR("Choose how the money was paid (cash, card, cheque...)."));
         SetFocus(GetDlgItem(dlg, IDC_AC_METHOD));
         return false;
     }
@@ -341,7 +341,7 @@ static bool pay_commit(HWND dlg, pay_ctx *cx)
             money_text(at->due, due);
             ui_lv_select(lv, i);
             ui_msg(dlg, MB_ICONWARNING,
-                   "Ticket %s: the amount must be more than 0 and at most %s, the amount due.",
+                   TR("Ticket %s: the amount must be more than 0 and at most %s, the amount due."),
                    at->number, due);
             return false;
         }
@@ -379,8 +379,8 @@ static bool pay_commit(HWND dlg, pay_ctx *cx)
     if (st != WT_OK) {
         app_abort(&db); /* nothing recorded */
         ui_msg(dlg, MB_ICONERROR,
-               "The payment for ticket %s could not be recorded (%s): someone may have "
-               "changed it on another computer. Nothing was recorded.",
+               TR("The payment for ticket %s could not be recorded (%s): someone may have "
+               "changed it on another computer. Nothing was recorded."),
                failed ? failed : "?", wt_status_str(st));
         return false;
     }
@@ -389,7 +389,7 @@ static bool pay_commit(HWND dlg, pay_ctx *cx)
     cx->changed = true;
     char m[40];
     money_text(total, m);
-    ui_msg(dlg, MB_ICONINFORMATION, "Payment of %s by %s recorded for %d ticket%s.", m, method,
+    ui_msg(dlg, MB_ICONINFORMATION, TR("Payment of %s by %s recorded for %d ticket%s."), m, method,
            count, count == 1 ? "" : "s");
     return true;
 }
@@ -417,7 +417,7 @@ static INT_PTR CALLBACK pay_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         ui_combo_fill_payment(dlg, IDC_AC_METHOD);
         /* "Post to account" is not a way to pay an account */
         LRESULT k = SendDlgItemMessageW(dlg, IDC_AC_METHOD, CB_FINDSTRINGEXACT, (WPARAM)-1,
-                                        (LPARAM)L"" WT_POST_TO_ACCOUNT);
+                                        (LPARAM)trw(L"" WT_POST_TO_ACCOUNT));
         if (k >= 0)
             SendDlgItemMessageW(dlg, IDC_AC_METHOD, CB_DELETESTRING, (WPARAM)k, 0);
         SendDlgItemMessageW(dlg, IDC_AC_METHOD, CB_SETCURSEL, 0, 0);
@@ -471,13 +471,13 @@ static INT_PTR CALLBACK pay_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
 bool dlg_accept_payment(HWND owner)
 {
     pay_ctx cx = {0};
-    if (!pick_account(owner, "Accept payment: choose account", true, &cx.account))
+    if (!pick_account(owner, TR("Accept payment: choose account"), true, &cx.account))
         return false;
     cx.n = account_tickets(cx.account, true, &cx.tickets);
     if (!cx.tickets)
         return false;
     if (cx.n == 0)
-        ui_msg(owner, MB_ICONINFORMATION, "This account owes nothing.");
+        ui_msg(owner, MB_ICONINFORMATION, TR("This account owes nothing."));
     else
         DialogBoxParamW(g_app.inst, MAKEINTRESOURCEW(IDD_PAYMENT), owner, pay_proc,
                         (LPARAM)&cx);
@@ -512,7 +512,7 @@ static void payments_fill(HWND dlg, payments_ctx *cx)
         wt_date_format(p->date, date);
         money_text(p->amount, m);
         const char *cells[] = {id, date, p->ticket, p->method, m,
-                               p->cancelled ? "Cancelled" : ""};
+                               p->cancelled ? TR("Cancelled") : ""};
         int row = ui_lv_add(lv, (LPARAM)p->id, cells, 6);
         if (!p->cancelled)
             last_active = row;
@@ -534,7 +534,7 @@ static INT_PTR CALLBACK payments_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             HWND lv = GetDlgItem(dlg, IDC_AC_LIST);
             int sel = ui_lv_selected(lv);
             if (sel < 0) {
-                ui_msg(dlg, MB_ICONINFORMATION, "Choose the payment to cancel.");
+                ui_msg(dlg, MB_ICONINFORMATION, TR("Choose the payment to cancel."));
                 return TRUE;
             }
             uint32_t id = (uint32_t)ui_lv_tag(lv, sel);
@@ -542,14 +542,14 @@ static INT_PTR CALLBACK payments_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (!p)
                 return TRUE;
             if (p->cancelled) {
-                ui_msg(dlg, MB_ICONINFORMATION, "That payment is already cancelled.");
+                ui_msg(dlg, MB_ICONINFORMATION, TR("That payment is already cancelled."));
                 return TRUE;
             }
             char m[40];
             money_text(p->amount, m);
             if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2,
-                       "Cancel payment %u: %s by %s for ticket %s?\n\nThe amount goes back on "
-                       "the account.",
+                       TR("Cancel payment %u: %s by %s for ticket %s?\n\nThe amount goes back on "
+                       "the account."),
                        (unsigned)id, m, p->method, p->ticket) != IDYES)
                 return TRUE;
             wt_db db;
@@ -558,7 +558,7 @@ static INT_PTR CALLBACK payments_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             wt_status st = wt_db_cancel_payment(&db, id);
             if (st != WT_OK) {
                 app_abort(&db);
-                ui_error(dlg, "Cancelling the payment failed", st);
+                ui_error(dlg, TR("Cancelling the payment failed"), st);
                 return TRUE;
             }
             if (app_commit(&db))
@@ -575,13 +575,13 @@ static INT_PTR CALLBACK payments_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
 bool dlg_cancel_payment(HWND owner)
 {
     payments_ctx cx = {{WT_ACCOUNT_CUSTOMER, 0}, false};
-    if (!pick_account(owner, "Cancel payment: choose account", false, &cx.account))
+    if (!pick_account(owner, TR("Cancel payment: choose account"), false, &cx.account))
         return false;
     bool any = false;
     for (size_t i = 0; i < g_app.snap.npayments && !any; i++)
         any = wt_account_eq(g_app.snap.payments[i].account, cx.account);
     if (!any) {
-        ui_msg(owner, MB_ICONINFORMATION, "No payments have been taken on this account.");
+        ui_msg(owner, MB_ICONINFORMATION, TR("No payments have been taken on this account."));
         return false;
     }
     DialogBoxParamW(g_app.inst, MAKEINTRESOURCEW(IDD_PAYMENTS), owner, payments_proc,
@@ -638,7 +638,7 @@ static INT_PTR CALLBACK invoice_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 if (row_checked(lv, i))
                     nums[k++] = cx->tickets[ui_lv_tag(lv, i)].number;
             if (k == 0) {
-                ui_msg(dlg, MB_ICONINFORMATION, "Tick the tickets to invoice.");
+                ui_msg(dlg, MB_ICONINFORMATION, TR("Tick the tickets to invoice."));
             } else {
                 char name[64];
                 snprintf(name, sizeof name, "invoice-%s%s.html", nums[0],
@@ -659,13 +659,13 @@ static INT_PTR CALLBACK invoice_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
 bool dlg_invoice(HWND owner)
 {
     invoice_ctx cx = {{WT_ACCOUNT_CUSTOMER, 0}, NULL, 0};
-    if (!pick_account(owner, "Print invoice: choose account", true, &cx.account))
+    if (!pick_account(owner, TR("Print invoice: choose account"), true, &cx.account))
         return false;
     cx.n = account_tickets(cx.account, false, &cx.tickets);
     if (!cx.tickets)
         return false;
     if (cx.n == 0)
-        ui_msg(owner, MB_ICONINFORMATION, "This account has no tickets on account.");
+        ui_msg(owner, MB_ICONINFORMATION, TR("This account has no tickets on account."));
     else
         DialogBoxParamW(g_app.inst, MAKEINTRESOURCEW(IDD_INVOICE), owner, invoice_proc,
                         (LPARAM)&cx);
@@ -696,7 +696,7 @@ static INT_PTR CALLBACK statement_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         cx = (statement_arg *)lp;
         set_header(dlg, cx->account);
         HWND m = GetDlgItem(dlg, IDC_AC_MONTH);
-        SendMessageW(m, DTM_SETFORMATW, 0, (LPARAM)L"MMMM yyyy");
+        SendMessageW(m, DTM_SETFORMATW, 0, (LPARAM)trw(L"MMMM yyyy"));
         /* default: last month */
         wt_date t = wt_date_today();
         SYSTEMTIME st = {0};
@@ -731,7 +731,7 @@ static INT_PTR CALLBACK statement_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
 bool dlg_statement(HWND owner)
 {
     statement_arg cx = {{WT_ACCOUNT_CUSTOMER, 0}, 0, 0};
-    if (!pick_account(owner, "Account statement: choose account", false, &cx.account))
+    if (!pick_account(owner, TR("Account statement: choose account"), false, &cx.account))
         return false;
     DialogBoxParamW(g_app.inst, MAKEINTRESOURCEW(IDD_STATEMENT), owner, statement_proc,
                     (LPARAM)&cx);
@@ -805,7 +805,7 @@ static INT_PTR CALLBACK holders_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         } else if (id == IDC_AC_REMOVE && no) {
             const wt_account_holder *h = wt_db_holder(&g_app.snap, no);
             if (!h || ui_msg(dlg, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2,
-                             "Remove account holder %u, %s?", (unsigned)no, h->name) != IDYES)
+                             TR("Remove account holder %u, %s?"), (unsigned)no, h->name) != IDYES)
                 return TRUE;
             wt_db db;
             if (!app_begin(&db))
@@ -815,9 +815,9 @@ static INT_PTR CALLBACK holders_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 app_abort(&db);
                 if (st == WT_ERR_CONFLICT)
                     ui_msg(dlg, MB_ICONWARNING,
-                           "This account holder still owes money, so it can't be removed.");
+                           TR("This account holder still owes money, so it can't be removed."));
                 else
-                    ui_error(dlg, "Removing the account holder failed", st);
+                    ui_error(dlg, TR("Removing the account holder failed"), st);
                 return TRUE;
             }
             if (app_commit(&db))

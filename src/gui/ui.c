@@ -79,10 +79,15 @@ bool ui_get_text(HWND dlg, int id, char *out, size_t outsz, const char *what)
     }
     s[j] = '\0';
     wt_trim(s);
-    bool fits = wt_strcpy(out, outsz, s);
+    /* a fixed choice (status, payment method) is stored in English */
+    wchar_t cls[16];
+    const char *keep = s;
+    if (GetClassNameW(c, cls, 16) && _wcsicmp(cls, L"ComboBox") == 0)
+        keep = wt_tr_back(s);
+    bool fits = wt_strcpy(out, outsz, keep);
     free(s);
     if (!fits) {
-        ui_msg(dlg, MB_ICONWARNING, "%s is too long (at most %zu characters).", what,
+        ui_msg(dlg, MB_ICONWARNING, TR("%s is too long (at most %zu characters)."), TR(what),
                outsz - 1);
         SetFocus(c);
     }
@@ -125,7 +130,7 @@ bool ui_get_money(HWND dlg, int id, int64_t blank_value, int64_t *out, const cha
     }
     int64_t v;
     if (wt_parse_fixed2(buf, &v) != WT_OK || v < 0) {
-        ui_msg(dlg, MB_ICONWARNING, "%s: \"%s\" is not a valid amount.", what, buf);
+        ui_msg(dlg, MB_ICONWARNING, TR("%s: \"%s\" is not a valid amount."), TR(what), buf);
         SetFocus(GetDlgItem(dlg, id));
         return false;
     }
@@ -146,7 +151,7 @@ bool ui_get_int(HWND dlg, int id, int64_t blank_value, int64_t min, int64_t *out
     char *end;
     long long v = strtoll(buf, &end, 10);
     if (*end || v < min) {
-        ui_msg(dlg, MB_ICONWARNING, "%s must be a whole number of at least %lld.", what,
+        ui_msg(dlg, MB_ICONWARNING, TR("%s must be a whole number of at least %lld."), TR(what),
                (long long)min);
         SetFocus(GetDlgItem(dlg, id));
         return false;
@@ -171,7 +176,7 @@ void ui_set_int(HWND dlg, int id, int64_t v)
 
 void ui_combo_add(HWND dlg, int id, const char *utf8)
 {
-    wchar_t *w = ui_wide(utf8);
+    wchar_t *w = ui_wide(TR(utf8)); /* fixed choices show translated */
     SendDlgItemMessageW(dlg, id, CB_ADDSTRING, 0, (LPARAM)w);
     free(w);
 }
@@ -179,7 +184,7 @@ void ui_combo_add(HWND dlg, int id, const char *utf8)
 void ui_combo_fill_payment(HWND dlg, int id)
 {
     static const char *const methods[] = {
-        "Cash", "Credit card", "Debit card", "Bank transfer", "Cheque", "Post to account",
+        TR_NOOP("Cash"), TR_NOOP("Credit card"), TR_NOOP("Debit card"), TR_NOOP("Bank transfer"), TR_NOOP("Cheque"), TR_NOOP("Post to account"),
     };
     for (size_t i = 0; i < WT_ARRAY_LEN(methods); i++)
         ui_combo_add(dlg, id, methods[i]);
@@ -249,7 +254,7 @@ void ui_lv_setup(HWND lv, const wchar_t *const *cols, const int *widths, int nco
         c.fmt = widths[i] < 0 ? LVCFMT_RIGHT : LVCFMT_LEFT; /* negative = numeric */
         c.cx = shrink ? MulDiv(ui_scale(lv, abs(widths[i])), room, total)
                        : ui_scale(lv, abs(widths[i]));
-        c.pszText = (wchar_t *)cols[i];
+        c.pszText = (wchar_t *)trw(cols[i]);
         SendMessageW(lv, LVM_INSERTCOLUMNW, (WPARAM)i, (LPARAM)&c);
     }
 }
@@ -303,11 +308,11 @@ int ui_msg(HWND owner, UINT flags, const char *fmt, ...)
     char buf[1024];
     va_list ap;
     va_start(ap, fmt);
-    vsnprintf(buf, sizeof buf, fmt, ap);
+    vsnprintf(buf, sizeof buf, TR(fmt), ap); /* the format is looked up: its %s stay */
     va_end(ap);
     wchar_t *w = ui_wide(buf);
     theme_before_msgbox();
-    int rc = MessageBoxW(owner, w, L"Bookr", flags);
+    int rc = MessageBoxW(owner, w, trw(L"Bookr"), flags);
     free(w);
     return rc;
 }
@@ -316,10 +321,10 @@ void ui_error(HWND owner, const char *what, wt_status st)
 {
     const char *hint = "";
     if (st == WT_ERR_BUSY)
-        hint = "\n\nAnother workstation is saving. Try again in a moment.";
+        hint = TR("\n\nAnother workstation is saving. Try again in a moment.");
     else if (st == WT_ERR_IO)
-        hint = "\n\nCheck the data folder is reachable and not read-only.";
-    ui_msg(owner, MB_ICONERROR, "%s: %s.%s", what, wt_status_str(st), hint);
+        hint = TR("\n\nCheck the data folder is reachable and not read-only.");
+    ui_msg(owner, MB_ICONERROR, "%s: %s.%s", TR(what), TR(wt_status_str(st)), TR(hint));
 }
 
 int ui_scale(HWND w, int px)
@@ -405,11 +410,11 @@ void ui_lv_add_ticket(HWND lv, size_t index)
     if (t->estimate > 0)
         wt_format_fixed2(t->estimate, estimate);
     snprintf(num, sizeof num, "%s%s", t->number, t->priority ? " !" : "");
-    const char *name = c ? c->name : (t->customer_no == WT_WALK_IN ? "(walk-in)" : "?");
-    const char *status = t->closed      ? "Closed"
-                         : t->status[0] ? t->status
-                         : t->completed ? "Completed"
-                                        : "Pending";
+    const char *name = c ? c->name : (t->customer_no == WT_WALK_IN ? TR("(walk-in)") : "?");
+    const char *status = t->closed      ? TR("Closed")
+                         : t->status[0] ? TR(t->status)
+                         : t->completed ? TR("Completed")
+                                        : TR("Pending");
     const char *cells[] = {num, recv, name, t->description, wt_trim(equip), status, total, estimate};
     ui_lv_add(lv, (LPARAM)index, cells, 8);
 }
@@ -470,7 +475,7 @@ bool ui_get_multiline(HWND dlg, int id, char *out, size_t outsz, const char *wha
     bool ok = wt_strcpy(out, outsz, wt_trim(text));
     free(text);
     if (!ok) {
-        ui_msg(dlg, MB_ICONWARNING, "%s is too long (at most %u characters).", what,
+        ui_msg(dlg, MB_ICONWARNING, TR("%s is too long (at most %u characters)."), TR(what),
                (unsigned)(outsz - 1));
         SetFocus(GetDlgItem(dlg, id));
     }

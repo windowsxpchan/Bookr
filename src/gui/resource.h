@@ -59,6 +59,7 @@
 #define IDM_LAN_SETUP 1098
 #define IDM_UPDATE_NOW 1099
 #define IDM_UPDATE_AUTO 1100
+#define IDM_LANG_FIRST 1200 /* 1200-1219: the Language menu */
 
 /* main window controls */
 #define IDC_TOOLBAR 2001
@@ -116,6 +117,8 @@
 #define IDD_RESET 147
 #define IDD_WEBLINK 148
 #define IDD_LAN 149
+#define IDD_UPDATE 150
+#define IDD_CHANGELOG 151
 
 /* list windows: customers, stock, quotations */
 #define IDC_LS_FILTER_LBL 4001
@@ -506,5 +509,11 @@
 #define IDC_LAN_PORT 4801
 #define IDC_LAN_PW 4802
 #define IDC_LAN_ADDR 4803
+
+#define IDC_UP_TEXT 4820
+#define IDC_UP_PROGRESS 4821
+#define IDC_UP_CHANGELOG 4822
+#define IDC_UP_RESTART 4823
+#define IDC_CL_TEXT 4825
 
 #endif

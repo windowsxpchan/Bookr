@@ -69,8 +69,14 @@
 <h2>Dark and light</h2>
 <p>Bookr starts dark. <span class="ui">Setup &gt; Dark mode</span> switches between dark and light, and each PC remembers its own choice. If Windows is set to a high-contrast theme, Bookr uses that instead. Printed pages (invoices, quotations and so on) are always black on white.</p>
 
+<h2 id="language">Language</h2>
+<p>Bookr comes in English, Deutsch, Español, Français, Italiano, Português, Polski, Nederlands and Türkçe. It starts in the language Windows is set to, if Bookr has it, and English otherwise. To change it, pick one from <span class="ui">Setup &gt; Language</span>, and Bookr offers to restart to show it. Each PC remembers its own choice.</p>
+<p>The language covers the screens, the booking slips and printed pages, and the network ticket view. Some things stay as you wrote them: your own texts in Setup (such as the email messages to customers and the slip's header and footer), and your data. This manual and the WebLink pages are in English.</p>
+<div class="tip"><p>Accented letters and the euro sign print best with <span class="ui">Print the text as a picture</span> ticked in the receipt printer settings.</p></div>
+
 <h2 id="updates">Updates</h2>
 <p>Each time Bookr opens it asks GitHub, in the background, whether a newer version is out. If one is, Bookr downloads it, checks it is the genuine file GitHub lists, and installs it over the old <code>Bookr.exe</code> (and <code>bookr-cli.exe</code>, if it's in the same folder). Nothing you're doing is interrupted. Bookr then asks whether to restart now; if you say no, the new version starts the next time Bookr opens. Your data isn't touched.</p>
+<p>When an update is found, the <span class="ui">Bookr update</span> window shows a progress bar as it downloads, then a <span class="ui">Restart now</span> button. <span class="ui">View changelog</span> opens the recent changes from GitHub inside Bookr, so you can see what the new version brings.</p>
 <p><span class="ui">Help &gt; Check for updates now</span> checks straight away and tells you what it found. To stop Bookr updating itself on a PC, untick <span class="ui">Help &gt; Install updates automatically</span>; each PC remembers its own choice.</p>
 <p>Bookr can only update itself if it can write to its own folder. If it's in <code>Program Files</code>, it says so and you install new versions by hand. The update replaces the programs only: the manual in the <code>manual</code> folder and the PDF are updated when you install a release zip by hand. If the PC is offline, Bookr carries on as normal and tries again next time.</p>
 <div class="tip"><p>On Windows 7, if Bookr says it couldn't make a secure connection to GitHub, install Windows Update KB3140245, tick <span class="ui">Use TLS 1.2</span> in <span class="ui">Internet Options &gt; Advanced</span>, and check the PC's date and time.</p></div>

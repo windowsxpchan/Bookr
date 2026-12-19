@@ -62,7 +62,7 @@ static void fill_tickets(HWND dlg, const char *sel)
             continue;
         const wt_customer *cu = wt_db_customer(&g_app.snap, t->customer_no);
         char line[200];
-        snprintf(line, sizeof line, "%s  %s - %s", t->number, cu ? cu->name : "Walk-in",
+        snprintf(line, sizeof line, "%s  %s - %s", t->number, cu ? cu->name : TR("Walk-in"),
                  t->description);
         wchar_t *w = ui_wide(line);
         int i = (int)SendMessageW(c, CB_INSERTSTRING, (WPARAM)-1, (LPARAM)w);
@@ -95,17 +95,17 @@ static void show_status(HWND dlg)
         wt_date today = wt_date_today();
         wt_minutes_format(wt_clock_minutes(k, today, wt_time_now()), dur);
         if (wt_date_compare(k->on_date, today) == 0) {
-            snprintf(when, sizeof when, "%s today", t);
+            snprintf(when, sizeof when, TR("%s today"), t);
         } else {
             char d[11];
             wt_date_format(k->on_date, d);
-            snprintf(when, sizeof when, "%s on %s", t, d);
+            snprintf(when, sizeof when, TR("%s on %s"), t, d);
         }
         const wt_ticket *tk = wt_db_ticket(&g_app.snap, k->ticket_no);
-        snprintf(text, sizeof text, "%s is clocked on to ticket %s (%s) since %s: %s so far.",
+        snprintf(text, sizeof text, TR("%s is clocked on to ticket %s (%s) since %s: %s so far."),
                  emp_name(emp), k->ticket_no, tk ? tk->description : "?", when, dur);
     } else {
-        snprintf(text, sizeof text, "%s is not clocked on.", emp_name(emp));
+        snprintf(text, sizeof text, TR("%s is not clocked on."), emp_name(emp));
     }
     ui_set_text(dlg, IDC_TC_STATUS, text);
     /* the job fields: the one they are on, or ready for a new one */
@@ -125,7 +125,7 @@ static void show_status(HWND dlg)
         cx->showing_entry = true;
     } else if (cx->showing_entry) {
         fill_tickets(dlg, NULL);
-        ui_set_text(dlg, IDC_TC_LABOUR, "Labour");
+        ui_set_text(dlg, IDC_TC_LABOUR, TR("Labour"));
         ui_set_money(dlg, IDC_TC_RATE, g_app.snap.settings.labour_rate);
         cx->showing_entry = false;
     }
@@ -195,7 +195,7 @@ static void fill_list(HWND dlg, uint32_t keep)
         wt_minutes_format(wt_clock_minutes(k, today, now), dur);
         wt_format_fixed2(k->rate, rate);
         const char *cells[] = {date,      on,       off,  emp_name(k->employee), k->ticket_no,
-                               k->labour, dur,      rate, k->labour_added ? "Yes" : ""};
+                               k->labour, dur,      rate, k->labour_added ? TR("Yes") : ""};
         int row = ui_lv_add(lv, (LPARAM)k->number, cells, 9);
         if (k->number == keep)
             sel = row;
@@ -227,22 +227,22 @@ static void offer_labour(HWND dlg, clock_ctx *cx, uint32_t number, bool just_off
     WT_SET(who, emp_name(k->employee));
     WT_SET(tno, k->ticket_no);
     const wt_ticket *t = wt_db_ticket(&g_app.snap, tno);
-    const char *head = just_off ? "clocked off after" : "worked";
+    const char *head = just_off ? TR("clocked off after") : "worked";
     if (!t || t->closed) {
         ui_msg(dlg, MB_ICONINFORMATION,
-               "%s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.",
+               TR("%s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it."),
                who, head, dur, tno, t ? "closed" : "gone");
         return;
     }
     if (minutes <= 0) {
         ui_msg(dlg, MB_ICONINFORMATION,
-               "%s %s less than a minute on ticket %s, so there is no labour to add.", who,
+               TR("%s %s less than a minute on ticket %s, so there is no labour to add."), who,
                head, tno);
         return;
     }
     if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION,
-               "%s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an "
-               "hour?",
+               TR("%s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an "
+               "hour?"),
                who, head, dur, tno, dur, k->labour, rate) != IDYES)
         return;
     wt_db db;
@@ -252,11 +252,11 @@ static void offer_labour(HWND dlg, clock_ctx *cx, uint32_t number, bool just_off
     if (st != WT_OK) {
         app_abort(&db);
         if (st == WT_ERR_CONFLICT)
-            ui_msg(dlg, MB_ICONWARNING, "The ticket has been closed, so the time can't be added.");
+            ui_msg(dlg, MB_ICONWARNING, TR("The ticket has been closed, so the time can't be added."));
         else if (st == WT_ERR_DUPLICATE)
-            ui_msg(dlg, MB_ICONINFORMATION, "That time is already on the ticket.");
+            ui_msg(dlg, MB_ICONINFORMATION, TR("That time is already on the ticket."));
         else
-            ui_error(dlg, "Adding the labour failed", st);
+            ui_error(dlg, TR("Adding the labour failed"), st);
         return;
     }
     if (app_commit(&db))
@@ -269,7 +269,7 @@ static void clock_on(HWND dlg, clock_ctx *cx)
     k.employee = combo_data(dlg, IDC_TC_EMPLOYEE);
     WT_SET(k.ticket_no, chosen_ticket(dlg));
     if (!k.ticket_no[0]) {
-        ui_msg(dlg, MB_ICONINFORMATION, "Choose the ticket to clock on to, or make a new one.");
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Choose the ticket to clock on to, or make a new one."));
         SetFocus(GetDlgItem(dlg, IDC_TC_TICKET));
         return;
     }
@@ -277,7 +277,7 @@ static void clock_on(HWND dlg, clock_ctx *cx)
         return;
     wt_trim(k.labour);
     if (!k.labour[0]) {
-        ui_msg(dlg, MB_ICONINFORMATION, "Type the type of labour, for example Repair.");
+        ui_msg(dlg, MB_ICONINFORMATION, TR("Type the type of labour, for example Repair."));
         SetFocus(GetDlgItem(dlg, IDC_TC_LABOUR));
         return;
     }
@@ -294,14 +294,14 @@ static void clock_on(HWND dlg, clock_ctx *cx)
         app_abort(&db); /* release the folder before any message */
         if (st == WT_ERR_DUPLICATE)
             ui_msg(dlg, MB_ICONWARNING,
-                   "%s is already clocked on to another job (on another computer, perhaps).",
+                   TR("%s is already clocked on to another job (on another computer, perhaps)."),
                    emp_name(k.employee));
         else if (st == WT_ERR_CONFLICT)
-            ui_msg(dlg, MB_ICONWARNING, "That ticket has been closed.");
+            ui_msg(dlg, MB_ICONWARNING, TR("That ticket has been closed."));
         else if (st == WT_ERR_NOT_FOUND)
-            ui_msg(dlg, MB_ICONWARNING, "That employee or ticket no longer exists.");
+            ui_msg(dlg, MB_ICONWARNING, TR("That employee or ticket no longer exists."));
         else
-            ui_error(dlg, "Clocking on failed", st);
+            ui_error(dlg, TR("Clocking on failed"), st);
         refresh(dlg, 0);
         return;
     }
@@ -321,13 +321,13 @@ static void clock_off(HWND dlg, clock_ctx *cx)
         app_abort(&db);
         if (st == WT_ERR_NOT_FOUND)
             ui_msg(dlg, MB_ICONINFORMATION,
-                   "%s is no longer clocked on (on another computer, perhaps).", emp_name(emp));
+                   TR("%s is no longer clocked on (on another computer, perhaps)."), emp_name(emp));
         else if (st == WT_ERR_INVALID)
             ui_msg(dlg, MB_ICONWARNING,
-                   "The clock-on time is later than now. Check this computer's clock, or "
-                   "correct the entry with Change.");
+                   TR("The clock-on time is later than now. Check this computer's clock, or "
+                   "correct the entry with Change."));
         else
-            ui_error(dlg, "Clocking off failed", st);
+            ui_error(dlg, TR("Clocking off failed"), st);
         refresh(dlg, 0);
         return;
     }
@@ -359,7 +359,7 @@ static INT_PTR CALLBACK edit_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             return TRUE;
         }
         char title[48];
-        snprintf(title, sizeof title, "Time clock entry %u", (unsigned)k->number);
+        snprintf(title, sizeof title, TR("Time clock entry %u"), (unsigned)k->number);
         ui_set_window_text(dlg, title);
         fill_employees(dlg, IDC_CE_EMPLOYEE, k->employee);
         ui_set_text(dlg, IDC_CE_TICKET, k->ticket_no);
@@ -413,7 +413,7 @@ static INT_PTR CALLBACK edit_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 k.off_time = -1;
             }
             if (!k.labour[0]) {
-                ui_msg(dlg, MB_ICONINFORMATION, "Type the type of labour, for example Repair.");
+                ui_msg(dlg, MB_ICONINFORMATION, TR("Type the type of labour, for example Repair."));
                 SetFocus(GetDlgItem(dlg, IDC_CE_LABOUR));
                 break;
             }
@@ -424,19 +424,19 @@ static INT_PTR CALLBACK edit_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (st != WT_OK) {
                 app_abort(&db);
                 if (st == WT_ERR_INVALID)
-                    ui_msg(dlg, MB_ICONWARNING, "It must be clocked off after it was clocked on.");
+                    ui_msg(dlg, MB_ICONWARNING, TR("It must be clocked off after it was clocked on."));
                 else if (st == WT_ERR_NOT_FOUND)
-                    ui_msg(dlg, MB_ICONWARNING, "There is no ticket %s, or that employee has gone.",
+                    ui_msg(dlg, MB_ICONWARNING, TR("There is no ticket %s, or that employee has gone."),
                            k.ticket_no);
                 else if (st == WT_ERR_DUPLICATE)
                     ui_msg(dlg, MB_ICONWARNING,
-                           "%s is clocked on to another job, so this one must be clocked off.",
+                           TR("%s is clocked on to another job, so this one must be clocked off."),
                            emp_name(k.employee));
                 else if (st == WT_ERR_CONFLICT)
                     ui_msg(dlg, MB_ICONWARNING,
-                           "This time is already on the ticket, so it can't be changed.");
+                           TR("This time is already on the ticket, so it can't be changed."));
                 else
-                    ui_error(dlg, "Saving the entry failed", st);
+                    ui_error(dlg, TR("Saving the entry failed"), st);
                 break;
             }
             if (app_commit(&db)) {
@@ -461,8 +461,8 @@ static void edit_entry(HWND dlg, clock_ctx *cx, uint32_t number)
         return;
     if (k->labour_added) {
         ui_msg(dlg, MB_ICONINFORMATION,
-               "This time is already on ticket %s as labour, so the entry can't be changed. "
-               "Change the labour line on the ticket instead.",
+               TR("This time is already on ticket %s as labour, so the entry can't be changed. "
+               "Change the labour line on the ticket instead."),
                k->ticket_no);
         return;
     }
@@ -484,11 +484,11 @@ static INT_PTR CALLBACK clock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         SetWindowLongPtrW(dlg, DWLP_USER, (LONG_PTR)cx);
         fill_employees(dlg, IDC_TC_EMPLOYEE, 0);
         fill_tickets(dlg, NULL);
-        ui_set_text(dlg, IDC_TC_LABOUR, "Labour");
+        ui_set_text(dlg, IDC_TC_LABOUR, TR("Labour"));
         ui_set_money(dlg, IDC_TC_RATE, g_app.snap.settings.labour_rate);
         SendDlgItemMessageW(dlg, IDC_TC_LABOUR, EM_SETLIMITTEXT, 40, 0);
-        static const char *const shows[] = {"Clocked on now", "Today", "This week",
-                                            "All entries"};
+        static const char *const shows[] = {TR_NOOP("Clocked on now"), TR_NOOP("Today"), TR_NOOP("This week"),
+                                            TR_NOOP("All entries")};
         for (size_t i = 0; i < WT_ARRAY_LEN(shows); i++)
             ui_combo_add(dlg, IDC_TC_SHOW, shows[i]);
         SendDlgItemMessageW(dlg, IDC_TC_SHOW, CB_SETCURSEL, SHOW_TODAY, 0);
@@ -571,8 +571,8 @@ static INT_PTR CALLBACK clock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (!k || !ui_unlock(dlg, WT_AREA_TIMECLOCK))
                 break;
             uint32_t n = k->number;
-            if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, "Remove this time clock entry?%s",
-                       k->labour_added ? "\n\nThe labour already added to the ticket stays there."
+            if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, TR("Remove this time clock entry?%s"),
+                       k->labour_added ? TR("\n\nThe labour already added to the ticket stays there.")
                                        : "") != IDYES)
                 break;
             wt_db db;
@@ -598,7 +598,7 @@ bool dlg_timeclock(HWND owner)
 {
     if (!g_app.snap.nemployees) {
         ui_msg(owner, MB_ICONINFORMATION,
-               "Add your employees first: Scheduler > Employees.");
+               TR("Add your employees first: Scheduler > Employees."));
         return false;
     }
     app_reload(); /* who is clocked on may have changed on another computer */

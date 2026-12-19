@@ -54,7 +54,7 @@ class TicketActivity : AppCompatActivity() {
         web = findViewById(R.id.web)
 
         no = intent.getStringExtra(MainActivity.EXTRA_TICKET) ?: ""
-        title = "Ticket $no"
+        title = getString(R.string.ticket_title, no)
         base = Prefs(this).address.let { try { BookrClient.normalise(it) } catch (e: Exception) { it } }
 
         web.setBackgroundColor(ContextCompat.getColor(this, R.color.bg))
@@ -107,7 +107,7 @@ class TicketActivity : AppCompatActivity() {
                 if (req.isForMainFrame) {
                     progress.visibility = View.GONE
                     swipe.isRefreshing = false
-                    Toast.makeText(this@TicketActivity, "Can't reach Bookr", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@TicketActivity, getString(R.string.cant_reach), Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -146,7 +146,7 @@ class TicketActivity : AppCompatActivity() {
             runOnUiThread {
                 if (!ok) {
                     progress.visibility = View.GONE
-                    Toast.makeText(this, "Can't log on to Bookr", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.cant_log_on), Toast.LENGTH_LONG).show()
                     return@runOnUiThread
                 }
                 val s = Session.get(this)
@@ -165,9 +165,9 @@ class TicketActivity : AppCompatActivity() {
                     else Intent(Intent.ACTION_VIEW, Uri.parse(url))
             startActivity(i)
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, "No app on this phone can open that.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.no_app_for_link), Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            Toast.makeText(this, "That link can't be opened.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.link_cant_open), Toast.LENGTH_SHORT).show()
         }
     }
 }

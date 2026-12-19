@@ -1,0 +1,1277 @@
+# Bookr - pt. English<TAB>translation, one per line; \n \t \\ as in C.
+# Missing lines show in English. Check with: perl tools/lang_check.pl
+   -   service contract %s: %s%% off labour, %s%% off parts	   -   contrato de assistência %s: %s%% de desconto na mão de obra, %s%% nas peças
+   |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s instalado: reinicie o Bookr para usá-lo
+   |   CLOSED	   |   FECHADA
+   |   CONVERTED to ticket %s	   |   CONVERTIDO na ficha %s
+   |   DECLINED	   |   RECUSADO
+   |   Network view is off: port %d is in use	   |   Vista de rede desligada: a porta %d está em uso
+   |   Network view: %s	   |   Vista de rede: %s
+ (stock 	 (stock 
+ + stock	 + stock
+ The item goes back into stock.	 O artigo volta ao stock.
+ Your data is unchanged.	 Os seus dados não mudaram.
+ less %s%%	 menos %s%%
+"Collect on" label	Etiqueta "Levantar em"
+"Collected on" label	Etiqueta "Levantado em"
+%d characters a line	%d caracteres por linha
+%d completed ticket	%d ficha concluída
+%d completed tickets	%d fichas concluídas
+%d contract	%d contrato
+%d contracts	%d contratos
+%d customer	%d cliente
+%d customers	%d clientes
+%d lay-by	%d reserva
+%d lay-bys	%d reservas
+%d order	%d encomenda
+%d orders	%d encomendas
+%d pending ticket	%d ficha pendente
+%d pending tickets	%d fichas pendentes
+%d quotation	%d orçamento
+%d quotations	%d orçamentos
+%d stock item	%d artigo
+%d stock items	%d artigos
+%d supplier	%d fornecedor
+%d suppliers	%d fornecedores
+%d ticket	%d ficha
+%d tickets	%d fichas
+%s  %s\nIn stock: %lld	%s  %s\nEm stock: %lld
+%s  %s\nNow in stock: %lld %s	%s  %s\nAgora em stock: %lld %s
+%s  %s\nOrdered %lld, received %lld so far.	%s  %s\nEncomendados %lld, recebidos %lld até agora.
+%s %s   |   Customer %u: %s%s%s   |   Received %s%s	%s %s   |   Cliente %u: %s%s%s   |   Recebido %s%s
+%s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?	%s %s %s na ficha %s.\n\nAdicionar à ficha como mão de obra: %s de %s a %s por hora?
+%s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.	%s %s %s na ficha %s.\n\nA ficha está %s, por isso o tempo não pode ser adicionado.
+%s %s less than a minute on ticket %s, so there is no labour to add.	%s %s menos de um minuto na ficha %s, por isso não há mão de obra a adicionar.
+%s %s no longer exists (removed on another computer?).	%s %s já não existe (removido noutro computador?).
+%s (account holder %u)	%s (titular de conta %u)
+%s (error %lu).	%s (erro %lu).
+%s (internet error %lu).	%s (erro de internet %lu).
+%s has a flexible price: enter the price.	%s tem preço livre: introduza o preço.
+%s has already been paid: the fee can't be less.	%s já foi pago: o valor não pode ser menor.
+%s has no email address. Add one on the customer's details, or use WhatsApp or a text.	%s não tem endereço de email. Adicione-o nos dados do cliente, ou use o WhatsApp ou uma SMS.
+%s has no usable contact number for WhatsApp.	%s não tem um número que o WhatsApp possa usar.
+%s has time clock entries, so they can't be removed. Their entries are kept for the time clock reports.	%s tem registos de ponto, por isso não pode ser removido. Os registos ficam para os relatórios.
+%s is already clocked on to another job (on another computer, perhaps).	%s já tem ponto aberto noutro trabalho (talvez noutro computador).
+%s is already on this order: change its line instead.	%s já está nesta encomenda: altere a linha.
+%s is clocked on to another job, so this one must be clocked off.	%s tem ponto aberto noutro trabalho, por isso esse tem de ser fechado.
+%s is clocked on to ticket %s (%s) since %s: %s so far.	%s tem ponto aberto na ficha %s (%s) desde %s: %s até agora.
+%s is no longer clocked on (on another computer, perhaps).	%s já não tem ponto aberto (talvez noutro computador).
+%s is not clocked on.	%s não tem ponto aberto.
+%s is now oversold: %lld in stock.	%s está agora vendido acima do stock: %lld em stock.
+%s is too long (at most %u characters).	%s é demasiado longo (no máximo %u caracteres).
+%s is too long (at most %zu characters).	%s é demasiado longo (no máximo %zu caracteres).
+%s must be a percentage from 0 to 100.	%s tem de ser uma percentagem de 0 a 100.
+%s must be a whole number of at least %lld.	%s tem de ser um número inteiro de pelo menos %lld.
+%s needs the setup password.	%s precisa da palavra-passe de configuração.
+%s on %s	%s em %s
+%s shows %lld in stock.	%s indica %lld em stock.
+%s today	%s hoje
+%s%% of labour%s	%s%% da mão de obra%s
+%s%s   |   %zu open tickets   |   %zu open quotations   |   %zu customers   |   %zu stock items (%zu low)   |   %zu stock orders due	%s%s   |   %zu fichas abertas   |   %zu orçamentos abertos   |   %zu clientes   |   %zu artigos (%zu em falta)   |   %zu encomendas a receber
+%s, record %zu:\n\n%s\n\nNothing was changed.	%s, registo %zu:\n\n%s\n\nNada foi alterado.
+%s, started %s: %s\n%s%s%s\n%s%s%s%s	%s, iniciado %s: %s\n%s%s%s\n%s%s%s%s
+%s.  %zu booked.	%s.  %zu marcados.
+%s: "%s" is not a valid amount.	%s: "%s" não é um valor válido.
+%s: %lld%s%s in stock, price %s%s	%s: %lld%s%s em stock, preço %s%s
+%s: GitHub couldn't be reached. Is this computer on the internet?	%s: não foi possível contactar o GitHub. Este computador está ligado à internet?
+%s: the week of %s	%s: a semana de %s
+%s: this computer couldn't make a secure connection to GitHub (error %lu). On Windows 7, install Windows Update KB3140245, tick "Use TLS 1.2" in Internet Options > Advanced, and check the date and time are right.	%s: este computador não conseguiu uma ligação segura ao GitHub (erro %lu). No Windows 7, instale a atualização KB3140245, ative "Usar TLS 1.2" em Opções da Internet > Avançadas e verifique a data e a hora.
+%s\n\n%s\n\nNothing was changed.	%s\n\n%s\n\nNada foi alterado.
+%zu line%s could not be received because the stock item has been removed.	Não foi possível receber %zu linha(s)%.0s porque o artigo foi removido.
+&About Bookr	&Acerca do Bookr
+&Accept payment...	&Receber um pagamento...
+&Accounts	&Contas
+&Add holiday...	&Adicionar férias...
+&Add item...	&Adicionar artigo...
+&Add stock item...	&Adicionar artigo de stock...
+&Add the time to the ticket as labour	&Adicionar o tempo à ficha como mão de obra
+&Add to ticket	&Adicionar à ficha
+&Add...	&Adicionar...
+&Address:	&Morada:
+&Amount for the selected ticket:	&Valor para a ficha selecionada:
+&Amount:	&Valor:
+&Back up data...	&Cópia de segurança dos dados...
+&Bill to:	&Faturar a:
+&Book work...	&Agendar trabalho...
+&Browse...	&Procurar...
+&Cancel contract...	&Cancelar contrato...
+&Cancel payment...	&Anular pagamento...
+&Category:	&Categoria:
+&Change...	&Alterar...
+&Choose	&Escolher
+&Closes:	&Fecha:
+&Commission %:	&Comissão %:
+&Contact:	&Contacto:
+&Continue	&Continuar
+&Convert to ticket...	&Converter em ficha...
+&Copy for a text	&Copiar para SMS
+&Customer list...	&Lista de clientes...
+&Customer:	&Cliente:
+&Customers	&Clientes
+&Dark mode	Modo &escuro
+&Date received:	&Data de receção:
+&Date:	&Data:
+&Delete	&Eliminar
+&Delete order	&Eliminar encomenda
+&Delete...	&Eliminar...
+&Description:	&Descrição:
+&Discount %:	&Desconto %:
+&Discount amount:	Valor do &desconto:
+&Edit ticket...	&Editar ficha...
+&Edit...	&Editar...
+&Email and notifications...	&Email e notificações...
+&Email:	&Email:
+&Employee:	&Funcionário:
+&Employees...	&Funcionários...
+&Export WebLink files	&Exportar ficheiros WebLink
+&File	&Ficheiro
+&First payment:	&Primeiro pagamento:
+&Folder:	&Pasta:
+&From:	&De:
+&Help	A&juda
+&Holidays and breaks...	&Férias e pausas...
+&Import old WorkTracer data...	&Importar dados antigos do WorkTracer...
+&Install updates automatically	&Instalar atualizações automaticamente
+&Item:	&Artigo:
+&Keep the current price	&Manter o preço atual
+&Labour rate per hour:	&Taxa horária de mão de obra:
+&Language	&Idioma
+&Lay-bys (payments, release)...	&Reservas (pagamentos, entrega)...
+&Log on / log off setup...	&Entrar / sair da configuração...
+&Manufacturer:	&Fabricante:
+&Message:	&Mensagem:
+&Mobile:	&Telemóvel:
+&Modify...	&Alterar...
+&Name:	&Nome:
+&Network ticket view...	&Vista de fichas em rede...
+&New contract...	&Novo contrato...
+&New customer...	&Novo cliente...
+&New item...	&Novo artigo...
+&New lay-by...	&Nova reserva...
+&New order...	&Nova encomenda...
+&New quotation...	&Novo orçamento...
+&New service contract...	&Novo contrato de assistência...
+&New setup password:	&Nova palavra-passe de configuração:
+&New stock order...	&Nova encomenda de stock...
+&New supplier...	&Novo fornecedor...
+&New ticket...	&Nova ficha...
+&New...	&Novo...
+&Next day >	Dia &seguinte >
+&Note:	&Nota:
+&Notes (not printed):	&Notas (não impressas):
+&Notes:	&Notas:
+&Notify...	&Avisar...
+&Offer a backup each time Bookr closes	&Propor uma cópia de segurança sempre que o Bookr fecha
+&Only accounts that owe money	&Só contas com dívida
+&Open	&Abrir
+&Open data folder...	&Abrir pasta de dados...
+&Open scheduler...	&Abrir agenda...
+&Open ticket	&Abrir ficha
+&Open tickets...	Fichas &abertas...
+&Opens:	&Abre:
+&Orders...	&Encomendas...
+&Passwords...	&Palavras-passe...
+&Payment method:	&Método de pagamento:
+&Percentage:	&Percentagem:
+&Period:	&Período:
+&Postcode / zip:	&Código postal:
+&Price each:	&Preço unitário:
+&Price:	&Preço:
+&Print order	&Imprimir encomenda
+&Print quotation	&Imprimir orçamento
+&Print slip	&Imprimir talão
+&Print worksheet...	&Folha de trabalho...
+&Priority	&Prioridade
+&Quantity received:	&Quantidade recebida:
+&Quantity:	&Quantidade:
+&Quotations	&Orçamentos
+&Rate per hour:	&Taxa horária:
+&Ready to collect:	&Pronto para levantar:
+&Receive...	&Receber...
+&Refresh	&Atualizar
+&Release item	&Entregar artigo
+&Remove	&Remover
+&Remove item	&Remover artigo
+&Remove password	&Remover palavra-passe
+&Reorder level:	Nível de &reposição:
+&Reports	&Relatórios
+&Reports...	&Relatórios...
+&Restart now	&Reiniciar agora
+&Restore backup...	&Restaurar cópia de segurança...
+&Retrieve quotation...	&Recuperar orçamento...
+&Sales price:	Preço de &venda:
+&Server:	&Servidor:
+&Service contracts...	Contratos de &assistência...
+&Set the price to:	&Definir o preço como:
+&Settings...	&Definições...
+&Shop name:	&Nome da loja:
+&Show:	&Mostrar:
+&Slots:	&Intervalos:
+&Status:	&Estado:
+&Stock	&Stock
+&Stock item...	&Artigo de stock...
+&Stock list...	&Lista de stock...
+&Stock orders...	Encomendas de &stock...
+&Tax rate %:	&Taxa de IVA %:
+&Taxable	&Sujeito a IVA
+&Ticket number:	&Número da ficha:
+&Ticket:	&Ficha:
+&Tickets	&Fichas
+&Time:	&Hora:
+&To:	&Até:
+&Today	&Hoje
+&Turn on the network ticket view	&Ligar a vista de fichas em rede
+&Unit:	&Unidade:
+&User name:	&Nome de utilizador:
+&View and print	&Ver e imprimir
+&Walk-in customer	Cliente &ocasional
+&WebLink date order:	Ordem das datas &WebLink:
+&WebLink upload (FTP)...	Envio &WebLink (FTP)...
+&WhatsApp...	&WhatsApp...
+&Who:	&Quem:
+&Work required (printed on the quotation):	&Trabalho necessário (impresso no orçamento):
+&Work required:	&Trabalho necessário:
+(2 = customer's and shop's copy)	(2 = cópia do cliente e cópia da loja)
+(add any lay-by surcharge)	(adicione eventual taxa de reserva)
+(blank = next number)	(vazio = próximo número)
+(blank = none)	(vazio = nenhum)
+(choose the customer)	(escolha o cliente)
+(clocked on)	(com ponto aberto)
+(given when saved)	(atribuído ao guardar)
+(kept on this PC only)	(guardado só neste PC)
+(new)	(novo)
+(no notes for this version)	(sem notas para esta versão)
+(no ticket)	(sem ficha)
+(none)	(nenhum)
+(removed)	(removido)
+(turned off)	(desligado)
+(usually 8080)	(normalmente 8080)
+(walk-in)	(ocasional)
+*** PRIORITY ***	*** PRIORIDADE ***
+, made %s	, feito %s
+, serial %s	, n.º de série %s
+- new	- novo
+1 hour	1 hora
+15 minutes	15 minutos
+30 minutes	30 minutos
+58 mm (32 characters a line)	58 mm (32 caracteres por linha)
+80 mm (42 characters a line)	80 mm (42 caracteres por linha)
+80 mm (48 characters a line)	80 mm (48 caracteres por linha)
+< Pre&vious day	< Dia &anterior
+A password is 4 to 64 characters.	Uma palavra-passe tem de 4 a 64 caracteres.
+A setup password is set. Type a new one only to change it.	Está definida uma palavra-passe de configuração. Escreva uma nova só para a alterar.
+A stock item comes out of stock now, kept for the customer until it's paid for.	O artigo sai agora do stock e fica guardado para o cliente até estar pago.
+A test message was sent to %s.	Foi enviada uma mensagem de teste para %s.
+A walk-in sale can only be posted to an account holder: add one under Accounts > Account holders first.	Uma venda ocasional só pode ser debitada a um titular de conta: adicione primeiro um em Contas > Titulares de conta.
+A walk-in sale can't be posted to an account: choose the customer first.	Uma venda ocasional não pode ser lançada numa conta: escolha primeiro o cliente.
+Accents:	Acentos:
+Accept account payment	Receber pagamento em conta
+Accept an account payment (F7)	Receber um pagamento em conta (F7)
+Accept payment	Receber pagamento
+Accept payment: choose account	Receber pagamento: escolher a conta
+Account	Conta
+Account &holders...	&Titulares de conta...
+Account &statement...	&Extrato de conta...
+Account holder	Titular de conta
+Account holders	Titulares de conta
+Account payments have been taken for this ticket, so it can't be reopened.\nCancel them first (Accounts > Cancel payment).	Foram recebidos pagamentos em conta para esta ficha, por isso não pode ser reaberta.\nAnule-os primeiro (Contas > Anular pagamento).
+Account statement	Extrato de conta
+Account statement: choose account	Extrato de conta: escolher a conta
+Account: %s\nBalance owed: %s	Conta: %s\nSaldo em dívida: %s
+Add	Adicionar
+Add &break...	Adicionar &pausa...
+Add &labour...	&Mão de obra...
+Add a customer	Adicionar um cliente
+Add a note	Adicionar uma nota
+Add as &labour	Como &mão de obra
+Add charge	Adicionar linha
+Add hourly labour	Adicionar mão de obra à hora
+Add non-inventory part	Adicionar peça fora de stock
+Add note	Adicionar nota
+Add p&art...	Adicionar &peça...
+Add percentage charge	Adicionar linha em percentagem
+Add s&tock...	Adicionar &stock...
+Add stock item	Adicionar artigo de stock
+Add this time to ticket %s as labour, at the standard rate?	Adicionar este tempo à ficha %s como mão de obra, à taxa normal?
+Add to the order	Adicionar à encomenda
+Add your employees first: Scheduler > Employees, or the Employees button.	Adicione primeiro os funcionários: Agenda > Funcionários, ou o botão Funcionários.
+Add your employees first: Scheduler > Employees.	Adicione primeiro os funcionários: Agenda > Funcionários.
+Added to the ticket as labour.	Adicionado à ficha como mão de obra.
+Adding the charge failed: %s.	Não foi possível adicionar a linha: %s.
+Adding the item failed	Não foi possível adicionar o artigo
+Adding the labour failed	Não foi possível adicionar a mão de obra
+Adding the stock failed: %s.	Não foi possível adicionar o stock: %s.
+Address	Morada
+All &customers, with their tickets, quotations, contracts and lay-bys	Todos os &clientes, com as suas fichas, orçamentos, contratos e reservas
+All &tickets, with their payments and time clock entries	Todas as &fichas, com os seus pagamentos e registos de ponto
+All contracts	Todos os contratos
+All dates	Todas as datas
+All employees	Todos os funcionários
+All entries	Todos os registos
+All items	Todos os artigos
+All lay-bys	Todas as reservas
+All of %s has been received.	%s foi totalmente recebido.
+All orders	Todas as encomendas
+All quotations	Todos os orçamentos
+All tickets	Todas as fichas
+All, completed and pending tickets (Ctrl+T)	Fichas: todas, concluídas e pendentes (Ctrl+T)
+Amount	Valor
+An employee needs at least one working day.	Um funcionário precisa de pelo menos um dia de trabalho.
+B&rowse...	Pro&curar...
+Back &up now	&Copiar agora
+Back up &to:	Cópia de segurança &para:
+Back up the data to %s before closing?	Fazer cópia de segurança dos dados para %s antes de fechar?
+Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s	Cópia de %zu ficheiros de dados (%zu fichas, %zu clientes, %zu artigos) feita para:\n\n%s
+Backing up to %s failed: %s.	A cópia de segurança para %s falhou: %s.
+Balance	Saldo
+Balance due: %s%s\nThe ticket will be marked collected and closed.	Saldo em dívida: %s%s\nA ficha será marcada como levantada e fechada.
+Bank transfer	Transferência bancária
+Based on labour &and stock (not labour only)	Na mão de obra &e no stock (não só na mão de obra)
+Before import	Antes da importação
+Before reset	Antes da reposição
+Book work	Agendar trabalho
+Book work for your employees (F11)	Agendar trabalho para os funcionários (F11)
+Booked in	Recebido
+Booked work	Trabalho agendado
+Booking	Marcação
+Booking the work failed	Não foi possível agendar o trabalho
+Bookr %s  (%s)	Bookr %s  (%s)
+Bookr %s has been downloaded and installed. Restart Bookr to start using it; if not, it starts the next time Bookr opens.	O Bookr %s foi transferido e instalado. Reinicie o Bookr para o usar; caso contrário, arranca na próxima vez que abrir o Bookr.
+Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using it? If not, it starts the next time Bookr opens.	O Bookr %s foi transferido e instalado.\n\nReiniciar o Bookr agora para o usar? Caso contrário, arranca na próxima vez que abrir o Bookr.
+Bookr %s has been installed.	O Bookr %s foi instalado.
+Bookr %s is out, but it can't be installed automatically. Download it from github.com/windowsxpchan/Bookr/releases.	Saiu o Bookr %s, mas não pode ser instalado automaticamente. Transfira-o de github.com/windowsxpchan/Bookr/releases.
+Bookr &manual	&Manual do Bookr
+Bookr can send the WebLink files to the shop website itself, to the folder holding the WebLink pages. Your web host gives the FTP details.	O Bookr pode enviar sozinho os ficheiros WebLink para o site da loja, para a pasta das páginas WebLink. O seu alojamento indica os dados de FTP.
+Bookr shows the new language after it restarts. Restart now?	O Bookr mostra o novo idioma depois de reiniciar. Reiniciar agora?
+Bookr test message	Mensagem de teste do Bookr
+Bookr update	Atualização do Bookr
+Bookr's program folder can't be written to, so the update couldn't be installed. Move Bookr to a folder you can change (not Program Files), or install the new version by hand.	Não é possível escrever na pasta do programa Bookr, por isso a atualização não foi instalada. Mova o Bookr para uma pasta que possa alterar (não Programas), ou instale a nova versão manualmente.
+Bookr's program folder couldn't be found.	Pasta do programa Bookr não encontrada.
+Break	Pausa
+Brief &description:	&Descrição curta:
+Brief description	Descrição curta
+C&hange...	Al&terar...
+C&hoose...	Es&colher...
+C&ollected	&Levantado
+C&ontact number:	Número de c&ontacto:
+C&ost price:	Preço de &custo:
+CUSTOMER COPY	CÓPIA DO CLIENTE
+CUSTOMERS	CLIENTES
+Ca&ncel payment	A&nular pagamento
+Cancel	Cancelar
+Cancel &lay-by	Cancelar &reserva
+Cancel &payment	Anular &pagamento
+Cancel account payment	Anular pagamento em conta
+Cancel contract %s from today?\n\nRepairs booked in from today on no longer get its discounts, nothing more is owed on it, and it can't be changed again.	Cancelar o contrato %s a partir de hoje?\n\nAs reparações recebidas a partir de hoje deixam de ter os seus descontos, nada mais é devido e não pode voltar a ser alterado.
+Cancel lay-by %s?%s	Cancelar a reserva %s?%s
+Cancel pa&yment	Anular pa&gamento
+Cancel payment %u of %s (%s)?\n\nIt is kept in the list, marked cancelled, and the amount is owed again.	Anular o pagamento %u de %s (%s)?\n\nFica na lista, marcado como anulado, e o valor volta a ser devido.
+Cancel payment %u: %s by %s for ticket %s?\n\nThe amount goes back on the account.	Anular o pagamento %u: %s por %s para a ficha %s?\n\nO valor volta para a conta.
+Cancel payment: choose account	Anular pagamento: escolher a conta
+Cancel this sale?	Cancelar esta venda?
+Cancelled	Cancelado
+Cancelled from %s: it can no longer be changed.	Cancelado a partir de %s: já não pode ser alterado.
+Cancelling the contract failed	Não foi possível cancelar o contrato
+Cancelling the lay-by failed	Não foi possível cancelar a reserva
+Cancelling the payment failed	Não foi possível anular o pagamento
+Cannot open the data folder	Não é possível abrir a pasta de dados
+Cannot read %s, line %zu: %s.\n\nData folder: %s	Não é possível ler %s, linha %zu: %s.\n\nPasta de dados: %s
+Cannot read %s: %s.\n\nData folder: %s	Não é possível ler %s: %s.\n\nPasta de dados: %s
+Cannot use %s as the data folder: %s.	Não é possível usar %s como pasta de dados: %s.
+Cash	Dinheiro
+Category	Categoria
+Change	Alterar
+Change the order line	Alterar linha da encomenda
+Changing the line failed	Não foi possível alterar a linha
+Charge stock used on &repairs at cost price	Cobrar o stock usado em &reparações ao preço de custo
+Charges	Linhas
+Charges (saved as soon as you add or remove them; * = not taxed):	Linhas (guardadas ao adicionar ou remover; * = sem IVA):
+Charges:	Linhas:
+Check for &updates now	Procurar &atualizações agora
+Checking for updates failed	A procura de atualizações falhou
+Checking for updates...	A procurar atualizações...
+Cheque	Cheque
+Choose a customer from the list, or click New customer.	Escolha um cliente da lista, ou clique em Novo cliente.
+Choose a folder other than the data folder itself, such as a flash drive.	Escolha uma pasta diferente da pasta de dados, como uma pen USB.
+Choose a report	Escolher um relatório
+Choose a status.	Escolha um estado.
+Choose a stock item from the list.	Escolha um artigo da lista.
+Choose account	Escolher conta
+Choose an account in the list.	Escolha uma conta na lista.
+Choose customer	Escolher cliente
+Choose dates	Escolher datas
+Choose how it was paid.	Escolha como foi pago.
+Choose how the first payment was made.	Escolha como foi feito o primeiro pagamento.
+Choose how the money was paid (cash, card, cheque...).	Escolha como foi pago o dinheiro (dinheiro, cartão, cheque...).
+Choose stock item	Escolher artigo
+Choose the Bookr data folder (a shared network folder works too):	Escolha a pasta de dados do Bookr (uma pasta de rede partilhada também serve):
+Choose the backup to restore: a "Bookr backup" folder (or the "Before restore" folder in the data folder's backups folder, to undo a restore).	Escolha a cópia de segurança a restaurar: uma pasta "Bookr backup" (ou a pasta "Before restore" na pasta de cópias da pasta de dados, para desfazer um restauro).
+Choose the customer first.	Escolha primeiro o cliente.
+Choose the customer for this report.	Escolha o cliente para este relatório.
+Choose the customer.	Escolha o cliente.
+Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.	Escolha os ficheiros da pasta de dados do antigo WorkTracer. Os clientes e fichas daqui são substituídos pelos dos ficheiros, com os seus números. Números repetidos são ignorados.
+Choose the folder to back up to, so Bookr knows where to put the backup when it closes.	Escolha a pasta de cópias de segurança, para o Bookr saber onde guardar a cópia ao fechar.
+Choose the folder to back up to.	Escolha a pasta de cópias de segurança.
+Choose the kind of charge.	Escolha o tipo de linha.
+Choose the payment method.	Escolha o método de pagamento.
+Choose the payment to cancel.	Escolha o pagamento a anular.
+Choose the stock item or type the item.	Escolha o artigo ou escreva-o.
+Choose the supplier	Escolher fornecedor
+Choose the ticket first.	Escolha primeiro a ficha.
+Choose the ticket to clock on to, or make a new one.	Escolha a ficha onde registar o ponto, ou crie uma nova.
+Choose the ticket to delete first.	Escolha primeiro a ficha a eliminar.
+Choose where to keep backups (a flash drive is best):	Escolha onde guardar as cópias de segurança (de preferência uma pen USB):
+Clear	Limpar
+Click a free time to book work, booked work to change it, a name for their week.   F10 / F12: previous / next day.   Red: in progress   Green: done   Grey: closed   Yellow: no ticket   ▶ more later	Clique numa hora livre para agendar, num trabalho agendado para o alterar, num nome para ver a semana.   F10 / F12: dia anterior / seguinte.   Vermelho: em curso   Verde: feito   Cinzento: fechado   Amarelo: sem ficha   ▶ mais à frente
+Clock &on	&Registar entrada
+Clock employees on and off tickets (Ctrl+L)	Registo de ponto dos funcionários nas fichas (Ctrl+L)
+Clock o&ff	Registar &saída
+Clocked o&ff:	&Saída:
+Clocked o&n:	&Entrada:
+Clocked on now	Com ponto aberto agora
+Clocking off failed	O registo de saída falhou
+Clocking on failed	O registo de entrada falhou
+Close	Fechar
+Close Bookr without a backup?	Fechar o Bookr sem cópia de segurança?
+Close tic&ket...	Fe&char ficha...
+Close ticket	Fechar ficha
+Closed	Fechada
+Closing the ticket failed: %s.	Não foi possível fechar a ficha: %s.
+Co&ntracts	Co&ntratos
+Collect on	Levantar em
+Collect on:	Levantar em:
+Collected on	Levantado em
+Commission	Comissão
+Commission is a percentage, up to 100.	A comissão é uma percentagem, até 100.
+Complete	Concluir
+Complete sale	Concluir venda
+Completed	Concluído
+Completed, waiting for collection	Concluído, à espera de levantamento
+Con&vert to ticket	Con&verter em ficha
+Contact	Contacto
+Contact number	Número de contacto
+Contract	Contrato
+Contract %s for %s.\nStill to pay: %s%s.	Contrato %s para %s.\nAinda por pagar: %s%s.
+Contract %s has been cancelled: nothing more is owed on it.	O contrato %s foi cancelado: nada mais é devido.
+Contract %s is paid in full.	O contrato %s está totalmente pago.
+Contract &payment...	&Pagamento do contrato...
+Contract f&ee:	&Valor do contrato:
+Contract fee	Valor do contrato
+Contract number, customer or description	Número do contrato, cliente ou descrição
+Contract payment	Pagamento do contrato
+Contract:	Contrato:
+Contracts	Contratos
+Converted	Convertido
+Converting the quotation failed	Não foi possível converter o orçamento
+Converting the quotation failed: %s.	Não foi possível converter o orçamento: %s.
+Copies	Cópias
+Copies:	Cópias:
+Cost plus &markup %:	Custo mais &margem %:
+Cost price	Preço de custo
+Country code	Indicativo do país
+Create	Criar
+Create and &print	Criar e &imprimir
+Create invoice	Criar fatura
+Create statement	Criar extrato
+Creating the page failed	Não foi possível criar a página
+Creating the quotation failed	Não foi possível criar o orçamento
+Creating the ticket failed	Não foi possível criar a ficha
+Credit card	Cartão de crédito
+Currency &symbol:	&Símbolo da moeda:
+Currency symbol	Símbolo da moeda
+Currency:	Moeda:
+Current	Atual
+Customer	Cliente
+Customer %u removed.	Cliente %u removido.
+Customer declin&ed	O cliente &recusou
+Customer details saved.	Dados do cliente guardados.
+Customer no.:	N.º cliente:
+Customer number	Número de cliente
+Customer:	Cliente:
+Customer: %s (%u)	Cliente: %s (%u)
+Customer: walk-in	Cliente: ocasional
+Customers	Clientes
+Customers file	Ficheiro de clientes
+Cut the paper after each slip (auto cutter)	Cortar o papel após cada talão (guilhotina automática)
+D&eposit:	Si&nal:
+D&iscount %:	Des&conto %:
+Data backup	Cópia de segurança dos dados
+Date	Data
+Day	Dia
+Day off	Dia de folga
+Day/month/year	Dia/mês/ano
+Days off	Dias de folga
+Days off every week	Dias de folga todas as semanas
+Debit card	Cartão de débito
+Declined	Recusado
+Delete	Eliminar
+Delete all %zu customers and all %zu tickets, with their quotations, contracts, lay-bys, payments and time clock entries?\n\nThis applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Eliminar todos os %zu clientes e todas as %zu fichas, com os seus orçamentos, contratos, reservas, pagamentos e registos de ponto?\n\nAplica-se em todos os computadores que partilham a pasta de dados. Antes, é guardada uma cópia dos dados na pasta de cópias da pasta de dados.
+Delete all %zu tickets, with their payments, notifications, time clock entries and scheduled work?\n\nCustomers stay. This applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Eliminar todas as %zu fichas, com os seus pagamentos, avisos, registos de ponto e trabalho agendado?\n\nOs clientes ficam. Aplica-se em todos os computadores que partilham a pasta de dados. Antes, é guardada uma cópia dos dados na pasta de cópias da pasta de dados.
+Delete stock order %s?	Eliminar a encomenda de stock %s?
+Delete this note?	Eliminar esta nota?
+Delete ticket %s (%s)?\n\nIts charges, notices sent, time clock entries and scheduled work go with it, and any stock it used goes back into stock. This can't be undone.	Eliminar a ficha %s (%s)?\n\nAs suas linhas, avisos enviados, registos de ponto e trabalho agendado são eliminados com ela, e o stock usado volta ao stock. Não pode ser desfeito.
+Delete...	Eliminar...
+Delete:	Eliminar:
+Deleting the order failed	Não foi possível eliminar a encomenda
+Deposit	Sinal
+Deposit method	Método do sinal
+Deposit paid	Sinal pago
+Deposit paid%s%s%s	Sinal pago%s%s%s
+Describe the contract, e.g. "Annual care plan".	Descreva o contrato, por ex. "Plano de manutenção anual".
+Description	Descrição
+Detail	Detalhe
+Device	Aparelho
+Disc.	Desc.
+Discount	Desconto
+Discount on &labour %:	Desconto na &mão de obra %:
+Discount\t-	Desconto\t-
+Done. The data as it was before is kept in:\n%s\n\nTo undo, use File > Restore backup and choose that folder.	Feito. Os dados anteriores estão guardados em:\n%s\n\nPara desfazer, use Ficheiro > Restaurar cópia de segurança e escolha essa pasta.
+Double-click a line to go to that day.	Faça duplo clique numa linha para ir para esse dia.
+Downloading Bookr %s...  %.1f MB	A transferir o Bookr %s...  %.1f MB
+Downloading Bookr %s...  %.1f MB of %.1f MB	A transferir o Bookr %s...  %.1f MB de %.1f MB
+Due	Prazo
+E&dit...	E&ditar...
+E&mployee:	&Funcionário:
+E&xit	&Sair
+EDIT\nTICKET	EDITAR\nFICHA
+Each	Un.
+Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Cada cópia de segurança é uma nova pasta datada lá dentro. De preferência uma pen USB: uma cópia no mesmo computador não ajuda se o disco avariar.
+Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Cada cópia fica até a eliminar, por isso uma cópia boa mais antiga nunca é substituída. Não confie numa cópia feita depois de um problema.
+Edit	Editar
+Edit account holder	Editar titular de conta
+Edit customer	Editar cliente
+Edit details	Editar detalhes
+Edit employee	Editar funcionário
+Edit note	Editar nota
+Edit supplier	Editar fornecedor
+Edit ticket	Editar ficha
+Email	Email
+Email and notifications	Email e notificações
+Emailed %s at %s.	Email enviado para %s às %s.
+Employee	Funcionário
+Employee &time clock...	&Registo de ponto...
+Employee time clock	Registo de ponto
+Employees	Funcionários
+Enter a description and a percentage above 0.	Introduza uma descrição e uma percentagem acima de 0.
+Enter a description and a price.	Introduza uma descrição e um preço.
+Enter a quantity from 1 to %lld.	Introduza uma quantidade de 1 a %lld.
+Enter an amount from 0.01 up to what is still to pay (%s).	Introduza um valor de 0,01 até ao que falta pagar (%s).
+Enter how many to order.	Introduza quantos encomendar.
+Enter the employee's name.	Introduza o nome do funcionário.
+Enter the markup, e.g. 40 for 40%%.	Introduza a margem, por ex. 40 para 40%%.
+Enter the new sales price.	Introduza o novo preço de venda.
+Enter the quantity received.	Introduza a quantidade recebida.
+Enter the time spent.	Introduza o tempo gasto.
+Equipment	Equipamento
+Equipment: %s%s%s	Equipamento: %s%s%s
+Estimate	Estimativa
+Estimated cost	Custo estimado
+Estimated cost:	Custo estimado:
+Euro:	Euro:
+Every day	Todos os dias
+Everyone	Todos
+Everyone (the shop)	Todos (a loja)
+Expired	Expirado
+Fault	Avaria
+Fault: %s	Avaria: %s
+Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s	Valor: %s\nPago: %s\nAinda por pagar: %s\nDesconto concedido: %s
+Find	Procurar
+Find and edit a ticket (F3)	Procurar e editar uma ficha (F3)
+Find, edit or remove customers (Ctrl+K)	Procurar, editar ou remover clientes (Ctrl+K)
+First payment	Primeiro pagamento
+Folder	Pasta
+Footer printed on every slip (terms and conditions):	Rodapé impresso em cada talão (termos e condições):
+For ESC/POS printers: almost all 58 and 80 mm thermal printers.	Para impressoras ESC/POS: quase todas as impressoras térmicas de 58 e 80 mm.
+Fri	Sex
+From	De
+GitHub answered with error %lu.	O GitHub respondeu com o erro %lu.
+GitHub's answer didn't name a version.	A resposta do GitHub não indicava nenhuma versão.
+GitHub's answer listed no versions.	A resposta do GitHub não tinha versões.
+Give a description.	Indique uma descrição.
+Give a stock number or name.	Indique um número de stock ou um nome.
+Give the FTP server to upload automatically.	Indique o servidor FTP para o envio automático.
+Give the time, such as 1:30 or 1.5 hours.	Indique o tempo, por ex. 1:30 ou 1.5 horas.
+Go back	Voltar
+Group	Grupo
+Holder	Titular
+Holder no.:	N.º titular:
+Holiday	Férias
+Holidays and breaks	Férias e pausas
+Holidays: days when an employee is away, or the whole shop is closed	Férias: dias em que um funcionário está ausente, ou a loja inteira está fechada
+Hours	Horas
+I &phoned them	&Liguei-lhes
+Import	Importar
+Import old WorkTracer data	Importar dados antigos do WorkTracer
+Imported %zu customers and %zu tickets (%zu of them closed).%s\n\nThe data as it was before is kept in:\n%s	Importados %zu clientes e %zu fichas (%zu delas fechadas).%s\n\nOs dados anteriores estão guardados em:\n%s
+Importing failed: %s. Nothing was changed.	A importação falhou: %s. Nada foi alterado.
+Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?	A importação elimina primeiro todos os clientes e fichas daqui, com os seus orçamentos, contratos, reservas e pagamentos em conta, e depois adiciona os dos ficheiros antigos.\n\nStock, fornecedores, funcionários e definições ficam. Antes, é guardada uma cópia dos dados atuais.\n\nContinuar?
+In progress	Em curso
+In stock	Em stock
+Include each ticket's &details (work required, notes)	Incluir os &detalhes de cada ficha (trabalho, notas)
+Installing Bookr %s...	A instalar o Bookr %s...
+Invoice	Fatura
+It must be clocked off after it was clocked on.	A saída tem de ser depois da entrada.
+Item	Artigo
+Items	Artigos
+Keep Bookr open on this PC while the others use it. The first time, Windows may ask whether to let Bookr through the firewall: allow it on private networks.	Mantenha o Bookr aberto neste PC enquanto os outros o usam. Na primeira vez, o Windows pode perguntar se deixa o Bookr passar a firewall: permita-o em redes privadas.
+Labour	Mão de obra
+Labour (fixed)	Mão de obra (fixa)
+Labour (hourly)	Mão de obra (à hora)
+Labour rate	Taxa de mão de obra
+Language	Idioma
+Last month	Mês passado
+Last notified	Último aviso
+Last notified %s %s: %s (%s).	Último aviso %s %s: %s (%s).
+Last year	Ano passado
+Lay-&bys	Re&servas
+Lay-by	Reserva
+Lay-by %s	Reserva %s
+Lay-by %s for %s: %s.\nStill to pay: %s%s.	Reserva %s para %s: %s.\nAinda por pagar: %s%s.
+Lay-by %s has been %s: nothing more is owed on it.	A reserva %s foi %s: nada mais é devido.
+Lay-by %s is paid in full: release the item.	A reserva %s está totalmente paga: entregue o artigo.
+Lay-by number, customer or item	Número da reserva, cliente ou artigo
+Lay-by payment	Pagamento da reserva
+Lay-bys	Reservas
+Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Linhas (guardadas ao adicionar ou remover; * = sem IVA). O stock do orçamento fica em stock até o orçamento passar a ficha:
+Lines:	Linhas:
+List	Lista
+Loading the changes failed	Não foi possível carregar as alterações
+Loading the changes failed.	Não foi possível carregar as alterações.
+Loading the recent changes from GitHub...	A carregar as últimas alterações do GitHub...
+Log off	Sair
+Log on	Entrar
+Log on to the setup commands, or log off	Entrar nos comandos de configuração, ou sair
+Logged off: the setup commands need the password again.	Saiu: os comandos de configuração voltam a pedir a palavra-passe.
+Logging on	Entrar
+Low stock only	Só em falta
+Lunch	Almoço
+M&odel:	M&odelo:
+Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory now.	Criar uma ficha a partir do orçamento %s, %s?\n\nO stock do orçamento sai agora do inventário.
+Making the report failed	Não foi possível criar o relatório
+Manual: %s	Manual: %s
+Manufacturer	Fabricante
+Mark not complete	Marcar como não concluído
+Mark work complete	Marcar o trabalho como concluído
+Marked as not complete.	Marcado como não concluído.
+Marked as work complete.	Marcado como trabalho concluído.
+Markup	Margem
+Merchandise sale	Venda de mercadoria
+Message	Mensagem
+Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.	As mensagens podem usar {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.
+Method	Método
+Minutes	Minutos
+Mobile	Telemóvel
+Model	Modelo
+Modify stock item	Alterar artigo de stock
+Mon	Seg
+Money owing	Valores em dívida
+Month/day/year	Mês/dia/ano
+More than one stock item matches that: type more of its name or its stock number.	Mais de um artigo corresponde: escreva mais do nome, ou o número de stock.
+NEW\nCUSTOMER	NOVO\nCLIENTE
+NEW\nSTOCK ITEM	NOVO\nARTIGO
+NEW\nTICKET	NOVA\nFICHA
+Name	Nome
+Name or number	Nome ou número
+Ne&w ticket...	No&va ficha...
+Network ticket view	Vista de fichas em rede
+New &cost price:	Novo preço de &custo:
+New account holder	Novo titular de conta
+New contract	Novo contrato
+New customer	Novo cliente
+New employee	Novo funcionário
+New lay-by	Nova reserva
+New quotation (F9)	Novo orçamento (F9)
+New quote	Novo orçamento
+New supplier	Novo fornecedor
+New ticket	Nova ficha
+New work ticket (F2)	Nova ficha de trabalho (F2)
+No account matches. Untick "Only accounts that owe money" to see them all.	Nenhuma conta corresponde. Desmarque "Só contas com dívida" para ver todas.
+No accounts yet. A ticket goes on account when it is closed with the payment method "Post to account".	Ainda não há contas. Uma ficha vai para uma conta quando é fechada com o método de pagamento "Lançar em conta".
+No employees yet: press Employees... to add them.	Ainda não há funcionários: clique em Funcionários... para os adicionar.
+No notes yet.	Ainda não há notas.
+No payments have been taken on this account.	Não foram recebidos pagamentos nesta conta.
+No receipt printer is set up yet.\nChoose it in Setup > Settings, under Receipt printer.	Ainda não há impressora de talões configurada.\nEscolha-a em Configuração > Definições, em Impressora de talões.
+No stock item matches that.	Nenhum artigo corresponde.
+No.	N.º
+None (local network only)	Nenhuma (só rede local)
+None yet.	Ainda nenhum.
+Not notified yet.	Ainda não avisado.
+Not yet	Ainda não
+Note	Nota
+Note added.	Nota adicionada.
+Note deleted.	Nota eliminada.
+Note saved.	Nota guardada.
+Notes	Notas
+Noti&fy...	Avi&sar...
+Notify a &customer...	Avisar um &cliente...
+Notify a customer: choose the ticket	Avisar um cliente: escolher a ficha
+Notify customer	Avisar cliente
+Notify the customer	Avisar o cliente
+Number	Número
+Number when saved (single computer)	Número ao guardar (um só computador)
+Number, description, make or customer	Número, descrição, marca ou cliente
+Number, name, email, or the last 4 digits of the phone number:	Número, nome, email ou os 4 últimos dígitos do telefone:
+Number, name, phone or email	Número, nome, telefone ou email
+O&pen ticket	A&brir ficha
+OK	OK
+OPEN\nTICKETS	FICHAS\nABERTAS
+Off	Desligado
+On	Ligado
+On invoices and statements:	Em faturas e extratos:
+On the other PCs, open this address in a web browser:	Nos outros PCs, abra este endereço num browser:
+On ticket	Na ficha
+Only %lld of %s in stock. Sell %lld anyway?	Só %lld de %s em stock. Vender %lld na mesma?
+Open	Aberto
+Open in WhatsApp	Abrir no WhatsApp
+Open tickets	Fichas abertas
+Or&ders	Enco&mendas
+Order	Encomenda
+Order %s has been deleted on another computer.	A encomenda %s foi eliminada noutro computador.
+Order %s to %s (supplier %u)\nCreated %s	Encomenda %s a %s (fornecedor %u)\nCriada %s
+Order %s was not found.	Encomenda %s não encontrada.
+Order line	Linha de encomenda
+Order number, supplier or item	Número da encomenda, fornecedor ou artigo
+Order qt&y:	&Quantidade a encomendar:
+Order quantity	Quantidade a encomendar
+Ordered	Encomendado
+Orders	Encomendas
+Out of memory making the slip.	Memória insuficiente para criar o talão.
+Out of memory.	Memória insuficiente.
+Outstanding	Por pagar
+Owes	Deve
+P&hone:	&Telefone:
+P&ort:	P&orta:
+P&rint contract	&Imprimir contrato
+PRINTER TEST	TESTE DE IMPRESSORA
+Paid &by:	Pago &por:
+Paid by	Pago por
+Paper:	Papel:
+Part	Peça
+Part &number:	Re&ferência da peça:
+Part number	Referência da peça
+Pass&word:	Pala&vra-passe:
+Password	Palavra-passe
+Password / PIN	Palavra-passe / PIN
+Password for setup commands	Palavra-passe dos comandos de configuração
+Password:	Palavra-passe:
+Password: %s	Palavra-passe: %s
+Passwords	Palavras-passe
+Paying	Pagamento em curso
+Payment	Pagamento
+Payment &method:	&Método de pagamento:
+Payment method	Método de pagamento
+Payment of %s by %s recorded for %d ticket%s.	Pagamento de %s por %s registado para %d ficha(s)%.0s.
+Payment: %s\nfor %d ticket%s	Pagamento: %s\npara %d ficha(s)%.0s
+Payments	Pagamentos
+Payments have been taken on this contract, so it is kept as a record. Open it to cancel it instead.	Foram recebidos pagamentos neste contrato, por isso fica como registo. Abra-o para o cancelar.
+Payments have been taken on this lay-by. Refund them and cancel each payment first, then cancel the lay-by.	Foram recebidos pagamentos nesta reserva. Reembolse-os e anule primeiro cada pagamento, depois cancele a reserva.
+Payments:	Pagamentos:
+Pending	Pendente
+Pending tickets (work not complete)	Fichas pendentes (trabalho por terminar)
+Per&centage...	Per&centagem...
+Percent	Por cento
+Percentage	Percentagem
+Phone	Telefone
+Phone: %s	Telefone: %s
+Phoned them	Ligou
+Plain FTP: the password is sent unencrypted, as with most FTP.	FTP simples: a palavra-passe é enviada sem encriptação, como na maioria dos FTP.
+Please enter the setup &password:	Introduza a &palavra-passe de configuração:
+Port	Porta
+Post to account	Lançar em conta
+Postcode	Código postal
+Price	Preço
+Price: %s\nPaid: %s\nStill to pay: %s	Preço: %s\nPago: %s\nAinda por pagar: %s
+Print	Imprimir
+Print &invoice...	Imprimir &fatura...
+Print &statement	Imprimir &extrato
+Print a &QR code customers scan to track their repair	Imprimir um código &QR que o cliente lê para acompanhar a reparação
+Print a s&tatement	Imprimir um &extrato
+Print a slip when a new ticket is saved	Imprimir um talão ao guardar uma nova ficha
+Print an invoice (F8)	Imprimir uma fatura (F8)
+Print at most 5 copies of a slip.	Imprima no máximo 5 cópias de um talão.
+Print invoice	Imprimir fatura
+Print invoice: choose account	Imprimir fatura: escolher a conta
+Print slip	Imprimir talão
+Print test slip	Imprimir talão de teste
+Print the text as a &picture (all accents and the € sign)	Imprimir o texto como &imagem (todos os acentos e o símbolo €)
+Print worksheet	Imprimir folha de trabalho
+Printer test	Teste de impressora
+Printer:	Impressora:
+Priority	Prioridade
+Priority job	Trabalho prioritário
+Problem	Problema
+QUOTATIONS	ORÇAMENTOS
+Qty	Qtd.
+Quantity	Quantidade
+Quantity received	Quantidade recebida
+Quotation	Orçamento
+Quotation %s	Orçamento %s
+Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Orçamento %s   |   Cliente %u: %s%s%s   |   Feito %s%s
+Quotation %s is already ticket %s.	O orçamento %s já é a ficha %s.
+Quotations	Orçamentos
+Rate	Taxa
+Rate per hour	Taxa horária
+Re&move	Re&mover
+Re&move item	Re&mover artigo
+Re&set database...	&Repor base de dados...
+Ready for collection	Pronto para levantar
+Ready to collect message	Mensagem de pronto para levantar
+Receipt printer (booking slips)	Impressora de talões (talões de entrada)
+Receive	Receber
+Receive a&ll...	Receber &tudo...
+Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the order.	Receber tudo o que falta: %lld unidade(s)%.0s em %zu linha(s)%.0s, aos custos da encomenda.
+Receive stock	Receber stock
+Receive the whole order	Receber a encomenda toda
+Received	Recebido
+Receiving the item failed	Não foi possível receber o artigo
+Receiving the order failed	Não foi possível receber a encomenda
+Recording the notification failed	Não foi possível registar o aviso
+Recording the sale failed	Não foi possível registar a venda
+Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	Entregar %s ao cliente? Está totalmente pago; depois, os seus pagamentos já não podem ser anulados.
+Releasing the item failed	Não foi possível entregar o artigo
+Reload it	Recarregar
+Remove	Remover
+Remove %s, with their own holidays and breaks?	Remover %s, com as suas férias e pausas?
+Remove account holder %u, %s?	Remover o titular de conta %u, %s?
+Remove customer %u, %s?	Remover o cliente %u, %s?
+Remove quotation %s, %s?%s	Remover o orçamento %s, %s?%s
+Remove service contract %s?	Remover o contrato de assistência %s?
+Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the description and price.	Remover o artigo %s, %s?\n\nAs fichas que o usaram mantêm a sua própria cópia da descrição e do preço.
+Remove supplier %u, %s?	Remover o fornecedor %u, %s?
+Remove the setup password? Everyone will be able to use every part of Bookr.	Remover a palavra-passe de configuração? Qualquer pessoa poderá usar todas as partes do Bookr.
+Remove this %s?	Remover este %s?
+Remove this booked work?	Remover este trabalho agendado?
+Remove this charge?	Remover esta linha?
+Remove this charge?%s	Remover esta linha?%s
+Remove this time clock entry?%s	Remover este registo de ponto?%s
+Removing the account holder failed	Não foi possível remover o titular de conta
+Removing the charge failed: %s.	Não foi possível remover a linha: %s.
+Removing the contract failed	Não foi possível remover o contrato
+Removing the customer failed	Não foi possível remover o cliente
+Removing the employee failed	Não foi possível remover o funcionário
+Removing the line failed	Não foi possível remover a linha
+Removing the quotation failed	Não foi possível remover o orçamento
+Removing the stock item failed	Não foi possível remover o artigo
+Removing the supplier failed	Não foi possível remover o fornecedor
+Reo&pen	Rea&brir
+Reopen this ticket?	Reabrir esta ficha?
+Reorder at	Repor a partir de
+Reorder level	Nível de reposição
+Repair u&pdate:	Atualização da &reparação:
+Repair update message	Mensagem de atualização da reparação
+Report	Relatório
+Reports	Relatórios
+Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.	Os relatórios abrem no browser, prontos a imprimir. Uma cópia em folha de cálculo abre no seu programa de folhas de cálculo.
+Reports to view, print or open as a spreadsheet (F12)	Relatórios para ver, imprimir ou abrir como folha de cálculo (F12)
+Reserve number when a ticket starts (network)	Reservar o número ao abrir a ficha (rede)
+Reset database	Repor base de dados
+Resetting failed: %s. Nothing was deleted.	A reposição falhou: %s. Nada foi eliminado.
+Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\nIt replaces all the current data, on every computer that shares the data folder. The data as it is now is kept in the data folder's backups folder first.	Restaurar esta cópia de segurança%s?\n\n%s\n%zu fichas, %zu clientes, %zu artigos.\n\nSubstitui todos os dados atuais, em todos os computadores que partilham a pasta de dados. Antes, os dados atuais são guardados na pasta de cópias da pasta de dados.
+Restored. The data as it was before is kept in:\n\n%s\n\nTo undo, restore that folder.	Restaurado. Os dados anteriores estão guardados em:\n\n%s\n\nPara desfazer, restaure essa pasta.
+Restoring failed: %s.%s	O restauro falhou: %s.%s
+Retrieve a quotation (Ctrl+Q)	Recuperar um orçamento (Ctrl+Q)
+S&ales numbering:	Numeração de &vendas:
+S&ell stock...	V&ender stock...
+S&erial number:	Número de &série:
+S&etup	Con&figuração
+S&uppliers...	Forn&ecedores...
+SALE	VENDA
+SELL\nSTOCK	VENDER\nSTOCK
+SHOP COPY	CÓPIA DA LOJA
+STARTTLS (usually port 587)	STARTTLS (normalmente porta 587)
+STOCK	STOCK
+Sale	Venda
+Sale %s recorded: %s%s paid by %s.	Venda %s registada: %s%s pago por %s.
+Sales price	Preço de venda
+Same numbers as tickets	Mesmos números que as fichas
+Sat	Sáb
+Save	Guardar
+Save and con&vert to ticket	Guardar e con&verter em ficha
+Save changes	Guardar alterações
+Save customer	Guardar cliente
+Save note	Guardar nota
+Save the contract to take payments.	Guarde o contrato para receber pagamentos.
+Save this quotation and make a work ticket from it?\n\nStock on it comes out of inventory now.	Guardar este orçamento e criar uma ficha a partir dele?\n\nO stock do orçamento sai agora do inventário.
+Saved	Guardado
+Saved %s	Guardado %s
+Saved %s\n\nIt could not be opened: open it in a web browser to print it.	Guardado %s\n\nNão foi possível abri-lo: abra-o num browser para o imprimir.
+Saving failed	Não foi possível guardar
+Saving failed; your change was not saved	Não foi possível guardar; a alteração não foi guardada
+Saving the account holder failed	Não foi possível guardar o titular de conta
+Saving the contract failed	Não foi possível guardar o contrato
+Saving the customer failed	Não foi possível guardar o cliente
+Saving the employee failed	Não foi possível guardar o funcionário
+Saving the entry failed	Não foi possível guardar o registo
+Saving the spreadsheet copy failed	Não foi possível guardar a cópia em folha de cálculo
+Saving the stock item failed	Não foi possível guardar o artigo
+Saving the supplier failed	Não foi possível guardar o fornecedor
+Sc&heduler	A&genda
+Scan to track your repair	Leia para acompanhar a sua reparação
+Scheduled break	Pausa marcada
+Scheduled breaks: every day (a lunch hour) or on one date	Pausas marcadas: todos os dias (uma hora de almoço) ou numa data
+Scheduler	Agenda
+Searc&h:	&Procurar:
+Search	Procurar
+Search:	Procurar:
+Securit&y:	Segu&rança:
+Select a charge to remove.	Selecione uma linha a remover.
+Select a line first.	Selecione primeiro uma linha.
+Select one in the list first.	Selecione primeiro um item da lista.
+Select the payment in the list first.	Selecione primeiro o pagamento na lista.
+Sell	Vender
+Sell stock	Vender stock
+Sell stock over the counter (F6)	Vender stock ao balcão (F6)
+Send &email	Enviar &email
+Send &test	Enviar &teste
+Send a test to	Enviar teste para
+Send email	Enviar o email
+Sent a text	SMS enviada
+Sent by WhatsApp	Enviado por WhatsApp
+Sent it by WhatsApp, a text from the shop phone, or rang them? Record it:	Enviado por WhatsApp, por SMS do telefone da loja, ou por telefonema? Registe-o:
+Separate: M0000001, M0000002...	Separada: M0000001, M0000002...
+Serial &no.:	N.º de &série:
+Serial number	Número de série
+Serial number &label:	&Etiqueta do número de série:
+Serial number label	Etiqueta do número de série
+Serial number:	Número de série:
+Server	Servidor
+Service contract	Contrato de assistência
+Service contract %s	Contrato de assistência %s
+Service contracts	Contratos de assistência
+Service contracts (Ctrl+J)	Contratos de assistência (Ctrl+J)
+Service contracts and reports	Contratos de assistência e relatórios
+Set	Definir
+Set up the email account first: Setup > Email and notifications.	Configure primeiro a conta de email: Configuração > Email e notificações.
+Setting the password failed	Não foi possível definir a palavra-passe
+Settings	Definições
+Setup: logged on   |   	Configuração: com sessão   |   
+Shop &phone:	&Telefone da loja:
+Shop a&ddress:	Mo&rada da loja:
+Shop address	Morada da loja
+Shop closed	Loja fechada
+Shop details, tax, printer...	Dados da loja, IVA, impressora...
+Shop email	Email da loja
+Shop email:	Email da loja:
+Shop name	Nome da loja
+Shop phone	Telefone da loja
+Shop supplies	Consumíveis da loja
+Shop's &address:	&Morada da loja:
+Shop's email address	Endereço de email da loja
+Show &low stock...	Mostrar stock em &falta...
+Show on &WebLink	Mostrar no &WebLink
+Some of that line has already been received, so it stays on the order.	Parte desta linha já foi recebida, por isso fica na encomenda.
+Standard stock &markup %:	&Margem padrão do stock %:
+Start lay-by	Iniciar reserva
+Started	Iniciado
+Starting the lay-by failed	Não foi possível iniciar a reserva
+Starting the order failed	Não foi possível iniciar a encomenda
+State	Estado do aparelho
+State: %s	Estado do aparelho: %s
+Statement for &month:	Extrato do &mês:
+Status	Estado
+Std labour	M.O. padrão
+Still to pay	Ainda por pagar
+Stock	Stock
+Stock &number:	&Número de stock:
+Stock has already been received on this order, so it is kept as a record.	Já foi recebido stock nesta encomenda, por isso fica como registo.
+Stock item	Artigo de stock
+Stock item %s no longer exists.	O artigo %s já não existe.
+Stock items: add, modify, receive (F5)	Artigos de stock: adicionar, alterar, receber (F5)
+Stock no.	N.º stock
+Stock number	Número de stock
+Stock number or name	Número de stock ou nome
+Stock number, description or category	Número de stock, descrição ou categoria
+Stock number, description or category:	Número de stock, descrição ou categoria:
+Stock numbers are 1-14 letters or digits, without spaces or the characters " ' < > & / \\ : * ? |	Os números de stock têm 1 a 14 letras ou algarismos, sem espaços nem os caracteres " ' < > & / \\ : * ? |
+Stock order	Encomenda de stock
+Stock order %s	Encomenda de stock %s
+Stock orders	Encomendas de stock
+Stock orders to suppliers (Ctrl+O)	Encomendas de stock a fornecedores (Ctrl+O)
+Stock orders: %s	Encomendas de stock: %s
+Stock, account holders, suppliers, employees and settings stay.	O stock, titulares de conta, fornecedores, funcionários e definições ficam.
+Su&bject:	&Assunto:
+Subject	Assunto
+Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s%s\n\n* not taxed	Subtotal\t%s\nIVA\t%s\n%s%s%sTotal\t%s%s\n\n* sem IVA
+Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s\nDeposit\t%s\nBalance\t%s%s\n\n* not taxed	Subtotal\t%s\nIVA\t%s\n%s%s%sTotal\t%s\nSinal\t%s\nSaldo\t%s%s\n\n* sem IVA
+Subtotal\t%s\nTax\t%s\nTotal\t%s%s	Subtotal\t%s\nIVA\t%s\nTotal\t%s%s
+Sun	Dom
+Supplier	Fornecedor
+Supplier no.:	N.º fornecedor:
+Supplier's c&ode:	&Código do fornecedor:
+Supplier's code	Código do fornecedor
+Suppliers	Fornecedores
+TLS (usually port 465)	TLS (normalmente porta 465)
+Ta&x registration no.:	N.º de &contribuinte:
+Take %s off the order?	Retirar %s da encomenda?
+Take &payment...	&Receber pagamento...
+Taking the payment failed	Não foi possível receber o pagamento
+Tax	IVA
+Tax rate	Taxa de IVA
+Tax registration number	N.º de contribuinte
+Te&xt printed on service contracts (terms):	&Texto impresso nos contratos de assistência (condições):
+Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.	Os técnicos noutros PCs da rede da loja podem abrir as fichas num browser: lê-las, adicionar notas, mudar o estado, marcar o trabalho como concluído e avisar o cliente. As alterações são guardadas aqui, como no Bookr, e enviam os ficheiros WebLink se isso estiver ligado.
+Tel. %s	Tel. %s
+Test &to:	Teste &para:
+Test slip sent to %s.	Talão de teste enviado para %s.
+That backup can't be read (%s), so it was not restored. Your data is unchanged.	Esta cópia de segurança não pode ser lida (%s), por isso não foi restaurada. Os seus dados não mudaram.
+That charge has changed on another computer. Check the list and try again.	Esta linha foi alterada noutro computador. Verifique a lista e tente de novo.
+That customer no longer exists.	Esse cliente já não existe.
+That customer number is already in use	Esse número de cliente já está em uso
+That customer or employee no longer exists.	Esse cliente ou funcionário já não existe.
+That email address does not look right.	Esse endereço de email não parece correto.
+That employee or ticket no longer exists.	Esse funcionário ou ficha já não existe.
+That is as many lines as one sale can hold.	Não cabem mais linhas numa venda.
+That is more than is still to come on this line (another computer may have received some).	É mais do que falta receber nesta linha (outro computador pode ter recebido parte).
+That is not the setup password.	Essa não é a palavra-passe de configuração.
+That is the data folder itself: choose a backup.	Essa é a própria pasta de dados: escolha uma cópia de segurança.
+That isn't a ticket number.	Isso não é um número de ficha.
+That isn't a way of notifying the customer.	Isso não é uma forma de avisar o cliente.
+That isn't the password.	Essa não é a palavra-passe.
+That item has no set price: give one.	Esse artigo não tem preço fixo: indique um.
+That item is already on this order: change its line instead.	Esse artigo já está nesta encomenda: altere a linha.
+That note has changed on another computer. Check the notes and try again.	Essa nota foi alterada noutro computador. Verifique as notas e tente de novo.
+That payment is already cancelled.	Esse pagamento já foi anulado.
+That printer name is too long.	Esse nome de impressora é demasiado longo.
+That stock item has been removed from stock.	Esse artigo foi removido do stock.
+That stock item no longer exists.	Esse artigo já não existe.
+That stock number is already in use	Esse número de stock já está em uso
+That ticket has been closed.	Essa ficha foi fechada.
+That time is already on the ticket.	Esse tempo já está na ficha.
+That time is not free.	Essa hora não está livre.
+The Setup menu	O menu Configuração
+The Setup menu always needs it. These need it too:	O menu Configuração pede-a sempre. Estes também:
+The WebLink files weren't uploaded.\n\n%s	Os ficheiros WebLink não foram enviados.\n\n%s
+The WebLink page	A página WebLink
+The amount is not a valid amount of money.	O valor não é uma quantia de dinheiro válida.
+The backup folder	A pasta de cópias de segurança
+The break must end after it starts.	A pausa tem de acabar depois de começar.
+The brief description of the work is required.	A descrição curta do trabalho é obrigatória.
+The clock-on time is later than now. Check this computer's clock, or correct the entry with Change.	A hora de entrada é posterior a agora. Verifique o relógio deste computador, ou corrija o registo com Alterar.
+The collection date should look like 2026-12-24.	A data de levantamento deve ser como 2026-12-24.
+The collection time should look like 14:30.	A hora de levantamento deve ser como 14:30.
+The contact number	O número de contacto
+The contract must end on or after the day it starts.	O contrato tem de acabar no dia de início ou depois.
+The country code is digits only, such as 44.	O indicativo do país tem só algarismos, por ex. 351.
+The customer	O cliente
+The customer has no email address. Use WhatsApp, a text or a call.	O cliente não tem endereço de email. Use o WhatsApp, uma SMS ou um telefonema.
+The customer number is too large.	O número de cliente é demasiado grande.
+The customer's own account	A própria conta do cliente
+The customer's repairs booked in while the contract runs get these discounts.	As reparações do cliente recebidas durante o contrato têm estes descontos.
+The day must close after it opens; the hours were not changed.	O dia tem de fechar depois de abrir; o horário não foi alterado.
+The description	A descrição
+The description is required.	A descrição é obrigatória.
+The discount can be at most 100%%.	O desconto não pode passar de 100%%.
+The discount on labour	O desconto na mão de obra
+The discount on parts	O desconto nas peças
+The download didn't match its checksum, so it wasn't used.	A transferência não correspondia à sua soma de verificação, por isso não foi usada.
+The download is larger than expected.	A transferência é maior do que o esperado.
+The download isn't a %s Windows program, so it wasn't used.	A transferência não é um programa Windows %s, por isso não foi usada.
+The download stopped	A transferência parou
+The download was incomplete (%zu of %lu bytes).	A transferência ficou incompleta (%zu de %lu bytes).
+The email address	O endereço de email
+The email wasn't sent.\n\n%s	O email não foi enviado.\n\n%s
+The fault	A avaria
+The fault can't be empty.	A avaria não pode estar vazia.
+The fee can't be negative.	O valor não pode ser negativo.
+The first payment is more than the price.	O primeiro pagamento é maior do que o preço.
+The holiday must end on or after its first day.	As férias têm de acabar no primeiro dia ou depois.
+The item can be released once it is paid for in full. Still to pay: %s.	O artigo pode ser entregue quando estiver totalmente pago. Ainda por pagar: %s.
+The language couldn't be saved.	Não foi possível guardar o idioma.
+The manufacturer	O fabricante
+The message	A mensagem
+The message couldn't be copied.	Não foi possível copiar a mensagem.
+The message is copied: paste it into a text message. Record it as sent?	A mensagem está copiada: cole-a numa SMS. Registá-la como enviada?
+The model	O modelo
+The name	O nome
+The name is required.	O nome é obrigatório.
+The network ticket view couldn't start.\n\n%s\n\nChange the port in Setup > Network ticket view.	Não foi possível iniciar a vista de fichas em rede.\n\n%s\n\nMude a porta em Configuração > Vista de fichas em rede.
+The network ticket view is on. On the other PCs, open:\n\n%s	A vista de fichas em rede está ligada. Nos outros PCs, abra:\n\n%s
+The new program file couldn't be put in place (error %lu).	Não foi possível colocar o novo ficheiro do programa (erro %lu).
+The new program file couldn't be saved (error %lu).	Não foi possível guardar o novo ficheiro do programa (erro %lu).
+The new program file couldn't be saved. Is the disk full?	Não foi possível guardar o novo ficheiro do programa. O disco está cheio?
+The next line should just fit:	A linha seguinte deve caber à justa:
+The note was empty, so nothing was added.	A nota estava vazia, por isso nada foi adicionado.
+The notes	As notas
+The notes cannot contain tabs or line breaks.	As notas não podem ter tabulações nem quebras de linha.
+The number	O número
+The old program file couldn't be moved aside (error %lu).	Não foi possível afastar o ficheiro antigo do programa (erro %lu).
+The password	A palavra-passe
+The password couldn't be saved on this PC.	Não foi possível guardar a palavra-passe neste PC.
+The password needs 4 to 64 characters.	A palavra-passe precisa de 4 a 64 caracteres.
+The payment for ticket %s could not be recorded (%s): someone may have changed it on another computer. Nothing was recorded.	Não foi possível registar o pagamento da ficha %s (%s): talvez tenha sido alterada noutro computador. Nada foi registado.
+The period must start on or before the day it ends.	O período tem de começar no dia de fim ou antes.
+The port is a number from 1 to 65535 (usually 21).	A porta é um número de 1 a 65535 (normalmente 21).
+The port is a number from 1 to 65535 (usually 587, or 465 with TLS).	A porta é um número de 1 a 65535 (normalmente 587, ou 465 com TLS).
+The port is a number from 1 to 65535 (usually 8080).	A porta é um número de 1 a 65535 (normalmente 8080).
+The quantity cannot be less than what has already been received.	A quantidade não pode ser menor do que a já recebida.
+The quantity should be a whole number.	A quantidade deve ser um número inteiro.
+The receipt printer "%s" was not found.\nCheck its name in Setup > Settings.	Impressora de talões "%s" não encontrada.\nVerifique o nome em Configuração > Definições.
+The scheduler's day	O dia da agenda
+The serial number	O número de série
+The service contract text	O texto do contrato de assistência
+The shop's email account, as your email provider gives it (Gmail and others need an app password).	A conta de email da loja, como o seu fornecedor de email a indica (o Gmail e outros pedem uma palavra-passe de aplicação).
+The shop's email address isn't valid.	O endereço de email da loja não é válido.
+The slip could not be sent to "%s" (%s).\nCheck that the printer is switched on and connected.	Não foi possível enviar o talão para "%s" (%s).\nVerifique se a impressora está ligada e conectada.
+The slip footer	O rodapé do talão
+The tax rate can be at most 100%%.	A taxa de IVA não pode passar de 100%%.
+The test message wasn't sent.\n\n%s	A mensagem de teste não foi enviada.\n\n%s
+The ticket could not be deleted: %s.	Não foi possível eliminar a ficha: %s.
+The ticket has been closed, so the time can't be added.	A ficha foi fechada, por isso o tempo não pode ser adicionado.
+The ticket is closed.	A ficha está fechada.
+The two passwords are different. Type the same one in both boxes.	As duas palavras-passe são diferentes. Escreva a mesma nas duas caixas.
+The upload failed.	O envio falhou.
+The work must end after it starts.	O trabalho tem de acabar depois de começar.
+Their code	O código deles
+There are %zu customers and %zu tickets now.	Agora há %zu clientes e %zu fichas.
+There are no suppliers yet: add the supplier on the next screen.	Ainda não há fornecedores: adicione o fornecedor no ecrã seguinte.
+There is already an employee called %s.	Já existe um funcionário chamado %s.
+There is no Bookr data in %s. Choose the "Bookr backup" folder itself.	Não há dados do Bookr em %s. Escolha a própria pasta "Bookr backup".
+There is no setup password yet, so nothing is locked. Setup > Passwords sets one.	Ainda não há palavra-passe de configuração, por isso nada está bloqueado. Configuração > Palavras-passe define uma.
+There is no setup password: nothing is protected. Type one to set it.	Não há palavra-passe de configuração: nada está protegido. Escreva uma para a definir.
+There is no stock yet: add items with Stock > Add stock item (F4).	Ainda não há stock: adicione artigos com Stock > Adicionar artigo de stock (F4).
+There is no ticket %s, or that employee has gone.	Não existe a ficha %s, ou esse funcionário saiu.
+Third parties who pay for some work, such as a manufacturer paying for warranty repairs.	Terceiros que pagam parte do trabalho, como um fabricante que paga reparações em garantia.
+This	Este
+This account has no tickets on account.	Esta conta não tem fichas lançadas.
+This account holder still owes money, so it can't be removed.	Este titular de conta ainda deve dinheiro, por isso não pode ser removido.
+This account owes nothing.	Esta conta não deve nada.
+This contract has been cancelled.	Este contrato foi cancelado.
+This customer still has open tickets, quotations or service contracts, or owes money on account.	Este cliente ainda tem fichas, orçamentos ou contratos de assistência abertos, ou deve dinheiro em conta.
+This is a test message from Bookr at %s.\nThe email account is set up correctly.\n	Esta é uma mensagem de teste do Bookr em %s.\nA conta de email está bem configurada.\n
+This lay-by has been released or cancelled.	Esta reserva foi entregue ou cancelada.
+This month	Este mês
+This supplier still has stock orders. Delete those first, or keep the supplier.	Este fornecedor ainda tem encomendas de stock. Elimine-as primeiro, ou mantenha o fornecedor.
+This ticket has been changed on another computer.	Esta ficha foi alterada noutro computador.
+This ticket has no customer to notify.	Esta ficha não tem cliente a avisar.
+This ticket is closed, so it can't be changed here.	Esta ficha está fechada, por isso não pode ser alterada aqui.
+This time is already on the ticket, so it can't be changed.	Este tempo já está na ficha, por isso não pode ser alterado.
+This time is already on ticket %s as labour, so the entry can't be changed. Change the labour line on the ticket instead.	Este tempo já está na ficha %s como mão de obra, por isso o registo não pode ser alterado. Altere antes a linha de mão de obra da ficha.
+This week	Esta semana
+This year	Este ano
+Thu	Qui
+Tick the tickets being paid. For a part payment, select the ticket and change its amount.	Marque as fichas pagas. Para um pagamento parcial, selecione a ficha e mude o valor.
+Tick the tickets to invoice.	Marque as fichas a faturar.
+Tick the tickets to invoice. Two or more make one combined invoice.	Marque as fichas a faturar. Duas ou mais formam uma fatura conjunta.
+Tick what to delete: customers, tickets, or both.	Marque o que eliminar: clientes, fichas ou ambos.
+Tick&et number:	&Número da ficha:
+Ticket	Ficha
+Ticket %s	Ficha %s
+Ticket %s deleted. %zu stock item%s went back into stock.	Ficha %s eliminada. %zu artigo(s)%.0s voltaram ao stock.
+Ticket %s has an account payment against it. Cancel the payment first (Accounts > Cancel payment).	A ficha %s tem um pagamento em conta. Anule primeiro o pagamento (Contas > Anular pagamento).
+Ticket %s, %s\n%s%s%s%s%s	Ficha %s, %s\n%s%s%s%s%s
+Ticket %s: the amount must be more than 0 and at most %s, the amount due.	Ficha %s: o valor tem de ser maior que 0 e no máximo %s, o valor em dívida.
+Ticket &numbering:	&Numeração das fichas:
+Ticket details saved.	Detalhes da ficha guardados.
+Ticket number	Número da ficha
+Ticket, customer, phone or device	Ficha, cliente, telefone ou aparelho
+Tickets	Fichas
+Tickets file	Ficheiro de fichas
+Time	Hora
+Time clock	Registo de ponto
+Time clock entries	Registos de ponto
+Time clock entry	Registo de ponto
+Time clock entry %u	Registo de ponto %u
+Time, hours:minutes	Tempo, horas:minutos
+To	Até
+To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.	Para usar o Bookr sem os comandos de configuração (fichas, clientes, vendas e o resto do trabalho diário), clique em Continuar.
+Today	Hoje
+Today, %s.  %zu booked.	Hoje, %s.  %zu marcados.
+Total	Total
+Total: %s%s	Total: %s%s
+Track your repair: %s	Acompanhe a sua reparação: %s
+Tue	Ter
+Type	Tipo
+Type all or part of the serial number to look for.	Escreva o número de série completo, ou parte dele, a procurar.
+Type it &again:	Escreva-a de &novo:
+Type of &labour:	Tipo de &mão de obra:
+Type of labour	Tipo de mão de obra
+Type the address of your WebLink repair status page, so the QR code knows where to go.	Escreva o endereço da sua página de estado WebLink, para o código QR saber para onde ir.
+Type the message first.	Escreva primeiro a mensagem.
+Type the new setup password in both boxes.	Escreva a nova palavra-passe de configuração nas duas caixas.
+Type the price.	Escreva o preço.
+Type the shop's email address: messages are sent from it.	Escreva o endereço de email da loja: as mensagens são enviadas a partir dele.
+Type the ticket number, for example 12 or 00000012.	Escreva o número da ficha, por exemplo 12 ou 00000012.
+Type the type of labour, for example Repair.	Escreva o tipo de mão de obra, por exemplo Reparação.
+Unit	Unidade
+Unit &cost:	Custo &unitário:
+Unit cost	Custo unitário
+Untick the date for every day	Sem data: todos os dias
+Upload &automatically after every change (new or edited tickets, stock...)	Enviar &automaticamente após cada alteração (fichas novas ou alteradas, stock...)
+Upload &now	&Enviar agora
+Uploaded the WebLink files at %s.	Ficheiros WebLink enviados às %s.
+Uploading...	A enviar...
+User name	Nome de utilizador
+Valid &until:	Válido &até:
+View &changelog	Ver &o que mudou
+WORK TICKET	FICHA DE TRABALHO
+Waiting for approval	À espera de aprovação
+Waiting for parts	À espera de peças
+Walk-in	Ocasional
+WebLink export failed	A exportação WebLink falhou
+WebLink page:	Página WebLink:
+WebLink upload (FTP)	Envio WebLink (FTP)
+Wed	Qua
+Week	Semana
+What's new in Bookr	Novidades do Bookr
+WhatsApp &country code:	&Indicativo do país para o WhatsApp:
+WhatsApp couldn't be opened.	Não foi possível abrir o WhatsApp.
+WhatsApp opens with the message for %s. Did you send it?	O WhatsApp abre com a mensagem para %s. Enviou-a?
+Who	Quem
+Windows is using a high-contrast theme, so Bookr uses its colours.	O Windows usa um tema de alto contraste, por isso o Bookr usa as suas cores.
+With no password, anyone on the shop network can read and change the tickets. Use no password?	Sem palavra-passe, qualquer pessoa na rede da loja pode ler e alterar as fichas. Usar sem palavra-passe?
+Wor&k / notes:	Traba&lho / notas:
+Work	Trabalho
+Work / notes	Trabalho / notas
+Work complete	Trabalho concluído
+Work is booked for %s. Remove or move it in the scheduler first.	Há trabalho agendado para %s. Remova-o ou mude-o primeiro na agenda.
+Work required	Trabalho necessário
+Work required: %s	Trabalho necessário: %s
+Work ticket	Ficha de trabalho
+Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Fichas de trabalho, orçamentos, clientes, stock, encomendas de stock, contas, contratos de assistência, relatórios, agenda e registo de ponto.\n\nF2 nova ficha   F3 editar ficha   Ctrl+T lista de fichas\nF4 adicionar stock   F5 lista de stock   F6 vender\nF7 receber pagamento em conta   F8 imprimir fatura\nF9 novo orçamento   Ctrl+Q orçamentos   Ctrl+K clientes\nF11 agenda (lá dentro, F10 / F12: dia anterior / seguinte)\nCtrl+O encomendas de stock   Ctrl+Shift+O nova encomenda de stock\nCtrl+L registo de ponto\nCtrl+J contratos de assistência   F12 relatórios\nCtrl+R atualizar   Ctrl+U ficheiros WebLink
+Yes	Sim
+You have the latest version of Bookr (%s).	Tem a versão mais recente do Bookr (%s).
+Your name	O seu nome
+Your name (for notes)	O seu nome (para as notas)
+\n(some has been received: the quantity cannot go below that)	\n(parte foi recebida: a quantidade não pode descer abaixo disso)
+\nThe stock goes back into inventory.	\nO stock volta ao inventário.
+\n\nAnother workstation is saving. Try again in a moment.	\n\nOutro posto está a guardar. Tente de novo daqui a um momento.
+\n\nCheck the data folder is reachable and not read-only.	\n\nVerifique se a pasta de dados está acessível e não é só de leitura.
+\n\nLeft out: %zu repeated customer numbers, %zu repeated ticket numbers, %zu records that couldn't be read.	\n\nIgnorados: %zu números de cliente repetidos, %zu números de ficha repetidos, %zu registos ilegíveis.
+\n\nThe labour already added to the ticket stays there.	\n\nA mão de obra já adicionada à ficha fica lá.
+\n\nThe work ticket made from it is kept.	\n\nA ficha criada a partir dele é mantida.
+a data file couldn't be read or written	um ficheiro de dados não pôde ser lido ou escrito
+a data file is damaged	um ficheiro de dados está danificado
+a value isn't valid	um valor não é válido
+account holder	titular de conta
+already exists	já existe
+back to the ticket	voltou à ficha
+blank = cost + markup	vazio = custo + margem
+blank = flexible price	vazio = preço livre
+clocked off after	saída depois de
+e.g. /public_html/repairs (blank = the folder you log in to)	por ex. /public_html/reparacoes (vazio = a pasta de entrada)
+e.g. litre, set	por ex. litro, conjunto
+estimated cost	custo estimado
+file input/output error	erro de entrada/saída de ficheiro
+flexible - enter the price	livre: introduza o preço
+invalid value	valor inválido
+it wasn't found	não encontrado
+locked by another user	bloqueado por outro utilizador
+malformed data	dados mal formados
+match that	corresponde
+not allowed in the current state	não permitido no estado atual
+not found	não encontrado
+on p&arts %:	nas p&eças %:
+out of memory	memória insuficiente
+the item no longer exists	o artigo já não existe
+to see the changes.	para ver as alterações.
+unknown error	erro desconhecido
+"C&ollect on" label:	Texto de "Rec&olher em":
+"Coll&ected on" label:	Texto de "Recolhi&do em":
+All files	Todos os ficheiros
+Also save each report as a spreadsheet (.csv) file	Guardar também cada relatório como folha de cálculo (.csv)
+Choose the old customers.dat, ticket.dat, or both.	Escolha o antigo customers.dat, ticket.dat ou ambos.
+Old WorkTracer data	Dados antigos do WorkTracer
+Old customers file (customers.dat)	Ficheiro antigo de clientes (customers.dat)
+Old tickets file (ticket.dat)	Ficheiro antigo de fichas (ticket.dat)
+The manual wasn't found. Put the "manual" folder next to Bookr.exe.	O manual não foi encontrado. Coloque a pasta "manual" junto ao Bookr.exe.
+WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	Ficheiros WebLink gravados em:\n%s\n\nCarregue upload.dat, sname.dat, webstock.dat e currency.dat junto às páginas PHP do WebLink no seu site.

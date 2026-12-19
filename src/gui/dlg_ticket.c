@@ -19,7 +19,7 @@ static INT_PTR CALLBACK labour_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     case WM_INITDIALOG:
         SetWindowLongPtrW(dlg, DWLP_USER, lp);
         ui_set_money(dlg, IDC_L_RATE, g_app.snap.settings.labour_rate);
-        ui_set_text(dlg, IDC_L_DESC, "Labour");
+        ui_set_text(dlg, IDC_L_DESC, TR("Labour"));
         ui_set_check(dlg, IDC_L_TAXABLE, true);
         return TRUE;
     case WM_COMMAND:
@@ -34,7 +34,7 @@ static INT_PTR CALLBACK labour_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 !ui_get_text(dlg, IDC_L_EMPLOYEE, c->employee, sizeof c->employee, "Employee"))
                 return TRUE;
             if (h * 60 + m <= 0) {
-                ui_msg(dlg, MB_ICONWARNING, "Enter the time spent.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Enter the time spent."));
                 SetFocus(GetDlgItem(dlg, IDC_L_HOURS));
                 return TRUE;
             }
@@ -71,11 +71,11 @@ static INT_PTR CALLBACK part_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 !ui_get_money(dlg, IDC_L_DISCOUNT, 0, &c->discount_bp, "Discount"))
                 return TRUE;
             if (!c->description[0] || c->unit < 0) {
-                ui_msg(dlg, MB_ICONWARNING, "Enter a description and a price.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Enter a description and a price."));
                 return TRUE;
             }
             if (c->discount_bp > 10000) {
-                ui_msg(dlg, MB_ICONWARNING, "The discount can be at most 100%%.");
+                ui_msg(dlg, MB_ICONWARNING, TR("The discount can be at most 100%%."));
                 return TRUE;
             }
             c->kind = WT_CHARGE_STOCK;
@@ -96,7 +96,7 @@ static INT_PTR CALLBACK percent_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     switch (msg) {
     case WM_INITDIALOG:
         SetWindowLongPtrW(dlg, DWLP_USER, lp);
-        ui_set_text(dlg, IDC_L_DESC, "Shop supplies");
+        ui_set_text(dlg, IDC_L_DESC, TR("Shop supplies"));
         ui_set_check(dlg, IDC_L_TAXABLE, true);
         return TRUE;
     case WM_COMMAND:
@@ -106,7 +106,7 @@ static INT_PTR CALLBACK percent_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 !ui_get_money(dlg, IDC_L_PERCENT, 0, &c->quantity, "Percentage"))
                 return TRUE;
             if (!c->description[0] || c->quantity <= 0 || c->quantity > 100000) {
-                ui_msg(dlg, MB_ICONWARNING, "Enter a description and a percentage above 0.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Enter a description and a percentage above 0."));
                 return TRUE;
             }
             c->kind = WT_CHARGE_PERCENT;
@@ -143,7 +143,7 @@ static void close_update_holder(HWND dlg)
         if (SendDlgItemMessageW(dlg, IDC_X_METHOD, CB_GETLBTEXTLEN, (WPARAM)sel, 0) < 64 &&
             SendDlgItemMessageW(dlg, IDC_X_METHOD, CB_GETLBTEXT, (WPARAM)sel, (LPARAM)w) > 0) {
             char *u = ui_utf8(w);
-            WT_SET(m, u);
+            WT_SET(m, wt_tr_back(u));
             free(u);
         }
     }
@@ -161,8 +161,8 @@ static INT_PTR CALLBACK close_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         f = (close_form *)lp;
         char b[24], text[96];
         wt_format_fixed2(f->balance, b);
-        snprintf(text, sizeof text, "Balance due: %s%s\nThe ticket will be marked collected and "
-                 "closed.", g_app.snap.settings.currency, b);
+        snprintf(text, sizeof text, TR("Balance due: %s%s\nThe ticket will be marked collected and "
+                 "closed."), g_app.snap.settings.currency, b);
         ui_set_text(dlg, IDC_X_BALANCE, text);
         ui_combo_fill_payment(dlg, IDC_X_METHOD);
         SendDlgItemMessageW(dlg, IDC_X_METHOD, CB_SETCURSEL, 0, 0);
@@ -171,12 +171,12 @@ static INT_PTR CALLBACK close_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         const wt_db *db = &g_app.snap;
         HWND h = GetDlgItem(dlg, IDC_X_HOLDER);
         if (f->customer_no != WT_WALK_IN) {
-            LRESULT i = SendMessageW(h, CB_ADDSTRING, 0, (LPARAM)L"The customer's own account");
+            LRESULT i = SendMessageW(h, CB_ADDSTRING, 0, (LPARAM)trw(L"The customer's own account"));
             SendMessageW(h, CB_SETITEMDATA, (WPARAM)i, 0);
         }
         for (size_t k = 0; k < db->nholders; k++) {
             char line[96];
-            snprintf(line, sizeof line, "%s (account holder %u)", db->holders[k].name,
+            snprintf(line, sizeof line, TR("%s (account holder %u)"), db->holders[k].name,
                      (unsigned)db->holders[k].number);
             wchar_t *w = ui_wide(line);
             LRESULT i = SendMessageW(h, CB_ADDSTRING, 0, (LPARAM)w);
@@ -199,7 +199,7 @@ static INT_PTR CALLBACK close_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 return TRUE;
             wt_trim(f->method);
             if (!f->method[0]) {
-                ui_msg(dlg, MB_ICONWARNING, "Choose the payment method.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Choose the payment method."));
                 return TRUE;
             }
             f->holder = 0;
@@ -207,8 +207,8 @@ static INT_PTR CALLBACK close_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 LRESULT i = SendDlgItemMessageW(dlg, IDC_X_HOLDER, CB_GETCURSEL, 0, 0);
                 if (i < 0) {
                     ui_msg(dlg, MB_ICONWARNING,
-                           "A walk-in sale can only be posted to an account holder: add one "
-                           "under Accounts > Account holders first.");
+                           TR("A walk-in sale can only be posted to an account holder: add one "
+                           "under Accounts > Account holders first."));
                     return TRUE;
                 }
                 f->holder = (uint32_t)SendDlgItemMessageW(dlg, IDC_X_HOLDER, CB_GETITEMDATA,
@@ -242,7 +242,7 @@ typedef struct {
 enum { TIMER_SAVED = 41 };
 static void show_saved(HWND dlg)
 {
-    SetDlgItemTextW(dlg, IDOK, L"Saved");
+    SetDlgItemTextW(dlg, IDOK, trw(L"Saved"));
     SetTimer(dlg, TIMER_SAVED, 1500, NULL);
 }
 
@@ -265,10 +265,10 @@ static const wt_ticket *snap_ticket(const ticket_ctx *cx)
 static const char *kind_name(const wt_charge *c)
 {
     switch (c->kind) {
-    case WT_CHARGE_LABOUR_HOURLY: return "Labour";
-    case WT_CHARGE_LABOUR_FLAT: return "Std labour";
-    case WT_CHARGE_STOCK: return c->inventory ? "Stock" : "Part";
-    case WT_CHARGE_PERCENT: return "Percent";
+    case WT_CHARGE_LABOUR_HOURLY: return TR("Labour");
+    case WT_CHARGE_LABOUR_FLAT: return TR("Std labour");
+    case WT_CHARGE_STOCK: return c->inventory ? TR("Stock") : TR("Part");
+    case WT_CHARGE_PERCENT: return TR("Percent");
     }
     return "?";
 }
@@ -301,13 +301,13 @@ static void fill_charges(HWND dlg, const wt_ticket *t)
             if (c->discount_bp) {
                 wt_format_fixed2(c->discount_bp, b);
                 size_t l = strlen(detail);
-                snprintf(detail + l, sizeof detail - l, " less %s%%", b);
+                snprintf(detail + l, sizeof detail - l, TR(" less %s%%"), b);
             }
             break;
         case WT_CHARGE_PERCENT:
             wt_format_fixed2(c->quantity, a);
-            snprintf(detail, sizeof detail, "%s%% of labour%s", a,
-                     c->percent_incl_stock ? " + stock" : "");
+            snprintf(detail, sizeof detail, TR("%s%% of labour%s"), a,
+                     c->percent_incl_stock ? TR(" + stock") : "");
             amt = wt_apply_bp(tot.labour + (c->percent_incl_stock ? tot.stock : 0), c->quantity);
             break;
         case WT_CHARGE_LABOUR_FLAT:
@@ -328,13 +328,13 @@ static void fill_charges(HWND dlg, const wt_ticket *t)
     wt_format_fixed2(tot.deposit, dep);
     wt_format_fixed2(tot.balance, bal);
     if (t->number[0] == 'Q') /* a quotation: no deposit or balance */
-        snprintf(totals, sizeof totals, "Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s%s\n\n* not taxed",
-                 sub, tax, tot.discount ? "Discount\t-" : "", tot.discount ? disc : "",
+        snprintf(totals, sizeof totals, TR("Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s%s\n\n* not taxed"),
+                 sub, tax, tot.discount ? TR("Discount\t-") : "", tot.discount ? disc : "",
                  tot.discount ? "\n" : "", s->currency, total);
     else
         snprintf(totals, sizeof totals,
-                 "Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s\nDeposit\t%s\nBalance\t%s%s\n\n* not taxed",
-                 sub, tax, tot.discount ? "Discount\t-" : "", tot.discount ? disc : "",
+                 TR("Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s\nDeposit\t%s\nBalance\t%s%s\n\n* not taxed"),
+                 sub, tax, tot.discount ? TR("Discount\t-") : "", tot.discount ? disc : "",
                  tot.discount ? "\n" : "", total, dep, s->currency, bal);
     ui_set_text(dlg, IDC_T_TOTALS, totals);
 }
@@ -354,26 +354,26 @@ static void set_header(HWND dlg, const ticket_ctx *cx, const wt_ticket *t)
         const wt_quote *q = snap_quote(cx);
         char state[48] = "";
         if (q && q->ticket_no[0])
-            snprintf(state, sizeof state, "   |   CONVERTED to ticket %s", q->ticket_no);
+            snprintf(state, sizeof state, TR("   |   CONVERTED to ticket %s"), q->ticket_no);
         else if (q && q->declined)
             WT_SET(state, "   |   DECLINED");
-        snprintf(head, sizeof head, "Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s",
-                 t ? t->number : "(new)", (unsigned)cn, c ? c->name : "?", phone[0] ? ", " : "",
+        snprintf(head, sizeof head, TR("Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s"),
+                 t ? t->number : TR("(new)"), (unsigned)cn, c ? c->name : "?", phone[0] ? ", " : "",
                  phone, recv, state);
         ui_set_text(dlg, IDC_T_HEADER, head);
         char cap[64];
-        snprintf(cap, sizeof cap, "Quotation %s", t ? t->number : "- new");
+        snprintf(cap, sizeof cap, TR("Quotation %s"), t ? t->number : TR("- new"));
         ui_set_window_text(dlg, cap);
         return;
     }
-    snprintf(head, sizeof head, "%s %s   |   Customer %u: %s%s%s   |   Received %s%s",
-             t && t->sale ? "Sale" : "Ticket", t ? t->number : "(new)", (unsigned)cn,
+    snprintf(head, sizeof head, TR("%s %s   |   Customer %u: %s%s%s   |   Received %s%s"),
+             t && t->sale ? TR("Sale") : TR("Ticket"), t ? t->number : TR("(new)"), (unsigned)cn,
              c ? c->name : (cn == WT_WALK_IN ? "walk-in" : "?"), phone[0] ? ", " : "", phone,
-             recv, t && t->closed ? "   |   CLOSED" : "");
+             recv, t && t->closed ? TR("   |   CLOSED") : "");
     ui_set_text(dlg, IDC_T_HEADER, head);
     char cap[200];
-    snprintf(cap, sizeof cap, "%s %s", t && t->sale ? "Sale" : "Work ticket",
-             t ? t->number : "- new");
+    snprintf(cap, sizeof cap, "%s %s", t && t->sale ? TR("Sale") : TR("Work ticket"),
+             t ? t->number : TR("- new"));
     /* a service contract gives this ticket's new lines their discounts */
     const wt_contract *k = wt_db_contract_for(db, cn, t ? t->received : wt_date_today());
     if (k && !(t && t->closed)) {
@@ -382,7 +382,7 @@ static void set_header(HWND dlg, const ticket_ctx *cx, const wt_ticket *t)
         wt_format_fixed2(k->parts_bp, parts);
         size_t len = strlen(cap);
         snprintf(cap + len, sizeof cap - len,
-                 "   -   service contract %s: %s%% off labour, %s%% off parts", k->number, lab,
+                 TR("   -   service contract %s: %s%% off labour, %s%% off parts"), k->number, lab,
                  parts);
     }
     ui_set_window_text(dlg, cap);
@@ -428,10 +428,10 @@ static void load_quote_form(HWND dlg, ticket_ctx *cx)
         ui_enable(dlg, field_ids[i], !locked);
     ui_show(dlg, IDC_T_PRINT, existing);
     ui_show(dlg, IDC_Q_CONVERT, !locked);
-    ui_set_text(dlg, IDOK, locked ? "OK" : existing ? "Save" : "Create");
+    ui_set_text(dlg, IDOK, locked ? "OK" : existing ? TR("Save") : TR("Create"));
     ui_set_text(dlg, IDC_T_CHARGES_LBL,
-                "Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in "
-                "stock until the quotation becomes a ticket:");
+                TR("Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in "
+                "stock until the quotation becomes a ticket:"));
 }
 
 /* Put a ticket (or the new-ticket defaults) into the controls. */
@@ -452,7 +452,7 @@ static void load_form(HWND dlg, ticket_ctx *cx)
         ui_set_text(dlg, IDC_T_MAKE, t->manufacturer);
         ui_set_text(dlg, IDC_T_MODEL, t->model);
         ui_set_text(dlg, IDC_T_SERIAL, t->serial);
-        ui_set_text(dlg, IDC_T_STATUS, t->status);
+        ui_set_text(dlg, IDC_T_STATUS, TR(t->status));
         ui_set_text(dlg, IDC_T_PASSCODE, t->device_password);
         ui_set_text(dlg, IDC_T_WORK, t->work_required);
         ui_set_text(dlg, IDC_T_NOTES, t->notes);
@@ -484,12 +484,12 @@ static void load_form(HWND dlg, ticket_ctx *cx)
     ui_show(dlg, IDC_T_CLOSE, existing && !closed);
     /* a new ticket can be created and its slip printed in one go */
     ui_show(dlg, IDC_T_PRINT, true);
-    ui_set_text(dlg, IDC_T_PRINT, existing ? "&Print slip" : "Create and &print");
+    ui_set_text(dlg, IDC_T_PRINT, existing ? TR("&Print slip") : TR("Create and &print"));
     ui_show(dlg, IDC_T_NOTIFY, existing);
     ui_show(dlg, IDC_T_REOPEN, closed);
-    ui_set_text(dlg, IDOK, closed ? "OK" : existing ? "Save" : "Create");
+    ui_set_text(dlg, IDOK, closed ? "OK" : existing ? TR("Save") : TR("Create"));
     ui_set_text(dlg, IDC_T_CHARGES_LBL,
-                "Charges (saved as soon as you add or remove them; * = not taxed):");
+                TR("Charges (saved as soon as you add or remove them; * = not taxed):"));
     sync_collect_controls(dlg);
     if (closed)
         ui_enable(dlg, IDC_T_COLLECT_TIME, false);
@@ -517,7 +517,7 @@ static bool read_form(HWND dlg, wt_ticket *f)
                      "Deposit method"))
         return false;
     if (!f->description[0]) {
-        ui_msg(dlg, MB_ICONWARNING, "The brief description of the work is required.");
+        ui_msg(dlg, MB_ICONWARNING, TR("The brief description of the work is required."));
         SetFocus(GetDlgItem(dlg, IDC_T_DESC));
         return false;
     }
@@ -621,8 +621,8 @@ static bool transact(HWND dlg, ticket_ctx *cx, ticket_action action, void *arg)
     wt_ticket *t = cx->quote ? (q ? &q->t : NULL) : wt_db_ticket(&db, cx->number);
     if (!t) {
         app_abort(&db);
-        ui_msg(dlg, MB_ICONERROR, "%s %s no longer exists (removed on another computer?).",
-               cx->quote ? "Quotation" : "Ticket", cx->number);
+        ui_msg(dlg, MB_ICONERROR, TR("%s %s no longer exists (removed on another computer?)."),
+               cx->quote ? TR("Quotation") : TR("Ticket"), cx->number);
         return false;
     }
     if (q && !q->ticket_no[0]) {
@@ -654,7 +654,7 @@ static bool act_add_charge(wt_db *db, wt_ticket *t, void *arg, note *n)
     wt_db_apply_contract(db, t, &c); /* a service contract's discount */
     wt_status st = wt_ticket_add_charge(t, &c);
     if (st != WT_OK)
-        note_set(n, MB_ICONERROR, "Adding the charge failed: %s.", wt_status_str(st));
+        note_set(n, MB_ICONERROR, TR("Adding the charge failed: %s."), wt_status_str(st));
     return st == WT_OK;
 }
 
@@ -664,7 +664,7 @@ static bool act_add_stock(wt_db *db, wt_ticket *t, void *arg, note *n)
     const wt_stock_item *s = wt_db_stock(db, p->stock_no);
     if (s && p->price < 0 && s->price == WT_PRICE_FLEXIBLE &&
         !(db->settings.repairs_at_cost && !t->sale)) {
-        note_set(n, MB_ICONWARNING, "%s has a flexible price: enter the price.", s->description);
+        note_set(n, MB_ICONWARNING, TR("%s has a flexible price: enter the price."), s->description);
         return false;
     }
     /* a quotation only prices the item; a ticket takes it out of stock */
@@ -672,13 +672,13 @@ static bool act_add_stock(wt_db *db, wt_ticket *t, void *arg, note *n)
     wt_status st = q ? wt_db_quote_stock(db, q, p->stock_no, p->qty, p->price, p->discount_bp)
                      : wt_db_charge_stock(db, t, p->stock_no, p->qty, p->price, p->discount_bp);
     if (st != WT_OK) {
-        note_set(n, MB_ICONERROR, "Adding the stock failed: %s.",
-                 st == WT_ERR_NOT_FOUND ? "the item no longer exists" : wt_status_str(st));
+        note_set(n, MB_ICONERROR, TR("Adding the stock failed: %s."),
+                 st == WT_ERR_NOT_FOUND ? TR("the item no longer exists") : wt_status_str(st));
         return false;
     }
     s = wt_db_stock(db, p->stock_no);
     if (!q && s && s->quantity < 0)
-        note_set(n, MB_ICONWARNING, "%s is now oversold: %lld in stock.", s->description,
+        note_set(n, MB_ICONWARNING, TR("%s is now oversold: %lld in stock."), s->description,
                  (long long)s->quantity);
     return true;
 }
@@ -688,7 +688,7 @@ static bool act_remove(wt_db *db, wt_ticket *t, void *arg, note *n)
     size_t idx = *(size_t *)arg;
     wt_status st = wt_db_remove_charge(db, t, idx);
     if (st != WT_OK)
-        note_set(n, MB_ICONERROR, "Removing the charge failed: %s.", wt_status_str(st));
+        note_set(n, MB_ICONERROR, TR("Removing the charge failed: %s."), wt_status_str(st));
     return st == WT_OK;
 }
 
@@ -697,7 +697,7 @@ static bool act_close(wt_db *db, wt_ticket *t, void *arg, note *n)
     const close_form *f = arg;
     wt_status st = wt_db_close_ticket(db, t, f->method, f->discount, f->holder, wt_date_today());
     if (st != WT_OK) {
-        note_set(n, MB_ICONERROR, "Closing the ticket failed: %s.", wt_status_str(st));
+        note_set(n, MB_ICONERROR, TR("Closing the ticket failed: %s."), wt_status_str(st));
         return false;
     }
     if (!t->collected) {
@@ -715,8 +715,8 @@ static bool act_reopen(wt_db *db, wt_ticket *t, void *arg, note *n)
     (void)arg;
     if (wt_db_reopen_ticket(db, t) != WT_OK) {
         note_set(n, MB_ICONWARNING,
-                 "Account payments have been taken for this ticket, so it can't be reopened.\n"
-                 "Cancel them first (Accounts > Cancel payment).");
+                 TR("Account payments have been taken for this ticket, so it can't be reopened.\n"
+                 "Cancel them first (Accounts > Cancel payment)."));
         return false;
     }
     return true;
@@ -736,7 +736,7 @@ static bool create_ticket(HWND dlg, ticket_ctx *cx, bool print)
     wt_status st = wt_db_add_ticket(&db, &t);
     if (st != WT_OK) {
         app_abort(&db);
-        ui_error(dlg, "Creating the ticket failed", st);
+        ui_error(dlg, TR("Creating the ticket failed"), st);
         return false;
     }
     if (!app_commit(&db))
@@ -746,7 +746,7 @@ static bool create_ticket(HWND dlg, ticket_ctx *cx, bool print)
     WT_SET(cx->number, t.number);
     cx->changed = true;
     load_form(dlg, cx);
-    SetDlgItemTextW(dlg, IDCANCEL, L"Close");
+    SetDlgItemTextW(dlg, IDCANCEL, trw(L"Close"));
     ui_print_slip(dlg, cx->number, !print); /* automatic: only if set up to */
     return true;
 }
@@ -768,7 +768,7 @@ static bool create_quote(HWND dlg, ticket_ctx *cx)
     if (st != WT_OK) {
         app_abort(&db);
         wt_quote_free(&q);
-        ui_error(dlg, "Creating the quotation failed", st);
+        ui_error(dlg, TR("Creating the quotation failed"), st);
         return false;
     }
     if (!app_commit(&db))
@@ -785,7 +785,7 @@ static bool act_convert(wt_db *db, wt_ticket *t, void *arg, note *n)
     wt_quote *q = wt_db_quote(db, t->number);
     wt_status st = q ? wt_db_convert_quote(db, q, wt_date_today(), arg) : WT_ERR_NOT_FOUND;
     if (st != WT_OK) {
-        note_set(n, MB_ICONERROR, "Converting the quotation failed: %s.", wt_status_str(st));
+        note_set(n, MB_ICONERROR, TR("Converting the quotation failed: %s."), wt_status_str(st));
         return false;
     }
     return true;
@@ -795,8 +795,8 @@ static bool act_convert(wt_db *db, wt_ticket *t, void *arg, note *n)
 static void convert_from_form(HWND dlg, ticket_ctx *cx)
 {
     if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION,
-               "Save this quotation and make a work ticket from it?\n\nStock on it comes out of "
-               "inventory now.") != IDYES)
+               TR("Save this quotation and make a work ticket from it?\n\nStock on it comes out of "
+               "inventory now.")) != IDYES)
         return;
     if (cx->is_new && !create_quote(dlg, cx))
         return;
@@ -836,9 +836,9 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         char lbl[32];
         snprintf(lbl, sizeof lbl, "%s:", s->serial_label);
         ui_set_text(dlg, IDC_T_SERIAL_LBL, lbl);
-        static const char *const statuses[] = {"Waiting for parts", "In progress",
-                                               "Waiting for approval", "Work complete",
-                                               "Ready for collection"};
+        static const char *const statuses[] = {TR_NOOP("Waiting for parts"), TR_NOOP("In progress"),
+                                               TR_NOOP("Waiting for approval"), TR_NOOP("Work complete"),
+                                               TR_NOOP("Ready for collection")};
         for (size_t i = 0; i < WT_ARRAY_LEN(statuses); i++)
             ui_combo_add(dlg, IDC_T_STATUS, statuses[i]);
         ui_combo_fill_payment(dlg, IDC_T_DEPMETHOD);
@@ -855,9 +855,9 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         }
         load_form(dlg, cx);
         if (cx->is_new && !cx->quote)
-            ui_set_text(dlg, IDC_T_STATUS, "In progress");
+            ui_set_text(dlg, IDC_T_STATUS, TR("In progress"));
         if (!cx->is_new && !cx->quote)
-            SetDlgItemTextW(dlg, IDCANCEL, L"Close");
+            SetDlgItemTextW(dlg, IDCANCEL, trw(L"Close"));
         SetFocus(GetDlgItem(dlg, IDC_T_DESC));
         return FALSE; /* focus set */
     }
@@ -873,7 +873,7 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     case WM_TIMER:
         if (wp == TIMER_SAVED) {
             KillTimer(dlg, TIMER_SAVED);
-            SetDlgItemTextW(dlg, IDOK, L"Save");
+            SetDlgItemTextW(dlg, IDOK, trw(L"Save"));
             return TRUE;
         }
         break;
@@ -886,9 +886,9 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             wchar_t st[64];
             GetDlgItemTextW(dlg, IDC_T_STATUS, st, 64);
             if (ui_get_check(dlg, IDC_T_COMPLETED))
-                ui_set_text(dlg, IDC_T_STATUS, "Work complete");
-            else if (_wcsicmp(st, L"Work complete") == 0)
-                ui_set_text(dlg, IDC_T_STATUS, "In progress");
+                ui_set_text(dlg, IDC_T_STATUS, TR("Work complete"));
+            else if (_wcsicmp(st, trw(L"Work complete")) == 0 || _wcsicmp(st, L"Work complete") == 0)
+                ui_set_text(dlg, IDC_T_STATUS, TR("In progress"));
         } else if (id == IDOK && cx->quote) {
             const wt_quote *q = snap_quote(cx);
             if (cx->is_new)
@@ -930,13 +930,13 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             HWND lv = GetDlgItem(dlg, IDC_T_CHARGES);
             int sel = ui_lv_selected(lv);
             if (sel < 0) {
-                ui_msg(dlg, MB_ICONINFORMATION, "Select a charge to remove.");
+                ui_msg(dlg, MB_ICONINFORMATION, TR("Select a charge to remove."));
             } else {
                 size_t idx = (size_t)ui_lv_tag(lv, sel);
                 const wt_ticket *t = snap_ticket(cx);
                 bool inv = t && idx < t->ncharges && t->charges[idx].inventory;
-                if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, "Remove this charge?%s",
-                           inv ? "\nThe stock goes back into inventory." : "") == IDYES)
+                if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, TR("Remove this charge?%s"),
+                           inv ? TR("\nThe stock goes back into inventory.") : "") == IDYES)
                     transact(dlg, cx, act_remove, &idx);
             }
         } else if (id == IDC_T_CLOSE) {
@@ -973,7 +973,7 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 dlg_notify(dlg, cx->number))
                 cx->changed = true;
         } else if (id == IDC_T_REOPEN) {
-            if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, "Reopen this ticket?") == IDYES)
+            if (ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, TR("Reopen this ticket?")) == IDYES)
                 transact(dlg, cx, act_reopen, NULL);
         }
         return TRUE;
@@ -1052,15 +1052,15 @@ bool ui_convert_quote(HWND owner, const char *number)
     if (!q)
         return false;
     if (q->ticket_no[0]) {
-        ui_msg(owner, MB_ICONINFORMATION, "Quotation %s is already ticket %s.", q->t.number,
+        ui_msg(owner, MB_ICONINFORMATION, TR("Quotation %s is already ticket %s."), q->t.number,
                q->ticket_no);
         return false;
     }
     char num[WT_TICKET_NO_LEN + 1];
     WT_SET(num, q->t.number);
     if (ui_msg(owner, MB_YESNO | MB_ICONQUESTION,
-               "Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory "
-               "now.",
+               TR("Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory "
+               "now."),
                num, q->t.description) != IDYES)
         return false;
     wt_db db;
@@ -1071,7 +1071,7 @@ bool ui_convert_quote(HWND owner, const char *number)
     wt_status st = w ? wt_db_convert_quote(&db, w, wt_date_today(), tno) : WT_ERR_NOT_FOUND;
     if (st != WT_OK) {
         app_abort(&db);
-        ui_error(owner, "Converting the quotation failed", st);
+        ui_error(owner, TR("Converting the quotation failed"), st);
         return false;
     }
     if (!app_commit(&db))

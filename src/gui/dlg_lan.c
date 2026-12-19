@@ -46,7 +46,7 @@ static INT_PTR CALLBACK lan_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 !ui_get_text(dlg, IDC_LAN_PW, pw, sizeof pw, "Password"))
                 break;
             if (port > 65535) {
-                ui_msg(dlg, MB_ICONWARNING, "The port is a number from 1 to 65535 (usually 8080).");
+                ui_msg(dlg, MB_ICONWARNING, TR("The port is a number from 1 to 65535 (usually 8080)."));
                 break;
             }
             bool on = ui_get_check(dlg, IDC_LAN_ON);
@@ -56,15 +56,15 @@ static INT_PTR CALLBACK lan_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 if (wt_password_validate(pw) != WT_OK ||
                     wt_password_hash(pw, hash) != WT_OK) {
                     SecureZeroMemory(pw, sizeof pw);
-                    ui_msg(dlg, MB_ICONWARNING, "The password needs 4 to 64 characters.");
+                    ui_msg(dlg, MB_ICONWARNING, TR("The password needs 4 to 64 characters."));
                     break;
                 }
             }
             SecureZeroMemory(pw, sizeof pw);
             if (on && !keep && !hash[0] &&
                 ui_msg(dlg, MB_YESNO | MB_ICONQUESTION,
-                       "With no password, anyone on the shop network can read and change the "
-                       "tickets. Use no password?") != IDYES)
+                       TR("With no password, anyone on the shop network can read and change the "
+                       "tickets. Use no password?")) != IDYES)
                 break;
 
             /* open the port first, so a clash is reported before saving */
@@ -87,7 +87,7 @@ static INT_PTR CALLBACK lan_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                     char addr[600];
                     GetDlgItemTextA(dlg, IDC_LAN_ADDR, addr, sizeof addr);
                     ui_msg(dlg, MB_ICONINFORMATION,
-                           "The network ticket view is on. On the other PCs, open:\n\n%s", addr);
+                           TR("The network ticket view is on. On the other PCs, open:\n\n%s"), addr);
                 }
                 EndDialog(dlg, IDOK);
             }

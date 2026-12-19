@@ -68,7 +68,7 @@ static void refresh(HWND dlg, sell_ctx *cx)
     wt_format_fixed2(tot.subtotal, sub);
     wt_format_fixed2(tot.tax, tax);
     wt_format_fixed2(tot.total, total);
-    snprintf(text, sizeof text, "Subtotal\t%s\nTax\t%s\nTotal\t%s%s", sub, tax,
+    snprintf(text, sizeof text, TR("Subtotal\t%s\nTax\t%s\nTotal\t%s%s"), sub, tax,
              g_app.snap.settings.currency, total);
     ui_set_text(dlg, IDC_SL_TOTAL, text);
     wt_ticket_free(&t);
@@ -88,12 +88,12 @@ static bool complete_sale(HWND dlg, sell_ctx *cx)
         !ui_get_money(dlg, IDC_SL_DISCOUNT, 0, &discount, "Discount"))
         return false;
     if (!method[0]) {
-        ui_msg(dlg, MB_ICONWARNING, "Choose the payment method.");
+        ui_msg(dlg, MB_ICONWARNING, TR("Choose the payment method."));
         return false;
     }
     if (wt_is_account_method(wt_trim(method)) && cx->customer_no == WT_WALK_IN) {
         ui_msg(dlg, MB_ICONWARNING,
-               "A walk-in sale can't be posted to an account: choose the customer first.");
+               TR("A walk-in sale can't be posted to an account: choose the customer first."));
         return false;
     }
 
@@ -126,9 +126,9 @@ static bool complete_sale(HWND dlg, sell_ctx *cx)
         wt_ticket_free(&t);
         app_abort(&db); /* nothing saved: stock counts untouched */
         if (missing)
-            ui_msg(dlg, MB_ICONERROR, "Stock item %s no longer exists.", missing);
+            ui_msg(dlg, MB_ICONERROR, TR("Stock item %s no longer exists."), missing);
         else
-            ui_error(dlg, "Recording the sale failed", st);
+            ui_error(dlg, TR("Recording the sale failed"), st);
         return false;
     }
     char number[WT_TICKET_NO_LEN + 1];
@@ -139,7 +139,7 @@ static bool complete_sale(HWND dlg, sell_ctx *cx)
     cx->changed = true;
     char total[24];
     wt_format_fixed2(tot.total, total);
-    ui_msg(dlg, MB_ICONINFORMATION, "Sale %s recorded: %s%s paid by %s.", number,
+    ui_msg(dlg, MB_ICONINFORMATION, TR("Sale %s recorded: %s%s paid by %s."), number,
            g_app.snap.settings.currency, total, method);
     return true;
 }
@@ -184,7 +184,7 @@ static INT_PTR CALLBACK sell_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         }
         case IDC_SL_ADD: {
             if (cx->nitems == SELL_MAX_ITEMS) {
-                ui_msg(dlg, MB_ICONWARNING, "That is as many lines as one sale can hold.");
+                ui_msg(dlg, MB_ICONWARNING, TR("That is as many lines as one sale can hold."));
                 break;
             }
             wt_stock_pick p;
@@ -193,7 +193,7 @@ static INT_PTR CALLBACK sell_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             const wt_stock_item *s = wt_db_stock(&g_app.snap, p.stock_no);
             if (s && s->quantity - p.qty < 0 &&
                 ui_msg(dlg, MB_YESNO | MB_ICONWARNING,
-                       "Only %lld of %s in stock. Sell %lld anyway?", (long long)s->quantity,
+                       TR("Only %lld of %s in stock. Sell %lld anyway?"), (long long)s->quantity,
                        s->description, (long long)p.qty) != IDYES)
                 break;
             cx->items[cx->nitems++] = p;
@@ -222,7 +222,7 @@ static INT_PTR CALLBACK sell_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             break;
         case IDCANCEL:
             if (cx->nitems == 0 ||
-                ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, "Cancel this sale?") == IDYES)
+                ui_msg(dlg, MB_YESNO | MB_ICONQUESTION, TR("Cancel this sale?")) == IDYES)
                 EndDialog(dlg, IDCANCEL);
             break;
         }

@@ -179,10 +179,8 @@ class MainActivity : AppCompatActivity() {
     private fun failed(e: Throwable, quiet: Boolean) {
         if (quiet && all.isNotEmpty()) return // keep the list; try again on the next tick
         problemText.text = if (e is WrongPassword)
-            "Bookr didn't accept the password.\n\nCheck it in Settings: it's the one set in Bookr " +
-                    "under Setup > Network ticket view."
-        else "Can't reach Bookr at ${Prefs(this).address}.\n\nCheck this phone is on the shop's " +
-                "Wi-Fi and Bookr is open on the main PC."
+            getString(R.string.err_password_main)
+        else getString(R.string.err_unreachable_main, Prefs(this).address)
         problem.visibility = View.VISIBLE
     }
 
@@ -201,7 +199,7 @@ class MainActivity : AppCompatActivity() {
                     t.device.lowercase().contains(q) || t.fault.lowercase().contains(q))
         }
         adapter.set(shown)
-        toolbar.subtitle = "${shown.size} ticket${if (shown.size == 1) "" else "s"}"
+        toolbar.subtitle = resources.getQuantityString(R.plurals.tickets_count, shown.size, shown.size)
     }
 
     /** Scans the barcode on a booking slip (see ScanActivity) and opens that ticket. */
@@ -215,7 +213,7 @@ class MainActivity : AppCompatActivity() {
     private fun scan() = scanner.launch(Intent(this, ScanActivity::class.java))
 
     private fun openScanned(no: String) {
-        Toast.makeText(this, "Opening ticket $no", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.opening_ticket, no), Toast.LENGTH_SHORT).show()
         openTicket(no)
     }
 
@@ -233,7 +231,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.main, menu)
         val sv = menu.findItem(R.id.search).actionView as SearchView
-        sv.queryHint = "Ticket, customer or device"
+        sv.queryHint = getString(R.string.search_hint)
         sv.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(s: String?) = true
             override fun onQueryTextChange(s: String?): Boolean {
@@ -288,13 +286,13 @@ class MainActivity : AppCompatActivity() {
             val c = this@MainActivity
             val colour = ContextCompat.getColor(c, if (t.completed) R.color.done else R.color.pending)
             h.stripe.setBackgroundColor(colour)
-            h.customer.text = t.customer.ifBlank { "No customer" }
+            h.customer.text = t.customer.ifBlank { c.getString(R.string.no_customer) }
             h.booked.text = shortDate(t.booked)
             h.what.text = listOf(t.device, t.fault).filter { it.isNotBlank() }.joinToString(" · ")
             h.what.visibility = if (h.what.text.isEmpty()) View.GONE else View.VISIBLE
             h.number.text = t.no
             h.priority.visibility = if (t.priority) View.VISIBLE else View.GONE
-            h.status.text = t.status.ifBlank { "Open" }
+            h.status.text = statusText(c, t.status)
             h.status.setTextColor(colour)
             h.status.background = GradientDrawable().apply {
                 cornerRadius = 100f
@@ -305,13 +303,23 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** "2026-12-15" -> "15 Dec". */
-    private fun shortDate(d: String): String {
-        val p = d.split("-")
-        if (p.size != 3) return d
-        val m = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-        val mi = p[1].toIntOrNull() ?: return d
-        if (mi !in 1..12) return d
-        return "${p[2].trimStart('0')} ${m[mi - 1]}"
+    /** "2026-12-15" -> "15 Dec", in the phone's language. */
+    private fun shortDate(d: String): String = try {
+        val day = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).parse(d)!!
+        java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(
+            java.util.Locale.getDefault(), "dMMM"), java.util.Locale.getDefault()).format(day)
+    } catch (e: Exception) {
+        d
     }
+}
+
+/** A status from Bookr (always in English) in the phone's language. */
+fun statusText(c: android.content.Context, s: String): String = when (s.trim().lowercase()) {
+    "", "open" -> c.getString(R.string.status_open)
+    "in progress" -> c.getString(R.string.status_in_progress)
+    "waiting for parts" -> c.getString(R.string.status_waiting_parts)
+    "waiting for approval" -> c.getString(R.string.status_waiting_approval)
+    "work complete" -> c.getString(R.string.status_work_complete)
+    "ready for collection" -> c.getString(R.string.status_ready)
+    else -> s
 }

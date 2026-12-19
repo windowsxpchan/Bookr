@@ -34,11 +34,11 @@ static const struct {
     const char *what;
 } CUST_FIELDS[] = {
 #define F(id, field, what) {id, offsetof(wt_customer, field), sizeof(((wt_customer *)0)->field), what}
-    F(IDC_C_NAME, name, "Name"),          F(IDC_C_CONTACT, contact, "Contact"),
-    F(IDC_C_ADDR1, address1, "Address"),  F(IDC_C_ADDR2, address2, "Address"),
-    F(IDC_C_ADDR3, address3, "Address"),  F(IDC_C_POSTCODE, postcode, "Postcode"),
-    F(IDC_C_PHONE, phone, "Phone"),       F(IDC_C_MOBILE, mobile, "Mobile"),
-    F(IDC_C_EMAIL, email, "Email"),
+    F(IDC_C_NAME, name, TR_NOOP("Name")),          F(IDC_C_CONTACT, contact, TR_NOOP("Contact")),
+    F(IDC_C_ADDR1, address1, TR_NOOP("Address")),  F(IDC_C_ADDR2, address2, TR_NOOP("Address")),
+    F(IDC_C_ADDR3, address3, TR_NOOP("Address")),  F(IDC_C_POSTCODE, postcode, TR_NOOP("Postcode")),
+    F(IDC_C_PHONE, phone, TR_NOOP("Phone")),       F(IDC_C_MOBILE, mobile, TR_NOOP("Mobile")),
+    F(IDC_C_EMAIL, email, TR_NOOP("Email")),
 #undef F
 };
 
@@ -57,8 +57,8 @@ static INT_PTR CALLBACK customer_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         const wt_customer *c = existing(cx);
         if (cx->holder) {
             /* holders are numbered automatically */
-            ui_set_text(dlg, IDC_C_NUMBER_LBL, cx->supplier ? "Supplier no.:" : "Holder no.:");
-            ui_set_text(dlg, IDC_C_NUMBER_HINT, c ? "" : "(given when saved)");
+            ui_set_text(dlg, IDC_C_NUMBER_LBL, cx->supplier ? TR("Supplier no.:") : TR("Holder no.:"));
+            ui_set_text(dlg, IDC_C_NUMBER_HINT, c ? "" : TR("(given when saved)"));
             SendDlgItemMessageW(dlg, IDC_C_NUMBER, EM_SETREADONLY, TRUE, 0);
         }
         if (c) {
@@ -68,13 +68,13 @@ static INT_PTR CALLBACK customer_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 ui_set_text(dlg, CUST_FIELDS[i].id, (const char *)c + CUST_FIELDS[i].offset);
             if (!cx->holder && !c->phone[0]) /* older records: the mobile is the number */
                 ui_set_text(dlg, IDC_C_PHONE, c->mobile);
-            ui_set_window_text(dlg, cx->supplier ? "Edit supplier"
-                                    : cx->holder ? "Edit account holder"
-                                                 : "Edit customer");
+            ui_set_window_text(dlg, cx->supplier ? TR("Edit supplier")
+                                    : cx->holder ? TR("Edit account holder")
+                                                 : TR("Edit customer"));
         } else {
-            ui_set_window_text(dlg, cx->supplier ? "New supplier"
-                                    : cx->holder ? "New account holder"
-                                                 : "New customer");
+            ui_set_window_text(dlg, cx->supplier ? TR("New supplier")
+                                    : cx->holder ? TR("New account holder")
+                                                 : TR("New customer"));
         }
         SetFocus(GetDlgItem(dlg, IDC_C_NAME));
         return FALSE;
@@ -91,7 +91,7 @@ static INT_PTR CALLBACK customer_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (!ui_get_int(dlg, IDC_C_NUMBER, 0, 1, &num, "Customer number"))
                 return TRUE;
             if (num > (int64_t)UINT32_MAX - 1) {
-                ui_msg(dlg, MB_ICONWARNING, "The customer number is too large.");
+                ui_msg(dlg, MB_ICONWARNING, TR("The customer number is too large."));
                 return TRUE;
             }
             for (size_t i = 0; i < WT_ARRAY_LEN(CUST_FIELDS); i++) {
@@ -105,12 +105,12 @@ static INT_PTR CALLBACK customer_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             if (!cx->holder && old && !old->phone[0] && strcmp(f.phone, old->mobile) == 0)
                 f.mobile[0] = 0;
             if (!f.name[0]) {
-                ui_msg(dlg, MB_ICONWARNING, "The name is required.");
+                ui_msg(dlg, MB_ICONWARNING, TR("The name is required."));
                 SetFocus(GetDlgItem(dlg, IDC_C_NAME));
                 return TRUE;
             }
             if (f.email[0] && !strchr(f.email, '@')) {
-                ui_msg(dlg, MB_ICONWARNING, "That email address does not look right.");
+                ui_msg(dlg, MB_ICONWARNING, TR("That email address does not look right."));
                 SetFocus(GetDlgItem(dlg, IDC_C_EMAIL));
                 return TRUE;
             }
@@ -126,10 +126,10 @@ static INT_PTR CALLBACK customer_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                                         : wt_db_add_customer(&db, &f);
             if (st != WT_OK) {
                 app_abort(&db);
-                ui_error(dlg, st == WT_ERR_DUPLICATE ? "That customer number is already in use"
-                              : cx->supplier         ? "Saving the supplier failed"
-                              : cx->holder           ? "Saving the account holder failed"
-                                                     : "Saving the customer failed",
+                ui_error(dlg, st == WT_ERR_DUPLICATE ? TR("That customer number is already in use")
+                              : cx->supplier         ? TR("Saving the supplier failed")
+                              : cx->holder           ? TR("Saving the account holder failed")
+                                                     : TR("Saving the customer failed"),
                          st);
                 return TRUE;
             }
@@ -256,7 +256,7 @@ static INT_PTR CALLBACK pick_customer_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM
             int sel = ui_lv_selected(lv);
             if (sel < 0) {
                 ui_msg(dlg, MB_ICONINFORMATION,
-                       "Choose a customer from the list, or click New customer.");
+                       TR("Choose a customer from the list, or click New customer."));
                 break;
             }
             cx->chosen = (uint32_t)ui_lv_tag(lv, sel);
@@ -294,10 +294,11 @@ static void show_stock_info(HWND dlg)
     const wt_stock_item *s = picker_selected_item(dlg);
     char info[160] = "";
     if (s) {
-        char p[40] = "flexible - enter the price";
+        char p[40];
+        WT_SET(p, TR("flexible - enter the price"));
         if (s->price != WT_PRICE_FLEXIBLE)
             wt_format_fixed2(s->price, p);
-        snprintf(info, sizeof info, "%s: %lld%s%s in stock, price %s%s", s->description,
+        snprintf(info, sizeof info, TR("%s: %lld%s%s in stock, price %s%s"), s->description,
                  (long long)s->quantity, s->unit[0] ? " " : "", s->unit, s->price == WT_PRICE_FLEXIBLE ? "" :
                  g_app.snap.settings.currency, p);
     }
@@ -346,8 +347,8 @@ static INT_PTR CALLBACK pick_stock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp
         ui_set_text(dlg, IDC_P_QTY, "1");
         fill_stock_picker(dlg);
         if (g_app.snap.nstock == 0)
-            ui_set_text(dlg, IDC_P_INFO, "There is no stock yet: add items with Stock > Add "
-                                         "stock item (F4).");
+            ui_set_text(dlg, IDC_P_INFO, TR("There is no stock yet: add items with Stock > Add "
+                                         "stock item (F4)."));
         SetFocus(GetDlgItem(dlg, IDC_P_SEARCH));
         return FALSE;
     }
@@ -368,7 +369,7 @@ static INT_PTR CALLBACK pick_stock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp
         case IDOK: {
             const wt_stock_item *s = picker_selected_item(dlg);
             if (!s) {
-                ui_msg(dlg, MB_ICONINFORMATION, "Choose a stock item from the list.");
+                ui_msg(dlg, MB_ICONINFORMATION, TR("Choose a stock item from the list."));
                 break;
             }
             if (p->item_only) {
@@ -381,11 +382,11 @@ static INT_PTR CALLBACK pick_stock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp
                 !ui_get_money(dlg, IDC_P_DISCOUNT, 0, &p->discount_bp, "Discount"))
                 break;
             if (p->discount_bp > 10000) {
-                ui_msg(dlg, MB_ICONWARNING, "The discount can be at most 100%%.");
+                ui_msg(dlg, MB_ICONWARNING, TR("The discount can be at most 100%%."));
                 break;
             }
             if (s->price == WT_PRICE_FLEXIBLE && p->price < 0 && !p->price_optional) {
-                ui_msg(dlg, MB_ICONINFORMATION, "%s has a flexible price: enter the price.",
+                ui_msg(dlg, MB_ICONINFORMATION, TR("%s has a flexible price: enter the price."),
                        s->description);
                 SetFocus(GetDlgItem(dlg, IDC_P_PRICE));
                 break;
@@ -437,9 +438,9 @@ static void update_price_hint(HWND dlg)
     if (price[0])
         ui_set_text(dlg, IDC_S_INFO, "");
     else if (s->markup_bp > 0)
-        ui_set_text(dlg, IDC_S_INFO, "blank = cost + markup");
+        ui_set_text(dlg, IDC_S_INFO, TR("blank = cost + markup"));
     else
-        ui_set_text(dlg, IDC_S_INFO, "blank = flexible price");
+        ui_set_text(dlg, IDC_S_INFO, TR("blank = flexible price"));
 }
 
 static INT_PTR CALLBACK stock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
@@ -463,7 +464,7 @@ static INT_PTR CALLBACK stock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         SendDlgItemMessageW(dlg, IDC_S_DESC, EM_SETLIMITTEXT, 30, 0);
         const wt_stock_item *s = cx->number[0] ? wt_db_stock(&g_app.snap, cx->number) : NULL;
         if (s) {
-            ui_set_window_text(dlg, "Modify stock item");
+            ui_set_window_text(dlg, TR("Modify stock item"));
             ui_set_text(dlg, IDC_S_NUMBER, s->number);
             SendDlgItemMessageW(dlg, IDC_S_NUMBER, EM_SETREADONLY, TRUE, 0);
             ui_set_text(dlg, IDC_S_DESC, s->description);
@@ -480,7 +481,7 @@ static INT_PTR CALLBACK stock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             ui_set_check(dlg, IDC_S_TAXABLE, s->taxable);
             ui_set_check(dlg, IDC_S_WEB, s->web);
         } else {
-            ui_set_window_text(dlg, "Add stock item");
+            ui_set_window_text(dlg, TR("Add stock item"));
             ui_set_text(dlg, IDC_S_QTY, "0");
             ui_set_text(dlg, IDC_S_REORDER, "0");
             ui_set_check(dlg, IDC_S_TAXABLE, true);
@@ -510,7 +511,7 @@ static INT_PTR CALLBACK stock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 !ui_get_int(dlg, IDC_S_ORDER_QTY, 0, 0, &f.order_qty, "Order quantity"))
                 return TRUE;
             if (!f.description[0]) {
-                ui_msg(dlg, MB_ICONWARNING, "The description is required.");
+                ui_msg(dlg, MB_ICONWARNING, TR("The description is required."));
                 SetFocus(GetDlgItem(dlg, IDC_S_DESC));
                 return TRUE;
             }
@@ -541,8 +542,8 @@ static INT_PTR CALLBACK stock_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             }
             if (st != WT_OK) {
                 app_abort(&db);
-                ui_error(dlg, st == WT_ERR_DUPLICATE ? "That stock number is already in use"
-                                                     : "Saving the stock item failed",
+                ui_error(dlg, st == WT_ERR_DUPLICATE ? TR("That stock number is already in use")
+                                                     : TR("Saving the stock item failed"),
                          st);
                 return TRUE;
             }
@@ -580,7 +581,7 @@ static INT_PTR CALLBACK receive_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             return TRUE;
         }
         char info[128];
-        snprintf(info, sizeof info, "%s  %s\nNow in stock: %lld %s", s->number, s->description,
+        snprintf(info, sizeof info, TR("%s  %s\nNow in stock: %lld %s"), s->number, s->description,
                  (long long)s->quantity, s->unit);
         ui_set_text(dlg, IDC_S_INFO, info);
         ui_set_money(dlg, IDC_S_COST, s->cost);
@@ -596,7 +597,7 @@ static INT_PTR CALLBACK receive_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 !ui_get_money(dlg, IDC_S_COST, -1, &cost, "Cost price"))
                 return TRUE;
             if (qty <= 0) {
-                ui_msg(dlg, MB_ICONWARNING, "Enter the quantity received.");
+                ui_msg(dlg, MB_ICONWARNING, TR("Enter the quantity received."));
                 return TRUE;
             }
             wt_db db;
@@ -605,7 +606,7 @@ static INT_PTR CALLBACK receive_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             wt_stock_item *s = wt_db_stock(&db, cx->number);
             if (!s) {
                 app_abort(&db);
-                ui_msg(dlg, MB_ICONERROR, "That stock item no longer exists.");
+                ui_msg(dlg, MB_ICONERROR, TR("That stock item no longer exists."));
                 return TRUE;
             }
             s->quantity += qty;
@@ -644,9 +645,9 @@ static const int k_receipt_widths[] = {48, 42, 32};
 static void receipt_init(HWND dlg, const wt_settings *s)
 {
     ui_combo_fill_printers(dlg, IDC_ST_RPRINTER, s->receipt_printer);
-    static const char *const names[] = {"80 mm (48 characters a line)",
-                                        "80 mm (42 characters a line)",
-                                        "58 mm (32 characters a line)"};
+    static const char *const names[] = {TR_NOOP("80 mm (48 characters a line)"),
+                                        TR_NOOP("80 mm (42 characters a line)"),
+                                        TR_NOOP("58 mm (32 characters a line)")};
     int sel = -1;
     for (int i = 0; i < 3; i++) {
         ui_combo_add(dlg, IDC_ST_RWIDTH, names[i]);
@@ -655,7 +656,7 @@ static void receipt_init(HWND dlg, const wt_settings *s)
     }
     if (sel < 0) { /* set from the command line to something else */
         char other[40];
-        snprintf(other, sizeof other, "%d characters a line", s->receipt_width);
+        snprintf(other, sizeof other, TR("%d characters a line"), s->receipt_width);
         ui_combo_add(dlg, IDC_ST_RWIDTH, other);
         sel = 3;
     }
@@ -681,7 +682,7 @@ static bool receipt_read(HWND dlg, wt_settings *f)
             char *u = ui_utf8(w);
             if (!WT_SET(f->receipt_printer, u)) {
                 free(u);
-                ui_msg(dlg, MB_ICONWARNING, "That printer name is too long.");
+                ui_msg(dlg, MB_ICONWARNING, TR("That printer name is too long."));
                 return false;
             }
             free(u);
@@ -694,7 +695,7 @@ static bool receipt_read(HWND dlg, wt_settings *f)
     if (!ui_get_int(dlg, IDC_ST_RCOPIES, 1, 1, &copies, "Copies"))
         return false;
     if (copies > 5) {
-        ui_msg(dlg, MB_ICONWARNING, "Print at most 5 copies of a slip.");
+        ui_msg(dlg, MB_ICONWARNING, TR("Print at most 5 copies of a slip."));
         SetFocus(GetDlgItem(dlg, IDC_ST_RCOPIES));
         return false;
     }
@@ -718,7 +719,7 @@ static bool receipt_read(HWND dlg, wt_settings *f)
     }
     if (f->receipt_qr && !f->weblink_url[0]) {
         ui_msg(dlg, MB_ICONWARNING,
-               "Type the address of your WebLink repair status page, so the QR code knows where to go.");
+               TR("Type the address of your WebLink repair status page, so the QR code knows where to go."));
         SetFocus(GetDlgItem(dlg, IDC_ST_RQRURL));
         return false;
     }
@@ -749,11 +750,11 @@ static INT_PTR CALLBACK settings_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         ui_set_multiline(dlg, IDC_ST_CTEXT, s->contract_text, sizeof s->contract_text - 1);
         ui_set_check(dlg, IDC_ST_RCSV, s->report_csv);
         static const char *const nummode[] = {
-            "Reserve number when a ticket starts (network)",
-            "Number when saved (single computer)"};
-        static const char *const salenum[] = {"Same numbers as tickets",
-                                              "Separate: M0000001, M0000002..."};
-        static const char *const dateorder[] = {"Day/month/year", "Month/day/year"};
+            TR_NOOP("Reserve number when a ticket starts (network)"),
+            TR_NOOP("Number when saved (single computer)")};
+        static const char *const salenum[] = {TR_NOOP("Same numbers as tickets"),
+                                              TR_NOOP("Separate: M0000001, M0000002...")};
+        static const char *const dateorder[] = {TR_NOOP("Day/month/year"), TR_NOOP("Month/day/year")};
         combo_choices(dlg, IDC_ST_NUMMODE, nummode, 2, s->number_mode == WT_NUMBER_ON_SAVE);
         combo_choices(dlg, IDC_ST_SALENUM, salenum, 2, s->separate_sale_numbers);
         combo_choices(dlg, IDC_ST_DATEORDER, dateorder, 2, s->date_order == WT_DATE_MDY);
@@ -770,7 +771,7 @@ static INT_PTR CALLBACK settings_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 WT_SET(f.shop_name, shop);
                 WT_SET(f.currency, cur);
                 if (ui_print_test(dlg, &f))
-                    ui_msg(dlg, MB_ICONINFORMATION, "Test slip sent to %s.", f.receipt_printer);
+                    ui_msg(dlg, MB_ICONINFORMATION, TR("Test slip sent to %s."), f.receipt_printer);
             }
             return TRUE;
         }
@@ -803,7 +804,7 @@ static INT_PTR CALLBACK settings_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 return TRUE;
             f.report_csv = ui_get_check(dlg, IDC_ST_RCSV);
             if (f.tax_rate_bp > 10000) {
-                ui_msg(dlg, MB_ICONWARNING, "The tax rate can be at most 100%%.");
+                ui_msg(dlg, MB_ICONWARNING, TR("The tax rate can be at most 100%%."));
                 return TRUE;
             }
             f.repairs_at_cost = ui_get_check(dlg, IDC_ST_ATCOST);

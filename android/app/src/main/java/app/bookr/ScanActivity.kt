@@ -57,7 +57,7 @@ class ScanActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        title = "Scan a booking slip"
+        title = getString(R.string.scan_title)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         view = DecoratedBarcodeView(this)
@@ -65,11 +65,11 @@ class ScanActivity : AppCompatActivity() {
             listOf(BarcodeFormat.CODE_39),
             mapOf(DecodeHintType.TRY_HARDER to true),
             null, 0)
-        view.setStatusText("Hold the barcode on the booking slip inside the box")
+        view.setStatusText(getString(R.string.scan_hint))
         view.decodeContinuous(callback)
 
         val light = MaterialButton(this).apply {
-            text = "Light"
+            text = getString(R.string.scan_light)
             setOnClickListener {
                 torch = !torch
                 if (torch) view.setTorchOn() else view.setTorchOff()
@@ -98,7 +98,7 @@ class ScanActivity : AppCompatActivity() {
         if (results.firstOrNull() == PackageManager.PERMISSION_GRANTED) view.resume()
         else {
             setContentView(TextView(this).apply {
-                text = "Bookr needs the camera to scan booking slips. Allow it in the phone's settings for Bookr."
+                text = getString(R.string.scan_no_camera)
                 gravity = Gravity.CENTER
                 setPadding(64, 64, 64, 64)
             })

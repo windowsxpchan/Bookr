@@ -39,7 +39,7 @@
             android:exported="false"
             android:screenOrientation="fullUser"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
-            android:label="Bookr settings" />
+            android:label="@string/settings" />
 
         <activity
             android:name=".ScanActivity"

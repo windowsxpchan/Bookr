@@ -47,9 +47,9 @@ object AppUpdate {
                 val r = result.getOrNull()
                 val mine = currentVersion(activity)
                 when {
-                    r == null -> if (loud) toast(activity, "Couldn't reach GitHub to check for updates.")
+                    r == null -> if (loud) toast(activity, activity.getString(R.string.upd_unreachable))
                     newer(r.version, mine) -> offer(activity, r, mine)
-                    loud -> toast(activity, "You have the latest version of the app ($mine).")
+                    loud -> toast(activity, activity.getString(R.string.upd_latest, mine))
                 }
             }
         }.start()
@@ -108,35 +108,34 @@ object AppUpdate {
 
     private fun offer(activity: Activity, r: Release, mine: String) {
         MaterialAlertDialogBuilder(activity)
-            .setTitle("Update the Bookr app?")
-            .setMessage("Version ${r.version} of the app is out (this phone has $mine). " +
-                    "It downloads from GitHub and installs over this one, keeping its settings.")
-            .setPositiveButton("Update") { _, _ -> download(activity, r) }
-            .setNegativeButton("Not now", null)
+            .setTitle(R.string.upd_title)
+            .setMessage(activity.getString(R.string.upd_message, r.version, mine))
+            .setPositiveButton(R.string.upd_update) { _, _ -> download(activity, r) }
+            .setNegativeButton(R.string.upd_not_now, null)
             .show()
     }
 
     private fun download(activity: Activity, r: Release) {
         val app = activity.applicationContext
         if (Build.VERSION.SDK_INT >= 26 && !app.packageManager.canRequestPackageInstalls()) {
-            toast(activity, "Allow Bookr to install apps, then go back and tap Update again.")
+            toast(activity, activity.getString(R.string.upd_allow))
             activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                 Uri.parse("package:${app.packageName}")))
             asked = false // ask again when the list comes back
             return
         }
-        toast(activity, "Downloading the update…")
+        toast(activity, activity.getString(R.string.upd_downloading))
         Thread {
             val error = runCatching {
                 val apk = get(r.url, MAX_APK)
-                if (r.size > 0 && apk.size.toLong() != r.size) throw Exception("The download was incomplete.")
+                if (r.size > 0 && apk.size.toLong() != r.size) throw Exception(app.getString(R.string.upd_incomplete))
                 if (r.sha.isNotEmpty()) {
                     val hex = MessageDigest.getInstance("SHA-256").digest(apk).joinToString("") { "%02x".format(it) }
-                    if (hex != r.sha) throw Exception("The download didn't match its checksum, so it wasn't used.")
+                    if (hex != r.sha) throw Exception(app.getString(R.string.upd_checksum))
                 }
                 install(app, apk)
             }.exceptionOrNull()
-            if (error != null) ui.post { toast(app, error.message ?: "The update couldn't be downloaded.") }
+            if (error != null) ui.post { toast(app, app.getString(R.string.upd_failed)) }
         }.start()
     }
 
@@ -172,8 +171,8 @@ object AppUpdate {
                 }
                 PackageInstaller.STATUS_SUCCESS -> {}
                 PackageInstaller.STATUS_FAILURE_ABORTED -> {}
-                else -> toast(c, "The update wasn't installed: " +
-                        (i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "unknown error"))
+                else -> toast(c, c.getString(R.string.upd_not_installed,
+                        i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: c.getString(R.string.upd_unknown_error)))
             }
         }
     }
