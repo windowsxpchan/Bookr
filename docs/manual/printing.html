@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.21.0</span></div>
+<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.21.1</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -42,7 +42,7 @@
   <div class="main" role="main">
 <h1>Receipt printer</h1>
 <p class="lead">Print booking slips on a 58 or 80 mm thermal receipt printer.</p>
-<p>When a repair is booked in, Bookr can print a slip for the customer: your shop name and address, the ticket number (large, and as a barcode), the date and time it was booked in, the collect-on date, the customer, the item, its password and fault, the <b>estimated cost</b>, any deposit and charges, and your terms.</p>
+<p>When a repair is booked in, Bookr can print a slip for the customer: your shop name and address, the ticket number (large, and as a barcode), the date and time it was booked in, the collect-on date, the customer, the item, its password and fault, the <b>estimated cost</b>, any deposit and charges, and your terms, and a QR code the customer scans to track their repair.</p>
 
 <h2>Setting up</h2>
 <ol class="steps">
@@ -53,10 +53,34 @@
   <li>Tick <span class="ui">Print a slip when a new ticket is saved</span> to print automatically, and <span class="ui">Cut the paper</span> if the printer has a cutter.</li>
   <li>Tick <span class="ui">Print the text as a picture</span> if your slips need the euro sign, or letters such as &#322;, &#337;, &#351;, Greek or Cyrillic. Bookr then draws each line with a Windows font and sends it as a picture, so every character prints as typed. Barcodes and QR codes are unchanged. Picture slips take a moment longer to print.</li>
   <li>Type your terms and conditions in the <span class="ui">Footer</span> box.</li>
-  <li>To print a QR code customers can scan to track their repair, open the <span class="ui">Repair tracking</span> section, tick <span class="ui">Print a QR code customers scan to track their repair</span> and type the address of your WebLink repair status page in <span class="ui">WebLink page</span>, for example <code>https://www.myshop.co.uk/repairs/</code>. The code opens that page with the ticket number and the last 4 digits of the customer's phone number already filled in, so their repair shows straight away. Tickets whose customer has no phone number get no QR code, because the status page needs those digits.</li>
+  <li>To print a QR code customers can scan to track their repair, see <a href="#qr">QR code</a> below.</li>
   <li>Press <span class="ui">Print test slip</span>.</li>
 </ol>
 <div class="tip"><p>On the test slip, the line of numbers should fit on one line. If it wraps, choose "80 mm (42 characters a line)".</p></div>
+
+<h2 id="qr">QR code: customers track their repair</h2>
+<p>Bookr can print a QR code at the bottom of each booking slip, under the words "Scan to track your repair". The customer scans it with their phone's camera and their repair's status page opens on your website. They don't have to type the ticket number or anything else, and they can check again whenever they like.</p>
+<h3>What you need</h3>
+<ul>
+  <li><b>The WebLink pages on your website</b>, with the files kept up to date. See <a href="setup.html#weblink">WebLink</a>; the easiest way is to let Bookr upload them by FTP after every change.</li>
+  <li><b>A receipt printer that prints QR codes.</b> Most ESC/POS thermal printers do. Print a slip and scan it to check.</li>
+</ul>
+<h3>Turning it on</h3>
+<ol class="steps">
+  <li>Open <span class="ui">Setup &gt; Settings</span> and choose the <span class="ui">Repair tracking</span> section.</li>
+  <li>Tick <span class="ui">Print a QR code customers scan to track their repair</span>.</li>
+  <li>In <span class="ui">WebLink page</span>, type the address of your repair status page, for example <code>https://www.myshop.co.uk/repairs/</code>.</li>
+  <li>Press <span class="ui">Save</span>, then print a slip and scan the code with your own phone to check it opens the right page.</li>
+</ol>
+<h3>How it works</h3>
+<p>The code holds your WebLink page's address with the ticket number and the last 4 digits of the customer's phone number added, for example <code>https://www.myshop.co.uk/repairs/?ticket=00000178&amp;tel=7890</code>. The status page fills these in and shows the repair straight away: its status, the device, the fault, the estimated cost and the notes. Nobody else's repair can be seen without the right ticket number and phone digits.</p>
+<ul>
+  <li><b>No phone number, no code.</b> A ticket whose customer has no phone or mobile number gets no QR code, because the status page needs those 4 digits.</li>
+  <li><b>Counter sales</b> never get a code: there is no repair to follow.</li>
+  <li><b>Changing the customer's number</b> after the slip was printed means the old code no longer matches. Press <span class="ui">Print slip</span> to give them a new one.</li>
+  <li>With <span class="ui">Print the text as a picture</span> ticked, the QR code still prints the same way.</li>
+</ul>
+<div class="tip"><p>The QR code is separate from the barcode under the ticket number. The barcode is for your staff: scan it with the <a href="phone-app.html">phone app</a> to open the ticket.</p></div>
 
 <h2>Printing a slip</h2>
 <ul>
@@ -70,7 +94,7 @@
 <p>Almost any thermal receipt printer: Bookr sends standard ESC/POS commands, which Epson TM, Star, Xprinter, Rongta, Munbyn and most others understand. Normally the text uses the printer's own characters, so £ and the common accented letters print but the euro sign prints as "EUR". Tick <span class="ui">Print the text as a picture</span> to print every character, the euro sign included; the printer needs to support ESC/POS raster pictures (GS v 0), which nearly all thermal printers made in the last 15 years do.</p>
 
 <div class="pager"><a class="prev" href="setup.html">&larr; Settings and password</a> <a class="next" href="data.html">Your data &rarr;</a></div>
-<div class="foot">Bookr 0.21.0</div>
+<div class="foot">Bookr 0.21.1</div>
   </div>
 </div>
 <script type="text/javascript" src="search-index.js"></script>
