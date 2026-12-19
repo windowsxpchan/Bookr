@@ -43,15 +43,36 @@ the old till PC under the counter to the newest laptop.
 
 ## ✨ Highlights
 
-| | |
-|---|---|
-| 🧾 **Book it in, fast** | Customer, device, fault, password and estimate on one screen. The booking slip prints straight to an 80 mm receipt printer, with a barcode for the bench and a QR code the customer scans to track their repair. |
-| 📱 **Technicians stay in the loop** | Every PC on the shop's network can open the tickets in a browser, and the Android app pings technicians about new repairs and reminds them about ones still in progress. Scan a slip's barcode to jump straight to the ticket. |
-| 🌍 **Speaks your language** | English, Deutsch, Español, Français, Italiano, Português, Polski, Nederlands and Türkçe, on screen, on paper and on the phone. Accents and the € sign print as a picture on any receipt printer. |
-| 🌐 **Your website knows too** | WebLink pages show repair status and stock on the shop's own website, uploaded by FTP whenever a ticket changes. |
-| 💷 **Gets you paid** | Counter sales, lay-bys, quotations, service contracts, accounts, invoices, statements and reports. |
-| 🌙 **Easy on the eyes** | Dark by default, light when you want it, big home-screen buttons and keyboard shortcuts for the everyday jobs. |
-| 🔄 **Looks after itself** | Updates itself from GitHub, backs up and restores your data, and imports your old WorkTracer data. |
+<table>
+  <tr>
+    <td width="28%">🧾 <b>Book it in, fast</b></td>
+    <td>Customer, device, fault, password and estimate on one screen. The booking slip prints straight to an 80 mm receipt printer, with a barcode for the bench and a QR code the customer scans to track their repair.</td>
+  </tr>
+  <tr>
+    <td width="28%">📱 <b>Technicians stay in the loop</b></td>
+    <td>Every PC on the shop's network can open the tickets in a browser, and the Android app pings technicians about new repairs and reminds them about ones still in progress. Scan a slip's barcode to jump straight to the ticket.</td>
+  </tr>
+  <tr>
+    <td width="28%">🌍 <b>Speaks your language</b></td>
+    <td>English, Deutsch, Español, Français, Italiano, Português, Polski, Nederlands and Türkçe, on screen, on paper and on the phone. Accents and the € sign print as a picture on any receipt printer.</td>
+  </tr>
+  <tr>
+    <td width="28%">🌐 <b>Your website knows too</b></td>
+    <td>WebLink pages show repair status and stock on the shop's own website, uploaded by FTP whenever a ticket changes.</td>
+  </tr>
+  <tr>
+    <td width="28%">💷 <b>Gets you paid</b></td>
+    <td>Counter sales, lay-bys, quotations, service contracts, accounts, invoices, statements and reports.</td>
+  </tr>
+  <tr>
+    <td width="28%">🌙 <b>Easy on the eyes</b></td>
+    <td>Dark by default, light when you want it, big home-screen buttons and keyboard shortcuts for the everyday jobs.</td>
+  </tr>
+  <tr>
+    <td width="28%">🔄 <b>Looks after itself</b></td>
+    <td>Updates itself from GitHub, backs up and restores your data, and imports your old WorkTracer data.</td>
+  </tr>
+</table>
 
 ## 🧰 Everything it does
 
