@@ -11,9 +11,26 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/windowsxpchan/Bookr/releases/latest">Download</a> ·
-  <a href="https://windowsxpchan.github.io/Bookr/manual/">Manual</a> ·
-  <a href="docs/Bookr-manual.pdf">PDF manual</a>
+  <a href="https://github.com/windowsxpchan/Bookr/releases/latest"><img src="https://img.shields.io/github/v/release/windowsxpchan/Bookr?style=for-the-badge&label=release&color=e8d44d&labelColor=1f1f1f" alt="Latest release"></a>
+  <a href="https://github.com/windowsxpchan/Bookr/releases"><img src="https://img.shields.io/github/downloads/windowsxpchan/Bookr/total?style=for-the-badge&color=e8d44d&labelColor=1f1f1f" alt="Downloads"></a>
+  <a href="https://windowsxpchan.github.io/Bookr/manual/"><img src="https://img.shields.io/badge/manual-online-e8d44d?style=for-the-badge&labelColor=1f1f1f" alt="Manual"></a>
+  <br>
+  <img src="https://img.shields.io/badge/Windows-7%20%E2%86%92%2011-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows 7 to 11">
+  <img src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8 and later">
+  <img src="https://img.shields.io/badge/C17-no%20dependencies-A8B9CC?style=flat-square&logo=c&logoColor=white" alt="C17, no dependencies">
+  <img src="https://img.shields.io/badge/languages-9-ff8c42?style=flat-square" alt="9 languages">
+  <img src="https://img.shields.io/badge/32%20%26%2064--bit-yes-555?style=flat-square" alt="32- and 64-bit">
+  <img src="https://img.shields.io/github/last-commit/windowsxpchan/Bookr?style=flat-square&color=555" alt="Last commit">
+</p>
+
+<p align="center">
+  <a href="https://github.com/windowsxpchan/Bookr/releases/latest"><b>⬇️ Download</b></a> ·
+  <a href="https://windowsxpchan.github.io/Bookr/manual/"><b>📖 Manual</b></a> ·
+  <a href="docs/Bookr-manual.pdf"><b>🖨️ PDF manual</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/manual/img/home.png" alt="Bookr's home screen" width="820">
 </p>
 
 ---
@@ -21,9 +38,22 @@
 Bookr is a work ticket tracker for repair shops: book repairs in, print a
 booking slip, track the work, tell the customer when it's ready, and take
 the payment. It is written in modern portable C (C17) with no third-party
-libraries, and runs on Windows 7 and later.
+libraries, comes as a small download, and runs on Windows 7 and later, from
+the old till PC under the counter to the newest laptop.
 
-**Current version: 0.20.** It covers:
+## ✨ Highlights
+
+| | |
+|---|---|
+| 🧾 **Book it in, fast** | Customer, device, fault, password and estimate on one screen. The booking slip prints straight to an 80 mm receipt printer, with a barcode for the bench and a QR code the customer scans to track their repair. |
+| 📱 **Technicians stay in the loop** | Every PC on the shop's network can open the tickets in a browser, and the Android app pings technicians about new repairs and reminds them about ones still in progress. Scan a slip's barcode to jump straight to the ticket. |
+| 🌍 **Speaks your language** | English, Deutsch, Español, Français, Italiano, Português, Polski, Nederlands and Türkçe, on screen, on paper and on the phone. Accents and the € sign print as a picture on any receipt printer. |
+| 🌐 **Your website knows too** | WebLink pages show repair status and stock on the shop's own website, uploaded by FTP whenever a ticket changes. |
+| 💷 **Gets you paid** | Counter sales, lay-bys, quotations, service contracts, accounts, invoices, statements and reports. |
+| 🌙 **Easy on the eyes** | Dark by default, light when you want it, big home-screen buttons and keyboard shortcuts for the everyday jobs. |
+| 🔄 **Looks after itself** | Updates itself from GitHub, backs up and restores your data, and imports your old WorkTracer data. |
+
+## 🧰 Everything it does
 
 - **Repairs:** work tickets, booking slips on a receipt printer (with a QR
   code customers scan to track their repair), quotations, service contracts,
@@ -36,6 +66,26 @@ libraries, and runs on Windows 7 and later.
   status and stock on the shop website, kept up to date by FTP
 - **Looking after the data:** backup and restore, importing from the old
   WorkTracer, and automatic updates from GitHub
+- **Languages:** nine of them, for the program, the slips and the phone app
+
+<table>
+  <tr>
+    <td><img src="docs/manual/img/ticket.png" alt="A work ticket"></td>
+    <td><img src="docs/manual/img/ticket-list.png" alt="The ticket list"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>A work ticket</sub></td>
+    <td align="center"><sub>Every ticket, coloured by state</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/manual/img/stock.png" alt="Stock"></td>
+    <td><img src="docs/manual/img/reports.png" alt="Reports"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Stock</sub></td>
+    <td align="center"><sub>Reports</sub></td>
+  </tr>
+</table>
 
 There are two programs, and both use the same data folder:
 
