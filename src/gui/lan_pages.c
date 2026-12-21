@@ -5,6 +5,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+#include "activity.h"
 #include "i18n.h"
 #include "lan.h"
 
@@ -456,12 +457,27 @@ static const char *status_text(wt_status st)
     }
 }
 
+/* Who the activity log names for changes made from this browser. */
+static void set_actor(const lan_req *r, wt_db *db)
+{
+    char who[WT_ACTIVITY_WHO];
+    if (r->who[0])
+        snprintf(who, sizeof who, "%s (network)", r->who);
+    else
+        WT_SET(who, "Network ticket view");
+    wt_db_set_actor(db, who);
+}
+
 static bool open_db(lan_req *r, wt_db *db, bool write)
 {
     wt_db_error e = {0};
     wt_status st = wt_db_open(db, r->dir, write, &e);
-    if (st == WT_OK)
+    if (st == WT_OK) {
+        if (write) {
+            set_actor(r, db);
+        }
         return true;
+    }
     if (e.file && e.line)
         lan_error_page(r, 503, "The tickets couldn't be opened: %s line %zu: %s.", e.file,
                        e.line, status_text(st));
@@ -632,6 +648,40 @@ static void route_tickets(lan_req *r)
 static const char *const k_statuses[] = {"In progress", "Waiting for parts",
                                          "Waiting for approval", "Work complete",
                                          "Ready for collection"};
+
+/* The ticket's history card: the last few changes, or all with ?history=all. */
+static void history_card(lan_req *r, const wt_db *db, const char *no)
+{
+    wt_activity *list;
+    size_t n;
+    if (wt_activity_load(db->dir, no, &list, &n) != WT_OK)
+        return;
+    bool all = strcmp(PV(r, "history", ""), "all") == 0;
+    size_t shown = all || n <= 10 ? n : 10;
+    out(r, "<div class=\"card\" id=\"history\"><h2>History</h2>");
+    if (!n) {
+        out(r, "<p class=\"muted\" style=\"margin:0\">No changes recorded yet.</p></div>");
+        return;
+    }
+    out(r, "<div class=\"scroll\"><table class=\"list hist\"><tr><th>When</th><th>Who</th>"
+           "<th>Change</th></tr>");
+    for (size_t k = 0; k < shown; k++) {
+        const wt_activity *a = &list[n - 1 - k]; /* newest first */
+        char d[9], t[6], text[1200];
+        wt_date_format_short(a->date, db->settings.date_order, d);
+        wt_time_format(a->time, t);
+        wt_activity_text(a, &db->settings, text, sizeof text);
+        out(r, "<tr><td class=\"nw\">%s %s</td>", d, t);
+        out(r, "<td>%s</td>", E(a->who));
+        out(r, "<td>%s</td></tr>", E(text));
+    }
+    out(r, "</table></div>");
+    if (shown < n)
+        out(r, "<p class=\"small\" style=\"margin:8px 0 0\"><a href=\"/ticket?no=%s&amp;history=all"
+               "#history\">Show all %zu changes</a></p>", no, n);
+    out(r, "</div>");
+    wt_activity_free(list, n);
+}
 
 static void route_ticket(lan_req *r)
 {
@@ -844,7 +894,9 @@ static void route_ticket(lan_req *r)
                "p.value=p.getAttribute('data-rate');}</script>",
             t->number, rate);
     }
-    out(r, "</div><p><a href=\"/tickets\">&larr; Back to the tickets</a></p>");
+    out(r, "</div>");
+    history_card(r, &db, t->number);
+    out(r, "<p><a href=\"/tickets\">&larr; Back to the tickets</a></p>");
     live_script(r, true);
     page_end(r);
     wt_db_close(&db);
@@ -898,8 +950,10 @@ static void route_note(lan_req *r)
     wt_ticket *t = ticket_for_change(r, &db, no);
     if (!t)
         return;
-    if (P(r, "who"))
+    if (P(r, "who")) {
         remember_who(r, P(r, "who"));
+        set_actor(r, &db);
+    }
 
     /* the note, without tabs or other control characters, line breaks kept */
     const char *in = PV(r, "note", "");

@@ -1291,3 +1291,32 @@ The setup password, staff passwords and what needs one.	A palavra-passe de confi
 Email, WhatsApp and text messages to customers.	E-mail, WhatsApp e SMS para os clientes.
 Tickets in a browser on the shop's other PCs, and the Android app.	As fichas num navegador nos outros PCs da loja, e a app Android.
 Language and dark mode are in the Setup menu.	O idioma e o modo escuro estão no menu Configuração.
+%s changed	%s alterada
+&History...	&Histórico...
+(blank)	(vazio)
+Charge added: %s %s	Item adicionado: %s %s
+Charge removed: %s %s	Item removido: %s %s
+Collected	Recolhido
+Collected unticked	Recolhido desmarcado
+Collection time	Hora de recolha
+Customer: %s → %s	Cliente: %s → %s
+History	Histórico
+Marked as priority	Marcado como prioritário
+Marked collected	Marcado como recolhido
+Marked work complete	Marcado como trabalho concluído
+No changes recorded yet.	Ainda não há alterações registadas.
+Note added: %s	Nota adicionada: %s
+Note changed: %s → %s	Nota alterada: %s → %s
+Note deleted: %s	Nota apagada: %s
+Payment cancelled: %s, %s	Pagamento cancelado: %s, %s
+Payment taken: %s, %s	Pagamento recebido: %s, %s
+Priority removed	Prioridade retirada
+The history couldn't be read.	Não foi possível ler o histórico.
+Ticket %s, %s: every change, newest first.	Ficha %s, %s: todas as alterações, as mais recentes primeiro.
+Ticket %s: no changes recorded yet.	Ficha %s: ainda não há alterações registadas.
+Ticket closed: %s, %s	Ficha fechada: %s, %s
+Ticket deleted	Ficha apagada
+Ticket history	Histórico da ficha
+Ticket reopened	Ficha reaberta
+When	Quando
+Work complete unticked	Trabalho concluído desmarcado

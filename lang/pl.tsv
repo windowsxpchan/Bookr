@@ -1291,3 +1291,32 @@ The setup password, staff passwords and what needs one.	Hasło ustawień, hasła
 Email, WhatsApp and text messages to customers.	E-mail, WhatsApp i SMS do klientów.
 Tickets in a browser on the shop's other PCs, and the Android app.	Zlecenia w przeglądarce na innych komputerach w sklepie oraz aplikacja na Androida.
 Language and dark mode are in the Setup menu.	Język i tryb ciemny są w menu Ustawienia.
+%s changed	Zmieniono: %s
+&History...	&Historia...
+(blank)	(puste)
+Charge added: %s %s	Dodano pozycję: %s %s
+Charge removed: %s %s	Usunięto pozycję: %s %s
+Collected	Odebrane
+Collected unticked	Odznaczono odebranie
+Collection time	Godzina odbioru
+Customer: %s → %s	Klient: %s → %s
+History	Historia
+Marked as priority	Oznaczono jako pilne
+Marked collected	Oznaczono jako odebrane
+Marked work complete	Oznaczono jako ukończone
+No changes recorded yet.	Brak zapisanych zmian.
+Note added: %s	Dodano notatkę: %s
+Note changed: %s → %s	Zmieniono notatkę: %s → %s
+Note deleted: %s	Usunięto notatkę: %s
+Payment cancelled: %s, %s	Anulowano płatność: %s, %s
+Payment taken: %s, %s	Przyjęto płatność: %s, %s
+Priority removed	Usunięto pilność
+The history couldn't be read.	Nie udało się odczytać historii.
+Ticket %s, %s: every change, newest first.	Zlecenie %s, %s: wszystkie zmiany, najnowsze na górze.
+Ticket %s: no changes recorded yet.	Zlecenie %s: brak zapisanych zmian.
+Ticket closed: %s, %s	Zamknięto zlecenie: %s, %s
+Ticket deleted	Usunięto zlecenie
+Ticket history	Historia zlecenia
+Ticket reopened	Ponownie otwarto zlecenie
+When	Kiedy
+Work complete unticked	Odznaczono ukończenie

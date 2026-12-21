@@ -46,6 +46,7 @@
 %s (account holder %u)
 %s (error %lu).
 %s (internet error %lu).
+%s changed
 %s has a flexible price: enter the price.
 %s has already been paid: the fee can't be less.
 %s has no email address. Add one on the customer's details, or use WhatsApp or a text.
@@ -129,6 +130,7 @@
 &Folder:
 &From:
 &Help
+&History...
 &Holidays and breaks...
 &Import old WorkTracer data...
 &Install updates automatically
@@ -235,6 +237,7 @@
 (add any lay-by surcharge)
 (blank = next number)
 (blank = none)
+(blank)
 (choose the customer)
 (clocked on)
 (given when saved)
@@ -385,6 +388,8 @@ Category
 Change
 Change the order line
 Changing the line failed
+Charge added: %s %s
+Charge removed: %s %s
 Charge stock used on &repairs at cost price
 Charges
 Charges (saved as soon as you add or remove them; * = not taxed):
@@ -443,7 +448,10 @@ Closing the ticket failed: %s.
 Co&ntracts
 Collect on
 Collect on:
+Collected
 Collected on
+Collected unticked
+Collection time
 Commission
 Commission is a percentage, up to 100.
 Complete
@@ -493,6 +501,7 @@ Customer no.:
 Customer number
 Customer:
 Customer: %s (%u)
+Customer: %s → %s
 Customer: walk-in
 Customers
 Customers can follow their repair on your shop's website with the WebLink pages.
@@ -599,6 +608,7 @@ Give the FTP server to upload automatically.
 Give the time, such as 1:30 or 1.5 hours.
 Go back
 Group
+History
 Holder
 Holder no.:
 Holiday
@@ -660,7 +670,10 @@ Manufacturer
 Mark not complete
 Mark work complete
 Marked as not complete.
+Marked as priority
 Marked as work complete.
+Marked collected
+Marked work complete
 Markup
 Merchandise sale
 Message
@@ -695,6 +708,7 @@ New ticket
 New work ticket (F2)
 No account matches. Untick "Only accounts that owe money" to see them all.
 No accounts yet. A ticket goes on account when it is closed with the payment method "Post to account".
+No changes recorded yet.
 No employees yet: press Employees... to add them.
 No notes yet.
 No payments have been taken on this account.
@@ -707,7 +721,10 @@ Not notified yet.
 Not yet
 Note
 Note added.
+Note added: %s
+Note changed: %s → %s
 Note deleted.
+Note deleted: %s
 Note saved.
 Notes
 Noti&fy...
@@ -769,8 +786,10 @@ Passwords
 Paying
 Payment
 Payment &method:
+Payment cancelled: %s, %s
 Payment method
 Payment of %s by %s recorded for %d ticket%s.
+Payment taken: %s, %s
 Payment: %s\nfor %d ticket%s
 Payments
 Payments have been taken on this contract, so it is kept as a record. Open it to cancel it instead.
@@ -810,6 +829,7 @@ Printer test
 Printer:
 Priority
 Priority job
+Priority removed
 Problem
 QUOTATIONS
 Qty
@@ -1090,6 +1110,7 @@ The fault
 The fault can't be empty.
 The fee can't be negative.
 The first payment is more than the price.
+The history couldn't be read.
 The holiday must end on or after its first day.
 The item can be released once it is paid for in full. Still to pay: %s.
 The language couldn't be saved.
@@ -1177,11 +1198,17 @@ Ticket
 Ticket %s
 Ticket %s deleted. %zu stock item%s went back into stock.
 Ticket %s has an account payment against it. Cancel the payment first (Accounts > Cancel payment).
+Ticket %s, %s: every change, newest first.
 Ticket %s, %s\n%s%s%s%s%s
+Ticket %s: no changes recorded yet.
 Ticket %s: the amount must be more than 0 and at most %s, the amount due.
 Ticket &numbering:
+Ticket closed: %s, %s
+Ticket deleted
 Ticket details saved.
+Ticket history
 Ticket number
+Ticket reopened
 Ticket, customer, phone or device
 Tickets
 Tickets and numbering
@@ -1239,6 +1266,7 @@ What's new in Bookr
 WhatsApp &country code:
 WhatsApp couldn't be opened.
 WhatsApp opens with the message for %s. Did you send it?
+When
 Who
 Windows is using a high-contrast theme, so Bookr uses its colours.
 With no password, anyone on the shop network can read and change the tickets. Use no password?
@@ -1246,6 +1274,7 @@ Wor&k / notes:
 Work
 Work / notes
 Work complete
+Work complete unticked
 Work is booked for %s. Remove or move it in the scheduler first.
 Work required
 Work required: %s

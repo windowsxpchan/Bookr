@@ -1,5 +1,6 @@
 /* Bookr command-line front end. */
 #include "publish.h"
+#include "activity.h"
 #include "args.h"
 #include "backup.h"
 #include "import_old.h"
@@ -368,8 +369,15 @@ static int open_db(wt_db *db, const char *dir, bool for_write)
 {
     wt_db_error err;
     wt_status st = wt_db_open(db, dir, for_write, &err);
-    if (st == WT_OK)
+    if (st == WT_OK) {
+        if (for_write) {
+            char pc[32], who[WT_ACTIVITY_WHO];
+            wt_computer_name(pc, sizeof pc);
+            snprintf(who, sizeof who, "%s (command line)", pc[0] ? pc : "Bookr");
+            wt_db_set_actor(db, who);
+        }
         return 0;
+    }
     if (err.file && err.line)
         fprintf(stderr, "bookr-cli: %s line %zu: %s\n", err.file, err.line, wt_status_str(st));
     else if (err.file)
@@ -807,6 +815,30 @@ static int cmd_printer(cmd_ctx *cx)
     return rc;
 }
 
+/* Every change on a ticket, oldest first; deleted tickets have one too. */
+static int print_history(const wt_db *db, const char *number)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    if (wt_ticket_normalize_no(number, no) != WT_OK)
+        return fail(number, WT_ERR_INVALID);
+    wt_activity *list;
+    size_t n;
+    wt_status st = wt_activity_load(db->dir, no, &list, &n);
+    if (st != WT_OK)
+        return fail("activity.tsv", st);
+    if (n == 0)
+        printf("No changes recorded for ticket %s.\n", no);
+    for (size_t i = 0; i < n; i++) {
+        char d[11], t[6], text[1200];
+        wt_date_format(list[i].date, d);
+        wt_time_format(list[i].time, t);
+        wt_activity_text(&list[i], &db->settings, text, sizeof text);
+        printf("%s %s  %-24s %s\n", d, t, list[i].who, text);
+    }
+    wt_activity_free(list, n);
+    return 0;
+}
+
 static int cmd_ticket(cmd_ctx *cx)
 {
     const wt_args *a = &cx->args;
@@ -814,7 +846,8 @@ static int cmd_ticket(cmd_ctx *cx)
         return usage_error("ticket: expected a subcommand");
     const char *sub = a->pos[0];
     bool reading = strcmp(sub, "show") == 0 || strcmp(sub, "find") == 0 ||
-                   strcmp(sub, "list") == 0 || strcmp(sub, "print") == 0;
+                   strcmp(sub, "list") == 0 || strcmp(sub, "print") == 0 ||
+                   strcmp(sub, "history") == 0;
     wt_db db;
     if (open_db(&db, cx->dir, !reading))
         return 1;
@@ -832,6 +865,8 @@ static int cmd_ticket(cmd_ctx *cx)
             rc = usage_error("usage: ticket find TEXT");
         else if (wt_db_find_tickets(&db, a->pos[1], print_ticket_line, &lc) == 0)
             printf("No matching tickets.\n");
+    } else if (strcmp(sub, "history") == 0) {
+        rc = a->npos == 2 ? print_history(&db, a->pos[1]) : usage_error("usage: ticket history NUMBER");
     } else {
         /* everything else acts on one ticket */
         wt_ticket *t = a->npos >= 2 ? wt_db_ticket(&db, a->pos[1]) : NULL;
@@ -3855,6 +3890,7 @@ static void print_help(void)
          "                      --collect --collect-time --priority (toggles)]\n"
          "  ticket status NUMBER TEXT              e.g. \"Waiting for parts\"\n"
          "  ticket delete NUMBER --yes             delete it; its stock goes back into stock\n"
+         "  ticket history NUMBER                  who changed what on it, and when\n"
          "  ticket complete NUMBER                 work done, ready for collection\n"
          "  ticket pending NUMBER                  undo \"complete\"\n"
          "  ticket note NUMBER TEXT                add a line to the notes\n"

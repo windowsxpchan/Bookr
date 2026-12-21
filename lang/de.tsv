@@ -1291,3 +1291,32 @@ The setup password, staff passwords and what needs one.	Das Einrichtungspasswort
 Email, WhatsApp and text messages to customers.	E-Mail, WhatsApp und SMS an Kunden.
 Tickets in a browser on the shop's other PCs, and the Android app.	Aufträge im Browser auf den anderen PCs im Geschäft und die Android-App.
 Language and dark mode are in the Setup menu.	Sprache und Dunkelmodus finden Sie im Menü Einrichtung.
+%s changed	%s geändert
+&History...	&Verlauf...
+(blank)	(leer)
+Charge added: %s %s	Posten hinzugefügt: %s %s
+Charge removed: %s %s	Posten entfernt: %s %s
+Collected	Abgeholt
+Collected unticked	Abgeholt zurückgenommen
+Collection time	Abholzeit
+Customer: %s → %s	Kunde: %s → %s
+History	Verlauf
+Marked as priority	Als dringend markiert
+Marked collected	Als abgeholt markiert
+Marked work complete	Als fertig markiert
+No changes recorded yet.	Noch keine Änderungen erfasst.
+Note added: %s	Notiz hinzugefügt: %s
+Note changed: %s → %s	Notiz geändert: %s → %s
+Note deleted: %s	Notiz gelöscht: %s
+Payment cancelled: %s, %s	Zahlung storniert: %s, %s
+Payment taken: %s, %s	Zahlung erhalten: %s, %s
+Priority removed	Dringend entfernt
+The history couldn't be read.	Der Verlauf konnte nicht gelesen werden.
+Ticket %s, %s: every change, newest first.	Auftrag %s, %s: jede Änderung, neueste zuerst.
+Ticket %s: no changes recorded yet.	Auftrag %s: noch keine Änderungen erfasst.
+Ticket closed: %s, %s	Auftrag abgeschlossen: %s, %s
+Ticket deleted	Auftrag gelöscht
+Ticket history	Auftragsverlauf
+Ticket reopened	Auftrag wieder geöffnet
+When	Wann
+Work complete unticked	Fertig zurückgenommen

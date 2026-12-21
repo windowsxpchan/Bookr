@@ -227,6 +227,7 @@ BEGIN
 
     PUSHBUTTON      "Print slip", IDC_T_PRINT, 7, 287, 72, 14
     PUSHBUTTON      "&Notify...", IDC_T_NOTIFY, 83, 287, 56, 14
+    PUSHBUTTON      "&History...", IDC_T_HISTORY, 143, 287, 56, 14
     DEFPUSHBUTTON   "Save", IDOK, 223, 287, 50, 14
     PUSHBUTTON      "Close tic&ket...", IDC_T_CLOSE, 277, 287, 60, 14
     PUSHBUTTON      "Reo&pen", IDC_T_REOPEN, 277, 287, 60, 14
@@ -1177,6 +1178,16 @@ BEGIN
     LTEXT           "Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.", -1, 7, 68, 286, 18
     DEFPUSHBUTTON   "Back &up now", IDOK, 179, 91, 60, 14
     PUSHBUTTON      "Close", IDCANCEL, 243, 91, 50, 14
+END
+
+IDD_HISTORY DIALOGEX 0, 0, 440, 240
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Ticket history"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_HI_HEAD, 7, 7, 426, 18
+    CONTROL         "", IDC_HI_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 7, 28, 426, 186
+    DEFPUSHBUTTON   "Close", IDCANCEL, 383, 219, 50, 14
 END
 
 IDD_NOTIFY DIALOGEX 0, 0, 320, 196

@@ -161,6 +161,16 @@ typedef struct {
     size_t nlaybys, caplaybys;
     wt_layby_payment *layby_payments;
     size_t nlayby_payments, caplayby_payments;
+
+    /* the activity log (activity.h): who saves the next change, and a copy of
+     * the tickets and payments as opened, to compare with when saved */
+    char actor[48];
+    wt_ticket *log_tickets;
+    size_t nlog_tickets;
+    wt_payment *log_payments;
+    size_t nlog_payments;
+    bool log_snapshot;
+    bool log_cleared; /* the tickets were cleared: start the log afresh */
 } wt_db;
 
 /* Create the folder (if needed) and write default settings when absent. */

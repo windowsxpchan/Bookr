@@ -486,6 +486,7 @@ static void load_form(HWND dlg, ticket_ctx *cx)
     ui_show(dlg, IDC_T_PRINT, true);
     ui_set_text(dlg, IDC_T_PRINT, existing ? TR("&Print slip") : TR("Create and &print"));
     ui_show(dlg, IDC_T_NOTIFY, existing);
+    ui_show(dlg, IDC_T_HISTORY, existing);
     ui_show(dlg, IDC_T_REOPEN, closed);
     ui_set_text(dlg, IDOK, closed ? "OK" : existing ? TR("Save") : TR("Create"));
     ui_set_text(dlg, IDC_T_CHARGES_LBL,
@@ -966,6 +967,8 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                     ui_print_slip(dlg, cx->number, false);
                 }
             }
+        } else if (id == IDC_T_HISTORY) {
+            dlg_history(dlg, cx->number);
         } else if (id == IDC_T_NOTIFY) {
             const wt_ticket *t = wt_db_ticket(&g_app.snap, cx->number);
             /* save what is on screen first, so the message uses it */

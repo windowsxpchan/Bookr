@@ -24,6 +24,7 @@ wt_status wt_db_reset(wt_db *db, bool customers, bool tickets)
     if (!customers && !tickets)
         return WT_ERR_INVALID;
     clear_tickets(db); /* tickets can't stay without their customers */
+    db->log_cleared = true; /* their activity log goes with them */
     if (!customers)
         return WT_OK;
     for (size_t i = 0; i < db->nquotes; i++)

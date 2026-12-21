@@ -1291,3 +1291,32 @@ The setup password, staff passwords and what needs one.	La password di configura
 Email, WhatsApp and text messages to customers.	E-mail, WhatsApp e SMS ai clienti.
 Tickets in a browser on the shop's other PCs, and the Android app.	Le schede in un browser sugli altri PC del negozio, e l'app Android.
 Language and dark mode are in the Setup menu.	Lingua e modalità scura sono nel menu Configurazione.
+%s changed	%s modificata
+&History...	&Cronologia...
+(blank)	(vuoto)
+Charge added: %s %s	Voce aggiunta: %s %s
+Charge removed: %s %s	Voce rimossa: %s %s
+Collected	Ritirato
+Collected unticked	Ritirato tolto
+Collection time	Ora di ritiro
+Customer: %s → %s	Cliente: %s → %s
+History	Cronologia
+Marked as priority	Segnato come prioritario
+Marked collected	Segnato come ritirato
+Marked work complete	Segnato come lavoro finito
+No changes recorded yet.	Nessuna modifica registrata.
+Note added: %s	Nota aggiunta: %s
+Note changed: %s → %s	Nota modificata: %s → %s
+Note deleted: %s	Nota eliminata: %s
+Payment cancelled: %s, %s	Pagamento annullato: %s, %s
+Payment taken: %s, %s	Pagamento ricevuto: %s, %s
+Priority removed	Priorità tolta
+The history couldn't be read.	Impossibile leggere la cronologia.
+Ticket %s, %s: every change, newest first.	Scheda %s, %s: ogni modifica, le più recenti prima.
+Ticket %s: no changes recorded yet.	Scheda %s: nessuna modifica registrata.
+Ticket closed: %s, %s	Scheda chiusa: %s, %s
+Ticket deleted	Scheda eliminata
+Ticket history	Cronologia della scheda
+Ticket reopened	Scheda riaperta
+When	Quando
+Work complete unticked	Lavoro finito tolto

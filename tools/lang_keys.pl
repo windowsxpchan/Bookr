@@ -16,7 +16,7 @@ sub add {
     $k{esc($s)} = 1;
 }
 my $lit = qr/"((?:[^"\\\n]|\\.)*)"/;
-for my $f (glob('src/gui/*.c'), 'src/core/receipt.c') {
+for my $f (glob('src/gui/*.c'), 'src/core/receipt.c', 'src/core/activity.c') {
     next unless -f $f;
     next if $f =~ m{/(?:lan_http|lan_pages|compat|theme)\.c$};
     open my $h, '<:raw', $f or die; local $/; my $src = <$h>; close $h;

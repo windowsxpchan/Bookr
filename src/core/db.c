@@ -1,4 +1,5 @@
 #include "db.h"
+#include "activity.h"
 #include "db_priv.h"
 
 #include "smtp.h"
@@ -847,6 +848,10 @@ wt_status wt_db_open(wt_db *db, const char *dir, bool for_write, wt_db_error *er
         if (st != WT_OK && err)
             *err = (wt_db_error){files[i].name, last_line};
     }
+    if (st == WT_OK && for_write) {
+        wt_computer_name(db->actor, sizeof db->actor);
+        st = wtp_activity_snapshot(db);
+    }
     if (st != WT_OK)
         wt_db_close(db);
     return st;
@@ -855,6 +860,7 @@ wt_status wt_db_open(wt_db *db, const char *dir, bool for_write, wt_db_error *er
 void wt_db_close(wt_db *db)
 {
     wt_lock_release(&db->lock);
+    wtp_activity_free(db);
     for (size_t i = 0; i < db->ntickets; i++)
         wt_ticket_free(&db->tickets[i]);
     free(db->tickets);
@@ -1112,6 +1118,8 @@ wt_status wt_db_save(wt_db *db)
         st = wtp_save_file(db, F_LAYBYS, wtp_save_laybys);
     if (st == WT_OK)
         st = wtp_save_file(db, F_LAYBY_PAYMENTS, wtp_save_layby_payments);
+    if (st == WT_OK)
+        (void)wtp_activity_record(db); /* a log that can't be written never stops a save */
     return st;
 }
 

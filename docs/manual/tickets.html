@@ -110,6 +110,16 @@
   <li>If the setup password locks "removing customers and deleting tickets", deleting asks for it.</li>
 </ul>
 
+<h2 id="history">Ticket history: who changed what</h2>
+<p>Bookr keeps a record of every change to a ticket. Open the ticket and press <span class="ui">History</span> to see each change, newest first: when it was made, who made it and what changed, for example <code>Status: In progress → Waiting for parts</code> or <code>Charge added: Screen £45.00</code>.</p>
+<ul>
+  <li><b>What is recorded:</b> booking in, changes to the device, fault, work, status, priority, work complete, collection date and time, estimate, deposit and discount; the customer being changed; charges added and removed; notes added, changed and deleted; payments; the ticket being closed, reopened or deleted.</li>
+  <li><b>Who:</b> the PC's name for changes made in Bookr, the technician's name with <i>(network)</i> for changes made in the network ticket view or the phone app, and <i>(command line)</i> for bookr-cli.</li>
+  <li>The device's password or PIN is never written to the history: it only says <code>Password changed</code>.</li>
+  <li>The history of a deleted ticket is kept. Resetting the database or importing from WorkTracer starts it afresh.</li>
+</ul>
+<p>The history is kept in <code>activity.tsv</code> in the data folder and is part of every backup.</p>
+
 <h2>Telling the customer it's ready</h2>
 <p>Press <span class="ui">Notify</span> on the ticket to send an email or WhatsApp message, or to copy a text message. See <a href="notifications.html">Telling customers</a>.</p>
 

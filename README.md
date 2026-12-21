@@ -277,6 +277,10 @@ before any charges are added.
 - Ticking **Work complete** sets the status to "Work complete".
 - **Close ticket** takes the payment and marks the job collected. Closed
   tickets are read-only until reopened.
+- **History** shows every change to the ticket, newest first: when, who (the
+  PC, or the technician's name from the network view or the phone app) and
+  what, such as "Status: In progress → Waiting for parts". The device's
+  password is never written there, only "Password changed".
 - **Delete** in the ticket list removes a ticket made by mistake; its stock
   goes back into stock. A ticket with an account payment that hasn't been
   cancelled can't be deleted.
@@ -685,6 +689,7 @@ bookr-cli ticket status 1 "Waiting for parts"
 bookr-cli ticket complete 1                  # work done (green); "ticket pending 1" undoes
 bookr-cli ticket print 1                     # booking slip; --text shows it on screen
 bookr-cli ticket show 1
+bookr-cli ticket history 1                    # who changed what, and when
 bookr-cli ticket close 1 --method Card
 bookr-cli ticket delete 2 --yes
 ```
@@ -797,6 +802,7 @@ Every file in the data folder is UTF-8, tab-separated text:
 | `contracts.tsv`, `contract_payments.tsv` | Service contracts |
 | `laybys.tsv`, `layby_payments.tsv` | Lay-bys |
 | `notifications.tsv` | Notices sent to customers |
+| `activity.tsv` | Ticket history: who changed what, and when (only ever added to) |
 | `security.tsv` | The setup password's hash and what it locks |
 | `counter.tsv` | The next ticket and customer numbers |
 

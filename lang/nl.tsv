@@ -1291,3 +1291,32 @@ The setup password, staff passwords and what needs one.	Het instellingenwachtwoo
 Email, WhatsApp and text messages to customers.	E-mail, WhatsApp en sms naar klanten.
 Tickets in a browser on the shop's other PCs, and the Android app.	Bonnen in een browser op de andere pc's in de winkel, en de Android-app.
 Language and dark mode are in the Setup menu.	Taal en donkere modus staan in het menu Instellingen.
+%s changed	%s gewijzigd
+&History...	&Geschiedenis...
+(blank)	(leeg)
+Charge added: %s %s	Post toegevoegd: %s %s
+Charge removed: %s %s	Post verwijderd: %s %s
+Collected	Opgehaald
+Collected unticked	Opgehaald uitgevinkt
+Collection time	Ophaaltijd
+Customer: %s → %s	Klant: %s → %s
+History	Geschiedenis
+Marked as priority	Gemarkeerd als prioriteit
+Marked collected	Gemarkeerd als opgehaald
+Marked work complete	Gemarkeerd als klaar
+No changes recorded yet.	Nog geen wijzigingen vastgelegd.
+Note added: %s	Notitie toegevoegd: %s
+Note changed: %s → %s	Notitie gewijzigd: %s → %s
+Note deleted: %s	Notitie verwijderd: %s
+Payment cancelled: %s, %s	Betaling geannuleerd: %s, %s
+Payment taken: %s, %s	Betaling ontvangen: %s, %s
+Priority removed	Prioriteit verwijderd
+The history couldn't be read.	De geschiedenis kon niet worden gelezen.
+Ticket %s, %s: every change, newest first.	Bon %s, %s: elke wijziging, nieuwste eerst.
+Ticket %s: no changes recorded yet.	Bon %s: nog geen wijzigingen vastgelegd.
+Ticket closed: %s, %s	Bon gesloten: %s, %s
+Ticket deleted	Bon verwijderd
+Ticket history	Geschiedenis van de bon
+Ticket reopened	Bon heropend
+When	Wanneer
+Work complete unticked	Klaar uitgevinkt

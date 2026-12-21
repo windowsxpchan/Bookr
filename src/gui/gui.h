@@ -188,6 +188,8 @@ bool ui_backup_on_close(HWND owner); /* false: stay open */
 
 /* customer notifications (dlg_notify.c) */
 bool dlg_notify(HWND owner, const char *ticket_no); /* true if one was recorded */
+/* who changed what on a ticket, and when (dlg_history.c) */
+void dlg_history(HWND owner, const char *ticket_no);
 bool dlg_email_setup(HWND owner);
 bool dlg_weblink_setup(HWND owner);
 bool dlg_lan_setup(HWND owner); /* Setup > Network ticket view */

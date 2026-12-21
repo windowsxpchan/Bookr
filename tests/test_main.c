@@ -1,4 +1,5 @@
 /* Bookr unit tests. Self-contained: run wt_tests, exit code 0 = pass. */
+#include "activity.h"
 #include "db.h"
 #include "sha256.h"
 #include "backup.h"
@@ -64,7 +65,7 @@ static void rm_file(const char *dir, const char *name)
 
 static void cleanup_tmp_dir(void)
 {
-    const char *files[] = {"settings.tsv", "customers.tsv", "tickets.tsv", "charges.tsv",
+    const char *files[] = {"settings.tsv", "activity.tsv", "customers.tsv", "tickets.tsv", "charges.tsv",
                            "counter.tsv", "t.tsv", "upload.dat", "sname.dat",
                            "stock.tsv", "webstock.dat", "currency.dat",
                            "holders.tsv", "payments.tsv", "data.lock", "inv.html", "st.html", "quotes.tsv",
@@ -1890,6 +1891,139 @@ static void test_estimate(void)
     cleanup_tmp_dir();
 }
 
+/* the text of every log line of a ticket, joined by '|' */
+static void activity_lines(const char *ticket, wt_settings *s, char *out, size_t size)
+{
+    wt_activity *a;
+    size_t n;
+    out[0] = '\0';
+    if (wt_activity_load(g_tmp, ticket, &a, &n) != WT_OK)
+        return;
+    for (size_t i = 0; i < n; i++) {
+        char line[600];
+        wt_activity_text(&a[i], s, line, sizeof line);
+        size_t l = strlen(out);
+        snprintf(out + l, size - l, "%s%s", i ? "|" : "", line);
+    }
+    wt_activity_free(a, n);
+}
+
+static void test_activity(void)
+{
+    make_tmp_dir("act");
+    CHECK(wt_db_init_dir(g_tmp) == WT_OK);
+    wt_db db;
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    WT_SET(db.settings.currency, "\xC2\xA3");
+    wt_customer c = {0}, c2 = {0};
+    WT_SET(c.name, "Ada Lovelace");
+    WT_SET(c2.name, "Alan Turing");
+    CHECK(wt_db_add_customer(&db, &c) == WT_OK);
+    CHECK(wt_db_add_customer(&db, &c2) == WT_OK);
+    wt_ticket t;
+    wt_ticket_init(&t);
+    t.customer_no = c.number;
+    t.received = wt_date_today();
+    WT_SET(t.description, "Screen");
+    WT_SET(t.status, "In progress");
+    WT_SET(t.notes, "Customer dropped it");
+    CHECK(wt_db_add_ticket(&db, &t) == WT_OK);
+    char no[WT_TICKET_NO_LEN + 1];
+    memcpy(no, t.number, sizeof no);
+    wt_db_set_actor(&db, "FRONT-PC");
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_settings s = db.settings;
+    wt_db_close(&db);
+
+    char text[4000];
+    activity_lines(no, &s, text, sizeof text);
+    CHECK_STR(text, "Booked in");
+
+    /* a second session: a technician changes things */
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    CHECK(db.actor[0] != '\0'); /* starts as this PC's name */
+    wt_db_set_actor(&db, "Sam (network)");
+    wt_ticket *p = wt_db_ticket(&db, no);
+    WT_SET(p->status, "Work complete");
+    p->completed = true;
+    p->estimate = 8999;
+    WT_SET(p->device_password, "1234");
+    p->customer_no = c2.number;
+    WT_SET(p->notes, "Customer dropped it\nScreen ordered");
+    wt_charge ch = {0};
+    ch.kind = WT_CHARGE_LABOUR_FLAT;
+    WT_SET(ch.description, "Fit screen");
+    ch.quantity = 1;
+    ch.unit = 2500;
+    CHECK(wt_ticket_add_charge(p, &ch) == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK);
+    /* saving again in the same session logs nothing twice */
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_db_close(&db);
+
+    activity_lines(no, &s, text, sizeof text);
+    CHECK_STR(text, "Booked in|Customer: Ada Lovelace \xE2\x86\x92 Alan Turing|Password changed|"
+                     "Status: In progress \xE2\x86\x92 Work complete|Marked work complete|"
+                     "Estimated cost: \xC2\xA3" "0.00 \xE2\x86\x92 \xC2\xA3" "89.99|"
+                     "Charge added: Fit screen \xC2\xA3" "25.00|Note added: Screen ordered");
+    /* the password itself is never written to the log */
+    {
+        char *lp = wt_path_join(g_tmp, "activity.tsv");
+        FILE *f = wt_fopen(lp, "rb");
+        char buf[4000] = "";
+        size_t got = f ? fread(buf, 1, sizeof buf - 1, f) : 0;
+        buf[got] = '\0';
+        if (f)
+            fclose(f);
+        free(lp);
+        CHECK(strstr(buf, "1234") == NULL && strstr(buf, "Sam (network)") != NULL);
+    }
+    wt_activity *a;
+    size_t n;
+    CHECK(wt_activity_load(g_tmp, no, &a, &n) == WT_OK);
+    CHECK(n == 8 && strcmp(a[0].who, "FRONT-PC") == 0 && strcmp(a[1].who, "Sam (network)") == 0);
+    wt_activity_free(a, n);
+
+    /* note edited, then deleted; charge removed; closed and reopened */
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    p = wt_db_ticket(&db, no);
+    WT_SET(p->notes, "Customer dropped it\nScreen arrived");
+    CHECK(wt_db_save(&db) == WT_OK);
+    WT_SET(p->notes, "Screen arrived");
+    CHECK(wt_ticket_remove_charge(p, 0) == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_db_close(&db);
+    activity_lines(no, &s, text, sizeof text);
+    CHECK(strstr(text, "|Note changed: Screen ordered \xE2\x86\x92 Screen arrived|") != NULL);
+    CHECK(strstr(text, "|Charge removed: Fit screen \xC2\xA3" "25.00|Note deleted: Customer dropped it") != NULL);
+
+    /* a deleted ticket; a reset clears the log */
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    CHECK(wt_db_remove_ticket(&db, no, NULL) == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_db_close(&db);
+    activity_lines(no, &s, text, sizeof text);
+    CHECK(strstr(text, "|Ticket deleted") != NULL);
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    CHECK(wt_db_reset(&db, false, true) == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_db_close(&db);
+    CHECK(wt_activity_load(g_tmp, NULL, &a, &n) == WT_OK && n == 0);
+    wt_activity_free(a, n);
+
+    /* a line cut short by a crash is skipped */
+    {
+        char *lp = wt_path_join(g_tmp, "activity.tsv");
+        FILE *f = wt_fopen(lp, "wb");
+        fputs("# bookr-activity v1\n2024-01-02\t600\t00000005\tPC\tnew\t\t\t\n2024-01-02\t601\t000000", f);
+        fclose(f);
+        free(lp);
+        CHECK(wt_activity_load(g_tmp, "5", &a, &n) == WT_OK && n == 1 && a[0].time == 600);
+        wt_activity_free(a, n);
+    }
+    cleanup_tmp_dir();
+}
+
 static void test_remove_ticket(void)
 {
     make_tmp_dir("rmt");
@@ -2935,6 +3069,7 @@ int main(void)
     test_import_old_no_customer_numbers();
     test_reset();
     test_remove_ticket();
+    test_activity();
     test_estimate();
     if (g_failures) {
         fprintf(stderr, "%d of %d checks FAILED\n", g_failures, g_checks);

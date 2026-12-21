@@ -47,6 +47,7 @@ add_library(wtcore STATIC
     src/core/db_layby.c
     src/core/import_old.c
     src/core/db_reset.c
+    src/core/activity.c
     src/core/smtp.c
     src/core/publish.c
 )
@@ -90,6 +91,7 @@ if(WIN32)
         src/gui/dlg_password.c
         src/gui/dlg_backup.c
         src/gui/dlg_notify.c
+        src/gui/dlg_history.c
         src/gui/dlg_weblink.c
         src/gui/dlg_layby.c
         src/gui/dlg_import.c

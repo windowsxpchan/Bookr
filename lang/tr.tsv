@@ -1291,3 +1291,32 @@ The setup password, staff passwords and what needs one.	Kurulum parolası, perso
 Email, WhatsApp and text messages to customers.	Müşterilere e-posta, WhatsApp ve SMS.
 Tickets in a browser on the shop's other PCs, and the Android app.	Dükkândaki diğer bilgisayarlarda tarayıcıda fişler ve Android uygulaması.
 Language and dark mode are in the Setup menu.	Dil ve koyu mod Kurulum menüsündedir.
+%s changed	%s değiştirildi
+&History...	&Geçmiş...
+(blank)	(boş)
+Charge added: %s %s	Kalem eklendi: %s %s
+Charge removed: %s %s	Kalem kaldırıldı: %s %s
+Collected	Teslim alındı
+Collected unticked	Teslim alındı işareti kaldırıldı
+Collection time	Teslim saati
+Customer: %s → %s	Müşteri: %s → %s
+History	Geçmiş
+Marked as priority	Öncelikli olarak işaretlendi
+Marked collected	Teslim alındı olarak işaretlendi
+Marked work complete	İş tamamlandı olarak işaretlendi
+No changes recorded yet.	Henüz kaydedilmiş değişiklik yok.
+Note added: %s	Not eklendi: %s
+Note changed: %s → %s	Not değiştirildi: %s → %s
+Note deleted: %s	Not silindi: %s
+Payment cancelled: %s, %s	Ödeme iptal edildi: %s, %s
+Payment taken: %s, %s	Ödeme alındı: %s, %s
+Priority removed	Öncelik kaldırıldı
+The history couldn't be read.	Geçmiş okunamadı.
+Ticket %s, %s: every change, newest first.	Fiş %s, %s: tüm değişiklikler, en yenisi önce.
+Ticket %s: no changes recorded yet.	Fiş %s: henüz kaydedilmiş değişiklik yok.
+Ticket closed: %s, %s	Fiş kapatıldı: %s, %s
+Ticket deleted	Fiş silindi
+Ticket history	Fiş geçmişi
+Ticket reopened	Fiş yeniden açıldı
+When	Ne zaman
+Work complete unticked	İş tamamlandı işareti kaldırıldı
