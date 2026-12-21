@@ -157,7 +157,7 @@ void ui_logon(HWND owner); /* log on, or off when on */
 bool dlg_passwords(HWND owner);
 
 /* backup and restore (dlg_backup.c) */
-#define WT_GUI_VERSION "0.21.2"
+#define WT_GUI_VERSION "0.22.0"
 
 /* updates from GitHub (update.c) */
 #define WM_BOOKR_UPDATE (WM_APP + 40) /* wParam: UPDATE_*, lParam: asked by the user */
