@@ -8,7 +8,7 @@ my @order = qw(index getting-started tickets customers notifications quotations 
 my (%title, %lead, %body);
 opendir my $d, $src or die;
 for my $f (grep /\.html$/, readdir $d) {
-  open my $fh, '<:raw', "$src/$f" or die; local $/; my $t = <$fh>;
+  open my $fh, '<:raw', "$src/$f" or die; local $/; my $t = <$fh>; $t =~ s/\r\n/\n/g;
   $t =~ s/\A<!--([^|]+)\|([^|]+)\|(.*?)-->\n// or die;
   my ($file, $ti, $le) = ($1, $2, $3); (my $n = $file) =~ s/\.html$//;
   ($title{$n}, $lead{$n}, $body{$n}) = ($ti, $le, $t);

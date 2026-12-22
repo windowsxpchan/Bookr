@@ -12,7 +12,7 @@ my @groups = (
 );
 my (%title, %lead, %body);
 opendir my $d, $src or die; for my $f (sort grep /\.html$/, readdir $d) {
-  open my $fh, '<:raw', "$src/$f" or die; local $/; my $t = <$fh>;
+  open my $fh, '<:raw', "$src/$f" or die; local $/; my $t = <$fh>; $t =~ s/\r\n/\n/g;
   $t =~ s/\A<!--([^|]+)\|([^|]+)\|(.*?)-->\n// or die "no header in $f";
   my ($file, $ti, $le) = ($1, $2, $3);
   (my $name = $file) =~ s/\.html$//;
