@@ -1,0 +1,15 @@
+# Text files are kept with Unix line endings, in the repository and in every
+# checkout, whatever core.autocrlf says. The manual and translation tools and
+# the build scripts expect them.
+* text=auto eol=lf
+
+# Windows batch files need Windows line endings to run.
+*.bat text eol=crlf
+
+# Never touched as text.
+*.png binary
+*.ico binary
+*.pdf binary
+*.jar binary
+*.apk binary
+*.zip binary
