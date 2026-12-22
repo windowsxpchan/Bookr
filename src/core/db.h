@@ -84,6 +84,7 @@ typedef struct {
     char ftp_user[81];
     char ftp_folder[241];         /* folder on the server, e.g. /public_html/repairs */
     bool ftp_auto;                /* upload after every change */
+    bool ftp_tls;                 /* FTPS: encrypt the password and the files */
     /* the network ticket view: other PCs open http://this-pc:port in a browser */
     bool lan_on;
     int lan_port;
@@ -92,6 +93,7 @@ typedef struct {
     bool receipt_qr;
     bool receipt_image;           /* draw the text as a picture: every accent and the euro sign */
     char weblink_url[201];        /* the status page, e.g. https://shop.example/repairs/ */
+    bool checklist;               /* use the booking-in checklist */
 } wt_settings;
 
 #define WT_SETTING_VALUE_MAX 256 /* longest setting value, with its NUL */

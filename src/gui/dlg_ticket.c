@@ -236,6 +236,7 @@ typedef struct {
     char converted[WT_TICKET_NO_LEN + 1]; /* ticket made from the quotation */
     wt_ticket shown;  /* the ticket as the form last showed it (no charges) */
     bool have_shown;
+    checklist_form checks; /* a new ticket's checklist, saved when it is created */
 } ticket_ctx;
 
 /* After a save the window stays open: the Save button says so briefly. */
@@ -434,6 +435,25 @@ static void load_quote_form(HWND dlg, ticket_ctx *cx)
                 "stock until the quotation becomes a ticket:"));
 }
 
+/* The approval line and the Approval and Checklist buttons. The checklist is
+ * optional: its button shows when it is on in Settings, or already used. */
+static void show_booking(HWND dlg, const wt_ticket *t)
+{
+    bool sale = t && t->sale;
+    char line[400] = "";
+    if (t && !sale) {
+        wt_approval_text(t, &g_app.snap.settings, line, sizeof line);
+        if (wt_approval_outdated(t)) {
+            size_t n = strlen(line);
+            snprintf(line + n, sizeof line - n, " (%s)", TR("the estimate has changed since"));
+        }
+    }
+    ui_set_text(dlg, IDC_T_APPROVAL, line);
+    ui_show(dlg, IDC_T_APPROVE, t && !sale && !t->closed);
+    ui_show(dlg, IDC_T_CHECKLIST,
+            !sale && (g_app.snap.settings.checklist || (t && wt_check_any(t))));
+}
+
 /* Put a ticket (or the new-ticket defaults) into the controls. */
 static void load_form(HWND dlg, ticket_ctx *cx)
 {
@@ -466,6 +486,7 @@ static void load_form(HWND dlg, ticket_ctx *cx)
         ui_set_text(dlg, IDC_T_DEPMETHOD, t->deposit_method);
     }
     fill_charges(dlg, t);
+    show_booking(dlg, t);
 
     bool closed = t && t->closed;
     bool existing = t != NULL;
@@ -723,6 +744,66 @@ static bool act_reopen(wt_db *db, wt_ticket *t, void *arg, note *n)
     return true;
 }
 
+static bool act_checklist(wt_db *db, wt_ticket *t, void *arg, note *n)
+{
+    (void)db;
+    (void)n;
+    const checklist_form *f = arg;
+    WT_SET(t->checklist, f->checklist);
+    WT_SET(t->condition, f->condition);
+    return true;
+}
+
+static void edit_checklist(HWND dlg, ticket_ctx *cx)
+{
+    if (cx->is_new) {
+        checklist_form f = cx->checks;
+        if (dlg_checklist(dlg, &f))
+            cx->checks = f; /* goes on the ticket when it is created */
+        return;
+    }
+    const wt_ticket *t = snap_ticket(cx);
+    if (!t)
+        return;
+    checklist_form f = {0};
+    WT_SET(f.checklist, t->checklist);
+    WT_SET(f.condition, t->condition);
+    f.read_only = t->closed;
+    if (dlg_checklist(dlg, &f) && transact(dlg, cx, act_checklist, &f))
+        show_saved(dlg);
+}
+
+static bool act_approval(wt_db *db, wt_ticket *t, void *arg, note *n)
+{
+    (void)db;
+    const approval_form *f = arg;
+    wt_status st = t->closed ? WT_ERR_CONFLICT
+                             : wt_ticket_set_approval(t, f->state, f->amount, f->by, f->method,
+                                                      wt_date_today(), wt_time_now());
+    if (st != WT_OK)
+        note_set(n, MB_ICONERROR, TR("Recording the approval failed: %s."), wt_status_str(st));
+    return st == WT_OK;
+}
+
+static void edit_approval(HWND dlg, ticket_ctx *cx)
+{
+    /* save what is on screen first, so the estimate is the one just typed */
+    if (!transact(dlg, cx, NULL, NULL))
+        return;
+    const wt_ticket *t = snap_ticket(cx);
+    if (!t || t->closed)
+        return;
+    const wt_customer *c = wt_db_customer(&g_app.snap, t->customer_no);
+    approval_form f = {0};
+    wt_approval_text(t, &g_app.snap.settings, f.now, sizeof f.now);
+    f.amount = t->estimate ? t->estimate : t->approval_amount;
+    f.state = t->approval;
+    WT_SET(f.method, t->approval_method);
+    WT_SET(f.by, t->approval_by[0] ? t->approval_by : c ? c->name : "");
+    if (dlg_approval(dlg, &f) && transact(dlg, cx, act_approval, &f))
+        show_saved(dlg);
+}
+
 /* print: the booking slip now, whatever the auto-print setting (the user asked) */
 static bool create_ticket(HWND dlg, ticket_ctx *cx, bool print)
 {
@@ -731,6 +812,8 @@ static bool create_ticket(HWND dlg, ticket_ctx *cx, bool print)
         return false;
     t.customer_no = cx->customer_no;
     t.received = wt_date_today();
+    WT_SET(t.checklist, cx->checks.checklist);
+    WT_SET(t.condition, cx->checks.condition);
     wt_db db;
     if (!app_begin(&db))
         return false;
@@ -838,7 +921,8 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         snprintf(lbl, sizeof lbl, "%s:", s->serial_label);
         ui_set_text(dlg, IDC_T_SERIAL_LBL, lbl);
         static const char *const statuses[] = {TR_NOOP("Waiting for parts"), TR_NOOP("In progress"),
-                                               TR_NOOP("Waiting for approval"), TR_NOOP("Work complete"),
+                                               TR_NOOP("Waiting for approval"), TR_NOOP("Estimate declined"),
+                                               TR_NOOP("Work complete"),
                                                TR_NOOP("Ready for collection")};
         for (size_t i = 0; i < WT_ARRAY_LEN(statuses); i++)
             ui_combo_add(dlg, IDC_T_STATUS, statuses[i]);
@@ -967,6 +1051,10 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                     ui_print_slip(dlg, cx->number, false);
                 }
             }
+        } else if (id == IDC_T_CHECKLIST) {
+            edit_checklist(dlg, cx);
+        } else if (id == IDC_T_APPROVE) {
+            edit_approval(dlg, cx);
         } else if (id == IDC_T_HISTORY) {
             dlg_history(dlg, cx->number);
         } else if (id == IDC_T_NOTIFY) {

@@ -3,6 +3,7 @@
 #include "db.h"
 #include "sha256.h"
 #include "backup.h"
+#include "booking.h"
 #include "smtp.h"
 #include "fsutil.h"
 #include "invoice.h"
@@ -3037,6 +3038,129 @@ static void test_quotes(void)
     cleanup_tmp_dir();
 }
 
+static void test_booking(void)
+{
+    /* the checklist's letters */
+    char k[WT_CHECK_COUNT + 1] = "";
+    CHECK(wt_check_get(k, 0) == WT_CHECK_BLANK && wt_check_get(k, 99) == WT_CHECK_BLANK);
+    wt_check_set(k, 2, WT_CHECK_FAULT);
+    wt_check_set(k, 7, WT_CHECK_WORKS);
+    wt_check_set(k, WT_CHECK_COUNT, WT_CHECK_WORKS); /* past the end: ignored */
+    CHECK(strlen(k) == WT_CHECK_COUNT && wt_check_valid(k));
+    CHECK(wt_check_get(k, 2) == WT_CHECK_FAULT && wt_check_get(k, 7) == WT_CHECK_WORKS);
+    char text[600];
+    wt_check_list(k, WT_CHECK_FAULT, text, sizeof text);
+    CHECK_STR(text, "Buttons");
+    wt_check_list("yy", WT_CHECK_WORKS, text, sizeof text); /* shorter: saved by an older version */
+    CHECK_STR(text, "Powers on, Screen and touch");
+    wt_check_list("yy", WT_CHECK_WORKS, text, 12);
+    CHECK_STR(text, "Powers on"); /* never half a name */
+    wt_check_set(k, 2, WT_CHECK_BLANK);
+    wt_check_set(k, 7, WT_CHECK_BLANK);
+    CHECK_STR(k, "");
+    CHECK(!wt_check_valid("yz") && !wt_check_valid("yyyyyyyyyyyyyyyyyyyyyyyyyyy"));
+
+    make_tmp_dir("book");
+    CHECK(wt_db_init_dir(g_tmp) == WT_OK);
+    wt_db db;
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    CHECK(!db.settings.checklist && !db.settings.ftp_tls); /* both are optional */
+    CHECK(wt_settings_set(&db.settings, "checklist", "yes") == WT_OK);
+    CHECK(wt_settings_set(&db.settings, "ftp_tls", "yes") == WT_OK);
+    CHECK(wt_settings_set(&db.settings, "ftp_tls", "maybe") == WT_ERR_INVALID);
+    wt_customer c = {0};
+    WT_SET(c.name, "Ada Lovelace");
+    CHECK(wt_db_add_customer(&db, &c) == WT_OK);
+    wt_ticket t;
+    wt_ticket_init(&t);
+    t.customer_no = c.number;
+    t.received = wt_date_today();
+    t.estimate = 8999;
+    WT_SET(t.description, "Screen");
+    WT_SET(t.status, "In progress");
+    CHECK(wt_db_add_ticket(&db, &t) == WT_OK);
+    wt_ticket *p = wt_db_ticket(&db, "1");
+    CHECK(p->approval == WT_APPROVAL_NONE && p->approval_time == -1 && !wt_check_any(p));
+    CHECK(wt_db_save(&db) == WT_OK);
+
+    /* the status follows the answer */
+    wt_date d = {2026, 12, 22};
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_WAITING, 8999, "", "", d, 600) == WT_OK);
+    CHECK_STR(p->status, "Waiting for approval");
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_APPROVED, 0, "Ada", "Phone", d, 600) == WT_ERR_INVALID);
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_APPROVED, 8999, " ", "Phone", d, 600) == WT_ERR_INVALID);
+    CHECK(p->approval == WT_APPROVAL_WAITING); /* refused: nothing changed */
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_DECLINED, 8999, "Ada", "Email", d, 600) == WT_OK);
+    CHECK_STR(p->status, "Estimate declined");
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_APPROVED, 8999, "Ada Lovelace", "Phone", d, 14 * 60 + 5) == WT_OK);
+    CHECK_STR(p->status, "In progress");
+    wt_approval_text(p, &db.settings, text, sizeof text);
+    CHECK_STR(text, "Approved: \xC2\xA3" "89.99 by Ada Lovelace, Phone, 22/12/2026 14:05");
+    CHECK(!wt_approval_outdated(p));
+    WT_SET(p->status, "Waiting for parts"); /* another status is left alone */
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_APPROVED, 8999, "Ada Lovelace", "Phone", d, 14 * 60 + 5) == WT_OK);
+    CHECK_STR(p->status, "Waiting for parts");
+
+    wt_check_set(p->checklist, 0, WT_CHECK_WORKS);
+    wt_check_set(p->checklist, 6, WT_CHECK_FAULT);
+    WT_SET(p->condition, "Cracked back");
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_settings s = db.settings;
+    wt_db_close(&db);
+
+    /* saved and loaded */
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    CHECK(db.settings.checklist && db.settings.ftp_tls);
+    p = wt_db_ticket(&db, "1");
+    CHECK(p->approval == WT_APPROVAL_APPROVED);
+    CHECK_EQ_I(p->approval_amount, 8999);
+    CHECK_STR(p->approval_by, "Ada Lovelace");
+    CHECK_STR(p->approval_method, "Phone");
+    CHECK(wt_date_compare(p->approval_date, d) == 0 && p->approval_time == 14 * 60 + 5);
+    CHECK(wt_check_get(p->checklist, 6) == WT_CHECK_FAULT);
+    CHECK_STR(p->condition, "Cracked back");
+    activity_lines("1", &s, text, sizeof text);
+    CHECK(strstr(text, "|Booking-in checklist: Powers on: Works, Rear camera: Fault|") != NULL);
+    CHECK(strstr(text, "|Estimate approved: \xC2\xA3" "89.99, Ada Lovelace, Phone") != NULL);
+    CHECK(strstr(text, "Existing damage: (blank) \xE2\x86\x92 Cracked back") != NULL);
+
+    /* on the booking slip */
+    wt_buf b = {0};
+    CHECK(wt_receipt_ticket(&db, p, WT_RECEIPT_TEXT, &b) == WT_OK);
+    CHECK(buf_has(&b, "Checked when booked in", 22) && buf_has(&b, "Working: Powers on", 18));
+    CHECK(buf_has(&b, "Not working: Rear camera", 24) && !buf_has(&b, "Not tested", 10));
+    CHECK(buf_has(&b, "Existing damage: Cracked back", 29) && buf_has(&b, "Approved: ", 10));
+    wt_buf_free(&b);
+
+    p->estimate = 12000;
+    CHECK(wt_approval_outdated(p));
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_NONE, 0, "", "", d, 0) == WT_OK);
+    CHECK(p->approval == WT_APPROVAL_NONE && !p->approval_by[0] && !wt_approval_outdated(p));
+    p->checklist[0] = p->condition[0] = '\0';
+    CHECK(wt_receipt_ticket(&db, p, WT_RECEIPT_TEXT, &b) == WT_OK);
+    CHECK(!buf_has(&b, "Checked when booked in", 22) && !buf_has(&b, "Approved", 8));
+    wt_buf_free(&b);
+    wt_db_close(&db);
+
+    /* 0.22's tickets.tsv, without these columns, still loads; a bad one doesn't */
+    char *path = wt_path_join(g_tmp, "tickets.tsv");
+    static const char *const ends[] = {"", "\tq\t\t0\t0\t\t\t\t-1", "\t\t\t9\t0\t\t\t\t-1"};
+    for (int i = 0; i < 3; i++) {
+        FILE *f = wt_fopen(path, "wb");
+        fprintf(f, "# bookr-tickets v1\n00000001\t1\t2024-01-02\t\t\t\tOld\t\t\t\t0\t\t-1\t0\t0\t\t0\t\t0\t0\t0\t\t0\t500\t-1\t1234%s\n", ends[i]);
+        fclose(f);
+        wt_status st = wt_db_open(&db, g_tmp, false, NULL);
+        CHECK(i ? st == WT_ERR_PARSE : st == WT_OK);
+        if (st == WT_OK) {
+            CHECK(db.ntickets == 1 && db.tickets[0].approval == WT_APPROVAL_NONE &&
+                  strcmp(db.tickets[0].device_password, "1234") == 0);
+            wt_db_close(&db);
+        }
+    }
+    free(path);
+    cleanup_tmp_dir();
+}
+
 int main(void)
 {
     srand((unsigned)time(NULL));
@@ -3071,6 +3195,7 @@ int main(void)
     test_remove_ticket();
     test_activity();
     test_estimate();
+    test_booking();
     if (g_failures) {
         fprintf(stderr, "%d of %d checks FAILED\n", g_failures, g_checks);
         return 1;

@@ -936,6 +936,7 @@ static INT_PTR CALLBACK settings_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         receipt_init(dlg, s);
         ui_set_multiline(dlg, IDC_ST_CTEXT, s->contract_text, sizeof s->contract_text - 1);
         ui_set_check(dlg, IDC_ST_RCSV, s->report_csv);
+        ui_set_check(dlg, IDC_ST_CHECKLIST, s->checklist);
         static const char *const nummode[] = {
             TR_NOOP("Reserve number when a ticket starts (network)"),
             TR_NOOP("Number when saved (single computer)")};
@@ -1034,6 +1035,7 @@ static INT_PTR CALLBACK settings_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
                 return TRUE;
             }
             f.report_csv = ui_get_check(dlg, IDC_ST_RCSV);
+            f.checklist = ui_get_check(dlg, IDC_ST_CHECKLIST);
             if (f.tax_rate_bp > 10000) {
                 ui_msg(dlg, MB_ICONWARNING, TR("The tax rate can be at most 100%%."));
                 settings_show_page(dlg, 1);

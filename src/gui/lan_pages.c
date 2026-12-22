@@ -6,6 +6,7 @@
 #include <windows.h>
 
 #include "activity.h"
+#include "booking.h"
 #include "i18n.h"
 #include "lan.h"
 
@@ -646,7 +647,8 @@ static void route_tickets(lan_req *r)
 /* --------------------------------------------------------- one ticket */
 
 static const char *const k_statuses[] = {"In progress", "Waiting for parts",
-                                         "Waiting for approval", "Work complete",
+                                         "Waiting for approval", "Estimate declined",
+                                         "Work complete",
                                          "Ready for collection"};
 
 /* The ticket's history card: the last few changes, or all with ?history=all. */
@@ -681,6 +683,66 @@ static void history_card(lan_req *r, const wt_db *db, const char *no)
                "#history\">Show all %zu changes</a></p>", no, n);
     out(r, "</div>");
     wt_activity_free(list, n);
+}
+
+/* The estimate approval card, and the booking-in checklist when it is used. */
+static void booking_cards(lan_req *r, const wt_db *db, const wt_ticket *t, const wt_customer *c)
+{
+    char text[400];
+    if (!t->closed || t->approval != WT_APPROVAL_NONE) {
+        out(r, "<div class=\"card\"><h2>Estimate approval</h2>");
+        wt_approval_text(t, &db->settings, text, sizeof text);
+        out(r, "<p style=\"margin:0 0 10px\"%s>%s</p>", text[0] ? "" : " class=\"muted\"",
+            text[0] ? E(text) : "Nothing recorded yet.");
+        if (wt_approval_outdated(t))
+            out(r, "<div class=\"msg warn\">The estimate has changed since the customer approved "
+                   "it.</div>");
+        if (!t->closed) {
+            char price[24] = "";
+            wt_cents v = t->estimate ? t->estimate : t->approval_amount;
+            if (v > 0)
+                wt_format_fixed2(v, price);
+            out(r, "<form method=\"post\" action=\"/ticket/approval\" class=\"addline\">"
+                   "<input type=\"hidden\" name=\"no\" value=\"%s\"><select name=\"answer\">"
+                   "<option value=\"approved\">Approved</option>"
+                   "<option value=\"declined\"%s>Declined</option>"
+                   "<option value=\"waiting\">Asked, waiting for an answer</option>"
+                   "<option value=\"none\">Nothing recorded</option></select>",
+                t->number, t->approval == WT_APPROVAL_DECLINED ? " selected" : "");
+            out(r, "<input type=\"text\" name=\"price\" size=\"8\" value=\"%s\" "
+                   "placeholder=\"Price given\" title=\"Price given\">"
+                   "<input type=\"text\" name=\"by\" maxlength=\"60\" value=\"%s\" "
+                   "placeholder=\"Who answered\" title=\"Who answered\" class=\"grow\">"
+                   "<select name=\"method\" title=\"How\">",
+                price, E(t->approval_by[0] ? t->approval_by : c ? c->name : ""));
+            for (size_t i = 0; i < WT_APPROVAL_METHODS; i++)
+                out(r, "<option value=\"%s\"%s>%s</option>", wt_approval_methods[i],
+                    strcmp(t->approval_method, wt_approval_methods[i]) == 0 ? " selected" : "",
+                    wt_approval_methods[i]);
+            out(r, "</select><button type=\"submit\">Record answer</button></form>");
+        }
+        out(r, "</div>");
+    }
+    if (!db->settings.checklist && !wt_check_any(t))
+        return;
+    out(r, "<div class=\"card\"><h2>Booking-in checklist%s</h2>",
+        t->closed ? "" : F(" <a class=\"edit\" href=\"/ticket/checklist?no=%s\">Edit checklist</a>",
+                           t->number));
+    if (!wt_check_any(t)) {
+        out(r, "<p class=\"muted\" style=\"margin:0\">Nothing recorded yet.</p></div>");
+        return;
+    }
+    out(r, "<table class=\"info\">");
+    for (int a = WT_CHECK_WORKS; a < WT_CHECK_ANSWERS; a++) {
+        char items[500];
+        wt_check_list(t->checklist, (wt_check_answer)a, items, sizeof items);
+        if (items[0])
+            out(r, "<tr><th>%s</th><td>%s</td></tr>", wt_check_answer_label((wt_check_answer)a),
+                E(items));
+    }
+    if (t->condition[0])
+        out(r, "<tr><th>Existing damage</th><td>%s</td></tr>", E(t->condition));
+    out(r, "</table></div>");
 }
 
 static void route_ticket(lan_req *r)
@@ -769,6 +831,8 @@ static void route_ticket(lan_req *r)
         out(r, "</select> <button class=\"plain\" type=\"submit\">Set</button></form></td></tr>");
     }
     out(r, "</table></div></div></div>");
+
+    booking_cards(r, &db, t, c);
 
     /* notes */
     out(r, "<div class=\"card\"><h2>Notes</h2>");
@@ -1349,6 +1413,121 @@ static void route_edit(lan_req *r)
     *t = f;
     if (commit(r, &db))
         redirect(r, "/ticket?no=%s&msg=%s", no, U("Ticket details saved."));
+}
+
+/* ------------------------------------------ approval and the checklist */
+
+static void route_approval(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t = ticket_for_change(r, &db, no);
+    if (!t)
+        return;
+    const char *a = PV(r, "answer", "");
+    wt_approval state = WT_APPROVAL_NONE;
+    const char *done = "Approval cleared.", *err = NULL;
+    if (strcmp(a, "approved") == 0) {
+        state = WT_APPROVAL_APPROVED;
+        done = "Recorded: the customer approved the estimate.";
+    } else if (strcmp(a, "declined") == 0) {
+        state = WT_APPROVAL_DECLINED;
+        done = "Recorded: the customer declined the estimate.";
+    } else if (strcmp(a, "waiting") == 0) {
+        state = WT_APPROVAL_WAITING;
+        done = "Recorded: waiting for the customer to answer.";
+    } else if (strcmp(a, "none") != 0) {
+        err = "Choose the customer's answer.";
+    }
+    bool answer = state == WT_APPROVAL_APPROVED || state == WT_APPROVAL_DECLINED;
+    wt_cents price = 0;
+    char by[sizeof t->approval_by] = "", method[sizeof t->approval_method] = "";
+    if (!err && state != WT_APPROVAL_NONE) {
+        if (!take_money(r, PV(r, "price", ""), "price", false, &price))
+            err = r->err;
+        else if (price <= 0)
+            err = "Enter the price the customer was given.";
+    }
+    if (!err && answer) {
+        if (!take_line(r, "by", "The name", by, sizeof by))
+            err = r->err;
+        else if (!by[0])
+            err = "Enter the name of the person who answered.";
+        for (size_t i = 0; i < WT_APPROVAL_METHODS; i++)
+            if (strcmp(PV(r, "method", ""), wt_approval_methods[i]) == 0)
+                WT_SET(method, wt_approval_methods[i]);
+    }
+    if (!err && wt_ticket_set_approval(t, state, price, by, method, wt_date_today(),
+                                       wt_time_now()) != WT_OK)
+        err = "The approval couldn't be recorded.";
+    if (err) {
+        wt_db_close(&db);
+        redirect(r, "/ticket?no=%s&err=%s", no, U(err));
+        return;
+    }
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no, U(done));
+}
+
+static void route_checklist(lan_req *r)
+{
+    char no[WT_TICKET_NO_LEN + 1];
+    wt_db db;
+    wt_ticket *t;
+    if (!r->post) {
+        if (!ticket_no(r, no) || !open_db(r, &db, false))
+            return;
+        t = wt_db_ticket(&db, no);
+        if (!t || t->sale || t->closed) {
+            wt_db_close(&db);
+            lan_error_page(r, t ? 400 : 404, t ? "Ticket %s is closed, so it can't be changed."
+                                               : "There is no ticket %s.",
+                           no);
+            return;
+        }
+        page_begin(r, &db, F("Checklist - ticket %s", no), "");
+        out(r, "<div class=\"head\"><h1>Booking-in checklist <span class=\"muted\">&middot; "
+               "<a href=\"/ticket?no=%s\">back to ticket %s</a></span></h1></div>",
+            no, no);
+        out(r, "<form method=\"post\" action=\"/ticket/checklist\"><input type=\"hidden\" "
+               "name=\"no\" value=\"%s\"><div class=\"grid\">",
+            no);
+        for (size_t i = 0; i < WT_CHECK_COUNT; i++) {
+            if (i == 0 || i == WT_CHECK_COUNT / 2)
+                out(r, "%s<div class=\"half\"><div class=\"card\"><table class=\"info form\">",
+                    i ? "</table></div></div>" : "");
+            out(r, "<tr><th>%s</th><td><select name=\"c%zu\">", wt_check_items[i], i);
+            for (int a = 0; a < WT_CHECK_ANSWERS; a++)
+                out(r, "<option value=\"%d\"%s>%s</option>", a,
+                    wt_check_get(t->checklist, i) == (wt_check_answer)a ? " selected" : "",
+                    wt_check_answer_label((wt_check_answer)a));
+            out(r, "</select></td></tr>");
+        }
+        out(r, "</table></div></div></div><div class=\"card\"><h2>Existing damage</h2>"
+               "<input type=\"text\" name=\"condition\" maxlength=\"120\" style=\"width:100%%\" "
+               "value=\"%s\"></div><div class=\"line\"><button type=\"submit\">Save checklist"
+               "</button><a class=\"btn plain\" href=\"/ticket?no=%s\">Cancel</a></div></form>",
+            E(t->condition), no);
+        page_end(r);
+        wt_db_close(&db);
+        return;
+    }
+    if (!(t = ticket_for_change(r, &db, no)))
+        return;
+    char condition[sizeof t->condition];
+    if (!take_line(r, "condition", "Existing damage", condition, sizeof condition)) {
+        wt_db_close(&db);
+        redirect(r, "/ticket?no=%s&err=%s", no, U(r->err));
+        return;
+    }
+    for (size_t i = 0; i < WT_CHECK_COUNT; i++) {
+        const char *v = P(r, F("c%zu", i));
+        if (v && v[0] >= '0' && v[0] < '0' + WT_CHECK_ANSWERS && !v[1])
+            wt_check_set(t->checklist, i, (wt_check_answer)(v[0] - '0'));
+    }
+    WT_SET(t->condition, condition);
+    if (commit(r, &db))
+        redirect(r, "/ticket?no=%s&msg=%s", no, U("Checklist saved."));
 }
 
 /* ------------------------------------------------------- the customer */
@@ -1950,6 +2129,10 @@ void lan_dispatch(lan_req *r)
         route_status(r);
     else if (strcmp(r->path, "/ticket/complete") == 0)
         route_complete(r);
+    else if (strcmp(r->path, "/ticket/approval") == 0)
+        route_approval(r);
+    else if (strcmp(r->path, "/ticket/checklist") == 0)
+        route_checklist(r);
     else if (strcmp(r->path, "/ticket/edit") == 0)
         route_edit(r);
     else if (strcmp(r->path, "/customer/edit") == 0)

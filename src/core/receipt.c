@@ -1,4 +1,5 @@
 #include "receipt.h"
+#include "booking.h"
 #include "i18n.h"
 #include "strutil.h"
 
@@ -693,11 +694,41 @@ static void one_slip(slip *r, const wt_db *db, const wt_ticket *t, const char *c
         text(r, buf, LEFT, false, false);
     }
 
+    if (!t->sale && wt_check_any(t)) {
+        static const struct {
+            wt_check_answer answer;
+            const char *line;
+        } lines[] = {{WT_CHECK_WORKS, TR_NOOP("Working: %s")},
+                     {WT_CHECK_FAULT, TR_NOOP("Not working: %s")},
+                     {WT_CHECK_UNTESTED, TR_NOOP("Not tested: %s")}};
+        rule(r);
+        text(r, TR("Checked when booked in"), LEFT, false, true);
+        for (size_t i = 0; i < WT_ARRAY_LEN(lines); i++) {
+            char items[500];
+            wt_check_list(t->checklist, lines[i].answer, items, sizeof items);
+            if (!items[0])
+                continue;
+            snprintf(buf, sizeof buf, TR(lines[i].line), items);
+            text(r, buf, LEFT, false, false);
+        }
+        if (t->condition[0]) {
+            snprintf(buf, sizeof buf, TR("Existing damage: %s"), t->condition);
+            text(r, buf, LEFT, false, false);
+        }
+    }
+
     wt_totals tot = wt_ticket_totals(t, s->tax_rate_bp);
     if (t->estimate) {
+
         rule(r);
         money(s, t->estimate, m);
         pair(r, TR("Estimated cost"), m, true);
+    }
+    if (t->approval == WT_APPROVAL_APPROVED) {
+        if (!t->estimate)
+            rule(r);
+        wt_approval_text(t, s, buf, sizeof buf);
+        text(r, buf, LEFT, false, false);
     }
     if (t->ncharges || t->deposit) {
         rule(r);

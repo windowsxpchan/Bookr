@@ -27,6 +27,7 @@ static bool read_account(HWND dlg, wt_settings *s, char *pw, size_t pwsize)
     }
     s->ftp_port = (int)port;
     s->ftp_auto = ui_get_check(dlg, IDC_WL_AUTO);
+    s->ftp_tls = ui_get_check(dlg, IDC_WL_TLS);
     if (s->ftp_auto && !s->ftp_host[0]) {
         ui_msg(dlg, MB_ICONWARNING, TR("Give the FTP server to upload automatically."));
         return false;
@@ -57,6 +58,7 @@ static INT_PTR CALLBACK weblink_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         ui_set_text(dlg, IDC_WL_PASSWORD, have ? PW_UNCHANGED : "");
         ui_set_text(dlg, IDC_WL_FOLDER, s->ftp_folder);
         ui_set_check(dlg, IDC_WL_AUTO, s->ftp_auto);
+        ui_set_check(dlg, IDC_WL_TLS, s->ftp_tls);
         show_status(dlg);
         return TRUE;
     }
@@ -102,6 +104,7 @@ static INT_PTR CALLBACK weblink_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             WT_SET(db.settings.ftp_user, s.ftp_user);
             WT_SET(db.settings.ftp_folder, s.ftp_folder);
             db.settings.ftp_auto = s.ftp_auto;
+            db.settings.ftp_tls = s.ftp_tls;
             if (app_commit(&db)) {
                 *changed = true;
                 EndDialog(dlg, IDOK);

@@ -530,3 +530,21 @@
 #define IDC_HI_HEAD 4851
 #define IDC_HI_LIST 4852
 #define IDC_T_HISTORY 4853
+
+/* the booking-in checklist and estimate approval (dlg_booking.c) */
+#define IDD_CHECKLIST 4860
+#define IDC_CK_FIRST 4861 /* 4861-4878: the answer for each item */
+#define IDC_CK_DAMAGE 4880
+#define IDC_CK_ALL 4881
+#define IDC_CK_LABEL 4910 /* 4910-4927: each item's name */
+#define IDD_APPROVAL 4885
+#define IDC_AP_NOW 4886
+#define IDC_AP_ANSWER 4887
+#define IDC_AP_PRICE 4888
+#define IDC_AP_BY 4889
+#define IDC_AP_METHOD 4890
+#define IDC_T_APPROVAL 4900
+#define IDC_T_APPROVE 4901
+#define IDC_T_CHECKLIST 4902
+#define IDC_ST_CHECKLIST 4903
+#define IDC_WL_TLS 4904

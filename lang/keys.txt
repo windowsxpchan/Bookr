@@ -91,6 +91,7 @@
 &Address:
 &Amount for the selected ticket:
 &Amount:
+&Answer:
 &Back up data...
 &Bill to:
 &Book work...
@@ -124,6 +125,7 @@
 &Email:
 &Employee:
 &Employees...
+&Encrypt the upload (FTPS), if your web host offers it
 &Export WebLink files
 &File
 &First payment:
@@ -132,6 +134,7 @@
 &Help
 &History...
 &Holidays and breaks...
+&How:
 &Import old WorkTracer data...
 &Install updates automatically
 &Item:
@@ -178,6 +181,7 @@
 &Period:
 &Postcode / zip:
 &Price each:
+&Price given:
 &Price:
 &Print order
 &Print quotation
@@ -230,6 +234,7 @@
 &WebLink date order:
 &WebLink upload (FTP)...
 &WhatsApp...
+&Who answered:
 &Who:
 &Work required (printed on the quotation):
 &Work required:
@@ -322,6 +327,12 @@ All, completed and pending tickets (Ctrl+T)
 Also save each report as a spreadsheet (.csv) file
 Amount
 An employee needs at least one working day.
+Appro&val...
+Approval cleared.
+Approved
+Approved: %s by %s, %s%s%s
+Asked the customer to approve %s
+Asked, waiting for an answer
 B&rowse...
 Back &up now
 Back up &to:
@@ -340,6 +351,8 @@ Booked in
 Booked work
 Booking
 Booking the work failed
+Booking-in checklist
+Booking-in checklist: %s
 Bookr %s  (%s)
 Bookr %s has been downloaded and installed. Restart Bookr to start using it; if not, it starts the next time Bookr opens.
 Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using it? If not, it starts the next time Bookr opens.
@@ -355,6 +368,7 @@ Bookr's program folder couldn't be found.
 Break
 Brief &description:
 Brief description
+Buttons
 C&hange...
 C&hoose...
 C&ollected
@@ -394,9 +408,13 @@ Charge stock used on &repairs at cost price
 Charges
 Charges (saved as soon as you add or remove them; * = not taxed):
 Charges:
+Charging
+Chec&klist...
 Check for &updates now
+Checked when booked in
 Checking for updates failed
 Checking for updates...
+Checklist saved.
 Cheque
 Choose a customer from the list, or click New customer.
 Choose a folder other than the data folder itself, such as a flash drive.
@@ -415,6 +433,7 @@ Choose the Bookr data folder (a shared network folder works too):
 Choose the backup to restore: a "Bookr backup" folder (or the "Before restore" folder in the data folder's backups folder, to undo a restore).
 Choose the customer first.
 Choose the customer for this report.
+Choose the customer's answer.
 Choose the customer.
 Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.
 Choose the folder to back up to, so Bookr knows where to put the backup when it closes.
@@ -518,6 +537,7 @@ Days off
 Days off every week
 Debit card
 Declined
+Declined: %s by %s, %s%s%s
 Delete
 Delete all %zu customers and all %zu tickets, with their quotations, contracts, lay-bys, payments and time clock entries?\n\nThis applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.
 Delete all %zu tickets, with their payments, notifications, time clock entries and scheduled work?\n\nCustomers stay. This applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.
@@ -551,8 +571,11 @@ EDIT\nTICKET
 Each
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.
 Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.
+Earphones
+Earpiece
 Edit
 Edit account holder
+Edit checklist
 Edit customer
 Edit details
 Edit employee
@@ -574,19 +597,30 @@ Enter an amount from 0.01 up to what is still to pay (%s).
 Enter how many to order.
 Enter the employee's name.
 Enter the markup, e.g. 40 for 40%%.
+Enter the name of the person who answered.
 Enter the new sales price.
+Enter the price the customer was given.
 Enter the quantity received.
 Enter the time spent.
 Equipment
 Equipment: %s%s%s
 Estimate
+Estimate approval
+Estimate approval cleared
+Estimate approved: %s, %s
+Estimate declined
+Estimate declined: %s, %s
 Estimated cost
 Estimated cost:
 Euro:
 Every day
 Everyone
 Everyone (the shop)
+Existing &damage:
+Existing damage
+Existing damage: %s
 Expired
+Face ID and Touch ID
 Fault
 Fault: %s
 Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s
@@ -594,11 +628,14 @@ Find
 Find and edit a ticket (F3)
 Find, edit or remove customers (Ctrl+K)
 First payment
+Flash
 Folder
 Footer printed on every slip (terms and conditions):
 For ESC/POS printers: almost all 58 and 80 mm thermal printers.
 Fri
 From
+Front camera
+GPS
 GitHub answered with error %lu.
 GitHub's answer didn't name a version.
 GitHub's answer listed no versions.
@@ -615,12 +652,14 @@ Holiday
 Holidays and breaks
 Holidays: days when an employee is away, or the whole shop is closed
 Hours
+How
 I &phoned them
 Import
 Import old WorkTracer data
 Imported %zu customers and %zu tickets (%zu of them closed).%s\n\nThe data as it was before is kept in:\n%s
 Importing failed: %s. Nothing was changed.
 Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?
+In person
 In progress
 In stock
 Include each ticket's &details (work required, notes)
@@ -660,6 +699,7 @@ Log on
 Log on to the setup commands, or log off
 Logged off: the setup commands need the password again.
 Logging on
+Loudspeaker
 Low stock only
 Lunch
 M&odel:
@@ -679,8 +719,10 @@ Merchandise sale
 Message
 Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.
 Method
+Microphones
 Minutes
 Mobile
+Mobile signal
 Model
 Modify stock item
 Mon
@@ -718,6 +760,9 @@ No.
 None (local network only)
 None yet.
 Not notified yet.
+Not tested
+Not tested: %s
+Not working: %s
 Not yet
 Note
 Note added.
@@ -727,6 +772,8 @@ Note deleted.
 Note deleted: %s
 Note saved.
 Notes
+Nothing recorded
+Nothing recorded yet.
 Noti&fy...
 Notify a &customer...
 Notify a customer: choose the ticket
@@ -803,12 +850,13 @@ Percentage
 Phone
 Phone: %s
 Phoned them
-Plain FTP: the password is sent unencrypted, as with most FTP.
 Please enter the setup &password:
 Port
 Post to account
 Postcode
+Powers on
 Price
+Price given
 Price: %s\nPaid: %s\nStill to pay: %s
 Prices and tax
 Print
@@ -847,6 +895,7 @@ Re&move item
 Re&set database...
 Ready for collection
 Ready to collect message
+Rear camera
 Receipt printer
 Receipt printer (booking slips)
 Receive
@@ -857,6 +906,11 @@ Receive the whole order
 Received
 Receiving the item failed
 Receiving the order failed
+Record answer
+Recorded: the customer approved the estimate.
+Recorded: the customer declined the estimate.
+Recorded: waiting for the customer to answer.
+Recording the approval failed: %s.
 Recording the notification failed
 Recording the sale failed
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.
@@ -923,6 +977,7 @@ Sat
 Save
 Save and con&vert to ticket
 Save changes
+Save checklist
 Save customer
 Save note
 Save the contract to take payments.
@@ -945,6 +1000,7 @@ Scan to track your repair
 Scheduled break
 Scheduled breaks: every day (a lunch hour) or on one date
 Scheduler
+Screen and touch
 Searc&h:
 Search
 Search:
@@ -960,6 +1016,7 @@ Send &email
 Send &test
 Send a test to
 Send email
+Sensors
 Sent a text
 Sent by WhatsApp
 Sent it by WhatsApp, a text from the shop phone, or rang them? Record it:
@@ -976,6 +1033,7 @@ Service contracts
 Service contracts (Ctrl+J)
 Service contracts and reports
 Set
+Set the &rest to Works
 Set up the email account first: Setup > Email and notifications.
 Setting the password failed
 Settings
@@ -1049,6 +1107,7 @@ Technicians at other PCs on the shop network can open the tickets in a web brows
 Tel. %s
 Test &to:
 Test slip sent to %s.
+Text message
 That backup can't be read (%s), so it was not restored. Your data is unchanged.
 That charge has changed on another computer. Check the list and try again.
 That customer no longer exists.
@@ -1079,6 +1138,7 @@ The Setup menu always needs it. These need it too:
 The WebLink files weren't uploaded.\n\n%s
 The WebLink page
 The amount is not a valid amount of money.
+The approval couldn't be recorded.
 The backup folder
 The break must end after it starts.
 The brief description of the work is required.
@@ -1093,6 +1153,7 @@ The customer has no email address. Use WhatsApp, a text or a call.
 The customer number is too large.
 The customer's own account
 The customer's repairs booked in while the contract runs get these discounts.
+The date and time are recorded for you.
 The day must close after it opens; the hours were not changed.
 The description
 The description is required.
@@ -1106,6 +1167,7 @@ The download stopped
 The download was incomplete (%zu of %lu bytes).
 The email address
 The email wasn't sent.\n\n%s
+The estimate has changed since the customer approved it.
 The fault
 The fault can't be empty.
 The fee can't be negative.
@@ -1249,10 +1311,13 @@ Upload &now
 Upload the WebLink files to your website by itself.
 Uploaded the WebLink files at %s.
 Uploading...
+Use the booking-in checklist (what works when a device is handed over)
 User name
 Valid &until:
+Vibration
 View &changelog
 WORK TICKET
+Waiting for an answer: %s, asked %s
 Waiting for approval
 Waiting for parts
 Walk-in
@@ -1262,14 +1327,20 @@ WebLink page:
 WebLink upload (FTP)
 Wed
 Week
+What works on the device as it is handed over. Leave blank anything you didn't check; whatever is filled in is printed on the booking slip.
 What's new in Bookr
+WhatsApp
 WhatsApp &country code:
 WhatsApp couldn't be opened.
 WhatsApp opens with the message for %s. Did you send it?
 When
 Who
+Who answered
+Wi-Fi
 Windows is using a high-contrast theme, so Bookr uses its colours.
+Wireless charging and NFC
 With no password, anyone on the shop network can read and change the tickets. Use no password?
+Without FTPS the password and files are sent unencrypted.
 Wor&k / notes:
 Work
 Work / notes
@@ -1280,6 +1351,8 @@ Work required
 Work required: %s
 Work ticket
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files
+Working: %s
+Works
 Yes
 You have the latest version of Bookr (%s).
 Your name
@@ -1315,6 +1388,7 @@ not allowed in the current state
 not found
 on p&arts %:
 out of memory
+the estimate has changed since
 the item no longer exists
 to see the changes.
 unknown error

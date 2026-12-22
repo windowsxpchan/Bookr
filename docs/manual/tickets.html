@@ -95,6 +95,20 @@
 <p>When the customer collects, open the ticket and press <span class="ui">Close ticket</span>. Choose how they paid. To let them pay later, choose <span class="ui">Post to account</span>; see <a href="accounts.html">Accounts and invoices</a>.</p>
 <p>A closed ticket can't be changed. If you need to correct it, press <span class="ui">Reopen</span>. A ticket that has had account payments taken against it can't be reopened until those payments are cancelled.</p>
 
+<h2 id="checklist">Booking-in checklist</h2>
+<p>The checklist records what works on a device as the customer hands it over: the screen, buttons, charging, cameras, sound, signal and so on. It is optional and off to start with: tick <span class="ui">Use the booking-in checklist</span> in <span class="ui">Setup &gt; Settings</span> to turn it on.</p>
+<ul>
+  <li>Press <span class="ui">Checklist...</span> on the ticket and choose <b>Works</b>, <b>Fault</b> or <b>Not tested</b> for each item. Leave blank anything you didn't check. <span class="ui">Set the rest to Works</span> fills in the blank ones.</li>
+  <li><span class="ui">Existing damage</span> is for scratches, cracks and dents that were already there.</li>
+  <li>Whatever you fill in prints on the booking slip, so the customer has a copy too.</li>
+</ul>
+<h2 id="approval">The customer's approval of the estimate</h2>
+<p>When the customer answers your estimate, press <span class="ui">Approval...</span> on the saved ticket. Choose <b>Approved</b>, <b>Declined</b> or <b>Asked, waiting for an answer</b>, and fill in the price they were given, who answered and how (in person, by phone and so on). Bookr adds the date and time.</p>
+<ul>
+  <li>The status follows: "Waiting for approval" while you wait, "In progress" once approved and "Estimate declined" if they say no.</li>
+  <li>If you change the estimate after it was approved, the ticket says so, as a reminder to ask again.</li>
+  <li>Every answer is kept in the ticket's <span class="ui">History</span>, and an approval prints on the slip.</li>
+</ul>
 <h2>Booking slips</h2>
 <p>With a receipt printer set up, a slip prints for the customer to keep. It shows the ticket number large and as a barcode, the date and time it was booked in, the collect-on date, the customer, the item, its password, the fault, the estimated cost, the deposit and your terms. At the bottom is a QR code the customer scans with their phone to follow the repair on your website. It is on from the start: just type your WebLink page's address in <span class="ui">Setup &gt; Settings</span>, under <span class="ui">Repair tracking</span>. See <a href="printing.html#qr">QR code</a>. <span class="ui">Print slip</span> prints it again at any time. See <a href="printing.html">Receipt printer</a>.</p>
 
@@ -113,7 +127,7 @@
 <h2 id="history">Ticket history: who changed what</h2>
 <p>Bookr keeps a record of every change to a ticket. Open the ticket and press <span class="ui">History</span> to see each change, newest first: when it was made, who made it and what changed, for example <code>Status: In progress → Waiting for parts</code> or <code>Charge added: Screen £45.00</code>.</p>
 <ul>
-  <li><b>What is recorded:</b> booking in, changes to the device, fault, work, status, priority, work complete, collection date and time, estimate, deposit and discount; the customer being changed; charges added and removed; notes added, changed and deleted; payments; the ticket being closed, reopened or deleted.</li>
+  <li><b>What is recorded:</b> booking in, changes to the device, fault, work, status, priority, work complete, collection date and time, estimate, deposit and discount; the booking-in checklist and existing damage; the customer's approval of the estimate; the customer being changed; charges added and removed; notes added, changed and deleted; payments; the ticket being closed, reopened or deleted.</li>
   <li><b>Who:</b> the PC's name for changes made in Bookr, the technician's name with <i>(network)</i> for changes made in the network ticket view or the phone app, and <i>(command line)</i> for bookr-cli.</li>
   <li>The device's password or PIN is never written to the history: it only says <code>Password changed</code>.</li>
   <li>The history of a deleted ticket is kept. Resetting the database or importing from WorkTracer starts it afresh.</li>

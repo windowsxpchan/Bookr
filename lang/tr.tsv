@@ -90,6 +90,7 @@
 &Address:	&Adres:
 &Amount for the selected ticket:	Seçilen fiş için &tutar:
 &Amount:	&Tutar:
+&Answer:	&Yanıt:
 &Back up data...	Verileri &yedekle...
 &Bill to:	&Fatura alıcısı:
 &Book work...	İş &planla...
@@ -123,6 +124,7 @@
 &Email:	&E-posta:
 &Employee:	&Çalışan:
 &Employees...	&Çalışanlar...
+&Encrypt the upload (FTPS), if your web host offers it	Yüklemeyi şifr&ele (FTPS), barındırma hizmetiniz sunuyorsa
 &Export WebLink files	WebLink dosyalarını &dışa aktar
 &File	&Dosya
 &First payment:	&İlk ödeme:
@@ -130,6 +132,7 @@
 &From:	&Kimden:
 &Help	&Yardım
 &Holidays and breaks...	&Tatiller ve molalar...
+&How:	&Nasıl:
 &Import old WorkTracer data...	Eski WorkTracer verilerini &içe aktar...
 &Install updates automatically	Güncellemeleri otomatik &kur
 &Item:	&Kalem:
@@ -176,6 +179,7 @@
 &Period:	&Dönem:
 &Postcode / zip:	&Posta kodu:
 &Price each:	&Birim fiyat:
+&Price given:	&Verilen fiyat:
 &Price:	&Fiyat:
 &Print order	Siparişi &yazdır
 &Print quotation	Teklifi &yazdır
@@ -228,6 +232,7 @@
 &WebLink date order:	&WebLink tarih sırası:
 &WebLink upload (FTP)...	&WebLink yükleme (FTP)...
 &WhatsApp...	&WhatsApp...
+&Who answered:	&Kim yanıtladı:
 &Who:	&Kim:
 &Work required (printed on the quotation):	&Gereken iş (teklifte yazdırılır):
 &Work required:	&Gereken iş:
@@ -317,6 +322,12 @@ All tickets	Tüm fişler
 All, completed and pending tickets (Ctrl+T)	Fişler: tümü, tamamlanan ve bekleyen (Ctrl+T)
 Amount	Tutar
 An employee needs at least one working day.	Bir çalışanın en az bir iş günü olmalı.
+Appro&val...	Ona&y...
+Approval cleared.	Onay silindi.
+Approved	Onaylandı
+Approved: %s by %s, %s%s%s	Onaylandı: %s, %s, %s%s%s
+Asked the customer to approve %s	Müşteriden %s için onay istendi
+Asked, waiting for an answer	Soruldu, yanıt bekleniyor
 B&rowse...	Gö&zat...
 Back &up now	Şimdi &yedekle
 Back up &to:	&Yedek hedefi:
@@ -335,6 +346,8 @@ Booked in	Alındı
 Booked work	Planlanan iş
 Booking	Randevu
 Booking the work failed	İş planlanamadı
+Booking-in checklist	Teslim alma kontrol listesi
+Booking-in checklist: %s	Teslim alma kontrol listesi: %s
 Bookr %s  (%s)	Bookr %s  (%s)
 Bookr %s has been downloaded and installed. Restart Bookr to start using it; if not, it starts the next time Bookr opens.	Bookr %s indirildi ve kuruldu. Kullanmak için Bookr'u yeniden başlatın; yoksa Bookr bir sonraki açılışta başlatır.
 Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using it? If not, it starts the next time Bookr opens.	Bookr %s indirildi ve kuruldu.\n\nKullanmak için Bookr şimdi yeniden başlatılsın mı? Yoksa Bookr bir sonraki açılışta başlatır.
@@ -350,6 +363,7 @@ Bookr's program folder couldn't be found.	Bookr'un program klasörü bulunamadı
 Break	Mola
 Brief &description:	&Kısa açıklama:
 Brief description	Kısa açıklama
+Buttons	Tuşlar
 C&hange...	&Değiştir...
 C&hoose...	&Seç...
 C&ollected	&Teslim alındı
@@ -387,9 +401,13 @@ Charge stock used on &repairs at cost price	&Onarımlarda kullanılan stoğu al�
 Charges	Kalemler
 Charges (saved as soon as you add or remove them; * = not taxed):	Kalemler (eklendiğinde veya kaldırıldığında kaydedilir; * = KDV'siz):
 Charges:	Kalemler:
+Charging	Şarj
+Chec&klist...	Kontro&l...
 Check for &updates now	&Güncellemeleri şimdi denetle
+Checked when booked in	Teslim alınırken kontrol edildi
 Checking for updates failed	Güncelleme denetimi başarısız
 Checking for updates...	Güncellemeler denetleniyor...
+Checklist saved.	Kontrol listesi kaydedildi.
 Cheque	Çek
 Choose a customer from the list, or click New customer.	Listeden bir müşteri seçin ya da Yeni müşteri'ye tıklayın.
 Choose a folder other than the data folder itself, such as a flash drive.	Veri klasöründen başka bir klasör seçin, örneğin bir USB bellek.
@@ -408,6 +426,7 @@ Choose the Bookr data folder (a shared network folder works too):	Bookr veri kla
 Choose the backup to restore: a "Bookr backup" folder (or the "Before restore" folder in the data folder's backups folder, to undo a restore).	Geri yüklenecek yedeği seçin: bir "Bookr backup" klasörü (ya da geri yüklemeyi geri almak için veri klasörünün yedek klasöründeki "Before restore" klasörü).
 Choose the customer first.	Önce müşteriyi seçin.
 Choose the customer for this report.	Bu rapor için müşteriyi seçin.
+Choose the customer's answer.	Müşterinin yanıtını seçin.
 Choose the customer.	Müşteriyi seçin.
 Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.	Eski WorkTracer'ın veri klasöründeki dosyaları seçin. Buradaki müşteri ve fişler, numaralarıyla birlikte dosyalardakilerle değiştirilir. Tekrarlanan numaralar atlanır.
 Choose the folder to back up to, so Bookr knows where to put the backup when it closes.	Bookr kapanışta yedeği nereye koyacağını bilsin diye yedek klasörünü seçin.
@@ -504,6 +523,7 @@ Days off	İzin günleri
 Days off every week	Her hafta izin günleri
 Debit card	Banka kartı
 Declined	Reddedildi
+Declined: %s by %s, %s%s%s	Reddedildi: %s, %s, %s%s%s
 Delete	Sil
 Delete all %zu customers and all %zu tickets, with their quotations, contracts, lay-bys, payments and time clock entries?\n\nThis applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	%zu müşterinin tümü ve %zu fişin tümü, teklifleri, sözleşmeleri, emanetleri, ödemeleri ve mesai kayıtlarıyla silinsin mi?\n\nBu, veri klasörünü paylaşan her bilgisayarda geçerlidir. Önce verilerin bir kopyası veri klasörünün yedek klasörüne konur.
 Delete all %zu tickets, with their payments, notifications, time clock entries and scheduled work?\n\nCustomers stay. This applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	%zu fişin tümü, ödemeleri, bildirimleri, mesai kayıtları ve planlanan işleriyle silinsin mi?\n\nMüşteriler kalır. Bu, veri klasörünü paylaşan her bilgisayarda geçerlidir. Önce verilerin bir kopyası veri klasörünün yedek klasörüne konur.
@@ -537,8 +557,11 @@ EDIT\nTICKET	FİŞİ\nDÜZENLE
 Each	Adet
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Her yedek, içinde tarih olan yeni bir klasördür. En iyisi USB bellek: aynı bilgisayardaki bir kopya, diski bozulursa işe yaramaz.
 Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Her yedek siz silene kadar kalır, böylece eski iyi bir yedeğin üzerine asla yazılmaz. Bir sorundan sonra alınmış yedeğe güvenmeyin.
+Earphones	Kulaklık
+Earpiece	Ahize
 Edit	Düzenle
 Edit account holder	Hesap sahibini düzenle
+Edit checklist	Listeyi düzenle
 Edit customer	Müşteriyi düzenle
 Edit details	Ayrıntıları düzenle
 Edit employee	Çalışanı düzenle
@@ -559,19 +582,30 @@ Enter an amount from 0.01 up to what is still to pay (%s).	0,01 ile kalan tutar 
 Enter how many to order.	Ne kadar sipariş edileceğini girin.
 Enter the employee's name.	Çalışanın adını girin.
 Enter the markup, e.g. 40 for 40%%.	Kâr oranını girin, ör. %%40 için 40.
+Enter the name of the person who answered.	Yanıt veren kişinin adını girin.
 Enter the new sales price.	Yeni satış fiyatını girin.
+Enter the price the customer was given.	Müşteriye verilen fiyatı girin.
 Enter the quantity received.	Teslim alınan miktarı girin.
 Enter the time spent.	Harcanan süreyi girin.
 Equipment	Aksesuarlar
 Equipment: %s%s%s	Aksesuarlar: %s%s%s
 Estimate	Tahmin
+Estimate approval	Tahmini ücret onayı
+Estimate approval cleared	Tahmini ücret onayı silindi
+Estimate approved: %s, %s	Tahmini ücret onaylandı: %s, %s
+Estimate declined	Tahmini ücret reddedildi
+Estimate declined: %s, %s	Tahmini ücret reddedildi: %s, %s
 Estimated cost	Tahmini maliyet
 Estimated cost:	Tahmini maliyet:
 Euro:	Euro:
 Every day	Her gün
 Everyone	Herkes
 Everyone (the shop)	Herkes (dükkân)
+Existing &damage:	Mevcut &hasar:
+Existing damage	Mevcut hasar
+Existing damage: %s	Mevcut hasar: %s
 Expired	Süresi doldu
+Face ID and Touch ID	Face ID ve Touch ID
 Fault	Arıza
 Fault: %s	Arıza: %s
 Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s	Ücret: %s\nÖdenen: %s\nKalan borç: %s\nYapılan indirim: %s
@@ -579,11 +613,14 @@ Find	Bul
 Find and edit a ticket (F3)	Fiş bul ve düzenle (F3)
 Find, edit or remove customers (Ctrl+K)	Müşteri bul, düzenle veya sil (Ctrl+K)
 First payment	İlk ödeme
+Flash	Flaş
 Folder	Klasör
 Footer printed on every slip (terms and conditions):	Her fişte yazdırılan alt bilgi (şartlar ve koşullar):
 For ESC/POS printers: almost all 58 and 80 mm thermal printers.	ESC/POS yazıcılar için: neredeyse tüm 58 ve 80 mm termal yazıcılar.
 Fri	Cum
 From	Kimden
+Front camera	Ön kamera
+GPS	GPS
 GitHub answered with error %lu.	GitHub %lu hatasıyla yanıt verdi.
 GitHub's answer didn't name a version.	GitHub yanıtı bir sürüm belirtmedi.
 GitHub's answer listed no versions.	GitHub yanıtında sürüm yoktu.
@@ -599,12 +636,14 @@ Holiday	Tatil
 Holidays and breaks	Tatiller ve molalar
 Holidays: days when an employee is away, or the whole shop is closed	Tatil: bir çalışanın olmadığı ya da tüm dükkânın kapalı olduğu günler
 Hours	Saat
+How	Nasıl
 I &phoned them	&Aradım
 Import	İçe aktar
 Import old WorkTracer data	Eski WorkTracer verilerini içe aktar
 Imported %zu customers and %zu tickets (%zu of them closed).%s\n\nThe data as it was before is kept in:\n%s	%zu müşteri ve %zu fiş içe aktarıldı (%zu tanesi kapalı).%s\n\nÖnceki veriler şurada:\n%s
 Importing failed: %s. Nothing was changed.	İçe aktarma başarısız: %s. Hiçbir şey değişmedi.
 Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?	İçe aktarma önce buradaki tüm müşteri ve fişleri, teklifleri, sözleşmeleri, emanetleri ve hesap ödemeleriyle siler, sonra eski dosyalardakileri ekler.\n\nStok, tedarikçiler, çalışanlar ve ayarlar kalır. Önce mevcut verilerin bir kopyası alınır.\n\nDevam edilsin mi?
+In person	Yüz yüze
 In progress	Sürüyor
 In stock	Stokta
 Include each ticket's &details (work required, notes)	Her fişin &ayrıntılarını ekle (iş, notlar)
@@ -643,6 +682,7 @@ Log on	Oturum aç
 Log on to the setup commands, or log off	Ayar komutları için oturum aç ya da kapat
 Logged off: the setup commands need the password again.	Oturum kapatıldı: ayar komutları yine parola sorar.
 Logging on	Oturum aç
+Loudspeaker	Hoparlör
 Low stock only	Yalnızca azalanlar
 Lunch	Öğle yemeği
 M&odel:	M&odel:
@@ -659,8 +699,10 @@ Merchandise sale	Ürün satışları
 Message	Mesaj
 Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.	Mesajlarda {name} {ticket} {item} {status} {balance} {shop} {shop_phone} kullanılabilir.
 Method	Yöntem
+Microphones	Mikrofonlar
 Minutes	Dakika
 Mobile	Cep
+Mobile signal	Mobil sinyal
 Model	Model
 Modify stock item	Stok ürününü değiştir
 Mon	Pzt
@@ -696,12 +738,17 @@ No.	No.
 None (local network only)	Yok (yalnızca yerel ağ)
 None yet.	Henüz yok.
 Not notified yet.	Henüz bildirilmedi.
+Not tested	Test edilmedi
+Not tested: %s	Test edilmedi: %s
+Not working: %s	Çalışmıyor: %s
 Not yet	Henüz değil
 Note	Not
 Note added.	Not eklendi.
 Note deleted.	Not silindi.
 Note saved.	Not kaydedildi.
 Notes	Notlar
+Nothing recorded	Kayıt yok
+Nothing recorded yet.	Henüz kayıt yok.
 Noti&fy...	Bil&dir...
 Notify a &customer...	&Müşteriye bildir...
 Notify a customer: choose the ticket	Müşteriye bildir: fişi seçin
@@ -773,12 +820,13 @@ Percentage	Yüzde
 Phone	Telefon
 Phone: %s	Telefon: %s
 Phoned them	Arandı
-Plain FTP: the password is sent unencrypted, as with most FTP.	Düz FTP: parola, çoğu FTP'de olduğu gibi şifrelenmeden gider.
 Please enter the setup &password:	&Ayar parolasını girin:
 Port	Bağlantı noktası
 Post to account	Hesaba
 Postcode	Posta kodu
+Powers on	Açılıyor
 Price	Fiyat
+Price given	Verilen fiyat
 Price: %s\nPaid: %s\nStill to pay: %s	Fiyat: %s\nÖdenen: %s\nKalan borç: %s
 Print	Yazdır
 Print &invoice...	&Fatura yazdır...
@@ -815,6 +863,7 @@ Re&move item	Ürünü &kaldır
 Re&set database...	Veritabanını &sıfırla...
 Ready for collection	Teslime hazır
 Ready to collect message	Teslime hazır mesajı
+Rear camera	Arka kamera
 Receipt printer (booking slips)	Fiş yazıcısı (teslim alma fişleri)
 Receive	Teslim al
 Receive a&ll...	&Tümünü teslim al...
@@ -824,6 +873,11 @@ Receive the whole order	Tüm siparişi teslim al
 Received	Teslim alındı
 Receiving the item failed	Stok teslim alınamadı
 Receiving the order failed	Sipariş teslim alınamadı
+Record answer	Yanıtı kaydet
+Recorded: the customer approved the estimate.	Kaydedildi: müşteri tahmini ücreti onayladı.
+Recorded: the customer declined the estimate.	Kaydedildi: müşteri tahmini ücreti reddetti.
+Recorded: waiting for the customer to answer.	Kaydedildi: müşterinin yanıtı bekleniyor.
+Recording the approval failed: %s.	Onay kaydedilemedi: %s.
 Recording the notification failed	Bildirim kaydedilemedi
 Recording the sale failed	Satış kaydedilemedi
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	%s müşteriye teslim edilsin mi? Tamamen ödendi; bundan sonra ödemeleri iptal edilemez.
@@ -887,6 +941,7 @@ Sat	Cmt
 Save	Kaydet
 Save and con&vert to ticket	Kaydet ve fişe &dönüştür
 Save changes	Değişiklikleri kaydet
+Save checklist	Listeyi kaydet
 Save customer	Müşteriyi kaydet
 Save note	Notu kaydet
 Save the contract to take payments.	Ödeme almak için sözleşmeyi kaydedin.
@@ -909,6 +964,7 @@ Scan to track your repair	Onarımınızı takip etmek için tarayın
 Scheduled break	Planlı mola
 Scheduled breaks: every day (a lunch hour) or on one date	Planlı molalar: her gün (öğle molası) veya belirli bir günde
 Scheduler	Takvim
+Screen and touch	Ekran ve dokunmatik
 Searc&h:	&Ara:
 Search	Ara
 Search:	Ara:
@@ -924,6 +980,7 @@ Send &email	&E-posta gönder
 Send &test	&Deneme gönder
 Send a test to	Denemeyi şuraya gönder
 Send email	E-posta gönder
+Sensors	Sensörler
 Sent a text	SMS gönderildi
 Sent by WhatsApp	WhatsApp ile gönderildi
 Sent it by WhatsApp, a text from the shop phone, or rang them? Record it:	WhatsApp ile mi, dükkân telefonundan SMS ile mi gönderildi, yoksa arandı mı? Kaydedin:
@@ -940,6 +997,7 @@ Service contracts	Servis sözleşmeleri
 Service contracts (Ctrl+J)	Servis sözleşmeleri (Ctrl+J)
 Service contracts and reports	Servis sözleşmeleri ve raporlar
 Set	Ayarla
+Set the &rest to Works	Kalanla&r: Çalışıyor
 Set up the email account first: Setup > Email and notifications.	Önce e-posta hesabını kurun: Kurulum > E-posta ve bildirimler.
 Setting the password failed	Parola ayarlanamadı
 Settings	Kurulum
@@ -1012,6 +1070,7 @@ Technicians at other PCs on the shop network can open the tickets in a web brows
 Tel. %s	Tel. %s
 Test &to:	Deneme &hedefi:
 Test slip sent to %s.	%s yazıcısına deneme fişi gönderildi.
+Text message	SMS
 That backup can't be read (%s), so it was not restored. Your data is unchanged.	O yedek okunamıyor (%s), bu yüzden geri yüklenmedi. Verileriniz değişmedi.
 That charge has changed on another computer. Check the list and try again.	O öğe başka bir bilgisayarda değiştirildi. Listeye bakıp yeniden deneyin.
 That customer no longer exists.	O müşteri artık yok.
@@ -1042,6 +1101,7 @@ The Setup menu always needs it. These need it too:	Kurulum menüsü her zaman so
 The WebLink files weren't uploaded.\n\n%s	WebLink dosyaları yüklenmedi.\n\n%s
 The WebLink page	WebLink sayfası
 The amount is not a valid amount of money.	Tutar geçerli bir para miktarı değil.
+The approval couldn't be recorded.	Onay kaydedilemedi.
 The backup folder	Yedek klasörü
 The break must end after it starts.	Mola, başladıktan sonra bitmeli.
 The brief description of the work is required.	İşin kısa açıklaması gerekli.
@@ -1056,6 +1116,7 @@ The customer has no email address. Use WhatsApp, a text or a call.	Müşterinin 
 The customer number is too large.	Müşteri numarası çok büyük.
 The customer's own account	Müşterinin kendi hesabı
 The customer's repairs booked in while the contract runs get these discounts.	Müşterinin sözleşme süresince gelen onarımları bu indirimleri alır.
+The date and time are recorded for you.	Tarih ve saat otomatik kaydedilir.
 The day must close after it opens; the hours were not changed.	Gün, açılıştan sonra bitmeli; saatler değiştirilmedi.
 The description	Açıklama
 The description is required.	Açıklama gerekli.
@@ -1069,6 +1130,7 @@ The download stopped	İndirme kesildi
 The download was incomplete (%zu of %lu bytes).	İndirme eksikti (%zu / %lu bayt).
 The email address	E-posta adresi
 The email wasn't sent.\n\n%s	E-posta gönderilmedi.\n\n%s
+The estimate has changed since the customer approved it.	Müşteri onayladıktan sonra tahmini ücret değişti.
 The fault	Arıza
 The fault can't be empty.	Arıza boş olamaz.
 The fee can't be negative.	Ücret eksi olamaz.
@@ -1199,10 +1261,13 @@ Upload &automatically after every change (new or edited tickets, stock...)	Her d
 Upload &now	Şimdi &yükle
 Uploaded the WebLink files at %s.	WebLink dosyaları %s saatinde yüklendi.
 Uploading...	Yükleniyor...
+Use the booking-in checklist (what works when a device is handed over)	Teslim alma kontrol listesini kullan (teslimde ne çalışıyor)
 User name	Kullanıcı adı
 Valid &until:	&Geçerlilik sonu:
+Vibration	Titreşim
 View &changelog	&Nelerin değiştiğini gör
 WORK TICKET	ONARIM FİŞİ
+Waiting for an answer: %s, asked %s	Yanıt bekleniyor: %s, soruldu %s
 Waiting for approval	Onay bekliyor
 Waiting for parts	Parça bekliyor
 Walk-in	Ayaküstü
@@ -1211,13 +1276,19 @@ WebLink page:	WebLink sayfası:
 WebLink upload (FTP)	WebLink yükleme (FTP)
 Wed	Çar
 Week	Hafta
+What works on the device as it is handed over. Leave blank anything you didn't check; whatever is filled in is printed on the booking slip.	Cihaz teslim edilirken neler çalışıyor. Kontrol etmediklerinizi boş bırakın; doldurulanlar teslim fişine yazdırılır.
 What's new in Bookr	Bookr'da neler yeni
+WhatsApp	WhatsApp
 WhatsApp &country code:	WhatsApp için &ülke kodu:
 WhatsApp couldn't be opened.	WhatsApp açılamadı.
 WhatsApp opens with the message for %s. Did you send it?	WhatsApp, %s için mesajla açılıyor. Gönderildi mi?
 Who	Kim
+Who answered	Kim yanıtladı
+Wi-Fi	Wi-Fi
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows yüksek karşıtlık teması kullanıyor, bu yüzden Bookr onun renklerini kullanıyor.
+Wireless charging and NFC	Kablosuz şarj ve NFC
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Parola olmadan dükkân ağındaki herkes fişleri okuyup değiştirebilir. Parolasız kullanılsın mı?
+Without FTPS the password and files are sent unencrypted.	FTPS olmadan parola ve dosyalar şifrelenmeden gönderilir.
 Wor&k / notes:	İş / &notlar:
 Work	İş
 Work / notes	İş / notlar
@@ -1227,6 +1298,8 @@ Work required	Gereken iş
 Work required: %s	Gereken iş: %s
 Work ticket	Onarım fişi
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Fişler, teklifler, müşteriler, stok, stok siparişleri, hesaplar, servis sözleşmeleri, raporlar, takvim ve mesai.\n\nF2 yeni fiş   F3 fişi düzenle   Ctrl+T fiş listesi\nF4 stok ekle   F5 stok listesi   F6 sat\nF7 hesap ödemesi   F8 fatura yazdır\nF9 yeni teklif   Ctrl+Q teklifler   Ctrl+K müşteriler\nF11 takvim (içinde F10 / F12: önceki / sonraki gün)\nCtrl+O stok siparişleri   Ctrl+Shift+O yeni stok siparişi\nCtrl+L mesai\nCtrl+J servis sözleşmeleri   F12 raporlar\nCtrl+R yenile   Ctrl+U WebLink dosyaları
+Working: %s	Çalışıyor: %s
+Works	Çalışıyor
 Yes	Evet
 You have the latest version of Bookr (%s).	En son Bookr sizde (%s).
 Your name	Adınız
@@ -1261,6 +1334,7 @@ not allowed in the current state	mevcut durumda izin verilmiyor
 not found	bulunamadı
 on p&arts %:	&parçada %:
 out of memory	yetersiz bellek
+the estimate has changed since	tahmini ücret o zamandan beri değişti
 the item no longer exists	stok ürünü artık yok
 to see the changes.	değişiklikleri görmek için.
 unknown error	bilinmeyen hata

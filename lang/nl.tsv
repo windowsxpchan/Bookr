@@ -90,6 +90,7 @@
 &Address:	&Adres:
 &Amount for the selected ticket:	&Bedrag voor de gekozen bon:
 &Amount:	&Bedrag:
+&Answer:	&Antwoord:
 &Back up data...	&Back-up van gegevens...
 &Bill to:	&Factuur aan:
 &Book work...	Werk &inplannen...
@@ -123,6 +124,7 @@
 &Email:	&E-mail:
 &Employee:	&Medewerker:
 &Employees...	&Medewerkers...
+&Encrypt the upload (FTPS), if your web host offers it	Upload v&ersleutelen (FTPS), als uw webhost dat aanbiedt
 &Export WebLink files	WebLink-bestanden &exporteren
 &File	&Bestand
 &First payment:	&Eerste betaling:
@@ -130,6 +132,7 @@
 &From:	&Van:
 &Help	&Help
 &Holidays and breaks...	&Vakanties en pauzes...
+&How:	&Hoe:
 &Import old WorkTracer data...	Oude WorkTracer-gegevens &importeren...
 &Install updates automatically	Updates automatisch &installeren
 &Item:	&Artikel:
@@ -176,6 +179,7 @@
 &Period:	&Periode:
 &Postcode / zip:	&Postcode:
 &Price each:	&Stukprijs:
+&Price given:	&Genoemde prijs:
 &Price:	&Prijs:
 &Print order	Bestelling &afdrukken
 &Print quotation	Offerte &afdrukken
@@ -228,6 +232,7 @@
 &WebLink date order:	&WebLink-datumvolgorde:
 &WebLink upload (FTP)...	&WebLink-upload (FTP)...
 &WhatsApp...	&WhatsApp...
+&Who answered:	&Wie antwoordde:
 &Who:	&Wie:
 &Work required (printed on the quotation):	&Benodigd werk (op de offerte afgedrukt):
 &Work required:	&Benodigd werk:
@@ -317,6 +322,12 @@ All tickets	Alle bonnen
 All, completed and pending tickets (Ctrl+T)	Bonnen: alle, voltooide en openstaande (Ctrl+T)
 Amount	Bedrag
 An employee needs at least one working day.	Een medewerker heeft minstens één werkdag nodig.
+Appro&val...	Akk&oord...
+Approval cleared.	Akkoord gewist.
+Approved	Akkoord
+Approved: %s by %s, %s%s%s	Akkoord: %s door %s, %s%s%s
+Asked the customer to approve %s	Klant om akkoord gevraagd voor %s
+Asked, waiting for an answer	Gevraagd, wacht op antwoord
 B&rowse...	Blade&ren...
 Back &up now	Nu &back-up maken
 Back up &to:	Back-up &naar:
@@ -335,6 +346,8 @@ Booked in	Ontvangen
 Booked work	Ingepland werk
 Booking	Afspraak
 Booking the work failed	Het werk kon niet worden ingepland
+Booking-in checklist	Checklist bij inname
+Booking-in checklist: %s	Checklist bij inname: %s
 Bookr %s  (%s)	Bookr %s  (%s)
 Bookr %s has been downloaded and installed. Restart Bookr to start using it; if not, it starts the next time Bookr opens.	Bookr %s is gedownload en geïnstalleerd. Start Bookr opnieuw om het te gebruiken; anders start het de volgende keer dat Bookr opent.
 Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using it? If not, it starts the next time Bookr opens.	Bookr %s is gedownload en geïnstalleerd.\n\nBookr nu opnieuw starten om het te gebruiken? Anders start het de volgende keer dat Bookr opent.
@@ -350,6 +363,7 @@ Bookr's program folder couldn't be found.	De programmamap van Bookr is niet gevo
 Break	Pauze
 Brief &description:	&Korte omschrijving:
 Brief description	Korte omschrijving
+Buttons	Knoppen
 C&hange...	&Wijzigen...
 C&hoose...	&Kiezen...
 C&ollected	&Opgehaald
@@ -387,9 +401,13 @@ Charge stock used on &repairs at cost price	Voorraad gebruikt bij &reparaties te
 Charges	Regels
 Charges (saved as soon as you add or remove them; * = not taxed):	Regels (opgeslagen zodra u ze toevoegt of verwijdert; * = btw-vrij):
 Charges:	Regels:
+Charging	Opladen
+Chec&klist...	Chec&klist...
 Check for &updates now	Nu op &updates controleren
+Checked when booked in	Gecontroleerd bij inname
 Checking for updates failed	Controleren op updates is mislukt
 Checking for updates...	Controleren op updates...
+Checklist saved.	Checklist opgeslagen.
 Cheque	Cheque
 Choose a customer from the list, or click New customer.	Kies een klant uit de lijst, of klik op Nieuwe klant.
 Choose a folder other than the data folder itself, such as a flash drive.	Kies een andere map dan de gegevensmap, zoals een usb-stick.
@@ -408,6 +426,7 @@ Choose the Bookr data folder (a shared network folder works too):	Kies de gegeve
 Choose the backup to restore: a "Bookr backup" folder (or the "Before restore" folder in the data folder's backups folder, to undo a restore).	Kies de back-up om terug te zetten: een map "Bookr backup" (of de map "Before restore" in de back-upmap van de gegevensmap, om een terugzetting ongedaan te maken).
 Choose the customer first.	Kies eerst de klant.
 Choose the customer for this report.	Kies de klant voor dit rapport.
+Choose the customer's answer.	Kies het antwoord van de klant.
 Choose the customer.	Kies de klant.
 Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.	Kies de bestanden uit de gegevensmap van de oude WorkTracer. De klanten en bonnen hier worden vervangen door die uit de bestanden, met hun nummers. Dubbele nummers worden overgeslagen.
 Choose the folder to back up to, so Bookr knows where to put the backup when it closes.	Kies de back-upmap, zodat Bookr weet waar de back-up bij het sluiten heen moet.
@@ -504,6 +523,7 @@ Days off	Vrije dagen
 Days off every week	Vrije dagen elke week
 Debit card	Pinpas
 Declined	Afgewezen
+Declined: %s by %s, %s%s%s	Afgewezen: %s door %s, %s%s%s
 Delete	Verwijderen
 Delete all %zu customers and all %zu tickets, with their quotations, contracts, lay-bys, payments and time clock entries?\n\nThis applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Alle %zu klanten en alle %zu bonnen verwijderen, met hun offertes, contracten, reserveringen, betalingen en prikklokregels?\n\nDit geldt op elke computer die de gegevensmap deelt. Eerst wordt een kopie van de gegevens in de back-upmap van de gegevensmap gezet.
 Delete all %zu tickets, with their payments, notifications, time clock entries and scheduled work?\n\nCustomers stay. This applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Alle %zu bonnen verwijderen, met hun betalingen, meldingen, prikklokregels en ingepland werk?\n\nKlanten blijven. Dit geldt op elke computer die de gegevensmap deelt. Eerst wordt een kopie van de gegevens in de back-upmap van de gegevensmap gezet.
@@ -537,8 +557,11 @@ EDIT\nTICKET	BON\nBEWERKEN
 Each	St.
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Elke back-up is een nieuwe map met datum hierin. Liefst een usb-stick: een kopie op dezelfde computer helpt niet als de schijf kapotgaat.
 Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Elke back-up blijft tot u hem verwijdert, dus een oudere goede wordt nooit overschreven. Vertrouw niet op een back-up gemaakt na een probleem.
+Earphones	Oordopjes
+Earpiece	Oorspeaker
 Edit	Bewerken
 Edit account holder	Rekeninghouder bewerken
+Edit checklist	Checklist bewerken
 Edit customer	Klant bewerken
 Edit details	Gegevens bewerken
 Edit employee	Medewerker bewerken
@@ -559,19 +582,30 @@ Enter an amount from 0.01 up to what is still to pay (%s).	Vul een bedrag in van
 Enter how many to order.	Vul in hoeveel te bestellen.
 Enter the employee's name.	Vul de naam van de medewerker in.
 Enter the markup, e.g. 40 for 40%%.	Vul de opslag in, bijv. 40 voor 40%%.
+Enter the name of the person who answered.	Vul de naam in van degene die antwoordde.
 Enter the new sales price.	Vul de nieuwe verkoopprijs in.
+Enter the price the customer was given.	Vul de prijs in die de klant is genoemd.
 Enter the quantity received.	Vul het ontvangen aantal in.
 Enter the time spent.	Vul de bestede tijd in.
 Equipment	Toebehoren
 Equipment: %s%s%s	Toebehoren: %s%s%s
 Estimate	Schatting
+Estimate approval	Akkoord op de prijsopgave
+Estimate approval cleared	Akkoord op de prijsopgave gewist
+Estimate approved: %s, %s	Prijsopgave akkoord: %s, %s
+Estimate declined	Prijsopgave afgewezen
+Estimate declined: %s, %s	Prijsopgave afgewezen: %s, %s
 Estimated cost	Geschatte kosten
 Estimated cost:	Geschatte kosten:
 Euro:	Euro:
 Every day	Elke dag
 Everyone	Iedereen
 Everyone (the shop)	Iedereen (de winkel)
+Existing &damage:	Bestaande scha&de:
+Existing damage	Bestaande schade
+Existing damage: %s	Bestaande schade: %s
 Expired	Verlopen
+Face ID and Touch ID	Face ID en Touch ID
 Fault	Klacht
 Fault: %s	Klacht: %s
 Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s	Bedrag: %s\nBetaald: %s\nNog te betalen: %s\nGegeven korting: %s
@@ -579,11 +613,14 @@ Find	Zoeken
 Find and edit a ticket (F3)	Een bon zoeken en bewerken (F3)
 Find, edit or remove customers (Ctrl+K)	Klanten zoeken, bewerken of verwijderen (Ctrl+K)
 First payment	Eerste betaling
+Flash	Flitser
 Folder	Map
 Footer printed on every slip (terms and conditions):	Voettekst op elk bonnetje (algemene voorwaarden):
 For ESC/POS printers: almost all 58 and 80 mm thermal printers.	Voor ESC/POS-printers: bijna alle thermische printers van 58 en 80 mm.
 Fri	Vr
 From	Van
+Front camera	Camera voorkant
+GPS	GPS
 GitHub answered with error %lu.	GitHub antwoordde met fout %lu.
 GitHub's answer didn't name a version.	Het antwoord van GitHub noemde geen versie.
 GitHub's answer listed no versions.	Het antwoord van GitHub bevatte geen versies.
@@ -599,12 +636,14 @@ Holiday	Vakantie
 Holidays and breaks	Vakanties en pauzes
 Holidays: days when an employee is away, or the whole shop is closed	Vakantie: dagen dat een medewerker afwezig is, of de hele winkel dicht is
 Hours	Uren
+How	Hoe
 I &phoned them	Ik heb &gebeld
 Import	Importeren
 Import old WorkTracer data	Oude WorkTracer-gegevens importeren
 Imported %zu customers and %zu tickets (%zu of them closed).%s\n\nThe data as it was before is kept in:\n%s	%zu klanten en %zu bonnen geïmporteerd (%zu daarvan gesloten).%s\n\nDe eerdere gegevens staan in:\n%s
 Importing failed: %s. Nothing was changed.	De import is mislukt: %s. Er is niets veranderd.
 Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?	De import verwijdert eerst alle klanten en bonnen hier, met hun offertes, contracten, reserveringen en betalingen op rekening, en voegt daarna die uit de oude bestanden toe.\n\nVoorraad, leveranciers, medewerkers en instellingen blijven. Eerst wordt een kopie van de huidige gegevens gemaakt.\n\nDoorgaan?
+In person	In persoon
 In progress	Bezig
 In stock	Op voorraad
 Include each ticket's &details (work required, notes)	&Gegevens van elke bon opnemen (werk, notities)
@@ -643,6 +682,7 @@ Log on	Aanmelden
 Log on to the setup commands, or log off	Aanmelden voor de instellingsopdrachten, of afmelden
 Logged off: the setup commands need the password again.	Afgemeld: de instellingsopdrachten vragen weer om het wachtwoord.
 Logging on	Aanmelden
+Loudspeaker	Luidspreker
 Low stock only	Alleen bijna op
 Lunch	Lunch
 M&odel:	M&odel:
@@ -659,8 +699,10 @@ Merchandise sale	Verkoop van artikelen
 Message	Bericht
 Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.	Berichten kunnen {name} {ticket} {item} {status} {balance} {shop} {shop_phone} gebruiken.
 Method	Methode
+Microphones	Microfoons
 Minutes	Minuten
 Mobile	Mobiel
+Mobile signal	Mobiel signaal
 Model	Model
 Modify stock item	Voorraadartikel wijzigen
 Mon	Ma
@@ -696,12 +738,17 @@ No.	Nr.
 None (local network only)	Geen (alleen lokaal netwerk)
 None yet.	Nog geen.
 Not notified yet.	Nog niet gemeld.
+Not tested	Niet getest
+Not tested: %s	Niet getest: %s
+Not working: %s	Werkt niet: %s
 Not yet	Nog niet
 Note	Notitie
 Note added.	Notitie toegevoegd.
 Note deleted.	Notitie verwijderd.
 Note saved.	Notitie opgeslagen.
 Notes	Notities
+Nothing recorded	Niets vastgelegd
+Nothing recorded yet.	Nog niets vastgelegd.
 Noti&fy...	Mel&den...
 Notify a &customer...	&Klant melden...
 Notify a customer: choose the ticket	Klant melden: kies de bon
@@ -773,12 +820,13 @@ Percentage	Percentage
 Phone	Telefoon
 Phone: %s	Telefoon: %s
 Phoned them	Gebeld
-Plain FTP: the password is sent unencrypted, as with most FTP.	Gewone FTP: het wachtwoord gaat onversleuteld mee, zoals bij de meeste FTP.
 Please enter the setup &password:	Voer het &instellingenwachtwoord in:
 Port	Poort
 Post to account	Op rekening
 Postcode	Postcode
+Powers on	Gaat aan
 Price	Prijs
+Price given	Genoemde prijs
 Price: %s\nPaid: %s\nStill to pay: %s	Prijs: %s\nBetaald: %s\nNog te betalen: %s
 Print	Afdrukken
 Print &invoice...	&Factuur afdrukken...
@@ -815,6 +863,7 @@ Re&move item	Artikel ver&wijderen
 Re&set database...	Database &leegmaken...
 Ready for collection	Klaar om op te halen
 Ready to collect message	Bericht klaar om op te halen
+Rear camera	Camera achterkant
 Receipt printer (booking slips)	Bonnetjesprinter (ontvangstbewijzen)
 Receive	Ontvangen
 Receive a&ll...	&Alles ontvangen...
@@ -824,6 +873,11 @@ Receive the whole order	Hele bestelling ontvangen
 Received	Ontvangen
 Receiving the item failed	De voorraad kon niet worden ontvangen
 Receiving the order failed	De bestelling kon niet worden ontvangen
+Record answer	Antwoord vastleggen
+Recorded: the customer approved the estimate.	Vastgelegd: de klant is akkoord met de prijsopgave.
+Recorded: the customer declined the estimate.	Vastgelegd: de klant heeft de prijsopgave afgewezen.
+Recorded: waiting for the customer to answer.	Vastgelegd: wacht op antwoord van de klant.
+Recording the approval failed: %s.	Vastleggen van het akkoord is mislukt: %s.
 Recording the notification failed	De melding kon niet worden geboekt
 Recording the sale failed	De verkoop kon niet worden geboekt
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	%s aan de klant afgeven? Het is volledig betaald; daarna kunnen de betalingen niet meer worden geannuleerd.
@@ -887,6 +941,7 @@ Sat	Za
 Save	Opslaan
 Save and con&vert to ticket	Opslaan en &omzetten in bon
 Save changes	Wijzigingen opslaan
+Save checklist	Checklist opslaan
 Save customer	Klant opslaan
 Save note	Notitie opslaan
 Save the contract to take payments.	Sla het contract op om betalingen te ontvangen.
@@ -909,6 +964,7 @@ Scan to track your repair	Scan om uw reparatie te volgen
 Scheduled break	Ingeplande pauze
 Scheduled breaks: every day (a lunch hour) or on one date	Ingeplande pauzes: elke dag (lunchpauze) of op een bepaalde dag
 Scheduler	Planning
+Screen and touch	Scherm en aanraking
 Searc&h:	&Zoeken:
 Search	Zoeken
 Search:	Zoeken:
@@ -924,6 +980,7 @@ Send &email	&E-mail sturen
 Send &test	&Test sturen
 Send a test to	Test sturen naar
 Send email	E-mail sturen
+Sensors	Sensoren
 Sent a text	Sms gestuurd
 Sent by WhatsApp	Via WhatsApp gestuurd
 Sent it by WhatsApp, a text from the shop phone, or rang them? Record it:	Via WhatsApp gestuurd, per sms van de winkeltelefoon, of gebeld? Leg het vast:
@@ -940,6 +997,7 @@ Service contracts	Servicecontracten
 Service contracts (Ctrl+J)	Servicecontracten (Ctrl+J)
 Service contracts and reports	Servicecontracten en rapporten
 Set	Instellen
+Set the &rest to Works	&Rest op Werkt
 Set up the email account first: Setup > Email and notifications.	Stel eerst het e-mailaccount in: Instellingen > E-mail en meldingen.
 Setting the password failed	Het wachtwoord kon niet worden ingesteld
 Settings	Instellingen
@@ -1012,6 +1070,7 @@ Technicians at other PCs on the shop network can open the tickets in a web brows
 Tel. %s	Tel. %s
 Test &to:	Test &naar:
 Test slip sent to %s.	Testbonnetje naar %s gestuurd.
+Text message	Sms
 That backup can't be read (%s), so it was not restored. Your data is unchanged.	Die back-up is niet te lezen (%s), dus hij is niet teruggezet. Uw gegevens zijn niet veranderd.
 That charge has changed on another computer. Check the list and try again.	Dat item is op een andere computer gewijzigd. Bekijk de lijst en probeer het opnieuw.
 That customer no longer exists.	Die klant bestaat niet meer.
@@ -1042,6 +1101,7 @@ The Setup menu always needs it. These need it too:	Het menu Instellingen vraagt 
 The WebLink files weren't uploaded.\n\n%s	De WebLink-bestanden zijn niet geüpload.\n\n%s
 The WebLink page	De WebLink-pagina
 The amount is not a valid amount of money.	Het bedrag is geen geldig geldbedrag.
+The approval couldn't be recorded.	Het akkoord kon niet worden vastgelegd.
 The backup folder	De back-upmap
 The break must end after it starts.	De pauze moet eindigen na het begin.
 The brief description of the work is required.	De korte omschrijving van het werk is verplicht.
@@ -1056,6 +1116,7 @@ The customer has no email address. Use WhatsApp, a text or a call.	De klant heef
 The customer number is too large.	Het klantnummer is te groot.
 The customer's own account	De eigen rekening van de klant
 The customer's repairs booked in while the contract runs get these discounts.	De reparaties van de klant die tijdens het contract binnenkomen krijgen deze kortingen.
+The date and time are recorded for you.	Datum en tijd worden automatisch vastgelegd.
 The day must close after it opens; the hours were not changed.	De dag moet eindigen na de opening; de uren zijn niet gewijzigd.
 The description	De omschrijving
 The description is required.	De omschrijving is verplicht.
@@ -1069,6 +1130,7 @@ The download stopped	De download is afgebroken
 The download was incomplete (%zu of %lu bytes).	De download was onvolledig (%zu van %lu bytes).
 The email address	Het e-mailadres
 The email wasn't sent.\n\n%s	De e-mail is niet verstuurd.\n\n%s
+The estimate has changed since the customer approved it.	De prijsopgave is gewijzigd sinds de klant akkoord ging.
 The fault	De klacht
 The fault can't be empty.	De klacht kan niet leeg zijn.
 The fee can't be negative.	Het bedrag kan niet negatief zijn.
@@ -1199,10 +1261,13 @@ Upload &automatically after every change (new or edited tickets, stock...)	&Auto
 Upload &now	Nu &uploaden
 Uploaded the WebLink files at %s.	WebLink-bestanden geüpload om %s.
 Uploading...	Uploaden...
+Use the booking-in checklist (what works when a device is handed over)	Checklist bij inname gebruiken (wat werkt bij afgifte)
 User name	Gebruikersnaam
 Valid &until:	Geldig &tot:
+Vibration	Trilfunctie
 View &changelog	Bekijk &wat er veranderd is
 WORK TICKET	REPARATIEBON
+Waiting for an answer: %s, asked %s	Wacht op antwoord: %s, gevraagd %s
 Waiting for approval	Wacht op akkoord
 Waiting for parts	Wacht op onderdelen
 Walk-in	Passant
@@ -1211,13 +1276,19 @@ WebLink page:	WebLink-pagina:
 WebLink upload (FTP)	WebLink-upload (FTP)
 Wed	Wo
 Week	Week
+What works on the device as it is handed over. Leave blank anything you didn't check; whatever is filled in is printed on the booking slip.	Wat er op het toestel werkt bij afgifte. Laat leeg wat u niet controleerde; wat is ingevuld, komt op de innamebon.
 What's new in Bookr	Wat is er nieuw in Bookr
+WhatsApp	WhatsApp
 WhatsApp &country code:	&Landcode voor WhatsApp:
 WhatsApp couldn't be opened.	WhatsApp kon niet worden geopend.
 WhatsApp opens with the message for %s. Did you send it?	WhatsApp opent met het bericht voor %s. Is het verstuurd?
 Who	Wie
+Who answered	Wie antwoordde
+Wi-Fi	Wifi
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows gebruikt een thema met hoog contrast, dus Bookr gebruikt de kleuren daarvan.
+Wireless charging and NFC	Draadloos laden en NFC
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Zonder wachtwoord kan iedereen in het winkelnetwerk bonnen lezen en wijzigen. Gebruiken zonder wachtwoord?
+Without FTPS the password and files are sent unencrypted.	Zonder FTPS gaan het wachtwoord en de bestanden onversleuteld mee.
 Wor&k / notes:	Wer&k / notities:
 Work	Werk
 Work / notes	Werk / notities
@@ -1227,6 +1298,8 @@ Work required	Benodigd werk
 Work required: %s	Benodigd werk: %s
 Work ticket	Reparatiebon
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Bonnen, offertes, klanten, voorraad, voorraadbestellingen, rekeningen, servicecontracten, rapporten, planning en prikklok.\n\nF2 nieuwe bon   F3 bon bewerken   Ctrl+T bonnenlijst\nF4 voorraad toevoegen   F5 voorraadlijst   F6 verkopen\nF7 betaling op rekening   F8 factuur afdrukken\nF9 nieuwe offerte   Ctrl+Q offertes   Ctrl+K klanten\nF11 planning (daarin F10 / F12: vorige / volgende dag)\nCtrl+O voorraadbestellingen   Ctrl+Shift+O nieuwe voorraadbestelling\nCtrl+L prikklok\nCtrl+J servicecontracten   F12 rapporten\nCtrl+R vernieuwen   Ctrl+U WebLink-bestanden
+Working: %s	Werkt: %s
+Works	Werkt
 Yes	Ja
 You have the latest version of Bookr (%s).	U hebt de nieuwste Bookr (%s).
 Your name	Uw naam
@@ -1261,6 +1334,7 @@ not allowed in the current state	niet toegestaan in de huidige staat
 not found	niet gevonden
 on p&arts %:	op o&nderdelen %:
 out of memory	te weinig geheugen
+the estimate has changed since	de prijsopgave is sindsdien gewijzigd
 the item no longer exists	het voorraadartikel bestaat niet meer
 to see the changes.	om de wijzigingen te zien.
 unknown error	onbekende fout

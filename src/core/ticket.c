@@ -11,6 +11,7 @@ void wt_ticket_init(wt_ticket *t)
     memset(t, 0, sizeof *t);
     t->collect_time = -1;
     t->received_time = -1;
+    t->approval_time = -1;
 }
 
 void wt_ticket_free(wt_ticket *t)
@@ -68,7 +69,7 @@ wt_status wt_ticket_validate(const wt_ticket *t)
         return WT_ERR_INVALID;
     if (wt_date_is_set(t->collect_date) && !wt_date_valid(t->collect_date))
         return WT_ERR_INVALID;
-    if (t->deposit < 0 || t->discount < 0 || t->estimate < 0)
+    if (t->deposit < 0 || t->discount < 0 || t->estimate < 0 || t->approval_amount < 0)
         return WT_ERR_INVALID;
     return WT_OK;
 }

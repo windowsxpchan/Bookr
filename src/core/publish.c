@@ -1,6 +1,8 @@
 /* Bookr - publishing the WebLink files by FTP (see publish.h). */
 #include "publish.h"
 
+#include "netconn.h"
+
 #include "date.h"
 #include "fsutil.h"
 #include "strutil.h"
@@ -20,8 +22,7 @@ char *wt_weblink_dir(const char *data_dir)
 
 #ifdef _WIN32
 
-#include <windows.h>
-#include <wincrypt.h>
+#include <ws2tcpip.h>
 #include <wininet.h>
 
 static wchar_t *widen(const char *s)
@@ -67,8 +68,241 @@ static void inet_error(const char *what, char *err, size_t errsize)
         snprintf(err, errsize, "%s (error %lu)", what, (unsigned long)code);
 }
 
-wt_status wt_ftp_upload(const char *host, int port, const char *user, const char *password,
-                        const char *remote_dir, const char *local_dir,
+/* ---- FTPS: FTP over TLS ----
+ * WinINet has no FTPS, so this speaks FTP itself over netconn.c. The log-on
+ * and every file are encrypted; if the server can't do that the upload stops,
+ * and never goes on unencrypted. */
+
+/* One reply; its code, or -1. Lines of a long reply, "220-...", are skipped
+ * up to the last, which starts with the same code and a space. */
+static int ftp_reply(wt_conn *c, char *text, size_t size)
+{
+    int first = 0;
+    text[0] = '\0';
+    for (;;) {
+        char *nl;
+        while (!(nl = memchr(c->plain, '\n', c->nplain)))
+            if (c->nplain >= sizeof c->plain || !wt_conn_fill(c))
+                return -1;
+        size_t len = (size_t)(nl - c->plain) + 1;
+        char line[512];
+        size_t keep = len < sizeof line ? len : sizeof line - 1;
+        memcpy(line, c->plain, keep);
+        line[keep] = '\0';
+        memmove(c->plain, c->plain + len, c->nplain - len);
+        c->nplain -= len;
+        line[strcspn(line, "\r\n")] = '\0';
+        int code = 0;
+        if (strspn(line, "0123456789") == 3)
+            code = atoi(line);
+        if (!first) {
+            if (!code)
+                return -1;
+            first = code;
+        }
+        if (code == first && line[3] != '-') {
+            snprintf(text, size, "%s", line);
+            return code;
+        }
+    }
+}
+
+/* Send "VERB arg" and read the reply; -1 when the connection is lost. */
+static int ftp_cmd(wt_conn *c, const char *verb, const char *arg, char *text, size_t size)
+{
+    char line[600];
+    int n = snprintf(line, sizeof line, "%s%s%s\r\n", verb, arg ? " " : "", arg ? arg : "");
+    text[0] = '\0';
+    bool ok = n > 0 && (size_t)n < sizeof line && wt_conn_write(c, line, (size_t)n);
+    SecureZeroMemory(line, sizeof line);
+    return ok ? ftp_reply(c, text, size) : -1;
+}
+
+static wt_status ftp_failed(wt_conn *c, const char *what, int code, const char *text)
+{
+    if (code < 0)
+        return wt_conn_fail(c, "%s: the server stopped answering", what);
+    return wt_conn_fail(c, "%s: %s", what, text);
+}
+
+/* Ask for a data port. The server's own address in a PASV reply is ignored:
+ * behind a router it is often wrong, and the files must go to this server. */
+static int ftp_data_port(wt_conn *c, char *text, size_t size)
+{
+    const char *p;
+    if (ftp_cmd(c, "EPSV", NULL, text, size) == 229 && (p = strstr(text, "(|||")) != NULL) {
+        int port = atoi(p + 4);
+        return port > 0 && port < 65536 ? port : -1;
+    }
+    if (ftp_cmd(c, "PASV", NULL, text, size) != 227)
+        return -1;
+    for (p = text + 3; *p; p++) {
+        unsigned a[6];
+        if (*p >= '0' && *p <= '9') {
+            if (sscanf(p, "%u,%u,%u,%u,%u,%u", &a[0], &a[1], &a[2], &a[3], &a[4], &a[5]) == 6 &&
+                a[4] < 256 && a[5] < 256)
+                return (int)(a[4] * 256 + a[5]);
+            return -1;
+        }
+    }
+    return -1;
+}
+
+static bool one_line(const char *s)
+{
+    return !strpbrk(s, "\r\n");
+}
+
+static wt_status ftps_put(wt_conn *c, const char *host, const char *addr, const char *local,
+                          const char *name, char *err, size_t errsize)
+{
+    char what[120], text[512];
+    snprintf(what, sizeof what, "Sending %s failed", name);
+    FILE *fp = wt_fopen(local, "rb");
+    if (!fp)
+        return wt_conn_fail(c, "%s: a local file is missing", what);
+    int port = ftp_data_port(c, text, sizeof text);
+    if (port < 0) {
+        fclose(fp);
+        return wt_conn_fail(c, "%s: the server gave no data connection. %s", what, text);
+    }
+    wt_conn *d = malloc(sizeof *d);
+    if (!d) {
+        fclose(fp);
+        return WT_ERR_NOMEM;
+    }
+    wt_conn_init(d, "FTP server", err, errsize);
+    d->shared_cred = &c->cred; /* many servers insist the session is resumed */
+    wt_status st = wt_conn_open(d, addr, port);
+    if (st == WT_OK) {
+        int code = ftp_cmd(c, "STOR", name, text, sizeof text);
+        if (code != 150 && code != 125)
+            st = ftp_failed(c, what, code, text);
+    }
+    if (st == WT_OK)
+        st = wt_conn_tls(d, host);
+    if (st == WT_OK) {
+        char buf[8192];
+        size_t n;
+        while (st == WT_OK && (n = fread(buf, 1, sizeof buf, fp)) > 0)
+            if (!wt_conn_write(d, buf, n))
+                st = wt_conn_fail(c, "%s: the connection was lost", what);
+        if (st == WT_OK && ferror(fp))
+            st = wt_conn_fail(c, "%s: the local file couldn't be read", what);
+        if (st == WT_OK && !wt_conn_finish(d))
+            st = wt_conn_fail(c, "%s: the connection was lost", what);
+    }
+    fclose(fp);
+    wt_conn_close(d);
+    free(d);
+    if (st == WT_OK) {
+        int code = ftp_reply(c, text, sizeof text);
+        if (code < 200 || code > 299)
+            st = ftp_failed(c, what, code, text);
+    }
+    return st;
+}
+
+static wt_status ftps_session(wt_conn *c, const char *host, int port, const char *user,
+                              const char *password, const char *dir, const char *local_dir,
+                              const char *const *files, size_t nfiles, char *err, size_t errsize)
+{
+    char text[512];
+    int code;
+    bool implicit = port == 990; /* the old way: encrypted from the start */
+    wt_status st = wt_conn_open(c, host, port);
+    if (st == WT_OK && implicit)
+        st = wt_conn_tls(c, host);
+    if (st != WT_OK)
+        return st;
+    if ((code = ftp_reply(c, text, sizeof text)) != 220)
+        return ftp_failed(c, "Connecting to the FTP server failed", code, text);
+    if (!implicit) {
+        code = ftp_cmd(c, "AUTH", "TLS", text, sizeof text);
+        if (code != 234)
+            return ftp_failed(c, "The server doesn't offer FTPS, so nothing was sent", code, text);
+        if ((st = wt_conn_tls(c, host)) != WT_OK)
+            return st;
+    }
+    code = ftp_cmd(c, "USER", user, text, sizeof text);
+    if (code == 331)
+        code = ftp_cmd(c, "PASS", password, text, sizeof text);
+    if (code != 230 && code != 232)
+        return ftp_failed(c, "The user name or password was refused", code, text);
+    if ((code = ftp_cmd(c, "PBSZ", "0", text, sizeof text)) != 200 ||
+        (code = ftp_cmd(c, "PROT", "P", text, sizeof text)) != 200)
+        return ftp_failed(c, "The server won't encrypt the files, so nothing was sent", code, text);
+    if ((code = ftp_cmd(c, "TYPE", "I", text, sizeof text)) != 200)
+        return ftp_failed(c, "Starting the upload failed", code, text);
+    if (dir[0] && (code = ftp_cmd(c, "CWD", dir, text, sizeof text)) / 100 != 2) {
+        ftp_failed(c, "The folder on the server couldn't be opened", code, text);
+        return WT_ERR_NOT_FOUND;
+    }
+
+    /* data connections go to the very machine this one reached */
+    struct sockaddr_storage sa;
+    int salen = sizeof sa;
+    char addr[NI_MAXHOST];
+    if (getpeername(c->s, (struct sockaddr *)&sa, &salen) != 0 ||
+        getnameinfo((struct sockaddr *)&sa, salen, addr, sizeof addr, NULL, 0, NI_NUMERICHOST) != 0)
+        return wt_conn_fail(c, "The connection to the FTP server was lost.");
+    for (size_t i = 0; st == WT_OK && i < nfiles; i++) {
+        char *local = wt_path_join(local_dir, files[i]);
+        char tmpname[80];
+        snprintf(tmpname, sizeof tmpname, "%s.uploading", files[i]);
+        st = local ? ftps_put(c, host, addr, local, tmpname, err, errsize) : WT_ERR_NOMEM;
+        free(local);
+        if (st != WT_OK)
+            break;
+        ftp_cmd(c, "DELE", files[i], text, sizeof text); /* some servers won't rename over a file */
+        code = ftp_cmd(c, "RNFR", tmpname, text, sizeof text);
+        if (code == 350)
+            code = ftp_cmd(c, "RNTO", files[i], text, sizeof text);
+        if (code != 250) {
+            char what[120];
+            snprintf(what, sizeof what, "Renaming %s on the server failed", files[i]);
+            st = ftp_failed(c, what, code, text);
+        }
+    }
+    if (st == WT_OK)
+        ftp_cmd(c, "QUIT", NULL, text, sizeof text); /* the files are up; its reply doesn't matter */
+    return st;
+}
+
+static wt_status ftps_upload(const char *host, int port, const char *user, const char *password,
+                             const char *remote_dir, const char *local_dir,
+                             const char *const *files, size_t nfiles, char *err, size_t errsize)
+{
+    user = user && user[0] ? user : "anonymous";
+    password = password ? password : "";
+    remote_dir = remote_dir ? remote_dir : "";
+    if (!one_line(user) || !one_line(password) || !one_line(remote_dir)) {
+        snprintf(err, errsize, "The user name, password and folder must each be one line.");
+        return WT_ERR_INVALID;
+    }
+    WSADATA wsa;
+    if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) {
+        snprintf(err, errsize, "Starting the upload failed.");
+        return WT_ERR_IO;
+    }
+    wt_conn *c = malloc(sizeof *c);
+    wt_status st = WT_ERR_NOMEM;
+    if (c) {
+        wt_conn_init(c, "FTP server", err, errsize);
+        st = ftps_session(c, host, port > 0 ? port : 21, user, password, remote_dir, local_dir,
+                          files, nfiles, err, errsize);
+        wt_conn_close(c);
+        SecureZeroMemory(c, sizeof *c);
+        free(c);
+    }
+    WSACleanup();
+    if (st == WT_ERR_NOMEM)
+        snprintf(err, errsize, "Out of memory.");
+    return st;
+}
+
+wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
+                        const char *password, const char *remote_dir, const char *local_dir,
                         const char *const *files, size_t nfiles, char *err, size_t errsize)
 {
     err[0] = '\0';
@@ -76,6 +310,9 @@ wt_status wt_ftp_upload(const char *host, int port, const char *user, const char
         snprintf(err, errsize, "No FTP server is set.");
         return WT_ERR_INVALID;
     }
+    if (tls)
+        return ftps_upload(host, port, user, password, remote_dir, local_dir, files, nfiles, err,
+                           errsize);
     wt_status st = WT_OK;
     wchar_t *whost = widen(host), *wuser = widen(user && user[0] ? user : "anonymous"),
             *wpw = widen(password ? password : ""), *wdir = widen(remote_dir ? remote_dir : "");
@@ -210,6 +447,7 @@ bool wt_ftp_password_load(char *out, size_t size)
 typedef struct {
     char host[121];
     int port;
+    bool tls;
     char user[81];
     char folder[241];
     char *local; /* malloc'd */
@@ -221,6 +459,7 @@ static job make_job(const wt_db *db)
     memset(&j, 0, sizeof j);
     WT_SET(j.host, db->settings.ftp_host);
     j.port = db->settings.ftp_port;
+    j.tls = db->settings.ftp_tls;
     WT_SET(j.user, db->settings.ftp_user);
     WT_SET(j.folder, db->settings.ftp_folder);
     j.local = wt_weblink_dir(db->dir);
@@ -234,7 +473,7 @@ static wt_status run_job(const job *j, const char *password, char *err, size_t e
         wt_strcpy(pw, sizeof pw, password);
     else
         wt_ftp_password_load(pw, sizeof pw);
-    wt_status st = wt_ftp_upload(j->host, j->port, j->user, pw, j->folder, j->local,
+    wt_status st = wt_ftp_upload(j->host, j->port, j->tls, j->user, pw, j->folder, j->local,
                                  wt_weblink_files, WT_WEBLINK_FILE_COUNT, err, errsize);
     SecureZeroMemory(pw, sizeof pw);
     return st;
@@ -367,11 +606,11 @@ void wt_weblink_publish_status(char *out, size_t size)
 
 #else /* not Windows: uploading isn't built in */
 
-wt_status wt_ftp_upload(const char *host, int port, const char *user, const char *password,
-                        const char *remote_dir, const char *local_dir,
+wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
+                        const char *password, const char *remote_dir, const char *local_dir,
                         const char *const *files, size_t nfiles, char *err, size_t errsize)
 {
-    (void)host, (void)port, (void)user, (void)password, (void)remote_dir, (void)local_dir;
+    (void)tls, (void)host, (void)port, (void)user, (void)password, (void)remote_dir, (void)local_dir;
     (void)files, (void)nfiles;
     snprintf(err, errsize, "FTP upload needs Windows.");
     return WT_ERR_IO;

@@ -12,6 +12,10 @@
  *   note+      note added: new = the note
  *   note-      note deleted: old = the note
  *   note~      note changed: old -> new
+ *   checklist  booking-in checklist changed: old and new letters (booking.h)
+ *   approval   the customer's answer to the estimate: field = price in cents,
+ *              old = "waiting", "approved", "declined" or "cleared",
+ *              new = who, and how
  *   closed     closed: new = payment method, field = total in cents
  *   reopened   reopened
  *   payment+   payment taken: new = method, field = amount in cents
@@ -23,6 +27,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "booking.h"
 #include "i18n.h"
 #include "strutil.h"
 #include "tsv.h"
@@ -59,6 +64,7 @@ static const struct {
     {"deposit", TR_NOOP("Deposit"), T_MONEY, offsetof(wt_ticket, deposit)},
     {"deposit_method", TR_NOOP("Deposit method"), T_TEXT, offsetof(wt_ticket, deposit_method)},
     {"discount", TR_NOOP("Discount"), T_MONEY, offsetof(wt_ticket, discount)},
+    {"condition", TR_NOOP("Existing damage"), T_TEXT, offsetof(wt_ticket, condition)},
 };
 
 /* ------------------------------------------------------------ snapshot */
@@ -354,6 +360,18 @@ static void notes_changed(writer *w, const wt_ticket *a, const wt_ticket *b)
     free_list(now, nnow);
 }
 
+static const char *const k_approvals[] = {"cleared", "waiting", "approved", "declined"};
+
+static void approval_changed(writer *w, const wt_ticket *t)
+{
+    char price[24] = "", who[100];
+    if (t->approval != WT_APPROVAL_NONE)
+        cents_text(t->approval_amount, price);
+    snprintf(who, sizeof who, "%s%s%s", t->approval_by,
+             t->approval_by[0] && t->approval_method[0] ? ", " : "", t->approval_method);
+    put(w, t->number, "approval", price, k_approvals[t->approval], who);
+}
+
 static void ticket_changed(writer *w, const wt_ticket *a, const wt_ticket *b)
 {
     const char *no = b->number;
@@ -371,6 +389,12 @@ static void ticket_changed(writer *w, const wt_ticket *a, const wt_ticket *b)
         else
             put(w, no, "set", k_fields[i].key, x, y);
     }
+    if (strcmp(a->checklist, b->checklist) != 0)
+        put(w, no, "checklist", NULL, a->checklist, b->checklist);
+    if (a->approval != b->approval || a->approval_amount != b->approval_amount ||
+        strcmp(a->approval_by, b->approval_by) != 0 ||
+        strcmp(a->approval_method, b->approval_method) != 0)
+        approval_changed(w, b);
     charges_missing(w, b, a, b, "charge-");
     charges_missing(w, b, b, a, "charge+");
     notes_changed(w, a, b);
@@ -622,6 +646,27 @@ static void value_text(const wt_settings *s, field_type type, const char *v, cha
     }
 }
 
+/* "Booking-in checklist: Buttons: Fault, Flash: Works", the changed items. */
+static void checklist_text(const char *was, const char *now, char *out, size_t size)
+{
+    char list[900] = "";
+    size_t len = 0;
+    for (size_t i = 0; i < WT_CHECK_COUNT; i++) {
+        wt_check_answer a = wt_check_get(now, i);
+        if (a == wt_check_get(was, i))
+            continue;
+        int n = snprintf(list + len, sizeof list - len, "%s%s: %s", len ? ", " : "",
+                         TR(wt_check_items[i]),
+                         a == WT_CHECK_BLANK ? TR("(blank)") : TR(wt_check_answer_label(a)));
+        if (n < 0 || (size_t)n >= sizeof list - len) {
+            list[len] = '\0';
+            break;
+        }
+        len += (size_t)n;
+    }
+    snprintf(out, size, TR("Booking-in checklist: %s"), list);
+}
+
 void wt_activity_text(const wt_activity *a, const wt_settings *s, char *out, size_t size)
 {
     const char *o = a->old_value ? a->old_value : "", *n = a->new_value ? a->new_value : "";
@@ -667,6 +712,19 @@ void wt_activity_text(const wt_activity *a, const wt_settings *s, char *out, siz
             snprintf(out, size, "%s: %s \xE2\x86\x92 %s", label, x, y);
             break;
         }
+    } else if (strcmp(w, "checklist") == 0) {
+        checklist_text(o, n, out, size);
+    } else if (strcmp(w, "approval") == 0) {
+        money_text(s, a->field, m);
+        shown(n, x, sizeof x);
+        if (strcmp(o, "approved") == 0)
+            snprintf(out, size, TR("Estimate approved: %s, %s"), m, x);
+        else if (strcmp(o, "declined") == 0)
+            snprintf(out, size, TR("Estimate declined: %s, %s"), m, x);
+        else if (strcmp(o, "waiting") == 0)
+            snprintf(out, size, TR("Asked the customer to approve %s"), m);
+        else
+            wt_strcpy(out, size, TR("Estimate approval cleared"));
     } else if (strcmp(w, "charge+") == 0 || strcmp(w, "charge-") == 0) {
         shown(n, x, sizeof x);
         money_text(s, a->field, m);

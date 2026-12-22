@@ -90,6 +90,7 @@
 &Address:	&Morada:
 &Amount for the selected ticket:	&Valor para a ficha selecionada:
 &Amount:	&Valor:
+&Answer:	&Resposta:
 &Back up data...	&Cópia de segurança dos dados...
 &Bill to:	&Faturar a:
 &Book work...	&Agendar trabalho...
@@ -123,6 +124,7 @@
 &Email:	&Email:
 &Employee:	&Funcionário:
 &Employees...	&Funcionários...
+&Encrypt the upload (FTPS), if your web host offers it	&Encriptar o envio (FTPS), se o seu alojamento o oferecer
 &Export WebLink files	&Exportar ficheiros WebLink
 &File	&Ficheiro
 &First payment:	&Primeiro pagamento:
@@ -130,6 +132,7 @@
 &From:	&De:
 &Help	A&juda
 &Holidays and breaks...	&Férias e pausas...
+&How:	&Como:
 &Import old WorkTracer data...	&Importar dados antigos do WorkTracer...
 &Install updates automatically	&Instalar atualizações automaticamente
 &Item:	&Artigo:
@@ -176,6 +179,7 @@
 &Period:	&Período:
 &Postcode / zip:	&Código postal:
 &Price each:	&Preço unitário:
+&Price given:	&Preço indicado:
 &Price:	&Preço:
 &Print order	&Imprimir encomenda
 &Print quotation	&Imprimir orçamento
@@ -228,6 +232,7 @@
 &WebLink date order:	Ordem das datas &WebLink:
 &WebLink upload (FTP)...	Envio &WebLink (FTP)...
 &WhatsApp...	&WhatsApp...
+&Who answered:	&Quem respondeu:
 &Who:	&Quem:
 &Work required (printed on the quotation):	&Trabalho necessário (impresso no orçamento):
 &Work required:	&Trabalho necessário:
@@ -317,6 +322,12 @@ All tickets	Todas as fichas
 All, completed and pending tickets (Ctrl+T)	Fichas: todas, concluídas e pendentes (Ctrl+T)
 Amount	Valor
 An employee needs at least one working day.	Um funcionário precisa de pelo menos um dia de trabalho.
+Appro&val...	Apro&vação...
+Approval cleared.	Aprovação apagada.
+Approved	Aprovado
+Approved: %s by %s, %s%s%s	Aprovado: %s por %s, %s%s%s
+Asked the customer to approve %s	Pedida ao cliente a aprovação de %s
+Asked, waiting for an answer	Perguntado, à espera de resposta
 B&rowse...	Pro&curar...
 Back &up now	&Copiar agora
 Back up &to:	Cópia de segurança &para:
@@ -335,6 +346,8 @@ Booked in	Recebido
 Booked work	Trabalho agendado
 Booking	Marcação
 Booking the work failed	Não foi possível agendar o trabalho
+Booking-in checklist	Lista de verificação na entrada
+Booking-in checklist: %s	Lista de verificação na entrada: %s
 Bookr %s  (%s)	Bookr %s  (%s)
 Bookr %s has been downloaded and installed. Restart Bookr to start using it; if not, it starts the next time Bookr opens.	O Bookr %s foi transferido e instalado. Reinicie o Bookr para o usar; caso contrário, arranca na próxima vez que abrir o Bookr.
 Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using it? If not, it starts the next time Bookr opens.	O Bookr %s foi transferido e instalado.\n\nReiniciar o Bookr agora para o usar? Caso contrário, arranca na próxima vez que abrir o Bookr.
@@ -350,6 +363,7 @@ Bookr's program folder couldn't be found.	Pasta do programa Bookr não encontrad
 Break	Pausa
 Brief &description:	&Descrição curta:
 Brief description	Descrição curta
+Buttons	Botões
 C&hange...	Al&terar...
 C&hoose...	Es&colher...
 C&ollected	&Levantado
@@ -387,9 +401,13 @@ Charge stock used on &repairs at cost price	Cobrar o stock usado em &reparaçõe
 Charges	Linhas
 Charges (saved as soon as you add or remove them; * = not taxed):	Linhas (guardadas ao adicionar ou remover; * = sem IVA):
 Charges:	Linhas:
+Charging	Carregamento
+Chec&klist...	Verifi&car...
 Check for &updates now	Procurar &atualizações agora
+Checked when booked in	Verificado na entrada
 Checking for updates failed	A procura de atualizações falhou
 Checking for updates...	A procurar atualizações...
+Checklist saved.	Lista de verificação guardada.
 Cheque	Cheque
 Choose a customer from the list, or click New customer.	Escolha um cliente da lista, ou clique em Novo cliente.
 Choose a folder other than the data folder itself, such as a flash drive.	Escolha uma pasta diferente da pasta de dados, como uma pen USB.
@@ -408,6 +426,7 @@ Choose the Bookr data folder (a shared network folder works too):	Escolha a past
 Choose the backup to restore: a "Bookr backup" folder (or the "Before restore" folder in the data folder's backups folder, to undo a restore).	Escolha a cópia de segurança a restaurar: uma pasta "Bookr backup" (ou a pasta "Before restore" na pasta de cópias da pasta de dados, para desfazer um restauro).
 Choose the customer first.	Escolha primeiro o cliente.
 Choose the customer for this report.	Escolha o cliente para este relatório.
+Choose the customer's answer.	Escolha a resposta do cliente.
 Choose the customer.	Escolha o cliente.
 Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.	Escolha os ficheiros da pasta de dados do antigo WorkTracer. Os clientes e fichas daqui são substituídos pelos dos ficheiros, com os seus números. Números repetidos são ignorados.
 Choose the folder to back up to, so Bookr knows where to put the backup when it closes.	Escolha a pasta de cópias de segurança, para o Bookr saber onde guardar a cópia ao fechar.
@@ -504,6 +523,7 @@ Days off	Dias de folga
 Days off every week	Dias de folga todas as semanas
 Debit card	Cartão de débito
 Declined	Recusado
+Declined: %s by %s, %s%s%s	Recusado: %s por %s, %s%s%s
 Delete	Eliminar
 Delete all %zu customers and all %zu tickets, with their quotations, contracts, lay-bys, payments and time clock entries?\n\nThis applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Eliminar todos os %zu clientes e todas as %zu fichas, com os seus orçamentos, contratos, reservas, pagamentos e registos de ponto?\n\nAplica-se em todos os computadores que partilham a pasta de dados. Antes, é guardada uma cópia dos dados na pasta de cópias da pasta de dados.
 Delete all %zu tickets, with their payments, notifications, time clock entries and scheduled work?\n\nCustomers stay. This applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Eliminar todas as %zu fichas, com os seus pagamentos, avisos, registos de ponto e trabalho agendado?\n\nOs clientes ficam. Aplica-se em todos os computadores que partilham a pasta de dados. Antes, é guardada uma cópia dos dados na pasta de cópias da pasta de dados.
@@ -537,8 +557,11 @@ EDIT\nTICKET	EDITAR\nFICHA
 Each	Un.
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Cada cópia de segurança é uma nova pasta datada lá dentro. De preferência uma pen USB: uma cópia no mesmo computador não ajuda se o disco avariar.
 Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Cada cópia fica até a eliminar, por isso uma cópia boa mais antiga nunca é substituída. Não confie numa cópia feita depois de um problema.
+Earphones	Auriculares
+Earpiece	Altifalante de chamadas
 Edit	Editar
 Edit account holder	Editar titular de conta
+Edit checklist	Editar lista
 Edit customer	Editar cliente
 Edit details	Editar detalhes
 Edit employee	Editar funcionário
@@ -559,19 +582,30 @@ Enter an amount from 0.01 up to what is still to pay (%s).	Introduza um valor de
 Enter how many to order.	Introduza quantos encomendar.
 Enter the employee's name.	Introduza o nome do funcionário.
 Enter the markup, e.g. 40 for 40%%.	Introduza a margem, por ex. 40 para 40%%.
+Enter the name of the person who answered.	Escreva o nome da pessoa que respondeu.
 Enter the new sales price.	Introduza o novo preço de venda.
+Enter the price the customer was given.	Escreva o preço indicado ao cliente.
 Enter the quantity received.	Introduza a quantidade recebida.
 Enter the time spent.	Introduza o tempo gasto.
 Equipment	Equipamento
 Equipment: %s%s%s	Equipamento: %s%s%s
 Estimate	Estimativa
+Estimate approval	Aprovação do orçamento
+Estimate approval cleared	Aprovação do orçamento apagada
+Estimate approved: %s, %s	Orçamento aprovado: %s, %s
+Estimate declined	Orçamento recusado
+Estimate declined: %s, %s	Orçamento recusado: %s, %s
 Estimated cost	Custo estimado
 Estimated cost:	Custo estimado:
 Euro:	Euro:
 Every day	Todos os dias
 Everyone	Todos
 Everyone (the shop)	Todos (a loja)
+Existing &damage:	&Danos existentes:
+Existing damage	Danos existentes
+Existing damage: %s	Danos existentes: %s
 Expired	Expirado
+Face ID and Touch ID	Face ID e Touch ID
 Fault	Avaria
 Fault: %s	Avaria: %s
 Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s	Valor: %s\nPago: %s\nAinda por pagar: %s\nDesconto concedido: %s
@@ -579,11 +613,14 @@ Find	Procurar
 Find and edit a ticket (F3)	Procurar e editar uma ficha (F3)
 Find, edit or remove customers (Ctrl+K)	Procurar, editar ou remover clientes (Ctrl+K)
 First payment	Primeiro pagamento
+Flash	Flash
 Folder	Pasta
 Footer printed on every slip (terms and conditions):	Rodapé impresso em cada talão (termos e condições):
 For ESC/POS printers: almost all 58 and 80 mm thermal printers.	Para impressoras ESC/POS: quase todas as impressoras térmicas de 58 e 80 mm.
 Fri	Sex
 From	De
+Front camera	Câmara frontal
+GPS	GPS
 GitHub answered with error %lu.	O GitHub respondeu com o erro %lu.
 GitHub's answer didn't name a version.	A resposta do GitHub não indicava nenhuma versão.
 GitHub's answer listed no versions.	A resposta do GitHub não tinha versões.
@@ -599,12 +636,14 @@ Holiday	Férias
 Holidays and breaks	Férias e pausas
 Holidays: days when an employee is away, or the whole shop is closed	Férias: dias em que um funcionário está ausente, ou a loja inteira está fechada
 Hours	Horas
+How	Como
 I &phoned them	&Liguei-lhes
 Import	Importar
 Import old WorkTracer data	Importar dados antigos do WorkTracer
 Imported %zu customers and %zu tickets (%zu of them closed).%s\n\nThe data as it was before is kept in:\n%s	Importados %zu clientes e %zu fichas (%zu delas fechadas).%s\n\nOs dados anteriores estão guardados em:\n%s
 Importing failed: %s. Nothing was changed.	A importação falhou: %s. Nada foi alterado.
 Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?	A importação elimina primeiro todos os clientes e fichas daqui, com os seus orçamentos, contratos, reservas e pagamentos em conta, e depois adiciona os dos ficheiros antigos.\n\nStock, fornecedores, funcionários e definições ficam. Antes, é guardada uma cópia dos dados atuais.\n\nContinuar?
+In person	Pessoalmente
 In progress	Em curso
 In stock	Em stock
 Include each ticket's &details (work required, notes)	Incluir os &detalhes de cada ficha (trabalho, notas)
@@ -643,6 +682,7 @@ Log on	Entrar
 Log on to the setup commands, or log off	Entrar nos comandos de configuração, ou sair
 Logged off: the setup commands need the password again.	Saiu: os comandos de configuração voltam a pedir a palavra-passe.
 Logging on	Entrar
+Loudspeaker	Altifalante
 Low stock only	Só em falta
 Lunch	Almoço
 M&odel:	M&odelo:
@@ -659,8 +699,10 @@ Merchandise sale	Venda de mercadoria
 Message	Mensagem
 Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.	As mensagens podem usar {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.
 Method	Método
+Microphones	Microfones
 Minutes	Minutos
 Mobile	Telemóvel
+Mobile signal	Sinal móvel
 Model	Modelo
 Modify stock item	Alterar artigo de stock
 Mon	Seg
@@ -696,12 +738,17 @@ No.	N.º
 None (local network only)	Nenhuma (só rede local)
 None yet.	Ainda nenhum.
 Not notified yet.	Ainda não avisado.
+Not tested	Não testado
+Not tested: %s	Não testado: %s
+Not working: %s	Não funciona: %s
 Not yet	Ainda não
 Note	Nota
 Note added.	Nota adicionada.
 Note deleted.	Nota eliminada.
 Note saved.	Nota guardada.
 Notes	Notas
+Nothing recorded	Nada registado
+Nothing recorded yet.	Ainda nada registado.
 Noti&fy...	Avi&sar...
 Notify a &customer...	Avisar um &cliente...
 Notify a customer: choose the ticket	Avisar um cliente: escolher a ficha
@@ -773,12 +820,13 @@ Percentage	Percentagem
 Phone	Telefone
 Phone: %s	Telefone: %s
 Phoned them	Ligou
-Plain FTP: the password is sent unencrypted, as with most FTP.	FTP simples: a palavra-passe é enviada sem encriptação, como na maioria dos FTP.
 Please enter the setup &password:	Introduza a &palavra-passe de configuração:
 Port	Porta
 Post to account	Lançar em conta
 Postcode	Código postal
+Powers on	Liga
 Price	Preço
+Price given	Preço indicado
 Price: %s\nPaid: %s\nStill to pay: %s	Preço: %s\nPago: %s\nAinda por pagar: %s
 Print	Imprimir
 Print &invoice...	Imprimir &fatura...
@@ -815,6 +863,7 @@ Re&move item	Re&mover artigo
 Re&set database...	&Repor base de dados...
 Ready for collection	Pronto para levantar
 Ready to collect message	Mensagem de pronto para levantar
+Rear camera	Câmara traseira
 Receipt printer (booking slips)	Impressora de talões (talões de entrada)
 Receive	Receber
 Receive a&ll...	Receber &tudo...
@@ -824,6 +873,11 @@ Receive the whole order	Receber a encomenda toda
 Received	Recebido
 Receiving the item failed	Não foi possível receber o artigo
 Receiving the order failed	Não foi possível receber a encomenda
+Record answer	Registar resposta
+Recorded: the customer approved the estimate.	Registado: o cliente aprovou o orçamento.
+Recorded: the customer declined the estimate.	Registado: o cliente recusou o orçamento.
+Recorded: waiting for the customer to answer.	Registado: à espera da resposta do cliente.
+Recording the approval failed: %s.	Falha ao registar a aprovação: %s.
 Recording the notification failed	Não foi possível registar o aviso
 Recording the sale failed	Não foi possível registar a venda
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	Entregar %s ao cliente? Está totalmente pago; depois, os seus pagamentos já não podem ser anulados.
@@ -887,6 +941,7 @@ Sat	Sáb
 Save	Guardar
 Save and con&vert to ticket	Guardar e con&verter em ficha
 Save changes	Guardar alterações
+Save checklist	Guardar lista
 Save customer	Guardar cliente
 Save note	Guardar nota
 Save the contract to take payments.	Guarde o contrato para receber pagamentos.
@@ -909,6 +964,7 @@ Scan to track your repair	Leia para acompanhar a sua reparação
 Scheduled break	Pausa marcada
 Scheduled breaks: every day (a lunch hour) or on one date	Pausas marcadas: todos os dias (uma hora de almoço) ou numa data
 Scheduler	Agenda
+Screen and touch	Ecrã e toque
 Searc&h:	&Procurar:
 Search	Procurar
 Search:	Procurar:
@@ -924,6 +980,7 @@ Send &email	Enviar &email
 Send &test	Enviar &teste
 Send a test to	Enviar teste para
 Send email	Enviar o email
+Sensors	Sensores
 Sent a text	SMS enviada
 Sent by WhatsApp	Enviado por WhatsApp
 Sent it by WhatsApp, a text from the shop phone, or rang them? Record it:	Enviado por WhatsApp, por SMS do telefone da loja, ou por telefonema? Registe-o:
@@ -940,6 +997,7 @@ Service contracts	Contratos de assistência
 Service contracts (Ctrl+J)	Contratos de assistência (Ctrl+J)
 Service contracts and reports	Contratos de assistência e relatórios
 Set	Definir
+Set the &rest to Works	&Resto: Funciona
 Set up the email account first: Setup > Email and notifications.	Configure primeiro a conta de email: Configuração > Email e notificações.
 Setting the password failed	Não foi possível definir a palavra-passe
 Settings	Definições
@@ -1012,6 +1070,7 @@ Technicians at other PCs on the shop network can open the tickets in a web brows
 Tel. %s	Tel. %s
 Test &to:	Teste &para:
 Test slip sent to %s.	Talão de teste enviado para %s.
+Text message	Mensagem de texto
 That backup can't be read (%s), so it was not restored. Your data is unchanged.	Esta cópia de segurança não pode ser lida (%s), por isso não foi restaurada. Os seus dados não mudaram.
 That charge has changed on another computer. Check the list and try again.	Esta linha foi alterada noutro computador. Verifique a lista e tente de novo.
 That customer no longer exists.	Esse cliente já não existe.
@@ -1042,6 +1101,7 @@ The Setup menu always needs it. These need it too:	O menu Configuração pede-a 
 The WebLink files weren't uploaded.\n\n%s	Os ficheiros WebLink não foram enviados.\n\n%s
 The WebLink page	A página WebLink
 The amount is not a valid amount of money.	O valor não é uma quantia de dinheiro válida.
+The approval couldn't be recorded.	Não foi possível registar a aprovação.
 The backup folder	A pasta de cópias de segurança
 The break must end after it starts.	A pausa tem de acabar depois de começar.
 The brief description of the work is required.	A descrição curta do trabalho é obrigatória.
@@ -1056,6 +1116,7 @@ The customer has no email address. Use WhatsApp, a text or a call.	O cliente nã
 The customer number is too large.	O número de cliente é demasiado grande.
 The customer's own account	A própria conta do cliente
 The customer's repairs booked in while the contract runs get these discounts.	As reparações do cliente recebidas durante o contrato têm estes descontos.
+The date and time are recorded for you.	A data e a hora são registadas automaticamente.
 The day must close after it opens; the hours were not changed.	O dia tem de fechar depois de abrir; o horário não foi alterado.
 The description	A descrição
 The description is required.	A descrição é obrigatória.
@@ -1069,6 +1130,7 @@ The download stopped	A transferência parou
 The download was incomplete (%zu of %lu bytes).	A transferência ficou incompleta (%zu de %lu bytes).
 The email address	O endereço de email
 The email wasn't sent.\n\n%s	O email não foi enviado.\n\n%s
+The estimate has changed since the customer approved it.	O orçamento mudou desde que o cliente o aprovou.
 The fault	A avaria
 The fault can't be empty.	A avaria não pode estar vazia.
 The fee can't be negative.	O valor não pode ser negativo.
@@ -1199,10 +1261,13 @@ Upload &automatically after every change (new or edited tickets, stock...)	Envia
 Upload &now	&Enviar agora
 Uploaded the WebLink files at %s.	Ficheiros WebLink enviados às %s.
 Uploading...	A enviar...
+Use the booking-in checklist (what works when a device is handed over)	Usar a lista de verificação na entrada (o que funciona na entrega)
 User name	Nome de utilizador
 Valid &until:	Válido &até:
+Vibration	Vibração
 View &changelog	Ver &o que mudou
 WORK TICKET	FICHA DE TRABALHO
+Waiting for an answer: %s, asked %s	À espera de resposta: %s, perguntado %s
 Waiting for approval	À espera de aprovação
 Waiting for parts	À espera de peças
 Walk-in	Ocasional
@@ -1211,13 +1276,19 @@ WebLink page:	Página WebLink:
 WebLink upload (FTP)	Envio WebLink (FTP)
 Wed	Qua
 Week	Semana
+What works on the device as it is handed over. Leave blank anything you didn't check; whatever is filled in is printed on the booking slip.	O que funciona no aparelho na entrega. Deixe em branco o que não verificou; o que preencher é impresso no talão.
 What's new in Bookr	Novidades do Bookr
+WhatsApp	WhatsApp
 WhatsApp &country code:	&Indicativo do país para o WhatsApp:
 WhatsApp couldn't be opened.	Não foi possível abrir o WhatsApp.
 WhatsApp opens with the message for %s. Did you send it?	O WhatsApp abre com a mensagem para %s. Enviou-a?
 Who	Quem
+Who answered	Quem respondeu
+Wi-Fi	Wi-Fi
 Windows is using a high-contrast theme, so Bookr uses its colours.	O Windows usa um tema de alto contraste, por isso o Bookr usa as suas cores.
+Wireless charging and NFC	Carregamento sem fios e NFC
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Sem palavra-passe, qualquer pessoa na rede da loja pode ler e alterar as fichas. Usar sem palavra-passe?
+Without FTPS the password and files are sent unencrypted.	Sem FTPS, a palavra-passe e os ficheiros são enviados sem encriptação.
 Wor&k / notes:	Traba&lho / notas:
 Work	Trabalho
 Work / notes	Trabalho / notas
@@ -1227,6 +1298,8 @@ Work required	Trabalho necessário
 Work required: %s	Trabalho necessário: %s
 Work ticket	Ficha de trabalho
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Fichas de trabalho, orçamentos, clientes, stock, encomendas de stock, contas, contratos de assistência, relatórios, agenda e registo de ponto.\n\nF2 nova ficha   F3 editar ficha   Ctrl+T lista de fichas\nF4 adicionar stock   F5 lista de stock   F6 vender\nF7 receber pagamento em conta   F8 imprimir fatura\nF9 novo orçamento   Ctrl+Q orçamentos   Ctrl+K clientes\nF11 agenda (lá dentro, F10 / F12: dia anterior / seguinte)\nCtrl+O encomendas de stock   Ctrl+Shift+O nova encomenda de stock\nCtrl+L registo de ponto\nCtrl+J contratos de assistência   F12 relatórios\nCtrl+R atualizar   Ctrl+U ficheiros WebLink
+Working: %s	Funciona: %s
+Works	Funciona
 Yes	Sim
 You have the latest version of Bookr (%s).	Tem a versão mais recente do Bookr (%s).
 Your name	O seu nome
@@ -1261,6 +1334,7 @@ not allowed in the current state	não permitido no estado atual
 not found	não encontrado
 on p&arts %:	nas p&eças %:
 out of memory	memória insuficiente
+the estimate has changed since	o orçamento mudou desde então
 the item no longer exists	o artigo já não existe
 to see the changes.	para ver as alterações.
 unknown error	erro desconhecido

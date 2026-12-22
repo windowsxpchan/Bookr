@@ -69,7 +69,8 @@ the old till PC under the counter to the newest laptop.
 
 ## 🧰 Everything it does
 
-- **Repairs:** work tickets, booking slips on a receipt printer (with a QR
+- **Repairs:** work tickets, an optional booking-in checklist, the customer's
+  approval of the estimate, booking slips on a receipt printer (with a QR
   code customers scan to track their repair), quotations, service contracts,
   customer notifications by email, WhatsApp or text
 - **Selling:** stock, counter sales, lay-bys, stock orders to suppliers
@@ -652,8 +653,10 @@ stock.
    is saved. The status bar shows when the last upload finished, or why it
    failed.
 
-The FTP password is kept on each PC only, encrypted for its Windows user. It
-is plain FTP, so the password travels unencrypted. Each file is sent under a
+The FTP password is kept on each PC only, encrypted for its Windows user.
+Tick **Encrypt the upload (FTPS)** if the web host offers it; without it the
+password and files travel unencrypted. With it, the server's certificate must
+be valid, and Bookr never falls back to plain FTP. Each file is sent under a
 temporary name and then renamed, so the pages never read a half-sent file.
 
 ![The WebLink upload (FTP) window](docs/manual/img/weblink-upload.png)

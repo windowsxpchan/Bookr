@@ -9,8 +9,9 @@
  * folder at once, and uploaded in the background. Uploads never run two at
  * a time; changes made during an upload are sent when it ends.
  *
- * Plain FTP only (WinINet): the password and files are not encrypted on the
- * way to the server. */
+ * Plain FTP (WinINet) sends the password and files unencrypted. With ftp_tls
+ * on they go by FTPS instead: encrypted with TLS 1.2, to a server whose
+ * certificate is valid for its name. FTPS never falls back to plain FTP. */
 #ifndef WT_PUBLISH_H
 #define WT_PUBLISH_H
 
@@ -25,9 +26,10 @@ extern const char *const wt_weblink_files[WT_WEBLINK_FILE_COUNT];
 /* Upload the files named in files[] from local_dir into remote_dir (may be
  * "", the login folder). Each goes up under a temporary name and is then
  * renamed, so the web pages never read a half-sent file. On failure err
- * gets a readable reason, with the server's reply where there is one. */
-wt_status wt_ftp_upload(const char *host, int port, const char *user, const char *password,
-                        const char *remote_dir, const char *local_dir,
+ * gets a readable reason, with the server's reply where there is one. tls:
+ * FTPS (AUTH TLS, or encrypted from the start on port 990). */
+wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
+                        const char *password, const char *remote_dir, const char *local_dir,
                         const char *const *files, size_t nfiles, char *err, size_t errsize);
 
 /* The FTP password on this PC. Saving "" or NULL removes it. */

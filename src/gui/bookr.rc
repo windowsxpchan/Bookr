@@ -178,7 +178,7 @@ END
 
 // ---------------------------------------------------------------- ticket
 
-IDD_TICKET DIALOGEX 0, 0, 440, 306
+IDD_TICKET DIALOGEX 0, 0, 440, 324
 STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Work ticket"
 FONT 9, "Segoe UI"
@@ -216,22 +216,26 @@ BEGIN
     LTEXT           "Estimated cost:", -1, 262, 166, 94, 8
     EDITTEXT        IDC_T_ESTIMATE, 358, 164, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
 
-    LTEXT           "Charges:", IDC_T_CHARGES_LBL, 7, 184, 300, 8
-    CONTROL         "", IDC_T_CHARGES, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 194, 310, 70
-    LTEXT           "", IDC_T_TOTALS, 323, 194, 110, 70
-    PUSHBUTTON      "Add &labour...", IDC_T_ADD_LABOUR, 7, 268, 58, 14
-    PUSHBUTTON      "Add s&tock...", IDC_T_ADD_STOCK, 69, 268, 58, 14
-    PUSHBUTTON      "Add p&art...", IDC_T_ADD_PART, 131, 268, 58, 14
-    PUSHBUTTON      "Per&centage...", IDC_T_ADD_PERCENT, 193, 268, 58, 14
-    PUSHBUTTON      "&Remove item", IDC_T_REMOVE, 255, 268, 62, 14
+    LTEXT           "", IDC_T_APPROVAL, 7, 184, 288, 8, SS_NOPREFIX
+    PUSHBUTTON      "Chec&klist...", IDC_T_CHECKLIST, 299, 181, 65, 14
+    PUSHBUTTON      "Appro&val...", IDC_T_APPROVE, 368, 181, 65, 14
 
-    PUSHBUTTON      "Print slip", IDC_T_PRINT, 7, 287, 72, 14
-    PUSHBUTTON      "&Notify...", IDC_T_NOTIFY, 83, 287, 56, 14
-    PUSHBUTTON      "&History...", IDC_T_HISTORY, 143, 287, 56, 14
-    DEFPUSHBUTTON   "Save", IDOK, 223, 287, 50, 14
-    PUSHBUTTON      "Close tic&ket...", IDC_T_CLOSE, 277, 287, 60, 14
-    PUSHBUTTON      "Reo&pen", IDC_T_REOPEN, 277, 287, 60, 14
-    PUSHBUTTON      "Cancel", IDCANCEL, 383, 287, 50, 14
+    LTEXT           "Charges:", IDC_T_CHARGES_LBL, 7, 202, 300, 8
+    CONTROL         "", IDC_T_CHARGES, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 212, 310, 70
+    LTEXT           "", IDC_T_TOTALS, 323, 212, 110, 70
+    PUSHBUTTON      "Add &labour...", IDC_T_ADD_LABOUR, 7, 286, 58, 14
+    PUSHBUTTON      "Add s&tock...", IDC_T_ADD_STOCK, 69, 286, 58, 14
+    PUSHBUTTON      "Add p&art...", IDC_T_ADD_PART, 131, 286, 58, 14
+    PUSHBUTTON      "Per&centage...", IDC_T_ADD_PERCENT, 193, 286, 58, 14
+    PUSHBUTTON      "&Remove item", IDC_T_REMOVE, 255, 286, 62, 14
+
+    PUSHBUTTON      "Print slip", IDC_T_PRINT, 7, 305, 72, 14
+    PUSHBUTTON      "&Notify...", IDC_T_NOTIFY, 83, 305, 56, 14
+    PUSHBUTTON      "&History...", IDC_T_HISTORY, 143, 305, 56, 14
+    DEFPUSHBUTTON   "Save", IDOK, 223, 305, 50, 14
+    PUSHBUTTON      "Close tic&ket...", IDC_T_CLOSE, 277, 305, 60, 14
+    PUSHBUTTON      "Reo&pen", IDC_T_REOPEN, 277, 305, 60, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 383, 305, 50, 14
 END
 
 // ---------------------------------------------------------------- quotation
@@ -578,6 +582,7 @@ BEGIN
     COMBOBOX        IDC_ST_NUMMODE, 212, 583, 200, 60, CBS_DROPDOWNLIST | WS_TABSTOP
     LTEXT           "S&ales numbering:", -1, 118, 603, 90, 8
     COMBOBOX        IDC_ST_SALENUM, 212, 601, 200, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    AUTOCHECKBOX    "Use the booking-in checklist (what works when a device is handed over)", IDC_ST_CHECKLIST, 118, 623, 294, 10
 
     // page 3: receipt printer (y 727)
     LTEXT           "Receipt printer (booking slips)", 4834, 118, 727, 295, 12
@@ -1190,6 +1195,77 @@ BEGIN
     DEFPUSHBUTTON   "Close", IDCANCEL, 383, 219, 50, 14
 END
 
+// --------------------------- booking-in checklist and estimate approval
+
+IDD_CHECKLIST DIALOGEX 0, 0, 326, 252
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Booking-in checklist"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "What works on the device as it is handed over. Leave blank anything you didn't check; whatever is filled in is printed on the booking slip.", -1, 7, 7, 312, 26
+    // the names (4910 on) and answers (4861 on) follow wt_check_items
+    LTEXT           "", 4910, 7, 42, 88, 8
+    COMBOBOX        4861, 97, 40, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4911, 7, 59, 88, 8
+    COMBOBOX        4862, 97, 57, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4912, 7, 76, 88, 8
+    COMBOBOX        4863, 97, 74, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4913, 7, 93, 88, 8
+    COMBOBOX        4864, 97, 91, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4914, 7, 110, 88, 8
+    COMBOBOX        4865, 97, 108, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4915, 7, 127, 88, 8
+    COMBOBOX        4866, 97, 125, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4916, 7, 144, 88, 8
+    COMBOBOX        4867, 97, 142, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4917, 7, 161, 88, 8
+    COMBOBOX        4868, 97, 159, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4918, 7, 178, 88, 8
+    COMBOBOX        4869, 97, 176, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4919, 167, 42, 88, 8
+    COMBOBOX        4870, 257, 40, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4920, 167, 59, 88, 8
+    COMBOBOX        4871, 257, 57, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4921, 167, 76, 88, 8
+    COMBOBOX        4872, 257, 74, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4922, 167, 93, 88, 8
+    COMBOBOX        4873, 257, 91, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4923, 167, 110, 88, 8
+    COMBOBOX        4874, 257, 108, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4924, 167, 127, 88, 8
+    COMBOBOX        4875, 257, 125, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4925, 167, 144, 88, 8
+    COMBOBOX        4876, 257, 142, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4926, 167, 161, 88, 8
+    COMBOBOX        4877, 257, 159, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", 4927, 167, 178, 88, 8
+    COMBOBOX        4878, 257, 176, 62, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "Existing &damage:", -1, 7, 201, 88, 8
+    EDITTEXT        IDC_CK_DAMAGE, 97, 199, 222, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "Set the &rest to Works", IDC_CK_ALL, 7, 231, 100, 14
+    DEFPUSHBUTTON   "Save", IDOK, 215, 231, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 269, 231, 50, 14
+END
+
+IDD_APPROVAL DIALOGEX 0, 0, 260, 148
+STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Estimate approval"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", IDC_AP_NOW, 7, 7, 246, 18, SS_NOPREFIX
+    LTEXT           "&Answer:", -1, 7, 32, 70, 8
+    COMBOBOX        IDC_AP_ANSWER, 80, 30, 173, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "&Price given:", -1, 7, 50, 70, 8
+    EDITTEXT        IDC_AP_PRICE, 80, 48, 60, 13, ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "&Who answered:", -1, 7, 68, 70, 8
+    EDITTEXT        IDC_AP_BY, 80, 66, 173, 13, ES_AUTOHSCROLL
+    LTEXT           "&How:", -1, 7, 86, 70, 8
+    COMBOBOX        IDC_AP_METHOD, 80, 84, 100, 90, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "The date and time are recorded for you.", -1, 7, 105, 246, 8
+    DEFPUSHBUTTON   "Save", IDOK, 149, 127, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 203, 127, 50, 14
+END
+
 IDD_NOTIFY DIALOGEX 0, 0, 320, 196
 STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Notify customer"
@@ -1242,7 +1318,7 @@ BEGIN
     PUSHBUTTON      "Cancel", IDCANCEL, 273, 270, 50, 14
 END
 
-IDD_WEBLINK DIALOGEX 0, 0, 330, 196
+IDD_WEBLINK DIALOGEX 0, 0, 330, 212
 STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "WebLink upload (FTP)"
 FONT 9, "Segoe UI"
@@ -1263,9 +1339,10 @@ BEGIN
     AUTOCHECKBOX    "Upload &automatically after every change (new or edited tickets, stock...)", IDC_WL_AUTO, 7, 116, 316, 10
     PUSHBUTTON      "Upload &now", IDC_WL_UPLOAD, 7, 134, 64, 14
     LTEXT           "", IDC_WL_STATUS, 76, 136, 247, 26
-    LTEXT           "Plain FTP: the password is sent unencrypted, as with most FTP.", -1, 7, 160, 316, 8
-    DEFPUSHBUTTON   "Save", IDOK, 219, 176, 50, 14
-    PUSHBUTTON      "Cancel", IDCANCEL, 273, 176, 50, 14
+    AUTOCHECKBOX    "&Encrypt the upload (FTPS), if your web host offers it", IDC_WL_TLS, 7, 164, 316, 10
+    LTEXT           "Without FTPS the password and files are sent unencrypted.", -1, 18, 176, 305, 8
+    DEFPUSHBUTTON   "Save", IDOK, 219, 192, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 273, 192, 50, 14
 END
 
 IDD_LAYBY DIALOGEX 0, 0, 340, 220

@@ -90,6 +90,7 @@
 &Address:	&Adresse:
 &Amount for the selected ticket:	&Betrag für den gewählten Auftrag:
 &Amount:	&Betrag:
+&Answer:	&Antwort:
 &Back up data...	Daten &sichern...
 &Bill to:	&Rechnung an:
 &Book work...	Arbeit &einplanen...
@@ -123,6 +124,7 @@
 &Email:	&E-Mail:
 &Employee:	&Mitarbeiter:
 &Employees...	&Mitarbeiter...
+&Encrypt the upload (FTPS), if your web host offers it	Upload v&erschlüsseln (FTPS), falls Ihr Webhoster es anbietet
 &Export WebLink files	WebLink-Dateien &exportieren
 &File	&Datei
 &First payment:	&Erste Zahlung:
@@ -130,6 +132,7 @@
 &From:	&Von:
 &Help	&Hilfe
 &Holidays and breaks...	&Urlaub und Pausen...
+&How:	&Wie:
 &Import old WorkTracer data...	Alte WorkTracer-Daten &importieren...
 &Install updates automatically	Updates automatisch &installieren
 &Item:	&Artikel:
@@ -176,6 +179,7 @@
 &Period:	&Zeitraum:
 &Postcode / zip:	&Postleitzahl:
 &Price each:	&Stückpreis:
+&Price given:	&Genannter Preis:
 &Price:	&Preis:
 &Print order	Bestellung &drucken
 &Print quotation	Angebot &drucken
@@ -228,6 +232,7 @@
 &WebLink date order:	&WebLink-Datumsformat:
 &WebLink upload (FTP)...	&WebLink-Upload (FTP)...
 &WhatsApp...	&WhatsApp...
+&Who answered:	&Wer hat geantwortet:
 &Who:	&Wer:
 &Work required (printed on the quotation):	Erforderliche &Arbeit (auf dem Angebot gedruckt):
 &Work required:	Erforderliche &Arbeit:
@@ -317,6 +322,12 @@ All tickets	Alle Aufträge
 All, completed and pending tickets (Ctrl+T)	Aufträge: alle, erledigte und unerledigte (Strg+T)
 Amount	Betrag
 An employee needs at least one working day.	Ein Mitarbeiter braucht mindestens einen Arbeitstag.
+Appro&val...	&Freigabe...
+Approval cleared.	Freigabe gelöscht.
+Approved	Freigegeben
+Approved: %s by %s, %s%s%s	Freigegeben: %s von %s, %s%s%s
+Asked the customer to approve %s	Kunde um Freigabe von %s gebeten
+Asked, waiting for an answer	Gefragt, warte auf Antwort
 B&rowse...	Du&rchsuchen...
 Back &up now	Jetzt &sichern
 Back up &to:	Sichern &nach:
@@ -335,6 +346,8 @@ Booked in	Angenommen
 Booked work	Eingeplante Arbeit
 Booking	Buchung
 Booking the work failed	Die Arbeit konnte nicht eingeplant werden
+Booking-in checklist	Annahme-Checkliste
+Booking-in checklist: %s	Annahme-Checkliste: %s
 Bookr %s  (%s)	Bookr %s  (%s)
 Bookr %s has been downloaded and installed. Restart Bookr to start using it; if not, it starts the next time Bookr opens.	Bookr %s wurde heruntergeladen und installiert. Starten Sie Bookr neu, um es zu verwenden; sonst startet es beim nächsten Öffnen von Bookr.
 Bookr %s has been downloaded and installed.\n\nRestart Bookr now to start using it? If not, it starts the next time Bookr opens.	Bookr %s wurde heruntergeladen und installiert.\n\nBookr jetzt neu starten, um es zu verwenden? Sonst startet es beim nächsten Öffnen von Bookr.
@@ -350,6 +363,7 @@ Bookr's program folder couldn't be found.	Der Programmordner von Bookr wurde nic
 Break	Pause
 Brief &description:	&Kurzbeschreibung:
 Brief description	Kurzbeschreibung
+Buttons	Tasten
 C&hange...	Ä&ndern...
 C&hoose...	&Auswählen...
 C&ollected	&Abgeholt
@@ -387,9 +401,13 @@ Charge stock used on &repairs at cost price	Bei &Reparaturen verwendetes Lager z
 Charges	Positionen
 Charges (saved as soon as you add or remove them; * = not taxed):	Positionen (gespeichert beim Hinzufügen oder Entfernen; * = steuerfrei):
 Charges:	Positionen:
+Charging	Laden
+Chec&klist...	Chec&kliste...
 Check for &updates now	Jetzt nach &Updates suchen
+Checked when booked in	Bei Annahme geprüft
 Checking for updates failed	Die Suche nach Updates ist fehlgeschlagen
 Checking for updates...	Suche nach Updates...
+Checklist saved.	Checkliste gespeichert.
 Cheque	Scheck
 Choose a customer from the list, or click New customer.	Wählen Sie einen Kunden aus der Liste oder klicken Sie auf Neuer Kunde.
 Choose a folder other than the data folder itself, such as a flash drive.	Wählen Sie einen anderen Ordner als den Datenordner, etwa einen USB-Stick.
@@ -408,6 +426,7 @@ Choose the Bookr data folder (a shared network folder works too):	Wählen Sie de
 Choose the backup to restore: a "Bookr backup" folder (or the "Before restore" folder in the data folder's backups folder, to undo a restore).	Wählen Sie die wiederherzustellende Sicherung: einen Ordner „Bookr backup“ (oder den Ordner „Before restore“ im Sicherungsordner des Datenordners, um eine Wiederherstellung rückgängig zu machen).
 Choose the customer first.	Wählen Sie zuerst den Kunden.
 Choose the customer for this report.	Wählen Sie den Kunden für diesen Bericht.
+Choose the customer's answer.	Wählen Sie die Antwort des Kunden.
 Choose the customer.	Wählen Sie den Kunden.
 Choose the files from the old WorkTracer's data folder. The customers and tickets here are replaced by the ones in the files, keeping their numbers. Repeated numbers are left out.	Wählen Sie die Dateien aus dem Datenordner des alten WorkTracer. Die Kunden und Aufträge hier werden durch die aus den Dateien ersetzt, mit ihren Nummern. Doppelte Nummern werden ausgelassen.
 Choose the folder to back up to, so Bookr knows where to put the backup when it closes.	Wählen Sie den Sicherungsordner, damit Bookr weiß, wohin die Sicherung beim Schließen soll.
@@ -504,6 +523,7 @@ Days off	Freie Tage
 Days off every week	Freie Tage jede Woche
 Debit card	Debitkarte
 Declined	Abgelehnt
+Declined: %s by %s, %s%s%s	Abgelehnt: %s von %s, %s%s%s
 Delete	Löschen
 Delete all %zu customers and all %zu tickets, with their quotations, contracts, lay-bys, payments and time clock entries?\n\nThis applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Alle %zu Kunden und alle %zu Aufträge löschen, mit ihren Angeboten, Verträgen, Reservierungen, Zahlungen und Stempelzeiten?\n\nDas gilt auf jedem Computer, der den Datenordner nutzt. Vorher wird eine Kopie der Daten im Sicherungsordner des Datenordners abgelegt.
 Delete all %zu tickets, with their payments, notifications, time clock entries and scheduled work?\n\nCustomers stay. This applies on every computer that shares the data folder. A copy of the data is kept in the data folder's backups folder first.	Alle %zu Aufträge löschen, mit ihren Zahlungen, Benachrichtigungen, Stempelzeiten und eingeplanter Arbeit?\n\nKunden bleiben. Das gilt auf jedem Computer, der den Datenordner nutzt. Vorher wird eine Kopie der Daten im Sicherungsordner des Datenordners abgelegt.
@@ -537,8 +557,11 @@ EDIT\nTICKET	AUFTRAG\nBEARBEITEN
 Each	Stück
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Jede Sicherung ist ein neuer datierter Ordner darin. Am besten ein USB-Stick: eine Kopie auf demselben Computer hilft nicht, wenn dessen Festplatte ausfällt.
 Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Jede Sicherung bleibt, bis Sie sie löschen, eine ältere gute wird also nie überschrieben. Verlassen Sie sich nicht auf eine Sicherung, die nach einem Fehler gemacht wurde.
+Earphones	Kopfhörer
+Earpiece	Hörmuschel
 Edit	Bearbeiten
 Edit account holder	Kontoinhaber bearbeiten
+Edit checklist	Checkliste bearbeiten
 Edit customer	Kunden bearbeiten
 Edit details	Details bearbeiten
 Edit employee	Mitarbeiter bearbeiten
@@ -559,19 +582,30 @@ Enter an amount from 0.01 up to what is still to pay (%s).	Geben Sie einen Betra
 Enter how many to order.	Geben Sie die Bestellmenge ein.
 Enter the employee's name.	Geben Sie den Namen des Mitarbeiters ein.
 Enter the markup, e.g. 40 for 40%%.	Geben Sie den Aufschlag ein, z. B. 40 für 40%%.
+Enter the name of the person who answered.	Geben Sie den Namen der Person ein, die geantwortet hat.
 Enter the new sales price.	Geben Sie den neuen Verkaufspreis ein.
+Enter the price the customer was given.	Geben Sie den Preis ein, der dem Kunden genannt wurde.
 Enter the quantity received.	Geben Sie die erhaltene Menge ein.
 Enter the time spent.	Geben Sie die aufgewendete Zeit ein.
 Equipment	Ausrüstung
 Equipment: %s%s%s	Ausrüstung: %s%s%s
 Estimate	Kostenvoranschlag
+Estimate approval	Freigabe des Kostenvoranschlags
+Estimate approval cleared	Freigabe des Kostenvoranschlags gelöscht
+Estimate approved: %s, %s	Kostenvoranschlag freigegeben: %s, %s
+Estimate declined	Voranschlag abgelehnt
+Estimate declined: %s, %s	Kostenvoranschlag abgelehnt: %s, %s
 Estimated cost	Geschätzte Kosten
 Estimated cost:	Geschätzte Kosten:
 Euro:	Euro:
 Every day	Jeden Tag
 Everyone	Alle
 Everyone (the shop)	Alle (das Geschäft)
+Existing &damage:	Vor&schäden:
+Existing damage	Vorschäden
+Existing damage: %s	Vorschäden: %s
 Expired	Abgelaufen
+Face ID and Touch ID	Face ID und Touch ID
 Fault	Fehler
 Fault: %s	Fehler: %s
 Fee: %s\nPaid: %s\nStill to pay: %s\nDiscount given: %s	Gebühr: %s\nBezahlt: %s\nNoch zu zahlen: %s\nGewährter Rabatt: %s
@@ -579,11 +613,14 @@ Find	Suchen
 Find and edit a ticket (F3)	Einen Auftrag suchen und bearbeiten (F3)
 Find, edit or remove customers (Ctrl+K)	Kunden suchen, bearbeiten oder entfernen (Strg+K)
 First payment	Erste Zahlung
+Flash	Blitz
 Folder	Ordner
 Footer printed on every slip (terms and conditions):	Fußzeile auf jedem Beleg (Geschäftsbedingungen):
 For ESC/POS printers: almost all 58 and 80 mm thermal printers.	Für ESC/POS-Drucker: fast alle 58- und 80-mm-Thermodrucker.
 Fri	Fr
 From	Von
+Front camera	Frontkamera
+GPS	GPS
 GitHub answered with error %lu.	GitHub antwortete mit Fehler %lu.
 GitHub's answer didn't name a version.	Die Antwort von GitHub nannte keine Version.
 GitHub's answer listed no versions.	Die Antwort von GitHub enthielt keine Versionen.
@@ -599,12 +636,14 @@ Holiday	Urlaub
 Holidays and breaks	Urlaub und Pausen
 Holidays: days when an employee is away, or the whole shop is closed	Urlaub: Tage, an denen ein Mitarbeiter fehlt oder das ganze Geschäft geschlossen ist
 Hours	Stunden
+How	Wie
 I &phoned them	Ich habe &angerufen
 Import	Importieren
 Import old WorkTracer data	Alte WorkTracer-Daten importieren
 Imported %zu customers and %zu tickets (%zu of them closed).%s\n\nThe data as it was before is kept in:\n%s	%zu Kunden und %zu Aufträge importiert (davon %zu abgeschlossen).%s\n\nDie vorherigen Daten liegen in:\n%s
 Importing failed: %s. Nothing was changed.	Der Import ist fehlgeschlagen: %s. Es wurde nichts geändert.
 Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?	Der Import löscht zuerst alle Kunden und Aufträge hier, mit ihren Angeboten, Verträgen, Reservierungen und Kontozahlungen, und fügt dann die aus den alten Dateien hinzu.\n\nLager, Lieferanten, Mitarbeiter und Einstellungen bleiben. Vorher wird eine Kopie der aktuellen Daten abgelegt.\n\nFortfahren?
+In person	Persönlich
 In progress	In Arbeit
 In stock	Im Lager
 Include each ticket's &details (work required, notes)	&Details jedes Auftrags einschließen (Arbeit, Notizen)
@@ -643,6 +682,7 @@ Log on	Anmelden
 Log on to the setup commands, or log off	Bei den Einrichtungsbefehlen anmelden oder abmelden
 Logged off: the setup commands need the password again.	Abgemeldet: die Einrichtungsbefehle brauchen wieder das Passwort.
 Logging on	Anmeldung
+Loudspeaker	Lautsprecher
 Low stock only	Nur knapper Bestand
 Lunch	Mittagspause
 M&odel:	M&odell:
@@ -659,8 +699,10 @@ Merchandise sale	Warenverkauf
 Message	Nachricht
 Messages can use {name} {ticket} {item} {status} {balance} {shop} {shop_phone}.	Nachrichten können {name} {ticket} {item} {status} {balance} {shop} {shop_phone} verwenden.
 Method	Art
+Microphones	Mikrofone
 Minutes	Minuten
 Mobile	Mobil
+Mobile signal	Mobilfunksignal
 Model	Modell
 Modify stock item	Lagerartikel ändern
 Mon	Mo
@@ -696,12 +738,17 @@ No.	Nr.
 None (local network only)	Keine (nur lokales Netzwerk)
 None yet.	Noch keine.
 Not notified yet.	Noch nicht benachrichtigt.
+Not tested	Nicht geprüft
+Not tested: %s	Nicht geprüft: %s
+Not working: %s	Defekt: %s
 Not yet	Noch nicht
 Note	Notiz
 Note added.	Notiz hinzugefügt.
 Note deleted.	Notiz gelöscht.
 Note saved.	Notiz gespeichert.
 Notes	Notizen
+Nothing recorded	Nichts erfasst
+Nothing recorded yet.	Noch nichts erfasst.
 Noti&fy...	Benach&richtigen...
 Notify a &customer...	Einen &Kunden benachrichtigen...
 Notify a customer: choose the ticket	Einen Kunden benachrichtigen: Auftrag wählen
@@ -773,12 +820,13 @@ Percentage	Prozentsatz
 Phone	Telefon
 Phone: %s	Telefon: %s
 Phoned them	Angerufen
-Plain FTP: the password is sent unencrypted, as with most FTP.	Einfaches FTP: das Passwort wird unverschlüsselt gesendet, wie bei den meisten FTP-Zugängen.
 Please enter the setup &password:	Bitte das Einrichtungs&passwort eingeben:
 Port	Port
 Post to account	Auf Konto buchen
 Postcode	Postleitzahl
+Powers on	Schaltet ein
 Price	Preis
+Price given	Genannter Preis
 Price: %s\nPaid: %s\nStill to pay: %s	Preis: %s\nBezahlt: %s\nNoch zu zahlen: %s
 Print	Drucken
 Print &invoice...	&Rechnung drucken...
@@ -815,6 +863,7 @@ Re&move item	Artikel ent&fernen
 Re&set database...	Datenbank &zurücksetzen...
 Ready for collection	Abholbereit
 Ready to collect message	Nachricht „abholbereit“
+Rear camera	Rückkamera
 Receipt printer (booking slips)	Belegdrucker (Annahmebelege)
 Receive	Empfangen
 Receive a&ll...	Alles e&mpfangen...
@@ -824,6 +873,11 @@ Receive the whole order	Die ganze Bestellung empfangen
 Received	Erhalten
 Receiving the item failed	Der Artikel konnte nicht empfangen werden
 Receiving the order failed	Die Bestellung konnte nicht empfangen werden
+Record answer	Antwort erfassen
+Recorded: the customer approved the estimate.	Erfasst: Der Kunde hat den Kostenvoranschlag freigegeben.
+Recorded: the customer declined the estimate.	Erfasst: Der Kunde hat den Kostenvoranschlag abgelehnt.
+Recorded: waiting for the customer to answer.	Erfasst: Warten auf die Antwort des Kunden.
+Recording the approval failed: %s.	Die Freigabe konnte nicht erfasst werden: %s.
 Recording the notification failed	Die Benachrichtigung konnte nicht erfasst werden
 Recording the sale failed	Der Verkauf konnte nicht erfasst werden
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	%s an den Kunden ausgeben? Er ist vollständig bezahlt; danach können seine Zahlungen nicht mehr storniert werden.
@@ -887,6 +941,7 @@ Sat	Sa
 Save	Speichern
 Save and con&vert to ticket	Speichern und in Auftrag &umwandeln
 Save changes	Änderungen speichern
+Save checklist	Checkliste speichern
 Save customer	Kunden speichern
 Save note	Notiz speichern
 Save the contract to take payments.	Speichern Sie den Vertrag, um Zahlungen anzunehmen.
@@ -909,6 +964,7 @@ Scan to track your repair	Scannen, um Ihre Reparatur zu verfolgen
 Scheduled break	Geplante Pause
 Scheduled breaks: every day (a lunch hour) or on one date	Geplante Pausen: jeden Tag (eine Mittagspause) oder an einem Datum
 Scheduler	Terminplan
+Screen and touch	Bildschirm und Touch
 Searc&h:	&Suchen:
 Search	Suchen
 Search:	Suchen:
@@ -924,6 +980,7 @@ Send &email	&E-Mail senden
 Send &test	&Test senden
 Send a test to	Test senden an
 Send email	E-Mail senden
+Sensors	Sensoren
 Sent a text	SMS gesendet
 Sent by WhatsApp	Per WhatsApp gesendet
 Sent it by WhatsApp, a text from the shop phone, or rang them? Record it:	Per WhatsApp, per SMS vom Geschäftstelefon gesendet oder angerufen? Erfassen:
@@ -940,6 +997,7 @@ Service contracts	Serviceverträge
 Service contracts (Ctrl+J)	Serviceverträge (Strg+J)
 Service contracts and reports	Serviceverträge und Berichte
 Set	Setzen
+Set the &rest to Works	&Rest auf Funktioniert
 Set up the email account first: Setup > Email and notifications.	Richten Sie zuerst das E-Mail-Konto ein: Einrichtung > E-Mail und Benachrichtigungen.
 Setting the password failed	Das Passwort konnte nicht gesetzt werden
 Settings	Einstellungen
@@ -1012,6 +1070,7 @@ Technicians at other PCs on the shop network can open the tickets in a web brows
 Tel. %s	Tel. %s
 Test &to:	Test &an:
 Test slip sent to %s.	Testbeleg an %s gesendet.
+Text message	SMS
 That backup can't be read (%s), so it was not restored. Your data is unchanged.	Diese Sicherung ist nicht lesbar (%s) und wurde daher nicht wiederhergestellt. Ihre Daten sind unverändert.
 That charge has changed on another computer. Check the list and try again.	Diese Position wurde auf einem anderen Computer geändert. Prüfen Sie die Liste und versuchen Sie es erneut.
 That customer no longer exists.	Diesen Kunden gibt es nicht mehr.
@@ -1042,6 +1101,7 @@ The Setup menu always needs it. These need it too:	Das Menü Einrichtung braucht
 The WebLink files weren't uploaded.\n\n%s	Die WebLink-Dateien wurden nicht hochgeladen.\n\n%s
 The WebLink page	Die WebLink-Seite
 The amount is not a valid amount of money.	Der Betrag ist kein gültiger Geldbetrag.
+The approval couldn't be recorded.	Die Freigabe konnte nicht erfasst werden.
 The backup folder	Der Sicherungsordner
 The break must end after it starts.	Die Pause muss nach ihrem Beginn enden.
 The brief description of the work is required.	Die Kurzbeschreibung der Arbeit ist erforderlich.
@@ -1056,6 +1116,7 @@ The customer has no email address. Use WhatsApp, a text or a call.	Der Kunde hat
 The customer number is too large.	Die Kundennummer ist zu groß.
 The customer's own account	Das eigene Konto des Kunden
 The customer's repairs booked in while the contract runs get these discounts.	Reparaturen des Kunden, die während der Vertragslaufzeit angenommen werden, erhalten diese Rabatte.
+The date and time are recorded for you.	Datum und Uhrzeit werden automatisch erfasst.
 The day must close after it opens; the hours were not changed.	Der Tag muss nach dem Öffnen schließen; die Zeiten wurden nicht geändert.
 The description	Die Beschreibung
 The description is required.	Die Beschreibung ist erforderlich.
@@ -1069,6 +1130,7 @@ The download stopped	Der Download wurde abgebrochen
 The download was incomplete (%zu of %lu bytes).	Der Download war unvollständig (%zu von %lu Byte).
 The email address	Die E-Mail-Adresse
 The email wasn't sent.\n\n%s	Die E-Mail wurde nicht gesendet.\n\n%s
+The estimate has changed since the customer approved it.	Der Kostenvoranschlag wurde seit der Freigabe durch den Kunden geändert.
 The fault	Der Fehler
 The fault can't be empty.	Der Fehler darf nicht leer sein.
 The fee can't be negative.	Die Gebühr darf nicht negativ sein.
@@ -1199,10 +1261,13 @@ Upload &automatically after every change (new or edited tickets, stock...)	Nach 
 Upload &now	Jetzt &hochladen
 Uploaded the WebLink files at %s.	WebLink-Dateien um %s hochgeladen.
 Uploading...	Wird hochgeladen...
+Use the booking-in checklist (what works when a device is handed over)	Annahme-Checkliste verwenden (was bei der Abgabe funktioniert)
 User name	Benutzername
 Valid &until:	Gültig &bis:
+Vibration	Vibration
 View &changelog	&Änderungen anzeigen
 WORK TICKET	ARBEITSAUFTRAG
+Waiting for an answer: %s, asked %s	Warte auf Antwort: %s, gefragt %s
 Waiting for approval	Wartet auf Freigabe
 Waiting for parts	Wartet auf Teile
 Walk-in	Laufkunde
@@ -1211,13 +1276,19 @@ WebLink page:	WebLink-Seite:
 WebLink upload (FTP)	WebLink-Upload (FTP)
 Wed	Mi
 Week	Woche
+What works on the device as it is handed over. Leave blank anything you didn't check; whatever is filled in is printed on the booking slip.	Was am Gerät bei der Abgabe funktioniert. Nicht Geprüftes leer lassen; alles Ausgefüllte wird auf den Annahmebeleg gedruckt.
 What's new in Bookr	Neu in Bookr
+WhatsApp	WhatsApp
 WhatsApp &country code:	WhatsApp-&Ländervorwahl:
 WhatsApp couldn't be opened.	WhatsApp konnte nicht geöffnet werden.
 WhatsApp opens with the message for %s. Did you send it?	WhatsApp öffnet sich mit der Nachricht für %s. Haben Sie sie gesendet?
 Who	Wer
+Who answered	Wer hat geantwortet
+Wi-Fi	WLAN
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows verwendet ein Design mit hohem Kontrast, daher nutzt Bookr dessen Farben.
+Wireless charging and NFC	Kabelloses Laden und NFC
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Ohne Passwort kann jeder im Netzwerk des Geschäfts die Aufträge lesen und ändern. Ohne Passwort verwenden?
+Without FTPS the password and files are sent unencrypted.	Ohne FTPS werden Passwort und Dateien unverschlüsselt gesendet.
 Wor&k / notes:	Arbeit / &Notizen:
 Work	Arbeit
 Work / notes	Arbeit / Notizen
@@ -1227,6 +1298,8 @@ Work required	Erforderliche Arbeit
 Work required: %s	Erforderliche Arbeit: %s
 Work ticket	Arbeitsauftrag
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Arbeitsaufträge, Angebote, Kunden, Lager, Lagerbestellungen, Konten, Serviceverträge, Berichte, Terminplan und Stempeluhr.\n\nF2 neuer Auftrag   F3 Auftrag bearbeiten   Strg+T Auftragsliste\nF4 Lager hinzufügen   F5 Lagerliste   F6 verkaufen\nF7 Kontozahlung annehmen   F8 Rechnung drucken\nF9 neues Angebot   Strg+Q Angebote   Strg+K Kunden\nF11 Terminplan (darin F10 / F12: vorheriger / nächster Tag)\nStrg+O Lagerbestellungen   Strg+Umschalt+O neue Lagerbestellung\nStrg+L Stempeluhr\nStrg+J Serviceverträge   F12 Berichte\nStrg+R aktualisieren   Strg+U WebLink-Dateien
+Working: %s	Funktioniert: %s
+Works	Funktioniert
 Yes	Ja
 You have the latest version of Bookr (%s).	Sie haben die neueste Version von Bookr (%s).
 Your name	Ihr Name
@@ -1261,6 +1334,7 @@ not allowed in the current state	im aktuellen Zustand nicht erlaubt
 not found	nicht gefunden
 on p&arts %:	auf T&eile %:
 out of memory	nicht genug Speicher
+the estimate has changed since	der Kostenvoranschlag wurde seitdem geändert
 the item no longer exists	der Artikel existiert nicht mehr
 to see the changes.	um die Änderungen zu sehen.
 unknown error	unbekannter Fehler

@@ -4,6 +4,7 @@
 #include "args.h"
 #include "backup.h"
 #include "import_old.h"
+#include "booking.h"
 #include "smtp.h"
 #include "db.h"
 #include "fsutil.h"
@@ -180,6 +181,20 @@ static void print_ticket(wt_db *db, const wt_ticket *t)
         wt_format_fixed2(t->estimate, em);
         printf("  Estimate      %s%s\n", s->currency, em);
     }
+    if (t->approval != WT_APPROVAL_NONE) {
+        char ap[300];
+        wt_approval_text(t, s, ap, sizeof ap);
+        printf("  Approval      %s%s\n", ap,
+               wt_approval_outdated(t) ? " (the estimate has changed since)" : "");
+    }
+    for (int k = WT_CHECK_WORKS; k < WT_CHECK_ANSWERS; k++) {
+        char items[500];
+        wt_check_list(t->checklist, (wt_check_answer)k, items, sizeof items);
+        if (items[0])
+            printf("  %-13s %s\n", wt_check_answer_label((wt_check_answer)k), items);
+    }
+    if (t->condition[0])
+        printf("  Damage        %s\n", t->condition);
     printf("  Status        %s%s\n", t->closed ? "Closed" : (t->status[0] ? t->status : "Open"),
            !t->closed && t->completed ? " (work complete)" : "");
     if (wt_date_is_set(t->collect_date)) {
@@ -4058,7 +4073,8 @@ static void print_help(void)
          "                                         (default DATA/weblink)\n"
          "  weblink upload                         write them and send them to the FTP server\n"
          "                                         set with: settings set ftp_host HOST, ftp_port,\n"
-         "                                         ftp_user, ftp_folder, ftp_auto yes|no\n"
+         "                                         ftp_user, ftp_folder, ftp_auto yes|no,\n"
+         "                                         ftp_tls yes|no (FTPS)\n"
          "  weblink password                       set the FTP password on this PC");
 }
 

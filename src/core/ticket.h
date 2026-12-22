@@ -29,6 +29,16 @@ typedef struct {
                                 false = non-inventory part */
 } wt_charge;
 
+#define WT_CHECK_COUNT 18 /* items on the booking-in checklist (booking.h) */
+
+/* What the customer said about the estimate (booking.h). */
+typedef enum {
+    WT_APPROVAL_NONE = 0, /* nothing recorded */
+    WT_APPROVAL_WAITING,  /* asked, no answer yet */
+    WT_APPROVAL_APPROVED,
+    WT_APPROVAL_DECLINED
+} wt_approval;
+
 #define WT_WALK_IN 0u /* customer_no of a walk-in merchandise sale */
 
 /* Payment method that puts the balance on an account instead of taking it. */
@@ -59,6 +69,17 @@ typedef struct {
     wt_cents estimate;    /* estimated cost told to the customer at booking-in; 0 = none */
     wt_cents deposit;
     char deposit_method[21];
+
+    /* what worked when it was booked in: a letter an item, "" = not used */
+    char checklist[WT_CHECK_COUNT + 1];
+    char condition[121];     /* existing damage, e.g. "Cracked back, scratched frame" */
+
+    wt_approval approval;    /* the customer's answer to the estimate, */
+    wt_cents approval_amount; /* the price they were given, */
+    char approval_by[61];    /* who answered, */
+    char approval_method[21]; /* how, */
+    wt_date approval_date;   /* and when */
+    int approval_time;       /* minutes since midnight, -1 = not known */
 
     bool closed;
     wt_date closed_on;       /* when it was closed (statements date postings by it) */

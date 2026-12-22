@@ -3,6 +3,7 @@
 #include "db_priv.h"
 
 #include "smtp.h"
+#include "booking.h"
 #include "numbering.h"
 #include "strutil.h"
 #include "tsv.h"
@@ -85,6 +86,7 @@ static const char *const SETTING_KEYS[] = {
     "ftp_host", "ftp_port", "ftp_user", "ftp_folder", "ftp_auto",
     "lan_on", "lan_port", "lan_hash",
     "receipt_qr", "weblink_url", "receipt_image",
+    "checklist", "ftp_tls",
 };
 
 static wt_status set_text(char *dst, size_t sz, const char *v)
@@ -315,10 +317,13 @@ wt_status wt_settings_set(wt_settings *s, const char *key, const char *value)
         return set_text(s->weblink_url, sizeof s->weblink_url, value);
     }
     if (strcmp(key, "receipt_auto") == 0 || strcmp(key, "receipt_cut") == 0 ||
-        strcmp(key, "receipt_qr") == 0 || strcmp(key, "receipt_image") == 0) {
+        strcmp(key, "receipt_qr") == 0 || strcmp(key, "receipt_image") == 0 ||
+        strcmp(key, "checklist") == 0 || strcmp(key, "ftp_tls") == 0) {
         bool *b = strcmp(key, "receipt_auto") == 0 ? &s->receipt_auto
                   : strcmp(key, "receipt_cut") == 0 ? &s->receipt_cut
-                  : strcmp(key, "receipt_qr") == 0 ? &s->receipt_qr : &s->receipt_image;
+                  : strcmp(key, "receipt_qr") == 0 ? &s->receipt_qr
+                  : strcmp(key, "checklist") == 0 ? &s->checklist
+                  : strcmp(key, "ftp_tls") == 0 ? &s->ftp_tls : &s->receipt_image;
         if (strcmp(value, "yes") == 0)
             *b = true;
         else if (strcmp(value, "no") == 0)
@@ -393,6 +398,8 @@ bool wt_settings_get(const wt_settings *s, size_t index, const char **key,
     case 47: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->receipt_qr ? "yes" : "no"); break;
     case 48: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->weblink_url); break;
     case 49: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->receipt_image ? "yes" : "no"); break;
+    case 50: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->checklist ? "yes" : "no"); break;
+    case 51: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_tls ? "yes" : "no"); break;
     default: return false;
     }
     return true;
@@ -602,6 +609,25 @@ static wt_status parse_ticket_fields(const char *const *f, size_t n, wt_ticket *
     return WT_OK;
 }
 
+/* The booking-in checklist and approval columns, from f[26] on; files from
+ * before them have none. */
+static wt_status parse_booking(const char *const *f, size_t n, wt_ticket *t)
+{
+    if (n <= 26)
+        return WT_OK;
+    int64_t state, tm;
+    if (n < 34 || !WT_SET(t->checklist, f[26]) || !wt_check_valid(t->checklist) ||
+        !WT_SET(t->condition, f[27]) || wtp_parse_i64(f[28], &state) != WT_OK || state < 0 ||
+        state > WT_APPROVAL_DECLINED || wtp_parse_i64(f[29], &t->approval_amount) != WT_OK ||
+        !WT_SET(t->approval_by, f[30]) || !WT_SET(t->approval_method, f[31]) ||
+        wt_date_parse(f[32], &t->approval_date) != WT_OK || wtp_parse_i64(f[33], &tm) != WT_OK ||
+        tm < -1 || tm >= 24 * 60)
+        return WT_ERR_PARSE;
+    t->approval = (wt_approval)state;
+    t->approval_time = (int)tm;
+    return WT_OK;
+}
+
 static wt_status ticket_row(const char *const *f, size_t n, size_t line, void *ctx)
 {
     (void)line;
@@ -623,7 +649,7 @@ static wt_status ticket_row(const char *const *f, size_t n, size_t line, void *c
         wt_ticket_free(&t);
         return WT_ERR_PARSE;
     }
-    if (wt_ticket_validate(&t) != WT_OK)
+    if (parse_booking(f, n, &t) != WT_OK || wt_ticket_validate(&t) != WT_OK)
         return WT_ERR_PARSE;
     if (wt_db_ticket(db, t.number))
         return WT_ERR_DUPLICATE;
@@ -954,7 +980,7 @@ static wt_status write_ticket_row(FILE *fp, const wt_ticket *t, const char *cons
             dep, t->deposit_method, t->closed ? "1" : "0", t->payment_method, disc,
             t->sale ? "1" : "0", holder, closed, t->completed ? "1" : "0",
         };
-        const char *all[WT_ARRAY_LEN(row) + 4];
+        const char *all[WT_ARRAY_LEN(row) + 12];
         size_t n = 0;
         for (size_t k = 0; k < WT_ARRAY_LEN(row); k++)
             all[n++] = row[k];
@@ -969,11 +995,18 @@ static wt_status save_tickets(FILE *fp, const wt_db *db)
     wt_status st = wt_tsv_write_header(fp, "bookr-tickets", FORMAT_VERSION);
     for (size_t i = 0; st == WT_OK && i < db->ntickets; i++)
     {
-        char est[24], tm[8];
-        snprintf(est, sizeof est, "%lld", (long long)db->tickets[i].estimate);
-        snprintf(tm, sizeof tm, "%d", db->tickets[i].received_time);
-        const char *extra[] = {est, tm, db->tickets[i].device_password}; /* added in 0.15 */
-        st = write_ticket_row(fp, &db->tickets[i], extra, 3);
+        const wt_ticket *t = &db->tickets[i];
+        char est[24], tm[8], state[8], price[24], adate[11], atime[8];
+        snprintf(est, sizeof est, "%lld", (long long)t->estimate);
+        snprintf(tm, sizeof tm, "%d", t->received_time);
+        snprintf(state, sizeof state, "%d", (int)t->approval);
+        snprintf(price, sizeof price, "%lld", (long long)t->approval_amount);
+        wt_date_format(t->approval_date, adate);
+        snprintf(atime, sizeof atime, "%d", t->approval_time);
+        const char *extra[] = {est, tm, t->device_password, /* added in 0.15 */
+                               t->checklist, t->condition, state, price, t->approval_by,
+                               t->approval_method, adate, atime}; /* after 0.22 */
+        st = write_ticket_row(fp, t, extra, WT_ARRAY_LEN(extra));
     }
     return st;
 }

@@ -20,6 +20,7 @@
 #include <windows.h>
 #include <commctrl.h>
 
+#include "booking.h"
 #include "db.h"
 #include "i18n.h"
 #include "resource.h"
@@ -188,6 +189,22 @@ bool ui_backup_on_close(HWND owner); /* false: stay open */
 
 /* customer notifications (dlg_notify.c) */
 bool dlg_notify(HWND owner, const char *ticket_no); /* true if one was recorded */
+/* the booking-in checklist and estimate approval (dlg_booking.c); true if OK
+ * was pressed, with the form filled in */
+typedef struct {
+    char checklist[WT_CHECK_COUNT + 1];
+    char condition[121];
+    bool read_only;
+} checklist_form;
+bool dlg_checklist(HWND owner, checklist_form *f);
+typedef struct {
+    char now[300]; /* what is recorded already, "" = nothing */
+    wt_approval state; /* these start as what is recorded */
+    wt_cents amount;
+    char by[61];
+    char method[21];
+} approval_form;
+bool dlg_approval(HWND owner, approval_form *f);
 /* who changed what on a ticket, and when (dlg_history.c) */
 void dlg_history(HWND owner, const char *ticket_no);
 bool dlg_email_setup(HWND owner);
