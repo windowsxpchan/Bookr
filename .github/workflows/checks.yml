@@ -86,3 +86,13 @@ jobs:
           grep -qF "\"FileVersion\", \"$V\"" src/gui/bookr.rc
           grep -qF "version=\"$V.0\"" src/gui/bookr.manifest
           grep -qF "versionName = \"$V\"" android/app/build.gradle.kts
+
+      - name: The manual builds and matches its sources
+        run: |
+          mkdir -p "$RUNNER_TEMP/manual"
+          perl docs/manual-src/build_manual.pl docs/manual-src/pages "$RUNNER_TEMP/manual"
+          diff -r --exclude=img --exclude=search.js --exclude=style.css "$RUNNER_TEMP/manual" docs/manual
+          # every picture a page shows is there
+          for f in $(grep -oh 'src="img/[^"]*"' docs/manual/*.html | sed 's/src="//;s/"$//' | sort -u); do
+            test -f "docs/manual/$f" || { echo "missing docs/manual/$f"; exit 1; }
+          done

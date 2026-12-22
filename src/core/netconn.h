@@ -26,6 +26,7 @@
 #include <sspi.h>
 
 #define WT_CONN_IO 32768
+#define WT_CONN_RECORD 18432 /* the most text one TLS record can hold, with room to spare */
 
 typedef struct {
     SOCKET s;
@@ -40,6 +41,8 @@ typedef struct {
     size_t nraw;
     char plain[WT_CONN_IO];      /* decrypted (or plain) text not yet read */
     size_t nplain;
+    char over[WT_CONN_RECORD];   /* decrypted text that didn't fit in plain yet */
+    size_t nover;
     char *err;
     size_t errsize;
 } wt_conn; /* large: allocate it */

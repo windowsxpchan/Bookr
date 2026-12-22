@@ -811,6 +811,16 @@ programs (`Bookr-windows-x64.exe`, `Bookr-windows-x86.exe`,
 `bookr-cli-windows-x64.exe` and `bookr-cli-windows-x86.exe`) and
 `Bookr-android.apk` as assets, or installed copies can't update to it.
 
+Two scripts do the work, from Git Bash:
+
+- `bash tools/build_pdf.sh` rebuilds `docs/Bookr-manual.pdf` with Edge
+  and checks that every picture is in it.
+- `bash tools/release.sh --apk PATH/TO/app-release.apk` checks that the
+  sources, the built programs, the manual and the app all carry the same
+  version and that the tests pass, then puts every release file in
+  `dist/`. Add `--publish NOTES.md` to tag the commit, push it and create
+  the GitHub release.
+
 ### Data files
 
 Every file in the data folder is UTF-8, tab-separated text:

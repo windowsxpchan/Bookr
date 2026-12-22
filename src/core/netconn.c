@@ -58,7 +58,7 @@ wt_status wt_conn_tls(wt_conn *c, const char *host)
     MultiByteToWideChar(CP_UTF8, 0, host, -1, whost, 256);
     const DWORD flags = ISC_REQ_SEQUENCE_DETECT | ISC_REQ_REPLAY_DETECT | ISC_REQ_CONFIDENTIALITY |
                         ISC_REQ_ALLOCATE_MEMORY | ISC_REQ_STREAM | ISC_REQ_EXTENDED_ERROR;
-    c->nraw = c->nplain = 0; /* nothing received before the encryption counts after it */
+    c->nraw = c->nplain = c->nover = 0; /* nothing received before the encryption counts after it */
     bool first = true, need_read = false;
     for (;;) {
         if (need_read) {
@@ -156,6 +156,18 @@ bool wt_conn_fill(wt_conn *c)
         c->nplain += (size_t)r;
         return true;
     }
+    if (c->nover) {
+        /* text decrypted earlier that didn't fit then */
+        size_t room = sizeof c->plain - c->nplain;
+        size_t take = c->nover < room ? c->nover : room;
+        if (!take)
+            return false;
+        memcpy(c->plain + c->nplain, c->over, take);
+        c->nplain += take;
+        memmove(c->over, c->over + take, c->nover - take);
+        c->nover -= take;
+        return true;
+    }
     for (;;) {
         if (c->nraw) {
             SecBuffer b[4] = {{(unsigned long)c->nraw, SECBUFFER_DATA, c->raw},
@@ -170,9 +182,15 @@ bool wt_conn_fill(wt_conn *c)
                 for (int i = 0; i < 4; i++) {
                     if (b[i].BufferType == SECBUFFER_DATA) {
                         size_t room = sizeof c->plain - c->nplain;
-                        got = b[i].cbBuffer < room ? b[i].cbBuffer : room;
-                        memcpy(c->plain + c->nplain, b[i].pvBuffer, got);
-                        c->nplain += got;
+                        got = b[i].cbBuffer;
+                        size_t now = got < room ? got : room, later = got - now;
+                        if (later > sizeof c->over)
+                            return false; /* larger than any TLS record */
+                        memcpy(c->plain + c->nplain, b[i].pvBuffer, now);
+                        c->nplain += now;
+                        /* keep the rest for the next read, rather than lose it */
+                        memcpy(c->over, (const char *)b[i].pvBuffer + now, later);
+                        c->nover = later;
                     } else if (b[i].BufferType == SECBUFFER_EXTRA) {
                         extra = b[i].cbBuffer;
                         extra_p = b[i].pvBuffer;
