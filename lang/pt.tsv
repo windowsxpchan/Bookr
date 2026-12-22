@@ -2,8 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   contrato de assistência %s: %s%% de desconto na mão de obra, %s%% nas peças
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s instalado: reinicie o Bookr para usá-lo
-   |   CONVERTED to ticket %s	   |   CONVERTIDO na ficha %s
-   |   DECLINED	   |   RECUSADO
    |   Network view is off: port %d is in use	   |   Vista de rede desligada: a porta %d está em uso
    |   Network view: %s	   |   Vista de rede: %s
  (stock 	 (stock 
@@ -478,6 +476,7 @@ Contract payment	Pagamento do contrato
 Contract:	Contrato:
 Contracts	Contratos
 Converted	Convertido
+Converted to ticket %s	Convertido na ficha %s
 Converting the quotation failed	Não foi possível converter o orçamento
 Converting the quotation failed: %s.	Não foi possível converter o orçamento: %s.
 Copies	Cópias
@@ -670,8 +669,6 @@ Lay-by %s is paid in full: release the item.	A reserva %s está totalmente paga:
 Lay-by number, customer or item	Número da reserva, cliente ou artigo
 Lay-by payment	Pagamento da reserva
 Lay-bys	Reservas
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Linhas (guardadas ao adicionar ou remover; * = sem IVA). O stock do orçamento fica em stock até o orçamento passar a ficha:
-Lines:	Linhas:
 List	Lista
 Loading the changes failed	Não foi possível carregar as alterações
 Loading the changes failed.	Não foi possível carregar as alterações.
@@ -736,6 +733,7 @@ No stock item matches that.	Nenhum artigo corresponde.
 No.	N.º
 None (local network only)	Nenhuma (só rede local)
 None yet.	Ainda nenhum.
+Not going ahead	Não avança
 Not notified yet.	Ainda não avisado.
 Not tested	Não testado
 Not tested: %s	Não testado: %s
@@ -853,9 +851,10 @@ Quantity	Quantidade
 Quantity received	Quantidade recebida
 Quotation	Orçamento
 Quotation %s	Orçamento %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Orçamento %s   |   Cliente %u: %s%s%s   |   Feito %s%s
 Quotation %s is already ticket %s.	O orçamento %s já é a ficha %s.
 Quotations	Orçamentos
+Quoted %s	Feito %s
+Quoted stock stays in stock until the quotation becomes a ticket.	O stock do orçamento fica em stock até o orçamento passar a ficha.
 Rate	Taxa
 Rate per hour	Taxa horária
 Re&move	Re&mover

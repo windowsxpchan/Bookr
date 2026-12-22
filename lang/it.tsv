@@ -2,8 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   contratto di assistenza %s: %s%% di sconto sulla manodopera, %s%% sui ricambi
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s installato: riavvia Bookr per usarlo
-   |   CONVERTED to ticket %s	   |   CONVERTITO nella scheda %s
-   |   DECLINED	   |   RIFIUTATO
    |   Network view is off: port %d is in use	   |   Vista di rete spenta: la porta %d è in uso
    |   Network view: %s	   |   Vista di rete: %s
  (stock 	 (magazzino
@@ -478,6 +476,7 @@ Contract payment	Pagamento contratto
 Contract:	Contratto:
 Contracts	Contratti
 Converted	Convertito
+Converted to ticket %s	Convertito nella scheda %s
 Converting the quotation failed	Impossibile convertire il preventivo
 Converting the quotation failed: %s.	Impossibile convertire il preventivo: %s.
 Copies	Copie
@@ -670,8 +669,6 @@ Lay-by %s is paid in full: release the item.	L'acconto deposito %s è interament
 Lay-by number, customer or item	Numero acconto deposito, cliente o articolo
 Lay-by payment	Pagamento acconto deposito
 Lay-bys	Acconti deposito
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Voci (salvate appena le aggiungi o rimuovi; * = senza IVA). Il magazzino nel preventivo resta in magazzino finché il preventivo non diventa una scheda:
-Lines:	Voci:
 List	Elenco
 Loading the changes failed	Impossibile caricare le modifiche
 Loading the changes failed.	Impossibile caricare le modifiche.
@@ -736,6 +733,7 @@ No stock item matches that.	Nessun articolo corrisponde.
 No.	N.
 None (local network only)	Nessuna (solo rete locale)
 None yet.	Ancora nessuno.
+Not going ahead	Non si procede
 Not notified yet.	Non ancora avvisato.
 Not tested	Non testato
 Not tested: %s	Non testato: %s
@@ -853,9 +851,10 @@ Quantity	Quantità
 Quantity received	Quantità ricevuta
 Quotation	Preventivo
 Quotation %s	Preventivo %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Preventivo %s   |   Cliente %u: %s%s%s   |   Fatto %s%s
 Quotation %s is already ticket %s.	Il preventivo %s è già la scheda %s.
 Quotations	Preventivi
+Quoted %s	Fatto il %s
+Quoted stock stays in stock until the quotation becomes a ticket.	Il magazzino nel preventivo resta in magazzino finché il preventivo non diventa una scheda.
 Rate	Tariffa
 Rate per hour	Tariffa oraria
 Re&move	Ri&muovi

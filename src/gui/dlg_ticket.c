@@ -239,6 +239,7 @@ typedef struct {
     checklist_form checks; /* a new ticket's checklist, saved when it is created */
     bool stopped;          /* the status box holds one that completes the work */
     bool compact;          /* a new ticket: no charges yet, so a shorter window */
+    int charges_height;    /* what the shorter window leaves out, in pixels */
 } ticket_ctx;
 
 /* After a save the window stays open: the Save button says so briefly. */
@@ -249,7 +250,7 @@ static void show_saved(HWND dlg)
     SetTimer(dlg, TIMER_SAVED, 1500, NULL);
 }
 
-/* ------------------------------------------------- the ticket window's look */
+/* ----------------------------- the look of the ticket and quotation windows */
 
 /* The two heading fonts are kept for the next ticket window. */
 static void set_fonts(HWND dlg)
@@ -267,7 +268,8 @@ static void set_fonts(HWND dlg)
         title_font = CreateFontIndirectW(&lf);
     }
     SendDlgItemMessageW(dlg, IDC_T_HEADER, WM_SETFONT, (WPARAM)title_font, FALSE);
-    static const int heads[] = {IDC_T_SEC_DEVICE, IDC_T_SEC_REPAIR, IDC_T_CHARGES_LBL};
+    static const int heads[] = {IDC_T_SEC_DEVICE, IDC_T_SEC_REPAIR, IDC_T_CHARGES_LBL,
+                                IDC_T_BALANCE_LBL, IDC_T_BALANCE};
     for (size_t i = 0; i < WT_ARRAY_LEN(heads); i++)
         SendDlgItemMessageW(dlg, heads[i], WM_SETFONT, (WPARAM)head_font, FALSE);
 }
@@ -279,6 +281,7 @@ static HBRUSH static_colour(HWND ctl, HDC dc)
     case IDC_T_RULE1:
     case IDC_T_RULE2:
     case IDC_T_RULE3:
+    case IDC_T_RULE_TOTAL:
         return theme_brush(TC_BORDER);
     case IDC_T_SEC_DEVICE:
     case IDC_T_SEC_REPAIR:
@@ -287,6 +290,8 @@ static HBRUSH static_colour(HWND ctl, HDC dc)
         break;
     case IDC_T_SUB:
     case IDC_T_APPROVAL:
+    case IDC_T_UNTAXED:
+    case IDC_Q_HINT:
         SetTextColor(dc, theme_colour(TC_DIM));
         break;
     default:
@@ -303,14 +308,20 @@ static void set_compact(HWND dlg, ticket_ctx *cx, bool on)
     if (cx->compact == on)
         return;
     cx->compact = on;
-    RECT part = {0, 0, 0, 87}; /* from rule 2 to rule 3 */
-    MapDialogRect(dlg, &part);
-    int dy = on ? -part.bottom : part.bottom;
-    static const int below[] = {IDC_T_RULE3, IDC_T_PRINT,  IDC_T_NOTIFY, IDC_T_HISTORY,
-                                IDC_T_CLOSE, IDC_T_REOPEN, IDOK,         IDCANCEL};
+    RECT top_rule, end_rule;
+    GetWindowRect(GetDlgItem(dlg, IDC_T_RULE2), &top_rule);
+    GetWindowRect(GetDlgItem(dlg, IDC_T_RULE3), &end_rule);
+    if (on)
+        cx->charges_height = end_rule.top - top_rule.top;
+    int dy = on ? -cx->charges_height : cx->charges_height;
+    static const int below[] = {IDC_T_RULE3, IDC_T_PRINT,  IDC_T_NOTIFY,  IDC_T_HISTORY,
+                                IDC_T_CLOSE, IDC_T_REOPEN, IDC_Q_CONVERT, IDOK,
+                                IDCANCEL};
     for (size_t i = 0; i < WT_ARRAY_LEN(below); i++) {
         HWND c = GetDlgItem(dlg, below[i]);
         RECT r;
+        if (!c) /* only in the other window */
+            continue;
         GetWindowRect(c, &r);
         MapWindowPoints(NULL, dlg, (POINT *)&r, 2);
         SetWindowPos(c, NULL, r.left, r.top + dy, 0, 0,
@@ -400,6 +411,41 @@ static const char *kind_name(const wt_charge *c)
     return "?";
 }
 
+/* The totals, one "Label<tab>amount" a line: the labels and amounts go in two
+ * columns, the last one (what is to pay) stands out below them, and a line
+ * with no amount is the note about "*". */
+static void show_totals(HWND dlg, char *text)
+{
+    char labels[400] = "", amounts[400] = "";
+    const char *last_label = "", *last_amount = "", *untaxed = "";
+    for (char *line = text; line && *line;) {
+        char *next = strchr(line, '\n');
+        if (next)
+            *next++ = '\0';
+        char *tab = strchr(line, '\t');
+        if (tab) {
+            *tab = '\0';
+            if (last_label[0]) {
+                size_t l = strlen(labels), a = strlen(amounts);
+                snprintf(labels + l, sizeof labels - l, "%s\n", last_label);
+                snprintf(amounts + a, sizeof amounts - a, "%s\n", last_amount);
+            }
+            last_label = line;
+            last_amount = tab + 1;
+        } else if (*line) {
+            untaxed = line;
+        }
+        while (next && *next == '\n')
+            next++;
+        line = next;
+    }
+    ui_set_text(dlg, IDC_T_TOTALS, labels);
+    ui_set_text(dlg, IDC_T_AMOUNTS, amounts);
+    ui_set_text(dlg, IDC_T_BALANCE_LBL, last_label);
+    ui_set_text(dlg, IDC_T_BALANCE, last_amount);
+    ui_set_text(dlg, IDC_T_UNTAXED, untaxed);
+}
+
 static void fill_charges(HWND dlg, const wt_ticket *t)
 {
     HWND lv = GetDlgItem(dlg, IDC_T_CHARGES);
@@ -407,7 +453,7 @@ static void fill_charges(HWND dlg, const wt_ticket *t)
     const wt_settings *s = &g_app.snap.settings;
     char totals[400] = "";
     if (!t) {
-        ui_set_text(dlg, IDC_T_TOTALS, "");
+        show_totals(dlg, totals);
         return;
     }
     wt_totals tot = wt_ticket_totals(t, s->tax_rate_bp);
@@ -463,7 +509,7 @@ static void fill_charges(HWND dlg, const wt_ticket *t)
                  TR("Subtotal\t%s\nTax\t%s\n%s%s%sTotal\t%s\nDeposit\t%s\nBalance\t%s%s\n\n* not taxed"),
                  sub, tax, tot.discount ? TR("Discount\t-") : "", tot.discount ? disc : "",
                  tot.discount ? "\n" : "", total, dep, s->currency, bal);
-    ui_set_text(dlg, IDC_T_TOTALS, totals);
+    show_totals(dlg, totals);
 }
 
 static void set_header(HWND dlg, const ticket_ctx *cx, const wt_ticket *t)
@@ -477,23 +523,30 @@ static void set_header(HWND dlg, const ticket_ctx *cx, const wt_ticket *t)
     else
         wt_date_format(wt_date_today(), recv);
     const char *phone = c ? (c->phone[0] ? c->phone : c->mobile) : "";
+    const char *dot = "  \xC2\xB7  ";
     if (cx->quote) {
         const wt_quote *q = snap_quote(cx);
-        char state[48] = "";
+        char state[64] = "", quoted[48], who[48], title[64], line[256];
         if (q && q->ticket_no[0])
-            snprintf(state, sizeof state, TR("   |   CONVERTED to ticket %s"), q->ticket_no);
+            snprintf(state, sizeof state, TR("Converted to ticket %s"), q->ticket_no);
         else if (q && q->declined)
-            WT_SET(state, "   |   DECLINED");
-        snprintf(head, sizeof head, TR("Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s"),
-                 t ? t->number : TR("(new)"), (unsigned)cn, c ? c->name : "?", phone[0] ? ", " : "",
-                 phone, recv, state);
+            snprintf(state, sizeof state, "%s", TR("Declined"));
+        if (t)
+            snprintf(title, sizeof title, TR("Quotation %s"), t->number);
+        else
+            snprintf(title, sizeof title, "%s", TR("New quote"));
+        snprintf(head, sizeof head, "%s%s%s", title, dot, c ? c->name : "?");
         ui_set_text(dlg, IDC_T_HEADER, head);
+        snprintf(quoted, sizeof quoted, TR("Quoted %s"), recv);
+        snprintf(who, sizeof who, TR("Customer %u"), (unsigned)cn);
+        snprintf(line, sizeof line, "%s%s%s%s%s%s%s", state, state[0] ? dot : "", phone,
+                 phone[0] ? dot : "", quoted, dot, who);
+        ui_set_text(dlg, IDC_T_SUB, line);
         char cap[64];
         snprintf(cap, sizeof cap, TR("Quotation %s"), t ? t->number : TR("- new"));
         ui_set_window_text(dlg, cap);
         return;
     }
-    const char *dot = "  \xC2\xB7  ";
     snprintf(head, sizeof head, "%s%s%s%s%s",
              t ? (t->sale ? TR("Sale") : TR("Ticket")) : TR("New ticket"), t ? " " : "",
              t ? t->number : "", dot, c ? c->name : (cn == WT_WALK_IN ? TR("(walk-in)") : "?"));
@@ -555,9 +608,19 @@ static void sync_collect_controls(HWND dlg)
                 ui_get_check(dlg, IDC_T_COLLECTED) ? s->collected_label : s->collect_label);
 }
 
-static const int k_charge_ids[] = {IDC_T_CHARGES_LBL, IDC_T_CHARGES,    IDC_T_TOTALS,
-                                   IDC_T_ADD_LABOUR,  IDC_T_ADD_STOCK,  IDC_T_ADD_PART,
-                                   IDC_T_ADD_PERCENT, IDC_T_REMOVE};
+/* The charges part: out of sight until there is a ticket or quotation to add
+ * them to; its buttons go when nothing more can be added. */
+static void show_charges(HWND dlg, ticket_ctx *cx, bool existing, bool locked)
+{
+    static const int ids[] = {IDC_T_RULE2,   IDC_T_CHARGES_LBL, IDC_T_CHARGES,    IDC_T_TOTALS,
+                              IDC_T_AMOUNTS, IDC_T_BALANCE_LBL, IDC_T_BALANCE,    IDC_T_RULE_TOTAL,
+                              IDC_T_UNTAXED, IDC_Q_HINT};
+    set_compact(dlg, cx, !existing);
+    for (size_t i = 0; i < WT_ARRAY_LEN(ids); i++)
+        ui_show(dlg, ids[i], existing);
+    ui_show(dlg, IDC_T_ADD_CHARGE, existing && !locked);
+    ui_show(dlg, IDC_T_REMOVE, existing && !locked);
+}
 
 static void load_quote_form(HWND dlg, ticket_ctx *cx)
 {
@@ -576,10 +639,8 @@ static void load_quote_form(HWND dlg, ticket_ctx *cx)
     }
     fill_charges(dlg, t);
     bool existing = q != NULL, locked = q && q->ticket_no[0];
-    for (size_t i = 0; i < WT_ARRAY_LEN(k_charge_ids); i++)
-        ui_show(dlg, k_charge_ids[i], existing);
-    for (size_t i = 3; i < WT_ARRAY_LEN(k_charge_ids); i++)
-        ui_enable(dlg, k_charge_ids[i], !locked);
+    show_charges(dlg, cx, existing, locked);
+    ui_show(dlg, IDC_Q_HINT, existing && !locked);
     int field_ids[] = {IDC_T_DESC, IDC_T_MAKE,  IDC_T_MODEL, IDC_T_SERIAL,
                        IDC_T_WORK, IDC_T_NOTES, IDC_Q_VALID, IDC_Q_DECLINED};
     for (size_t i = 0; i < WT_ARRAY_LEN(field_ids); i++)
@@ -587,9 +648,8 @@ static void load_quote_form(HWND dlg, ticket_ctx *cx)
     ui_show(dlg, IDC_T_PRINT, existing);
     ui_show(dlg, IDC_Q_CONVERT, !locked);
     ui_set_text(dlg, IDOK, locked ? "OK" : existing ? TR("Save") : TR("Create"));
-    ui_set_text(dlg, IDC_T_CHARGES_LBL,
-                TR("Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in "
-                "stock until the quotation becomes a ticket:"));
+    fit_scrollbar(GetDlgItem(dlg, IDC_T_WORK));
+    fit_scrollbar(GetDlgItem(dlg, IDC_T_NOTES));
 }
 
 /* The approval line and the Approval and Checklist buttons. The checklist is
@@ -648,13 +708,7 @@ static void load_form(HWND dlg, ticket_ctx *cx)
 
     bool closed = t && t->closed;
     bool existing = t != NULL;
-    int charge_ids[] = {IDC_T_RULE2,  IDC_T_CHARGES_LBL, IDC_T_CHARGES,
-                        IDC_T_TOTALS, IDC_T_ADD_CHARGE,  IDC_T_REMOVE};
-    set_compact(dlg, cx, !existing);
-    for (size_t i = 0; i < WT_ARRAY_LEN(charge_ids); i++)
-        ui_show(dlg, charge_ids[i], existing);
-    ui_show(dlg, IDC_T_ADD_CHARGE, existing && !closed);
-    ui_show(dlg, IDC_T_REMOVE, existing && !closed);
+    show_charges(dlg, cx, existing, closed);
     /* a closed ticket is read-only until reopened */
     int field_ids[] = {IDC_T_DESC, IDC_T_MAKE, IDC_T_MODEL, IDC_T_SERIAL, IDC_T_STATUS,
                        IDC_T_COLLECT_DATE, IDC_T_COLLECT_TIME, IDC_T_COLLECTED, IDC_T_PRIORITY,
@@ -1075,13 +1129,11 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             ui_set_date(dlg, IDC_Q_VALID,
                         days > 0 ? wt_date_add_days(wt_date_today(), days) : (wt_date){0, 0, 0});
         }
-        if (!cx->quote) {
-            set_fonts(dlg);
-            wchar_t add[64];
-            _snwprintf(add, 63, L"%ls  \x25BE", trw(L"Add charge")); /* a menu opens */
-            add[63] = 0;
-            SetDlgItemTextW(dlg, IDC_T_ADD_CHARGE, add);
-        }
+        set_fonts(dlg);
+        wchar_t add[64];
+        _snwprintf(add, 63, L"%ls  \x25BE", trw(L"Add charge")); /* a menu opens */
+        add[63] = 0;
+        SetDlgItemTextW(dlg, IDC_T_ADD_CHARGE, add);
         const wt_settings *s = &g_app.snap.settings;
         char lbl[32];
         snprintf(lbl, sizeof lbl, "%s:", s->serial_label);
@@ -1121,12 +1173,13 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         if (nm->idFrom == IDC_T_COLLECT_DATE && nm->code == DTN_DATETIMECHANGE)
             sync_collect_controls(dlg);
         else if (nm->idFrom == IDC_T_CHARGES && nm->code == LVN_KEYDOWN &&
-                 ((NMLVKEYDOWN *)lp)->wVKey == VK_DELETE)
+                 ((NMLVKEYDOWN *)lp)->wVKey == VK_DELETE &&
+                 IsWindowVisible(GetDlgItem(dlg, IDC_T_REMOVE)))
             PostMessageW(dlg, WM_COMMAND, IDC_T_REMOVE, 0);
         return TRUE;
     }
     case WM_CTLCOLORSTATIC:
-        return cx && !cx->quote ? (INT_PTR)static_colour((HWND)lp, (HDC)wp) : FALSE;
+        return (INT_PTR)static_colour((HWND)lp, (HDC)wp);
     case WM_TIMER:
         if (wp == TIMER_SAVED) {
             KillTimer(dlg, TIMER_SAVED);
@@ -1139,8 +1192,7 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         if (id == IDC_T_COLLECTED && HIWORD(wp) == BN_CLICKED) {
             sync_collect_controls(dlg);
         } else if ((id == IDC_T_WORK || id == IDC_T_NOTES) && HIWORD(wp) == EN_CHANGE) {
-            if (!cx->quote)
-                fit_scrollbar((HWND)lp);
+            fit_scrollbar((HWND)lp);
         } else if (id == IDC_T_COMPLETED && HIWORD(wp) == BN_CLICKED) {
             /* the status follows the tick */
             wchar_t st[64];

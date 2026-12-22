@@ -2,8 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   contrato de servicio %s: %s%% de descuento en mano de obra, %s%% en piezas
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s instalado: reinicie Bookr para usarlo
-   |   CONVERTED to ticket %s	   |   CONVERTIDO en ticket %s
-   |   DECLINED	   |   RECHAZADO
    |   Network view is off: port %d is in use	   |   Vista en red apagada: el puerto %d está en uso
    |   Network view: %s	   |   Vista en red: %s
  (stock 	 (stock
@@ -478,6 +476,7 @@ Contract payment	Pago de contrato
 Contract:	Contrato:
 Contracts	Contratos
 Converted	Convertido
+Converted to ticket %s	Convertido en ticket %s
 Converting the quotation failed	No se pudo convertir el presupuesto
 Converting the quotation failed: %s.	No se pudo convertir el presupuesto: %s.
 Copies	Copias
@@ -670,8 +669,6 @@ Lay-by %s is paid in full: release the item.	El apartado %s está totalmente pag
 Lay-by number, customer or item	Número de apartado, cliente o artículo
 Lay-by payment	Pago de apartado
 Lay-bys	Apartados
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Líneas (se guardan al añadirlas o quitarlas; * = sin impuesto). El stock presupuestado sigue en stock hasta que el presupuesto pase a ticket:
-Lines:	Líneas:
 List	Lista
 Loading the changes failed	No se pudieron cargar los cambios
 Loading the changes failed.	No se pudieron cargar los cambios.
@@ -736,6 +733,7 @@ No stock item matches that.	Ningún artículo coincide.
 No.	N.º
 None (local network only)	Ninguna (solo red local)
 None yet.	Ninguno todavía.
+Not going ahead	No se realiza
 Not notified yet.	Aún sin avisar.
 Not tested	No probado
 Not tested: %s	No probado: %s
@@ -853,9 +851,10 @@ Quantity	Cantidad
 Quantity received	Cantidad recibida
 Quotation	Presupuesto
 Quotation %s	Presupuesto %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Presupuesto %s   |   Cliente %u: %s%s%s   |   Presupuestado %s%s
 Quotation %s is already ticket %s.	El presupuesto %s ya es el ticket %s.
 Quotations	Presupuestos
+Quoted %s	Presupuestado %s
+Quoted stock stays in stock until the quotation becomes a ticket.	El stock presupuestado sigue en stock hasta que el presupuesto pase a ticket.
 Rate	Tarifa
 Rate per hour	Tarifa por hora
 Re&move	&Quitar

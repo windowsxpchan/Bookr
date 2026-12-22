@@ -199,6 +199,11 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     }
     case WM_CTLCOLORSTATIC: {
         int id = GetDlgCtrlID((HWND)lp);
+        if (id == IDC_TL_KEY_STOPPED) {
+            SetBkColor((HDC)wp, theme_colour(TC_STOPPED));
+            SetTextColor((HDC)wp, theme_text_on(theme_colour(TC_STOPPED)));
+            return (INT_PTR)theme_brush(TC_STOPPED);
+        }
         int s = id == IDC_TL_KEY_PENDING     ? UI_TICKET_PENDING
                 : id == IDC_TL_KEY_COMPLETED ? UI_TICKET_COMPLETED
                 : id == IDC_TL_KEY_CLOSED    ? UI_TICKET_CLOSED

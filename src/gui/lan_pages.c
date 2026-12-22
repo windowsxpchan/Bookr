@@ -74,7 +74,7 @@ const char *const lan_css[] = {
     ".key{display:inline-block;width:14px;height:14px;border:1px solid #6a6a6a;"
     "vertical-align:-2px;margin:0 5px 0 14px}"
     ".key.pending{background:#223860}.key.done{background:#1e502c}"
-    ".key.closed{background:#2b2b2b}"
+    ".key.closed{background:#2b2b2b}.key.stopped{background:#702024}"
     ".table{background:#2b2b2b;border:1px solid #444;border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}"
     ".scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.scroll table.list{min-width:420px}"
     "table.list{border-collapse:collapse;width:100%}"
@@ -604,6 +604,7 @@ static void route_tickets(lan_req *r)
            "<button type=\"submit\">Find</button>%s</form>"
            "<div class=\"keys\"><span class=\"key pending\"></span>Pending"
            "<span class=\"key done\"></span>Completed"
+           "<span class=\"key stopped\"></span>Not going ahead"
            "<span class=\"key closed\"></span>Closed</div></div>",
         show, E(find),
         find[0] ? F(" <a class=\"btn plain\" href=\"/tickets?show=%s\">Clear</a>", show) : "");

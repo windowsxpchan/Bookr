@@ -2,8 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   Servicevertrag %s: %s%% Rabatt auf Arbeitszeit, %s%% auf Teile
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s installiert: Bookr neu starten, um es zu verwenden
-   |   CONVERTED to ticket %s	   |   UMGEWANDELT in Auftrag %s
-   |   DECLINED	   |   ABGELEHNT
    |   Network view is off: port %d is in use	   |   Netzwerkansicht aus: Port %d ist belegt
    |   Network view: %s	   |   Netzwerkansicht: %s
  (stock 	 (Lager
@@ -478,6 +476,7 @@ Contract payment	Vertragszahlung
 Contract:	Vertrag:
 Contracts	Verträge
 Converted	Umgewandelt
+Converted to ticket %s	Umgewandelt in Auftrag %s
 Converting the quotation failed	Das Angebot konnte nicht umgewandelt werden
 Converting the quotation failed: %s.	Das Angebot konnte nicht umgewandelt werden: %s.
 Copies	Exemplare
@@ -670,8 +669,6 @@ Lay-by %s is paid in full: release the item.	Reservierung %s ist vollständig be
 Lay-by number, customer or item	Reservierungsnummer, Kunde oder Artikel
 Lay-by payment	Reservierungszahlung
 Lay-bys	Reservierungen
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Positionen (gespeichert beim Hinzufügen oder Entfernen; * = steuerfrei). Angebotenes Lager bleibt im Lager, bis das Angebot zum Auftrag wird:
-Lines:	Positionen:
 List	Liste
 Loading the changes failed	Die Änderungen konnten nicht geladen werden
 Loading the changes failed.	Die Änderungen konnten nicht geladen werden.
@@ -736,6 +733,7 @@ No stock item matches that.	Kein Lagerartikel passt.
 No.	Nr.
 None (local network only)	Keine (nur lokales Netzwerk)
 None yet.	Noch keine.
+Not going ahead	Wird nicht ausgeführt
 Not notified yet.	Noch nicht benachrichtigt.
 Not tested	Nicht geprüft
 Not tested: %s	Nicht geprüft: %s
@@ -853,9 +851,10 @@ Quantity	Menge
 Quantity received	Erhaltene Menge
 Quotation	Angebot
 Quotation %s	Angebot %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Angebot %s   |   Kunde %u: %s%s%s   |   Erstellt %s%s
 Quotation %s is already ticket %s.	Angebot %s ist bereits Auftrag %s.
 Quotations	Angebote
+Quoted %s	Erstellt %s
+Quoted stock stays in stock until the quotation becomes a ticket.	Angebotenes Lager bleibt im Lager, bis das Angebot zum Auftrag wird.
 Rate	Satz
 Rate per hour	Stundensatz
 Re&move	Ent&fernen

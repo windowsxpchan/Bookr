@@ -93,6 +93,14 @@ the old till PC under the counter to the newest laptop.
     <td align="center"><sub>Every ticket, coloured by state</sub></td>
   </tr>
   <tr>
+    <td><img src="docs/manual/img/quotation.png" alt="A quotation"></td>
+    <td><img src="docs/manual/img/network-view.png" alt="A ticket in the network view"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>A quotation</sub></td>
+    <td align="center"><sub>The same ticket in a technician's web browser</sub></td>
+  </tr>
+  <tr>
     <td><img src="docs/manual/img/stock.png" alt="Stock"></td>
     <td><img src="docs/manual/img/reports.png" alt="Reports"></td>
   </tr>
@@ -355,6 +363,8 @@ service contracts or lay-bys, or owe money on account.
 
 ### Quotations
 
+![A quotation](docs/manual/img/quotation.png)
+
 A quotation prices a job before the customer agrees to it. **New quote** (F9)
 asks for the customer, then the description, equipment and work, and a
 **valid until** date (30 days by default; `quote_days` in the settings). Add
@@ -598,6 +608,8 @@ folder, so **File > Restore backup** can undo it.
 
 ## Network ticket view
 
+![A ticket in the network view](docs/manual/img/network-view.png)
+
 Technicians at their own PCs can work on tickets in a web browser while
 Bookr runs on the main PC. Turn it on in **Setup > Network ticket view**:
 tick it, choose the port (8080) and a password, and Bookr shows the address
@@ -782,6 +794,13 @@ Built with `zig cc` (or any compiler using the Universal C Runtime) the
 programs need that runtime on Windows 7; built with MSVC and `/MT` they need
 nothing extra. The manual's sources and the PDF build are in
 `docs/manual-src`; the Android app's build is in `android/README.md`.
+
+### Automatic checks
+
+Every push to `main` and every pull request is built and tested on GitHub, for
+64-bit and 32-bit Windows ([`checks.yml`](.github/workflows/checks.yml)). It
+also checks that the translations match the program's text and that the
+version number is the same everywhere.
 
 ### Releasing
 

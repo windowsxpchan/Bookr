@@ -1,7 +1,5 @@
    -   service contract %s: %s%% off labour, %s%% off parts
    |   Bookr %s installed: restart Bookr to use it
-   |   CONVERTED to ticket %s
-   |   DECLINED
    |   Network view is off: port %d is in use
    |   Network view: %s
  (stock 
@@ -490,6 +488,7 @@ Contract:
 Contracts
 Contracts and reports
 Converted
+Converted to ticket %s
 Converting the quotation failed
 Converting the quotation failed: %s.
 Copies
@@ -687,8 +686,6 @@ Lay-by %s is paid in full: release the item.
 Lay-by number, customer or item
 Lay-by payment
 Lay-bys
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:
-Lines:
 List
 Loading the changes failed
 Loading the changes failed.
@@ -757,6 +754,7 @@ No stock item matches that.
 No.
 None (local network only)
 None yet.
+Not going ahead
 Not notified yet.
 Not tested
 Not tested: %s
@@ -884,9 +882,10 @@ Quantity
 Quantity received
 Quotation
 Quotation %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s
 Quotation %s is already ticket %s.
 Quotations
+Quoted %s
+Quoted stock stays in stock until the quotation becomes a ticket.
 Rate
 Rate per hour
 Re&move

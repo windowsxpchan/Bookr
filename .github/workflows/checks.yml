@@ -1,0 +1,88 @@
+# Builds the Windows programs and runs every check on each push and pull request.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ZIG_VERSION: 0.17.1
+  ZIG_SHA256: b03f477a1943673e02aca0f570e8030dffd536ce1f45cbc4d3326ec31159562e
+
+jobs:
+  windows:
+    name: Build and test (${{ matrix.arch }})
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, x86]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Keep the compiler between runs
+        uses: actions/cache@v6
+        with:
+          path: zig.zip
+          key: zig-windows-${{ env.ZIG_SHA256 }}
+
+      - name: Get the compiler
+        run: |
+          [ -f zig.zip ] || curl -fsSL --retry 3 -o zig.zip "https://ziglang.org/download/$ZIG_VERSION/zig-x86_64-windows-$ZIG_VERSION.zip"
+          echo "$ZIG_SHA256 *zig.zip" | sha256sum -c
+          mkdir zig && /c/Windows/System32/tar.exe -xf zig.zip -C zig --strip-components 1
+
+      - name: Build
+        run: |
+          mkdir -p build/obj
+          export T="-target ${{ matrix.arch }}-windows.win7-gnu -O2"
+          export W="-std=c17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion -Werror"
+          L="-lwinspool -lbcrypt -lws2_32 -lsecur32 -lcrypt32 -ladvapi32 -lwininet -lgdi32"
+          ls src/core/*.c src/cli/*.c src/gui/*.c tests/test_main.c | xargs -P 4 -I{} bash -c '
+            f={}; D=; [[ $f == src/gui/* ]] && D="-Isrc/gui -DUNICODE -D_UNICODE"
+            zig/zig.exe cc $T $W -Isrc/core $D -c $f -o build/obj/$(echo $f | tr / _).o'
+          zig/zig.exe cc $T build/obj/src_core_*.o build/obj/tests_*.o $L -o build/wt_tests.exe
+          zig/zig.exe cc $T build/obj/src_core_*.o build/obj/src_cli_*.o src/cli/bookr-cli.rc -lshell32 $L -o build/bookr-cli.exe
+          zig/zig.exe cc $T -Isrc/gui -municode build/obj/src_core_*.o build/obj/src_gui_*.o src/gui/bookr.rc \
+            -lcomctl32 -lshell32 -lole32 -luser32 -lcomdlg32 -luxtheme $L -Wl,--subsystem,windows -o build/Bookr.exe
+
+      - name: Test
+        run: |
+          build/wt_tests.exe
+          build/bookr-cli.exe help | head -1
+
+  texts:
+    name: Translations and version numbers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Translations match the program's text
+        run: |
+          perl tools/lang_keys.pl | diff lang/keys.txt -
+          perl tools/lang_check.pl
+
+      - name: The version is the same everywhere
+        run: |
+          V=$(sed -n 's/^project(Bookr VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          echo "Version $V"
+          test -n "$V"
+          grep -qF "WT_VERSION \"$V\"" src/cli/main.c
+          grep -qF "WT_GUI_VERSION \"$V\"" src/gui/gui.h
+          grep -qF "\"FileVersion\", \"$V\"" src/gui/bookr.rc
+          grep -qF "version=\"$V.0\"" src/gui/bookr.manifest
+          grep -qF "versionName = \"$V\"" android/app/build.gradle.kts

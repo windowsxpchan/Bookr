@@ -163,10 +163,11 @@ BEGIN
     LTEXT           "&Show:", -1, 7, 9, 38, 8
     COMBOBOX        IDC_TL_FILTER, 47, 7, 80, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT           "Searc&h:", -1, 133, 9, 44, 8
-    EDITTEXT        IDC_TL_SEARCH, 179, 7, 150, 13, ES_AUTOHSCROLL
-    CTEXT           "Pending", IDC_TL_KEY_PENDING, 337, 8, 56, 11, SS_CENTERIMAGE | WS_BORDER
-    CTEXT           "Completed", IDC_TL_KEY_COMPLETED, 397, 8, 56, 11, SS_CENTERIMAGE | WS_BORDER
-    CTEXT           "Closed", IDC_TL_KEY_CLOSED, 457, 8, 56, 11, SS_CENTERIMAGE | WS_BORDER
+    EDITTEXT        IDC_TL_SEARCH, 179, 7, 110, 13, ES_AUTOHSCROLL
+    CTEXT           "Pending", IDC_TL_KEY_PENDING, 297, 8, 46, 11, SS_CENTERIMAGE | WS_BORDER
+    CTEXT           "Completed", IDC_TL_KEY_COMPLETED, 347, 8, 50, 11, SS_CENTERIMAGE | WS_BORDER
+    CTEXT           "Not going ahead", IDC_TL_KEY_STOPPED, 401, 8, 64, 11, SS_CENTERIMAGE | WS_BORDER
+    CTEXT           "Closed", IDC_TL_KEY_CLOSED, 469, 8, 44, 11, SS_CENTERIMAGE | WS_BORDER
     CONTROL         "", IDC_TL_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 26, 506, 242
     LTEXT           "", IDC_TL_COUNT, 7, 277, 140, 8
     PUSHBUTTON      "&Delete...", IDC_TL_DELETE, 151, 274, 70, 14
@@ -227,7 +228,12 @@ BEGIN
     PUSHBUTTON      "Add charge", IDC_T_ADD_CHARGE, 182, 214, 72, 14
     PUSHBUTTON      "&Remove", IDC_T_REMOVE, 258, 214, 60, 14
     CONTROL         "", IDC_T_CHARGES, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 231, 308, 60
-    LTEXT           "", IDC_T_TOTALS, 330, 217, 112, 74
+    LTEXT           "", IDC_T_TOTALS, 330, 217, 64, 40, SS_LEFTNOWORDWRAP | SS_NOPREFIX
+    RTEXT           "", IDC_T_AMOUNTS, 394, 217, 48, 40, SS_NOPREFIX
+    LTEXT           "", IDC_T_RULE_TOTAL, 330, 260, 112, 1
+    LTEXT           "", IDC_T_BALANCE_LBL, 330, 265, 56, 9, SS_NOPREFIX
+    RTEXT           "", IDC_T_BALANCE, 386, 265, 56, 9, SS_NOPREFIX
+    LTEXT           "", IDC_T_UNTAXED, 330, 280, 112, 9, SS_NOPREFIX
 
     LTEXT           "", IDC_T_RULE3, 10, 297, 432, 1
     PUSHBUTTON      "Print slip", IDC_T_PRINT, 10, 303, 74, 14
@@ -241,43 +247,53 @@ END
 
 // ---------------------------------------------------------------- quotation
 
-IDD_QUOTE DIALOGEX 0, 0, 440, 306
+IDD_QUOTE DIALOGEX 0, 0, 452, 308
 STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Quotation"
 FONT 9, "Segoe UI"
 BEGIN
-    LTEXT           "", IDC_T_HEADER, 7, 7, 426, 18
+    LTEXT           "", IDC_T_HEADER, 10, 6, 432, 15, SS_NOPREFIX | SS_ENDELLIPSIS
+    LTEXT           "", IDC_T_SUB, 10, 22, 432, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+    LTEXT           "", IDC_T_RULE1, 10, 36, 432, 1
 
-    LTEXT           "Brief &description:", -1, 7, 31, 62, 8
-    EDITTEXT        IDC_T_DESC, 72, 29, 361, 13, ES_AUTOHSCROLL
-    LTEXT           "&Manufacturer:", -1, 7, 49, 62, 8
-    EDITTEXT        IDC_T_MAKE, 72, 47, 140, 13, ES_AUTOHSCROLL
-    LTEXT           "M&odel:", -1, 222, 49, 40, 8
-    EDITTEXT        IDC_T_MODEL, 265, 47, 168, 13, ES_AUTOHSCROLL
-    LTEXT           "Serial number:", IDC_T_SERIAL_LBL, 7, 67, 62, 8
-    EDITTEXT        IDC_T_SERIAL, 72, 65, 140, 13, ES_AUTOHSCROLL
-    LTEXT           "Valid &until:", -1, 222, 67, 40, 8
-    CONTROL         "", IDC_Q_VALID, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | DTS_SHOWNONE | WS_TABSTOP, 265, 64, 90, 14
-    AUTOCHECKBOX    "Customer declin&ed", IDC_Q_DECLINED, 361, 66, 72, 10
+    LTEXT           "Device", IDC_T_SEC_DEVICE, 10, 42, 208, 9
+    LTEXT           "Brief &description:", -1, 10, 56, 66, 8
+    EDITTEXT        IDC_T_DESC, 78, 54, 140, 13, ES_AUTOHSCROLL
+    LTEXT           "&Manufacturer:", -1, 10, 73, 66, 8
+    EDITTEXT        IDC_T_MAKE, 78, 71, 140, 13, ES_AUTOHSCROLL
+    LTEXT           "M&odel:", -1, 10, 90, 66, 8
+    EDITTEXT        IDC_T_MODEL, 78, 88, 140, 13, ES_AUTOHSCROLL
+    LTEXT           "Serial number:", IDC_T_SERIAL_LBL, 10, 107, 66, 8
+    EDITTEXT        IDC_T_SERIAL, 78, 105, 140, 13, ES_AUTOHSCROLL
 
-    LTEXT           "&Work required (printed on the quotation):", -1, 7, 86, 200, 8
-    EDITTEXT        IDC_T_WORK, 7, 96, 210, 54, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
-    LTEXT           "&Notes (not printed):", -1, 223, 86, 200, 8
-    EDITTEXT        IDC_T_NOTES, 223, 96, 210, 54, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "Quotation", IDC_T_SEC_REPAIR, 234, 42, 208, 9
+    LTEXT           "Valid &until:", -1, 234, 56, 66, 8
+    CONTROL         "", IDC_Q_VALID, DATETIMEPICK_CLASS, DTS_SHORTDATEFORMAT | DTS_SHOWNONE | WS_TABSTOP, 302, 54, 90, 13
+    AUTOCHECKBOX    "Customer declin&ed", IDC_Q_DECLINED, 302, 73, 140, 10
 
-    LTEXT           "Lines:", IDC_T_CHARGES_LBL, 7, 158, 426, 16
-    CONTROL         "", IDC_T_CHARGES, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 176, 310, 88
-    LTEXT           "", IDC_T_TOTALS, 323, 176, 110, 88
-    PUSHBUTTON      "Add &labour...", IDC_T_ADD_LABOUR, 7, 268, 58, 14
-    PUSHBUTTON      "Add s&tock...", IDC_T_ADD_STOCK, 69, 268, 58, 14
-    PUSHBUTTON      "Add p&art...", IDC_T_ADD_PART, 131, 268, 58, 14
-    PUSHBUTTON      "Per&centage...", IDC_T_ADD_PERCENT, 193, 268, 58, 14
-    PUSHBUTTON      "&Remove item", IDC_T_REMOVE, 255, 268, 62, 14
+    LTEXT           "&Work required (printed on the quotation):", -1, 10, 126, 208, 8
+    EDITTEXT        IDC_T_WORK, 10, 136, 208, 40, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "&Notes (not printed):", -1, 234, 126, 208, 8
+    EDITTEXT        IDC_T_NOTES, 234, 136, 208, 40, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
 
-    PUSHBUTTON      "&Print quotation", IDC_T_PRINT, 7, 287, 64, 14
-    DEFPUSHBUTTON   "Save", IDOK, 175, 287, 50, 14
-    PUSHBUTTON      "Save and con&vert to ticket", IDC_Q_CONVERT, 229, 287, 104, 14
-    PUSHBUTTON      "Cancel", IDCANCEL, 383, 287, 50, 14
+    LTEXT           "", IDC_T_RULE2, 10, 183, 432, 1
+    LTEXT           "Charges", IDC_T_CHARGES_LBL, 10, 190, 140, 9
+    PUSHBUTTON      "Add charge", IDC_T_ADD_CHARGE, 182, 187, 72, 14
+    PUSHBUTTON      "&Remove", IDC_T_REMOVE, 258, 187, 60, 14
+    CONTROL         "", IDC_T_CHARGES, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 204, 308, 60
+    LTEXT           "", IDC_T_TOTALS, 330, 190, 64, 40, SS_LEFTNOWORDWRAP | SS_NOPREFIX
+    RTEXT           "", IDC_T_AMOUNTS, 394, 190, 48, 40, SS_NOPREFIX
+    LTEXT           "", IDC_T_RULE_TOTAL, 330, 233, 112, 1
+    LTEXT           "", IDC_T_BALANCE_LBL, 330, 238, 56, 9, SS_NOPREFIX
+    RTEXT           "", IDC_T_BALANCE, 386, 238, 56, 9, SS_NOPREFIX
+    LTEXT           "", IDC_T_UNTAXED, 330, 253, 112, 9, SS_NOPREFIX
+    LTEXT           "Quoted stock stays in stock until the quotation becomes a ticket.", IDC_Q_HINT, 10, 267, 432, 9
+
+    LTEXT           "", IDC_T_RULE3, 10, 281, 432, 1
+    PUSHBUTTON      "&Print quotation", IDC_T_PRINT, 10, 287, 74, 14
+    PUSHBUTTON      "Save and con&vert to ticket", IDC_Q_CONVERT, 214, 287, 112, 14
+    DEFPUSHBUTTON   "Save", IDOK, 330, 287, 54, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 388, 287, 54, 14
 END
 
 // ------------------------------------------------- customers, stock, quotes
@@ -1337,11 +1353,11 @@ BEGIN
     LTEXT           "&Folder:", -1, 7, 84, 60, 8
     EDITTEXT        IDC_WL_FOLDER, 70, 82, 222, 13, ES_AUTOHSCROLL
     LTEXT           "e.g. /public_html/repairs (blank = the folder you log in to)", -1, 70, 98, 253, 8
-    AUTOCHECKBOX    "Upload &automatically after every change (new or edited tickets, stock...)", IDC_WL_AUTO, 7, 116, 316, 10
-    PUSHBUTTON      "Upload &now", IDC_WL_UPLOAD, 7, 134, 64, 14
-    LTEXT           "", IDC_WL_STATUS, 76, 136, 247, 26
-    AUTOCHECKBOX    "&Encrypt the upload (FTPS), if your web host offers it", IDC_WL_TLS, 7, 164, 316, 10
-    LTEXT           "Without FTPS the password and files are sent unencrypted.", -1, 18, 176, 305, 8
+    AUTOCHECKBOX    "&Encrypt the upload (FTPS), if your web host offers it", IDC_WL_TLS, 7, 114, 316, 10
+    LTEXT           "Without FTPS the password and files are sent unencrypted.", -1, 18, 126, 305, 8
+    AUTOCHECKBOX    "Upload &automatically after every change (new or edited tickets, stock...)", IDC_WL_AUTO, 7, 142, 316, 10
+    PUSHBUTTON      "Upload &now", IDC_WL_UPLOAD, 7, 160, 64, 14
+    LTEXT           "", IDC_WL_STATUS, 76, 162, 247, 26
     DEFPUSHBUTTON   "Save", IDOK, 219, 192, 50, 14
     PUSHBUTTON      "Cancel", IDCANCEL, 273, 192, 50, 14
 END

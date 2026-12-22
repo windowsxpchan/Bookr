@@ -2,8 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   servicecontract %s: %s%% korting op arbeid, %s%% op onderdelen
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s geïnstalleerd: start Bookr opnieuw om het te gebruiken
-   |   CONVERTED to ticket %s	   |   OMGEZET in bon %s
-   |   DECLINED	   |   AFGEWEZEN
    |   Network view is off: port %d is in use	   |   Netwerkweergave uit: poort %d is in gebruik
    |   Network view: %s	   |   Netwerkweergave: %s
  (stock 	 (voorraad 
@@ -478,6 +476,7 @@ Contract payment	Contractbetaling
 Contract:	Contract:
 Contracts	Contracten
 Converted	Omgezet
+Converted to ticket %s	Omgezet in bon %s
 Converting the quotation failed	De offerte kon niet worden omgezet
 Converting the quotation failed: %s.	De offerte kon niet worden omgezet: %s.
 Copies	Exemplaren
@@ -670,8 +669,6 @@ Lay-by %s is paid in full: release the item.	Reservering %s is volledig betaald:
 Lay-by number, customer or item	Reserveringsnummer, klant of artikel
 Lay-by payment	Reserveringsbetaling
 Lay-bys	Reserveringen
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Regels (opgeslagen zodra u ze toevoegt of verwijdert; * = btw-vrij). Voorraad op een offerte blijft in de voorraad tot de offerte een bon wordt:
-Lines:	Regels:
 List	Lijst
 Loading the changes failed	De wijzigingen konden niet worden geladen
 Loading the changes failed.	De wijzigingen konden niet worden geladen.
@@ -736,6 +733,7 @@ No stock item matches that.	Geen voorraadartikel past.
 No.	Nr.
 None (local network only)	Geen (alleen lokaal netwerk)
 None yet.	Nog geen.
+Not going ahead	Gaat niet door
 Not notified yet.	Nog niet gemeld.
 Not tested	Niet getest
 Not tested: %s	Niet getest: %s
@@ -853,9 +851,10 @@ Quantity	Aantal
 Quantity received	Ontvangen aantal
 Quotation	Offerte
 Quotation %s	Offerte %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Offerte %s   |   Klant %u: %s%s%s   |   Gemaakt %s%s
 Quotation %s is already ticket %s.	Offerte %s is al bon %s.
 Quotations	Offertes
+Quoted %s	Gemaakt %s
+Quoted stock stays in stock until the quotation becomes a ticket.	Voorraad op een offerte blijft in de voorraad tot de offerte een bon wordt.
 Rate	Tarief
 Rate per hour	Uurtarief
 Re&move	Ver&wijderen

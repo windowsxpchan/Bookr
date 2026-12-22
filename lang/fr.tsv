@@ -2,8 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   contrat de service %s : %s%% de remise sur la main-d'œuvre, %s%% sur les pièces
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s installé : redémarrez Bookr pour l'utiliser
-   |   CONVERTED to ticket %s	   |   CONVERTI en fiche %s
-   |   DECLINED	   |   REFUSÉ
    |   Network view is off: port %d is in use	   |   Vue réseau désactivée : le port %d est utilisé
    |   Network view: %s	   |   Vue réseau : %s
  (stock 	 (stock
@@ -478,6 +476,7 @@ Contract payment	Paiement de contrat
 Contract:	Contrat :
 Contracts	Contrats
 Converted	Converti
+Converted to ticket %s	Converti en fiche %s
 Converting the quotation failed	La conversion du devis a échoué
 Converting the quotation failed: %s.	La conversion du devis a échoué : %s.
 Copies	Exemplaires
@@ -670,8 +669,6 @@ Lay-by %s is paid in full: release the item.	La mise de côté %s est entièreme
 Lay-by number, customer or item	Numéro de mise de côté, client ou article
 Lay-by payment	Paiement de mise de côté
 Lay-bys	Mises de côté
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Lignes (enregistrées dès l'ajout ou le retrait ; * = non taxé). Le stock du devis reste en stock jusqu'à ce que le devis devienne une fiche :
-Lines:	Lignes :
 List	Liste
 Loading the changes failed	Le chargement des changements a échoué
 Loading the changes failed.	Le chargement des changements a échoué.
@@ -736,6 +733,7 @@ No stock item matches that.	Aucun article ne correspond.
 No.	N°
 None (local network only)	Aucune (réseau local seulement)
 None yet.	Aucun pour l'instant.
+Not going ahead	Sans suite
 Not notified yet.	Pas encore prévenu.
 Not tested	Non testé
 Not tested: %s	Non testé : %s
@@ -853,9 +851,10 @@ Quantity	Quantité
 Quantity received	Quantité reçue
 Quotation	Devis
 Quotation %s	Devis %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Devis %s   |   Client %u : %s%s%s   |   Établi le %s%s
 Quotation %s is already ticket %s.	Le devis %s est déjà la fiche %s.
 Quotations	Devis
+Quoted %s	Établi le %s
+Quoted stock stays in stock until the quotation becomes a ticket.	Le stock du devis reste en stock jusqu'à ce que le devis devienne une fiche.
 Rate	Taux
 Rate per hour	Taux horaire
 Re&move	Re&tirer

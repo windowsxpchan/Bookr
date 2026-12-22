@@ -2,8 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   servis sözleşmesi %s: işçilikte %s%% indirim, parçada %s%%
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s kuruldu: kullanmak için Bookr'u yeniden başlatın
-   |   CONVERTED to ticket %s	   |   %s numaralı fişe DÖNÜŞTÜRÜLDÜ
-   |   DECLINED	   |   REDDEDİLDİ
    |   Network view is off: port %d is in use	   |   Ağ görünümü kapalı: %d numaralı bağlantı noktası kullanımda
    |   Network view: %s	   |   Ağ görünümü: %s
  (stock 	 (stok 
@@ -478,6 +476,7 @@ Contract payment	Sözleşme ödemesi
 Contract:	Sözleşme:
 Contracts	Sözleşmeler
 Converted	Dönüştürüldü
+Converted to ticket %s	%s numaralı fişe dönüştürüldü
 Converting the quotation failed	Teklif dönüştürülemedi
 Converting the quotation failed: %s.	Teklif dönüştürülemedi: %s.
 Copies	Nüsha
@@ -670,8 +669,6 @@ Lay-by %s is paid in full: release the item.	%s numaralı emanet tamamen ödendi
 Lay-by number, customer or item	Emanet numarası, müşteri veya ürün
 Lay-by payment	Emanet ödemesi
 Lay-bys	Emanetler
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Kalemler (eklendiğinde veya kaldırıldığında kaydedilir; * = KDV'siz). Teklifteki stok, teklif fişe dönüşene kadar stokta kalır:
-Lines:	Kalemler:
 List	Liste
 Loading the changes failed	Değişiklikler yüklenemedi
 Loading the changes failed.	Değişiklikler yüklenemedi.
@@ -736,6 +733,7 @@ No stock item matches that.	Eşleşen stok ürünü yok.
 No.	No.
 None (local network only)	Yok (yalnızca yerel ağ)
 None yet.	Henüz yok.
+Not going ahead	Yapılmayacak
 Not notified yet.	Henüz bildirilmedi.
 Not tested	Test edilmedi
 Not tested: %s	Test edilmedi: %s
@@ -853,9 +851,10 @@ Quantity	Miktar
 Quantity received	Teslim alınan miktar
 Quotation	Teklif
 Quotation %s	Teklif %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Teklif %s   |   Müşteri %u: %s%s%s   |   Hazırlandı %s%s
 Quotation %s is already ticket %s.	%s numaralı teklif zaten %s numaralı fiş.
 Quotations	Teklifler
+Quoted %s	Hazırlandı: %s
+Quoted stock stays in stock until the quotation becomes a ticket.	Teklifteki stok, teklif fişe dönüşene kadar stokta kalır.
 Rate	Ücret
 Rate per hour	Saatlik ücret
 Re&move	&Kaldır

@@ -2,8 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   umowa serwisowa %s: %s%% rabatu na robociznę, %s%% na części
    |   Bookr %s installed: restart Bookr to use it	   |   Zainstalowano Bookr %s: uruchom Bookr ponownie, aby go używać
-   |   CONVERTED to ticket %s	   |   ZAMIENIONE na zlecenie %s
-   |   DECLINED	   |   ODRZUCONE
    |   Network view is off: port %d is in use	   |   Widok sieciowy wyłączony: port %d jest zajęty
    |   Network view: %s	   |   Widok sieciowy: %s
  (stock 	 (magazyn 
@@ -478,6 +476,7 @@ Contract payment	Wpłata za umowę
 Contract:	Umowa:
 Contracts	Umowy
 Converted	Zamienione
+Converted to ticket %s	Zamienione na zlecenie %s
 Converting the quotation failed	Nie udało się zamienić wyceny
 Converting the quotation failed: %s.	Nie udało się zamienić wyceny: %s.
 Copies	Kopie
@@ -670,8 +669,6 @@ Lay-by %s is paid in full: release the item.	Rezerwacja %s jest w pełni opłaco
 Lay-by number, customer or item	Numer rezerwacji, klient lub towar
 Lay-by payment	Wpłata za rezerwację
 Lay-bys	Rezerwacje
-Lines (saved as you add or remove them; * = not taxed). Quoted stock stays in stock until the quotation becomes a ticket:	Pozycje (zapisywane przy dodaniu lub usunięciu; * = bez VAT). Towar z wyceny zostaje w magazynie, dopóki wycena nie stanie się zleceniem:
-Lines:	Pozycje:
 List	Lista
 Loading the changes failed	Nie udało się wczytać zmian
 Loading the changes failed.	Nie udało się wczytać zmian.
@@ -736,6 +733,7 @@ No stock item matches that.	Żaden towar nie pasuje.
 No.	Nr
 None (local network only)	Brak (tylko sieć lokalna)
 None yet.	Jeszcze brak.
+Not going ahead	Nie do realizacji
 Not notified yet.	Jeszcze nie powiadomiono.
 Not tested	Nie sprawdzono
 Not tested: %s	Nie sprawdzono: %s
@@ -853,9 +851,10 @@ Quantity	Ilość
 Quantity received	Przyjęta ilość
 Quotation	Wycena
 Quotation %s	Wycena %s
-Quotation %s   |   Customer %u: %s%s%s   |   Quoted %s%s	Wycena %s   |   Klient %u: %s%s%s   |   Sporządzono %s%s
 Quotation %s is already ticket %s.	Wycena %s jest już zleceniem %s.
 Quotations	Wyceny
+Quoted %s	Sporządzono %s
+Quoted stock stays in stock until the quotation becomes a ticket.	Towar z wyceny zostaje w magazynie, dopóki wycena nie stanie się zleceniem.
 Rate	Stawka
 Rate per hour	Stawka godzinowa
 Re&move	U&suń
