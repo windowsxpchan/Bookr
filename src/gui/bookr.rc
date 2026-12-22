@@ -640,8 +640,8 @@ END
 // ------------------------------------------------------------- version
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 0,24,0,0
-PRODUCTVERSION 0,24,0,0
+FILEVERSION 0,24,1,0
+PRODUCTVERSION 0,24,1,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -650,9 +650,9 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription", "Bookr work ticket tracking"
-            VALUE "FileVersion", "0.24.0"
+            VALUE "FileVersion", "0.24.1"
             VALUE "ProductName", "Bookr"
-            VALUE "ProductVersion", "0.24.0"
+            VALUE "ProductVersion", "0.24.1"
         END
     END
     BLOCK "VarFileInfo"
