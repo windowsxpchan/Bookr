@@ -340,6 +340,7 @@ Bank transfer	Bonifico bancario
 Based on labour &and stock (not labour only)	Su manodopera &e magazzino (non solo manodopera)
 Before import	Prima dell'importazione
 Before reset	Prima dell'azzeramento
+Beyond Economical Repair	Riparazione antieconomica
 Book work	Pianifica lavoro
 Book work for your employees (F11)	Pianifica il lavoro dei dipendenti (F11)
 Booked in	Ricevuto
@@ -506,6 +507,7 @@ Customer declin&ed	Il cliente ha &rifiutato
 Customer details saved.	Dati del cliente salvati.
 Customer no.:	N. cliente:
 Customer number	Numero cliente
+Customer notified: %s (%s)	Cliente avvisato: %s (%s)
 Customer:	Cliente:
 Customer: %s (%u)	Cliente: %s (%u)
 Customer: walk-in	Cliente: occasionale
@@ -819,6 +821,7 @@ Percent	Per cento
 Percentage	Percentuale
 Phone	Telefono
 Phone: %s	Telefono: %s
+Phoned	Telefonato
 Phoned them	Chiamato
 Please enter the setup &password:	Inserisci la &password di configurazione:
 Port	Porta
@@ -862,6 +865,7 @@ Re&move	Ri&muovi
 Re&move item	Ri&muovi articolo
 Re&set database...	&Azzera database...
 Ready for collection	Pronto per il ritiro
+Ready to collect	Pronto per il ritiro
 Ready to collect message	Messaggio di pronto per il ritiro
 Rear camera	Fotocamera posteriore
 Receipt printer (booking slips)	Stampante di ricevute (ricevute di accettazione)
@@ -911,6 +915,7 @@ Reopen this ticket?	Riaprire questa scheda?
 Reorder at	Riordina da
 Reorder level	Livello di riordino
 Repair u&pdate:	Aggiornamento &riparazione:
+Repair update	Aggiornamento sulla riparazione
 Repair update message	Messaggio di aggiornamento riparazione
 Report	Rapporto
 Reports	Rapporti

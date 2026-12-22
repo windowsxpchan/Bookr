@@ -340,6 +340,7 @@ Bank transfer	Virement bancaire
 Based on labour &and stock (not labour only)	Sur la main-d'œuvre &et le stock (pas seulement la main-d'œuvre)
 Before import	Avant l'import
 Before reset	Avant la remise à zéro
+Beyond Economical Repair	Réparation non rentable
 Book work	Planifier un travail
 Book work for your employees (F11)	Planifier le travail de vos employés (F11)
 Booked in	Reçu le
@@ -506,6 +507,7 @@ Customer declin&ed	Le client a r&efusé
 Customer details saved.	Coordonnées du client enregistrées.
 Customer no.:	N° client :
 Customer number	Numéro de client
+Customer notified: %s (%s)	Client prévenu : %s (%s)
 Customer:	Client :
 Customer: %s (%u)	Client : %s (%u)
 Customer: walk-in	Client : de passage
@@ -819,6 +821,7 @@ Percent	Pour cent
 Percentage	Pourcentage
 Phone	Téléphone
 Phone: %s	Téléphone : %s
+Phoned	Appelé
 Phoned them	Appelé
 Please enter the setup &password:	Saisissez le mot de passe de &configuration :
 Port	Port
@@ -862,6 +865,7 @@ Re&move	Re&tirer
 Re&move item	Re&tirer l'article
 Re&set database...	&Remettre à zéro la base...
 Ready for collection	Prêt à retirer
+Ready to collect	Prêt à récupérer
 Ready to collect message	Message « prêt à retirer »
 Rear camera	Caméra arrière
 Receipt printer (booking slips)	Imprimante de tickets (tickets de dépôt)
@@ -911,6 +915,7 @@ Reopen this ticket?	Rouvrir cette fiche ?
 Reorder at	Commander à
 Reorder level	Seuil de réapprovisionnement
 Repair u&pdate:	Suivi de &réparation :
+Repair update	Nouvelles de la réparation
 Repair update message	Message de suivi de réparation
 Report	Rapport
 Reports	Rapports

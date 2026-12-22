@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.22.0</span></div>
+<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.23.0</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -91,9 +91,9 @@
 <p>WebLink puts two pages on your shop's website: a repair status page, where customers type their ticket number and the last 4 digits of their phone number to see how the repair is going, and a stock list. The pages come with Bookr as <code>Bookr-<i>version</i>-weblink-pages.zip</code> on the download page; upload the PHP files to your website once, following the README inside, and type your shop's name into <code>weblink.php</code>.</p>
 <p>The pages read files that Bookr writes: <span class="ui">File &gt; Export WebLink files</span> (<kbd>Ctrl</kbd>+<kbd>U</kbd>) writes the files those pages read into the <code>weblink</code> folder in your data folder. Upload them next to the pages, or let Bookr do it by FTP (below). Only stock items with <span class="ui">Show on WebLink</span> ticked are listed. The status page shows each ticket's status ("Collected" or "Closed" once it is closed), device (manufacturer and model), fault, booking date, collect-on date, estimated cost (when one is set), total and notes.</p>
 <h3>Uploading automatically by FTP</h3>
-<p>Bookr can send the files to your website itself. In <span class="ui">Setup &gt; WebLink upload (FTP)</span>, fill in the server, port (usually 21), user name, password and the folder that holds the WebLink pages (for example <code>/public_html/repairs</code>); your web host gives these. Press <span class="ui">Upload now</span> to check them. Tick <span class="ui">Upload automatically after every change</span> and Bookr sends the files in the background whenever a ticket, customer, stock item or setting is saved, so the status page is always up to date. The status bar shows when the last upload finished, or why it failed. The password is kept on each PC only, so enter it on every PC that saves changes. On the command line it is <code>bookr-cli weblink upload</code> and <code>bookr-cli weblink password</code>. Plain FTP is used, so the password travels unencrypted, as with most FTP.</p>
+<p>Bookr can send the files to your website itself. In <span class="ui">Setup &gt; WebLink upload (FTP)</span>, fill in the server, port (usually 21), user name, password and the folder that holds the WebLink pages (for example <code>/public_html/repairs</code>); your web host gives these. Press <span class="ui">Upload now</span> to check them. Tick <span class="ui">Upload automatically after every change</span> and Bookr sends the files in the background whenever a ticket, customer, stock item or setting is saved, so the status page is always up to date. The status bar shows when the last upload finished, or why it failed. The password is kept on each PC only, so enter it on every PC that saves changes. On the command line it is <code>bookr-cli weblink upload</code> and <code>bookr-cli weblink password</code>.</p>
 <p>Tick <span class="ui">Encrypt the upload (FTPS)</span> if your web host offers FTPS (also called FTP over TLS). Without it, the password and files are sent unencrypted. With it, Bookr checks the server's certificate and never falls back to an unencrypted upload, so use the server name your host gives for FTPS, and port 21 unless they say 990. SFTP is something different and isn't supported.</p>
-<div class="figure"><img src="img/weblink-upload.png" alt="The WebLink upload (FTP) window"><div class="caption">Setup &gt; WebLink upload (FTP): your web host's FTP details, and the tick that uploads after every change.</div></div>
+<div class="figure"><img src="img/weblink-upload.png" alt="The WebLink upload (FTP) window"><div class="caption">Setup &gt; WebLink upload (FTP): your web host's FTP details, and the ticks that upload after every change and encrypt the upload.</div></div>
 
 <h2 id="network">Network ticket view: tickets on the other PCs</h2>
 <p>Technicians at their own benches can open the tickets in a web browser on any PC, laptop or tablet on the shop network, without installing Bookr. They can read every ticket, add, edit and delete notes, change the status, mark work complete, change the ticket's details and the customer's, record the customer's approval of the estimate, fill in the booking-in checklist (if it is on), add and remove charges, and notify the customer. Bookr on the main PC does the work: keep it open while the others use it.</p>
@@ -105,7 +105,7 @@
 </ol>
 <p>On the other PCs, open that address. After the password, each technician types their name once; it is stamped on the notes they add, for example <code>2026-12-13 14:32 Sam: Battery ordered</code>.</p>
 <ul>
-<li><b>Ticket list:</b> open, pending, completed or all tickets, coloured as in Bookr (pending blue, completed green), with a search for the ticket number, customer, phone number or device. On a phone each ticket shows as a card.</li>
+<li><b>Ticket list:</b> open, pending, completed or all tickets, coloured as in Bookr (pending blue, completed green, not going ahead red), with a search for the ticket number, customer, phone number or device. On a phone each ticket shows as a card.</li>
 <li><b>A ticket:</b> the customer and their contact number, the device, its password or PIN, the fault, the estimate and the charges so far. <span class="ui">Mark work complete</span> ticks it and sets the status to Work complete; the status list changes it to anything else.</li>
 <li><b>Edit details:</b> the manufacturer, model, serial number, password or PIN, fault, work required, estimated cost, collection date and time, and priority.</li>
 <li><b>Edit customer:</b> the customer's name, contact number and email, for example when they have a new number. The change is to the customer, so it shows on all their tickets; the page warns when they have others.</li>
@@ -120,7 +120,7 @@
 <p>Technicians can also carry the tickets on an Android phone, with notifications about new repairs and a scanner for booking slips. See <a href="phone-app.html">Phone app</a>.</p>
 
 <div class="pager"><a class="prev" href="timeclock.html">&larr; Time clock</a> <a class="next" href="printing.html">Receipt printer &rarr;</a></div>
-<div class="foot">Bookr 0.22.0</div>
+<div class="foot">Bookr 0.23.0</div>
   </div>
 </div>
 <script type="text/javascript" src="search-index.js"></script>

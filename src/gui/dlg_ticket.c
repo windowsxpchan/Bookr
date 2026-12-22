@@ -922,6 +922,7 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         ui_set_text(dlg, IDC_T_SERIAL_LBL, lbl);
         static const char *const statuses[] = {TR_NOOP("Waiting for parts"), TR_NOOP("In progress"),
                                                TR_NOOP("Waiting for approval"), TR_NOOP("Estimate declined"),
+                                               TR_NOOP("Beyond Economical Repair"),
                                                TR_NOOP("Work complete"),
                                                TR_NOOP("Ready for collection")};
         for (size_t i = 0; i < WT_ARRAY_LEN(statuses); i++)

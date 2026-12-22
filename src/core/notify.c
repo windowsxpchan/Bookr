@@ -1,6 +1,8 @@
 /* Bookr - notification templates, phone numbers and URLs. */
 #include "notify.h"
 
+#include "i18n.h"
+
 #include "strutil.h"
 
 #include <ctype.h>
@@ -8,9 +10,10 @@
 #include <string.h>
 
 static const char *const k_kind_keys[] = {"ready", "update"};
-static const char *const k_kind_labels[] = {"Ready to collect", "Repair update"};
+static const char *const k_kind_labels[] = {TR_NOOP("Ready to collect"), TR_NOOP("Repair update")};
 static const char *const k_method_keys[] = {"email", "whatsapp", "text", "phoned"};
-static const char *const k_method_labels[] = {"Email", "WhatsApp", "Text message", "Phoned"};
+static const char *const k_method_labels[] = {TR_NOOP("Email"), TR_NOOP("WhatsApp"),
+                                              TR_NOOP("Text message"), TR_NOOP("Phoned")};
 
 const char *wt_note_kind_key(wt_note_kind k)
 {

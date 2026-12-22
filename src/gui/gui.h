@@ -158,7 +158,7 @@ void ui_logon(HWND owner); /* log on, or off when on */
 bool dlg_passwords(HWND owner);
 
 /* backup and restore (dlg_backup.c) */
-#define WT_GUI_VERSION "0.22.0"
+#define WT_GUI_VERSION "0.23.0"
 
 /* updates from GitHub (update.c) */
 #define WM_BOOKR_UPDATE (WM_APP + 40) /* wParam: UPDATE_*, lParam: asked by the user */
@@ -283,6 +283,7 @@ typedef enum {
     TC_MENU_HOT,   /* highlighted menu item */
     TC_PENDING,    /* ticket rows: blue */
     TC_COMPLETED,  /* ticket rows: green */
+    TC_STOPPED,    /* ticket rows: red, the repair isn't going ahead */
     TC_WATERMARK,  /* the shop name on the home screen */
     TC_COUNT
 } theme_colour_id;

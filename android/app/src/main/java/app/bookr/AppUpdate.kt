@@ -5,7 +5,9 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -15,6 +17,7 @@ import android.widget.Toast
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
@@ -24,10 +27,12 @@ import java.security.MessageDigest
  * latest release; if its version is newer than this app's, the user is asked, and on yes the
  * release's Bookr-android.apk is downloaded, checked against the size and SHA-256 GitHub lists,
  * and handed to Android's package installer, which asks the user to confirm. Android only
- * accepts it over this app if it is signed with the same key.
+ * accepts it over this app if it is signed with the same key; if it isn't, the user is told to
+ * uninstall the app and install the new one from the releases page by hand.
  */
 object AppUpdate {
     private const val API = "https://api.github.com/repos/windowsxpchan/Bookr/releases/latest"
+    private const val RELEASES = "https://github.com/windowsxpchan/Bookr/releases/latest"
     private const val ASSET = "Bookr-android.apk"
     private const val MAX_APK = 64 * 1024 * 1024
 
@@ -133,10 +138,52 @@ object AppUpdate {
                     val hex = MessageDigest.getInstance("SHA-256").digest(apk).joinToString("") { "%02x".format(it) }
                     if (hex != r.sha) throw Exception(app.getString(R.string.upd_checksum))
                 }
-                install(app, apk)
+                if (signedDifferently(app, apk)) ui.post { explainSignature(activity, r) }
+                else install(app, apk)
             }.exceptionOrNull()
             if (error != null) ui.post { toast(app, app.getString(R.string.upd_failed)) }
         }.start()
+    }
+
+    /** True if the download is signed with another key than this app, so Android would refuse it. */
+    private fun signedDifferently(c: Context, apk: ByteArray): Boolean {
+        val f = File(c.cacheDir, "update.apk")
+        try {
+            f.writeBytes(apk)
+            val pm = c.packageManager
+            val new = signers { flags -> pm.getPackageArchiveInfo(f.path, flags) }
+            val mine = signers { flags -> pm.getPackageInfo(c.packageName, flags) }
+            // not readable: leave it to the installer, which checks for itself
+            return new.isNotEmpty() && mine.isNotEmpty() && new != mine
+        } finally {
+            f.delete()
+        }
+    }
+
+    /** The certificates a package is signed with. */
+    @Suppress("DEPRECATION")
+    private fun signers(info: (Int) -> PackageInfo?): Set<String> {
+        val certs = if (Build.VERSION.SDK_INT >= 28)
+            info(PackageManager.GET_SIGNING_CERTIFICATES)?.signingInfo?.apkContentsSigners
+        else null
+        // before Android 9, and where a file's signingInfo isn't filled in
+        val all = if (certs.isNullOrEmpty()) info(PackageManager.GET_SIGNATURES)?.signatures else certs
+        return all.orEmpty().filterNotNull().map { it.toCharsString() }.toSet()
+    }
+
+    private fun explainSignature(activity: Activity, r: Release) {
+        if (activity.isFinishing || activity.isDestroyed) {
+            toast(activity.applicationContext, activity.getString(R.string.upd_signature_short))
+            return
+        }
+        MaterialAlertDialogBuilder(activity)
+            .setTitle(R.string.upd_signature_title)
+            .setMessage(activity.getString(R.string.upd_signature, r.version))
+            .setPositiveButton(R.string.upd_open_page) { _, _ ->
+                runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES))) }
+            }
+            .setNegativeButton(R.string.upd_not_now, null)
+            .show()
     }
 
     private fun install(c: Context, apk: ByteArray) {
@@ -171,6 +218,7 @@ object AppUpdate {
                 }
                 PackageInstaller.STATUS_SUCCESS -> {}
                 PackageInstaller.STATUS_FAILURE_ABORTED -> {}
+                PackageInstaller.STATUS_FAILURE_CONFLICT -> toast(c, c.getString(R.string.upd_signature_short))
                 else -> toast(c, c.getString(R.string.upd_not_installed,
                         i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: c.getString(R.string.upd_unknown_error)))
             }

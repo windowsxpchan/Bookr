@@ -14,6 +14,10 @@
     <string name="upd_failed">Impossibile scaricare l\'aggiornamento.</string>
     <string name="upd_not_installed">L\'aggiornamento non è stato installato: %1$s</string>
     <string name="upd_unknown_error">errore sconosciuto</string>
+    <string name="upd_signature_title">Questo aggiornamento va installato a mano</string>
+    <string name="upd_signature">La versione %1$s è firmata con una chiave diversa, quindi Android non la installerà sopra questa app.\n\n1. Annota le impostazioni di questa app: disinstallandola si perdono.\n2. Scarica Bookr-android.apk dalla pagina delle versioni su GitHub.\n3. Disinstalla questa app, poi apri il file scaricato per installare la nuova.</string>
+    <string name="upd_signature_short">L\'aggiornamento è firmato con una chiave diversa: disinstalla questa app, poi installa la nuova dalla pagina delle versioni su GitHub.</string>
+    <string name="upd_open_page">Apri la pagina delle versioni</string>
     <string name="err_password_main">Bookr non ha accettato la password.\n\nControllala nelle Impostazioni: è quella impostata in Bookr in Configurazione &gt; Vista schede in rete.</string>
     <string name="err_unreachable_main">Impossibile raggiungere Bookr su %1$s.\n\nVerifica che il telefono sia sul Wi-Fi del negozio e che Bookr sia aperto sul PC principale.</string>
     <plurals name="tickets_count">
@@ -27,6 +31,8 @@
     <string name="status_in_progress">In corso</string>
     <string name="status_waiting_parts">In attesa di ricambi</string>
     <string name="status_waiting_approval">In attesa di approvazione</string>
+    <string name="status_declined">Preventivo rifiutato</string>
+    <string name="status_beyond">Riparazione antieconomica</string>
     <string name="status_work_complete">Lavoro completato</string>
     <string name="status_ready">Pronto per il ritiro</string>
     <string name="filter_all">Tutte aperte</string>

@@ -284,7 +284,11 @@ class MainActivity : AppCompatActivity() {
         override fun onBindViewHolder(h: Holder, pos: Int) {
             val t = items[pos]
             val c = this@MainActivity
-            val colour = ContextCompat.getColor(c, if (t.completed) R.color.done else R.color.pending)
+            val colour = ContextCompat.getColor(c, when {
+                repairStopped(t.status) -> R.color.stopped
+                t.completed -> R.color.done
+                else -> R.color.pending
+            })
             h.stripe.setBackgroundColor(colour)
             h.customer.text = t.customer.ifBlank { c.getString(R.string.no_customer) }
             h.booked.text = shortDate(t.booked)
@@ -313,12 +317,18 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
+/** The repair isn't going ahead: shown in red, as in Bookr. */
+fun repairStopped(s: String): Boolean =
+    s.trim().lowercase() in setOf("beyond economical repair", "estimate declined")
+
 /** A status from Bookr (always in English) in the phone's language. */
 fun statusText(c: android.content.Context, s: String): String = when (s.trim().lowercase()) {
     "", "open" -> c.getString(R.string.status_open)
     "in progress" -> c.getString(R.string.status_in_progress)
     "waiting for parts" -> c.getString(R.string.status_waiting_parts)
     "waiting for approval" -> c.getString(R.string.status_waiting_approval)
+    "estimate declined" -> c.getString(R.string.status_declined)
+    "beyond economical repair" -> c.getString(R.string.status_beyond)
     "work complete" -> c.getString(R.string.status_work_complete)
     "ready for collection" -> c.getString(R.string.status_ready)
     else -> s

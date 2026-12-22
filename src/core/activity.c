@@ -16,6 +16,8 @@
  *   approval   the customer's answer to the estimate: field = price in cents,
  *              old = "waiting", "approved", "declined" or "cleared",
  *              new = who, and how
+ *   notified   the customer was notified: field = what about, new = how
+ *              (the keys in notify.h)
  *   closed     closed: new = payment method, field = total in cents
  *   reopened   reopened
  *   payment+   payment taken: new = method, field = amount in cents
@@ -68,6 +70,15 @@ static const struct {
 };
 
 /* ------------------------------------------------------------ snapshot */
+
+static uint32_t last_note(const wt_db *db)
+{
+    uint32_t last = 0;
+    for (size_t i = 0; i < db->nnotes; i++)
+        if (db->notes[i].number > last)
+            last = db->notes[i].number;
+    return last;
+}
 
 void wt_db_set_actor(wt_db *db, const char *who)
 {
@@ -127,6 +138,7 @@ wt_status wtp_activity_snapshot(wt_db *db)
         memcpy(db->log_payments, db->payments, db->npayments * sizeof *db->payments);
         db->nlog_payments = db->npayments;
     }
+    db->log_note = last_note(db);
     db->log_snapshot = true;
     return WT_OK;
 }
@@ -471,6 +483,12 @@ wt_status wtp_activity_record(wt_db *db)
         else if (p->cancelled && (!was || !was->cancelled))
             put(&w, p->ticket, "payment-", amount, NULL, p->method);
     }
+    for (size_t i = 0; i < db->nnotes; i++) {
+        const wt_notification *e = &db->notes[i];
+        if (e->number > db->log_note)
+            put(&w, e->ticket_no, "notified", wt_note_kind_key(e->kind), NULL,
+                wt_note_method_key(e->method));
+    }
 
     if (fclose(fp) != 0 && w.st == WT_OK)
         w.st = WT_ERR_IO;
@@ -740,6 +758,12 @@ void wt_activity_text(const wt_activity *a, const wt_settings *s, char *out, siz
         shown(o, x, sizeof x);
         shown(n, y, sizeof y);
         snprintf(out, size, TR("Note changed: %s \xE2\x86\x92 %s"), x, y);
+    } else if (strcmp(w, "notified") == 0) {
+        wt_note_kind k;
+        wt_note_method by;
+        const char *about = wt_note_kind_parse(a->field, &k) ? wt_note_kind_label(k) : a->field;
+        const char *how = wt_note_method_parse(n, &by) ? wt_note_method_label(by) : n;
+        snprintf(out, size, TR("Customer notified: %s (%s)"), TR(about), TR(how));
     } else if (strcmp(w, "closed") == 0) {
         money_text(s, a->field, m);
         snprintf(out, size, TR("Ticket closed: %s, %s"), m, n);

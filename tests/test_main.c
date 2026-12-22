@@ -3132,6 +3132,48 @@ static void test_booking(void)
     CHECK(buf_has(&b, "Existing damage: Cracked back", 29) && buf_has(&b, "Approved: ", 10));
     wt_buf_free(&b);
 
+    /* notifying the customer is in the history: once each, with who did it */
+    wt_db_set_actor(&db, "Sam (network)");
+    CHECK(wt_db_log_notification(&db, "1", WT_NOTE_READY, WT_NOTE_EMAIL) == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK); /* nothing new: not logged twice */
+    CHECK(wt_db_log_notification(&db, "1", WT_NOTE_UPDATE, WT_NOTE_PHONED) == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK);
+    activity_lines("1", &s, text, sizeof text);
+    const char *tail = strstr(text, "|Customer notified");
+    CHECK(tail != NULL);
+    CHECK_STR(tail ? tail : "", "|Customer notified: Ready to collect (Email)|Customer notified: Repair update (Phoned)");
+    wt_activity *acts;
+    size_t nacts;
+    CHECK(wt_activity_load(g_tmp, "1", &acts, &nacts) == WT_OK);
+    CHECK_STR(nacts ? acts[nacts - 1].who : "", "Sam (network)");
+    wt_activity_free(acts, nacts);
+
+    /* red in the lists: the repair isn't going ahead */
+    CHECK(!wt_ticket_stopped(p));
+    CHECK(WT_SET(p->status, "Beyond Economical Repair"));
+    CHECK(wt_ticket_stopped(p));
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_db again;
+    CHECK(wt_db_open(&again, g_tmp, false, NULL) == WT_OK);
+    CHECK_STR(wt_db_ticket(&again, "1")->status, "Beyond Economical Repair");
+    wt_db_close(&again);
+    FILE *web = tmpfile();
+    CHECK(web && wt_weblink_write_record(web, &db, p) == WT_OK);
+    if (web) {
+        char rec[600] = "";
+        rewind(web);
+        CHECK(fread(rec, 1, sizeof rec - 1, web) > 0);
+        CHECK(strstr(rec, "Beyond Econ. Repair ") != NULL);
+        fclose(web);
+    }
+    WT_SET(p->status, "estimate declined");
+    CHECK(wt_ticket_stopped(p));
+    p->closed = true;
+    CHECK(!wt_ticket_stopped(p));
+    p->closed = false;
+    WT_SET(p->status, "In progress");
+
     p->estimate = 12000;
     CHECK(wt_approval_outdated(p));
     CHECK(wt_ticket_set_approval(p, WT_APPROVAL_NONE, 0, "", "", d, 0) == WT_OK);

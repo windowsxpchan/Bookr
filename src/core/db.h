@@ -172,6 +172,7 @@ typedef struct {
     wt_payment *log_payments;
     size_t nlog_payments;
     bool log_snapshot;
+    uint32_t log_note; /* the last notification when the copy was taken */
     bool log_cleared; /* the tickets were cleared: start the log afresh */
 } wt_db;
 

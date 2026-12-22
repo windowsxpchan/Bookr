@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.22.0</span></div>
+<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.23.0</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -57,7 +57,7 @@
 <p>Each technician sets up their own phone with their own name. Google Play Protect may offer to scan the app the first time, because it doesn't come from the Play Store.</p>
 
 <h2 id="list">The ticket list</h2>
-<p>The app opens on the open tickets, newest first. Each shows its number, the customer, the item and fault, and its status: blue tickets are still being worked on, and green ones are complete.</p>
+<p>The app opens on the open tickets, newest first. Each shows its number, the customer, the item and fault, and its status: blue tickets are still being worked on, green ones are complete, and red ones aren't going ahead ("Beyond Economical Repair" or "Estimate declined").</p>
 <ul>
 <li><b>Search</b> at the top finds a ticket by number, customer, item or fault.</li>
 <li><b>Filters</b>: <span class="ui">All open</span>, <span class="ui">In progress</span>, <span class="ui">Pending</span> and <span class="ui">Completed</span>.</li>
@@ -95,6 +95,7 @@
 
 <h2 id="app-updates">Updating the app</h2>
 <p>Each time the app opens it checks GitHub for a newer release. If there is one it asks <span class="ui">Update the Bookr app?</span>. Press <span class="ui">Update</span> and it downloads the new app, checks it, and hands it to Android, which asks you to confirm. Android may first ask you to allow Bookr to install apps. To check by hand, use <span class="ui">Check for app updates</span> in the menu. Your settings are kept.</p>
+<p>Phones only accept an update signed with the same key as the app they have. If the key has changed, the app says <span class="ui">This update has to be installed by hand</span>. Note the app's settings, download <code>Bookr-android.apk</code> from the <a href="https://github.com/windowsxpchan/Bookr/releases/latest">releases page</a>, uninstall the old app, then open the download to install the new one. Moving from version 0.22 or earlier to 0.23 needs this once; those older versions only show Android's own error.</p>
 
 <h2 id="app-problems">When the app can't connect</h2>
 <ul>
@@ -105,7 +106,7 @@
 </ul>
 
 <div class="pager"><a class="prev" href="quotations.html">&larr; Quotations</a> <a class="next" href="stock.html">Stock &rarr;</a></div>
-<div class="foot">Bookr 0.22.0</div>
+<div class="foot">Bookr 0.23.0</div>
   </div>
 </div>
 <script type="text/javascript" src="search-index.js"></script>

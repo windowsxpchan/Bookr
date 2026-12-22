@@ -14,6 +14,10 @@
     <string name="upd_failed">De update kon niet worden gedownload.</string>
     <string name="upd_not_installed">De update is niet geïnstalleerd: %1$s</string>
     <string name="upd_unknown_error">onbekende fout</string>
+    <string name="upd_signature_title">Deze update moet met de hand worden geïnstalleerd</string>
+    <string name="upd_signature">Versie %1$s is met een andere sleutel ondertekend, dus Android installeert hem niet over deze app.\n\n1. Noteer de instellingen van deze app: bij verwijderen gaan ze verloren.\n2. Download Bookr-android.apk van de releasepagina op GitHub.\n3. Verwijder deze app en open daarna de download om de nieuwe te installeren.</string>
+    <string name="upd_signature_short">De update is met een andere sleutel ondertekend: verwijder deze app en installeer de nieuwe vanaf de releasepagina op GitHub.</string>
+    <string name="upd_open_page">Releasepagina openen</string>
     <string name="err_password_main">Bookr heeft het wachtwoord niet geaccepteerd.\n\nControleer het in Instellingen: het is het wachtwoord dat in Bookr bij Instellen &gt; Netwerkweergave bonnen is ingesteld.</string>
     <string name="err_unreachable_main">Kan Bookr op %1$s niet bereiken.\n\nControleer of deze telefoon op de wifi van de winkel zit en Bookr op de hoofd-pc open is.</string>
     <plurals name="tickets_count">
@@ -27,6 +31,8 @@
     <string name="status_in_progress">Bezig</string>
     <string name="status_waiting_parts">Wacht op onderdelen</string>
     <string name="status_waiting_approval">Wacht op akkoord</string>
+    <string name="status_declined">Prijsopgave afgewezen</string>
+    <string name="status_beyond">Reparatie niet rendabel</string>
     <string name="status_work_complete">Werk voltooid</string>
     <string name="status_ready">Klaar om op te halen</string>
     <string name="filter_all">Alle open</string>

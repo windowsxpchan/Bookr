@@ -34,7 +34,7 @@ static void show_last(HWND dlg, const notify_ctx *cx)
         wt_date_format(n->date, d);
         wt_time_format(n->time, t);
         snprintf(text, sizeof text, TR("Last notified %s %s: %s (%s)."), d, t,
-                 wt_note_kind_label(n->kind), wt_note_method_label(n->method));
+                 TR(wt_note_kind_label(n->kind)), TR(wt_note_method_label(n->method)));
     }
     ui_set_text(dlg, IDC_NF_LAST, text);
 }

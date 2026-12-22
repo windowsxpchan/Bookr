@@ -225,3 +225,10 @@ wt_cents wt_ticket_line_amount(const wt_ticket *t, size_t i)
     }
     return wt_apply_bp(labour + (c->percent_incl_stock ? stock : 0), c->quantity);
 }
+
+bool wt_ticket_stopped(const wt_ticket *t)
+{
+    return !t->closed && !t->sale &&
+           (wt_strcasecmp(t->status, "Beyond Economical Repair") == 0 ||
+            wt_strcasecmp(t->status, "Estimate declined") == 0);
+}

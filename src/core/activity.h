@@ -3,7 +3,7 @@
  * Nobody writes to the log by hand. When the data folder is opened for a
  * change, a copy of every ticket and payment is kept; when it is saved, each
  * ticket is compared with its copy and one line per change is added to
- * activity.tsv. So every change is logged however it was made: in Bookr, the
+ * activity.tsv, with one for each time the customer was notified. So every change is logged however it was made: in Bookr, the
  * network ticket view, the phone app or bookr-cli.
  *
  * activity.tsv: date, time, ticket, who, what, field, old, new. "what" says

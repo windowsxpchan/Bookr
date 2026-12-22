@@ -66,6 +66,31 @@ my @s = (
  'Güncelleme yüklenmedi: %1$s'],
 ['upd_unknown_error', 'unknown error', 'unbekannter Fehler', 'error desconocido', 'erreur inconnue', 'errore sconosciuto',
  'erro desconhecido', 'nieznany błąd', 'onbekende fout', 'bilinmeyen hata'],
+['upd_signature_title', 'This update has to be installed by hand',
+ 'Dieses Update muss von Hand installiert werden', 'Esta actualización hay que instalarla a mano',
+ 'Cette mise à jour doit être installée à la main', 'Questo aggiornamento va installato a mano',
+ 'Esta atualização tem de ser instalada à mão', 'Tę aktualizację trzeba zainstalować ręcznie',
+ 'Deze update moet met de hand worden geïnstalleerd', 'Bu güncelleme elle kurulmalı'],
+['upd_signature', "Version %1\$s is signed with a different key, so Android won't install it over this app.\n\n1. Note this app's settings: uninstalling removes them.\n2. Download Bookr-android.apk from the releases page on GitHub.\n3. Uninstall this app, then open the download to install the new one.",
+ "Version %1\$s ist mit einem anderen Schlüssel signiert, daher installiert Android sie nicht über diese App.\n\n1. Notieren Sie die Einstellungen dieser App: Beim Deinstallieren gehen sie verloren.\n2. Laden Sie Bookr-android.apk von der Release-Seite auf GitHub herunter.\n3. Deinstallieren Sie diese App und öffnen Sie dann den Download, um die neue zu installieren.",
+ "La versión %1\$s está firmada con otra clave, así que Android no la instalará sobre esta app.\n\n1. Anote los ajustes de esta app: al desinstalarla se borran.\n2. Descargue Bookr-android.apk de la página de versiones en GitHub.\n3. Desinstale esta app y abra la descarga para instalar la nueva.",
+ "La version %1\$s est signée avec une autre clé : Android ne l'installera pas par-dessus cette application.\n\n1. Notez les réglages de cette application : la désinstallation les efface.\n2. Téléchargez Bookr-android.apk depuis la page des versions sur GitHub.\n3. Désinstallez cette application, puis ouvrez le fichier téléchargé pour installer la nouvelle.",
+ "La versione %1\$s è firmata con una chiave diversa, quindi Android non la installerà sopra questa app.\n\n1. Annota le impostazioni di questa app: disinstallandola si perdono.\n2. Scarica Bookr-android.apk dalla pagina delle versioni su GitHub.\n3. Disinstalla questa app, poi apri il file scaricato per installare la nuova.",
+ "A versão %1\$s está assinada com outra chave, por isso o Android não a instala sobre esta aplicação.\n\n1. Anote as definições desta aplicação: ao desinstalar, perdem-se.\n2. Transfira Bookr-android.apk da página de versões no GitHub.\n3. Desinstale esta aplicação e abra a transferência para instalar a nova.",
+ "Wersja %1\$s jest podpisana innym kluczem, więc Android nie zainstaluje jej na tej aplikacji.\n\n1. Zapisz ustawienia tej aplikacji: odinstalowanie je usuwa.\n2. Pobierz Bookr-android.apk ze strony wydań na GitHubie.\n3. Odinstaluj tę aplikację, a potem otwórz pobrany plik, aby zainstalować nową.",
+ "Versie %1\$s is met een andere sleutel ondertekend, dus Android installeert hem niet over deze app.\n\n1. Noteer de instellingen van deze app: bij verwijderen gaan ze verloren.\n2. Download Bookr-android.apk van de releasepagina op GitHub.\n3. Verwijder deze app en open daarna de download om de nieuwe te installeren.",
+ "%1\$s sürümü farklı bir anahtarla imzalandı, bu yüzden Android onu bu uygulamanın üzerine kurmaz.\n\n1. Bu uygulamanın ayarlarını not edin: kaldırınca silinirler.\n2. GitHub'daki sürümler sayfasından Bookr-android.apk dosyasını indirin.\n3. Bu uygulamayı kaldırın, sonra yenisini kurmak için indirilen dosyayı açın."],
+['upd_signature_short', 'The update is signed with a different key: uninstall this app, then install the new one from the releases page on GitHub.',
+ 'Das Update ist mit einem anderen Schlüssel signiert: Deinstallieren Sie diese App und installieren Sie die neue von der Release-Seite auf GitHub.',
+ 'La actualización está firmada con otra clave: desinstale esta app e instale la nueva desde la página de versiones en GitHub.',
+ 'La mise à jour est signée avec une autre clé : désinstallez cette application, puis installez la nouvelle depuis la page des versions sur GitHub.',
+ 'L\'aggiornamento è firmato con una chiave diversa: disinstalla questa app, poi installa la nuova dalla pagina delle versioni su GitHub.',
+ 'A atualização está assinada com outra chave: desinstale esta aplicação e instale a nova a partir da página de versões no GitHub.',
+ 'Aktualizacja jest podpisana innym kluczem: odinstaluj tę aplikację, a potem zainstaluj nową ze strony wydań na GitHubie.',
+ 'De update is met een andere sleutel ondertekend: verwijder deze app en installeer de nieuwe vanaf de releasepagina op GitHub.',
+ 'Güncelleme farklı bir anahtarla imzalandı: bu uygulamayı kaldırın, sonra yenisini GitHub\'daki sürümler sayfasından kurun.'],
+['upd_open_page', 'Open the releases page', 'Release-Seite öffnen', 'Abrir la página de versiones', 'Ouvrir la page des versions',
+ 'Apri la pagina delle versioni', 'Abrir a página de versões', 'Otwórz stronę wydań', 'Releasepagina openen', 'Sürümler sayfasını aç'],
 ['err_password_main', "Bookr didn't accept the password.\n\nCheck it in Settings: it's the one set in Bookr under Setup > Network ticket view.",
  "Bookr hat das Passwort nicht angenommen.\n\nPrüfen Sie es in den Einstellungen: Es ist das in Bookr unter Einrichtung > Netzwerk-Auftragsansicht festgelegte.",
  "Bookr no aceptó la contraseña.\n\nCompruébela en Ajustes: es la que se fijó en Bookr en Configuración > Vista de órdenes en red.",
@@ -97,6 +122,8 @@ my @s = (
 ['status_in_progress', 'In progress', 'TSV:In progress'],
 ['status_waiting_parts', 'Waiting for parts', 'TSV:Waiting for parts'],
 ['status_waiting_approval', 'Waiting for approval', 'TSV:Waiting for approval'],
+['status_declined', 'Estimate declined', 'TSV:Estimate declined'],
+['status_beyond', 'Beyond Economical Repair', 'TSV:Beyond Economical Repair'],
 ['status_work_complete', 'Work complete', 'TSV:Work complete'],
 ['status_ready', 'Ready for collection', 'TSV:Ready for collection'],
 ['filter_all', 'All open', 'Alle offenen', 'Todas abiertas', 'Toutes ouvertes', 'Tutte aperte', 'Todas abertas', 'Wszystkie otwarte',
@@ -293,7 +320,7 @@ my @s = (
 my %tsv;
 for my $l (@langs) {
     open my $f, '<:utf8', "lang/$l.tsv" or die "lang/$l.tsv: $!";
-    while (<$f>) { chomp; next if /^#/; my ($a, $b) = split /\t/, $_, 2; $tsv{$l}{$a} = $b if defined $b; }
+    while (<$f>) { s/\r?\n\z//; next if /^#/; my ($a, $b) = split /\t/, $_, 2; $tsv{$l}{$a} = $b if defined $b; }
 }
 
 sub esc {

@@ -340,6 +340,7 @@ Bank transfer	Bankoverschrijving
 Based on labour &and stock (not labour only)	Op arbeid &en voorraad (niet alleen arbeid)
 Before import	Voor de import
 Before reset	Voor het leegmaken
+Beyond Economical Repair	Reparatie niet rendabel
 Book work	Werk inplannen
 Book work for your employees (F11)	Werk inplannen voor uw medewerkers (F11)
 Booked in	Ontvangen
@@ -506,6 +507,7 @@ Customer declin&ed	Klant heeft &afgewezen
 Customer details saved.	Klantgegevens opgeslagen.
 Customer no.:	Klantnr.:
 Customer number	Klantnummer
+Customer notified: %s (%s)	Klant op de hoogte gebracht: %s (%s)
 Customer:	Klant:
 Customer: %s (%u)	Klant: %s (%u)
 Customer: walk-in	Klant: passant
@@ -819,6 +821,7 @@ Percent	Percentage
 Percentage	Percentage
 Phone	Telefoon
 Phone: %s	Telefoon: %s
+Phoned	Gebeld
 Phoned them	Gebeld
 Please enter the setup &password:	Voer het &instellingenwachtwoord in:
 Port	Poort
@@ -862,6 +865,7 @@ Re&move	Ver&wijderen
 Re&move item	Artikel ver&wijderen
 Re&set database...	Database &leegmaken...
 Ready for collection	Klaar om op te halen
+Ready to collect	Klaar om op te halen
 Ready to collect message	Bericht klaar om op te halen
 Rear camera	Camera achterkant
 Receipt printer (booking slips)	Bonnetjesprinter (ontvangstbewijzen)
@@ -911,6 +915,7 @@ Reopen this ticket?	Deze bon heropenen?
 Reorder at	Nabestellen bij
 Reorder level	Bestelniveau
 Repair u&pdate:	&Reparatie-info:
+Repair update	Update over de reparatie
 Repair update message	Bericht over de voortgang van de reparatie
 Report	Rapport
 Reports	Rapporten

@@ -8,6 +8,7 @@
     <color name="muted">#FFA0A0A6</color>
     <color name="pending">#FF5B8DEF</color>
     <color name="done">#FF4CAF6A</color>
+    <color name="stopped">#FFEC7474</color>
     <color name="priority">#FFEC7474</color>
 
     <style name="Bookr" parent="Theme.Material3.Dark.NoActionBar">

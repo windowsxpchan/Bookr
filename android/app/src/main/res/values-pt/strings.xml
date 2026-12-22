@@ -14,6 +14,10 @@
     <string name="upd_failed">Não foi possível transferir a atualização.</string>
     <string name="upd_not_installed">A atualização não foi instalada: %1$s</string>
     <string name="upd_unknown_error">erro desconhecido</string>
+    <string name="upd_signature_title">Esta atualização tem de ser instalada à mão</string>
+    <string name="upd_signature">A versão %1$s está assinada com outra chave, por isso o Android não a instala sobre esta aplicação.\n\n1. Anote as definições desta aplicação: ao desinstalar, perdem-se.\n2. Transfira Bookr-android.apk da página de versões no GitHub.\n3. Desinstale esta aplicação e abra a transferência para instalar a nova.</string>
+    <string name="upd_signature_short">A atualização está assinada com outra chave: desinstale esta aplicação e instale a nova a partir da página de versões no GitHub.</string>
+    <string name="upd_open_page">Abrir a página de versões</string>
     <string name="err_password_main">O Bookr não aceitou a palavra-passe.\n\nVerifique-a nas Definições: é a definida no Bookr em Configuração &gt; Vista de fichas em rede.</string>
     <string name="err_unreachable_main">Não é possível contactar o Bookr em %1$s.\n\nVerifique se este telefone está no Wi-Fi da loja e se o Bookr está aberto no PC principal.</string>
     <plurals name="tickets_count">
@@ -27,6 +31,8 @@
     <string name="status_in_progress">Em curso</string>
     <string name="status_waiting_parts">À espera de peças</string>
     <string name="status_waiting_approval">À espera de aprovação</string>
+    <string name="status_declined">Orçamento recusado</string>
+    <string name="status_beyond">Reparação não compensa</string>
     <string name="status_work_complete">Trabalho concluído</string>
     <string name="status_ready">Pronto para levantar</string>
     <string name="filter_all">Todas abertas</string>

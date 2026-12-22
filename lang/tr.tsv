@@ -340,6 +340,7 @@ Bank transfer	Banka havalesi
 Based on labour &and stock (not labour only)	İşçilik &ve stokta (yalnızca işçilikte değil)
 Before import	İçe aktarmadan önce
 Before reset	Sıfırlamadan önce
+Beyond Economical Repair	Onarımı ekonomik değil
 Book work	İş planla
 Book work for your employees (F11)	Çalışanlarınıza iş planlayın (F11)
 Booked in	Alındı
@@ -506,6 +507,7 @@ Customer declin&ed	Müşteri &reddetti
 Customer details saved.	Müşteri bilgileri kaydedildi.
 Customer no.:	Müşteri no.:
 Customer number	Müşteri numarası
+Customer notified: %s (%s)	Müşteriye bildirildi: %s (%s)
 Customer:	Müşteri:
 Customer: %s (%u)	Müşteri: %s (%u)
 Customer: walk-in	Müşteri: ayaküstü
@@ -819,6 +821,7 @@ Percent	Yüzde
 Percentage	Yüzde
 Phone	Telefon
 Phone: %s	Telefon: %s
+Phoned	Telefonla arandı
 Phoned them	Arandı
 Please enter the setup &password:	&Ayar parolasını girin:
 Port	Bağlantı noktası
@@ -862,6 +865,7 @@ Re&move	&Kaldır
 Re&move item	Ürünü &kaldır
 Re&set database...	Veritabanını &sıfırla...
 Ready for collection	Teslime hazır
+Ready to collect	Teslim almaya hazır
 Ready to collect message	Teslime hazır mesajı
 Rear camera	Arka kamera
 Receipt printer (booking slips)	Fiş yazıcısı (teslim alma fişleri)
@@ -911,6 +915,7 @@ Reopen this ticket?	Bu fiş yeniden açılsın mı?
 Reorder at	Yeniden sipariş yeri
 Reorder level	Sipariş seviyesi
 Repair u&pdate:	&Onarım bilgisi:
+Repair update	Onarım güncellemesi
 Repair update message	Onarım ilerleme mesajı
 Report	Rapor
 Reports	Raporlar

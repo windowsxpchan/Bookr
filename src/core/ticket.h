@@ -58,7 +58,7 @@ typedef struct {
     char description[41]; /* brief description of the work (required) */
     char work_required[WT_LONG_TEXT];
     char notes[WT_LONG_TEXT];
-    char status[21];      /* e.g. "Waiting for parts", "Work complete" */
+    char status[41];      /* e.g. "Waiting for parts", "Work complete" */
     bool priority;
     bool completed;       /* work done, waiting for collection */
 
@@ -130,6 +130,10 @@ wt_cents wt_ticket_line_amount(const wt_ticket *t, size_t i);
  * without leading zeros), or the start of the brief description or the
  * manufacturer. Customer-name matching is done by the database layer. */
 bool wt_ticket_matches(const wt_ticket *t, const char *query);
+
+/* An open ticket whose repair isn't going ahead ("Beyond Economical Repair" or
+ * "Estimate declined"): shown in red in the ticket lists. */
+bool wt_ticket_stopped(const wt_ticket *t);
 
 /* True for a closed ticket paid by WT_POST_TO_ACCOUNT (any letter case). */
 bool wt_ticket_on_account(const wt_ticket *t);

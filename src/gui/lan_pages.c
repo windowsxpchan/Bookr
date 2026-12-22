@@ -84,6 +84,7 @@ const char *const lan_css[] = {
     "table.list td{border-top:1px solid #3a3a3a}"
     "table.list tr.row{cursor:pointer}"
     "tr.pending td{background:#223860}tr.done td{background:#1e502c}"
+    "tr.stopped td{background:#702024}"
     "tr.closed td{color:#a0a0a0}"
     "table.list tr.row:hover td{background:#3a3a50}"
     "table.list td a{color:#f0f0f0;font-weight:600;text-decoration:none}"
@@ -93,7 +94,7 @@ const char *const lan_css[] = {
     "font-weight:600;vertical-align:middle;margin-left:10px;background:#7878e4;color:#141414;"
     "line-height:18px}"
     ".badge.done{background:#5cb46e}.badge.closed{background:#5a5a5a;color:#eee}"
-    ".badge.pri{background:#ec7474;color:#141414}"
+    ".badge.pri,.badge.stopped{background:#ec7474;color:#141414}"
     ".pri{color:#ec7474;font-weight:bold}"
     ".mark{position:fixed;right:40px;bottom:30px;font-size:64px;font-weight:bold;"
     "font-style:italic;color:#78848e;opacity:.18;transform:rotate(-12deg);"
@@ -157,6 +158,7 @@ const char *const lan_css[] = {
     "table.stack td,table.stack td.n{border:0;padding:1px 0;text-align:left;white-space:normal;background:none!important}"
     "table.stack td:before{content:attr(data-l);display:inline-block;width:92px;color:#969696}"
     "table.stack tr.pending{background:#223860}table.stack tr.done{background:#1e502c}"
+    "table.stack tr.stopped{background:#702024}"
     ".scroll table.list{min-width:0}.scroll table.list th,.scroll table.list td{padding:6px 5px;font-size:13px}"
     ".mark{display:none}}",
     NULL};
@@ -615,7 +617,10 @@ static void route_tickets(lan_req *r)
             if (!hit)
                 continue;
         }
-        const char *cls = t->closed ? "closed" : t->completed ? "done" : "pending";
+        const char *cls = t->closed                ? "closed"
+                          : wt_ticket_stopped(t) ? "stopped"
+                          : t->completed         ? "done"
+                                                 : "pending";
         out(r, "<tr class=\"row %s\" onclick=\"location.href='/ticket?no=%s'\">"
                "<td class=\"nw\" data-l=\"Ticket\"><a href=\"/ticket?no=%s\">%s</a>%s</td>"
                "<td class=\"nw\" data-l=\"Booked in\">%s</td><td data-l=\"Customer\">%s</td>"
@@ -648,7 +653,7 @@ static void route_tickets(lan_req *r)
 
 static const char *const k_statuses[] = {"In progress", "Waiting for parts",
                                          "Waiting for approval", "Estimate declined",
-                                         "Work complete",
+                                         "Beyond Economical Repair", "Work complete",
                                          "Ready for collection"};
 
 /* The ticket's history card: the last few changes, or all with ?history=all. */
@@ -766,6 +771,7 @@ static void route_ticket(lan_req *r)
         t->number);
     const char *badge =
         t->closed      ? "<span class=\"badge closed\">Closed</span>"
+        : wt_ticket_stopped(t) ? F("<span class=\"badge stopped\">%s</span>", E(t->status))
         : t->completed ? F("<span class=\"badge done\">%s</span>", E(t->status[0] ? t->status
                                                                                  : "Complete"))
                        : F("<span class=\"badge\">%s</span>", E(t->status[0] ? t->status : "Open"));

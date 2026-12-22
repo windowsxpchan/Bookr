@@ -345,6 +345,7 @@ Bank transfer
 Based on labour &and stock (not labour only)
 Before import
 Before reset
+Beyond Economical Repair
 Book work
 Book work for your employees (F11)
 Booked in
@@ -517,6 +518,7 @@ Customer %u removed.
 Customer declin&ed
 Customer details saved.
 Customer no.:
+Customer notified: %s (%s)
 Customer number
 Customer:
 Customer: %s (%u)
@@ -849,6 +851,7 @@ Percent
 Percentage
 Phone
 Phone: %s
+Phoned
 Phoned them
 Please enter the setup &password:
 Port
@@ -894,6 +897,7 @@ Re&move
 Re&move item
 Re&set database...
 Ready for collection
+Ready to collect
 Ready to collect message
 Rear camera
 Receipt printer
@@ -947,6 +951,7 @@ Reorder level
 Repair tracking
 Repair tracking (QR code and WebLink)
 Repair u&pdate:
+Repair update
 Repair update message
 Report
 Reports

@@ -280,8 +280,9 @@ before any charges are added.
   tickets are read-only until reopened.
 - **History** shows every change to the ticket, newest first: when, who (the
   PC, or the technician's name from the network view or the phone app) and
-  what, such as "Status: In progress → Waiting for parts". The device's
-  password is never written there, only "Password changed".
+  what, such as "Status: In progress → Waiting for parts" or "Customer
+  notified: Ready to collect (Email)". The device's password is never
+  written there, only "Password changed".
 - **Delete** in the ticket list removes a ticket made by mistake; its stock
   goes back into stock. A ticket with an account payment that hasn't been
   cancelled can't be deleted.
@@ -290,6 +291,7 @@ before any charges are added.
 |---|---|
 | Blue | Pending: work still to do |
 | Green | Completed: work done, waiting to be collected and paid |
+| Red | Not going ahead: the status is "Beyond Economical Repair" or "Estimate declined" |
 | White | Closed: collected and paid, or posted to an account |
 
 Ticket numbers are 8 characters, and typing `178` finds `00000178`. You can
@@ -627,7 +629,9 @@ the network ticket view on their phones:
 - **A scan button** in the bottom right that reads the barcode on a booking
   slip and opens that ticket.
 - **Updates**: the app checks GitHub each time it opens and offers to install
-  a newer version.
+  a newer version. If an update is signed with a different key, the app says
+  to uninstall it and install the new one from the releases page. Moving from
+  0.22 or earlier to 0.23 needs this once.
 - **Languages**: it follows the phone's language, with the same nine as
   Bookr.
 

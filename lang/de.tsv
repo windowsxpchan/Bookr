@@ -340,6 +340,7 @@ Bank transfer	Überweisung
 Based on labour &and stock (not labour only)	Auf Arbeitszeit &und Lager (nicht nur Arbeitszeit)
 Before import	Vor dem Import
 Before reset	Vor dem Zurücksetzen
+Beyond Economical Repair	Wirtschaftlicher Totalschaden
 Book work	Arbeit einplanen
 Book work for your employees (F11)	Arbeit für Ihre Mitarbeiter einplanen (F11)
 Booked in	Angenommen
@@ -506,6 +507,7 @@ Customer declin&ed	Kunde hat &abgelehnt
 Customer details saved.	Kundendaten gespeichert.
 Customer no.:	Kunden-Nr.:
 Customer number	Kundennummer
+Customer notified: %s (%s)	Kunde benachrichtigt: %s (%s)
 Customer:	Kunde:
 Customer: %s (%u)	Kunde: %s (%u)
 Customer: walk-in	Kunde: Laufkunde
@@ -819,6 +821,7 @@ Percent	Prozent
 Percentage	Prozentsatz
 Phone	Telefon
 Phone: %s	Telefon: %s
+Phoned	Angerufen
 Phoned them	Angerufen
 Please enter the setup &password:	Bitte das Einrichtungs&passwort eingeben:
 Port	Port
@@ -862,6 +865,7 @@ Re&move	Ent&fernen
 Re&move item	Artikel ent&fernen
 Re&set database...	Datenbank &zurücksetzen...
 Ready for collection	Abholbereit
+Ready to collect	Abholbereit
 Ready to collect message	Nachricht „abholbereit“
 Rear camera	Rückkamera
 Receipt printer (booking slips)	Belegdrucker (Annahmebelege)
@@ -911,6 +915,7 @@ Reopen this ticket?	Diesen Auftrag wieder öffnen?
 Reorder at	Nachbestellen bei
 Reorder level	Mindestbestand
 Repair u&pdate:	Repa&ratur-Update:
+Repair update	Neues zur Reparatur
 Repair update message	Nachricht zum Reparaturstand
 Report	Bericht
 Reports	Berichte

@@ -14,6 +14,10 @@
     <string name="upd_failed">Güncelleme indirilemedi.</string>
     <string name="upd_not_installed">Güncelleme yüklenmedi: %1$s</string>
     <string name="upd_unknown_error">bilinmeyen hata</string>
+    <string name="upd_signature_title">Bu güncelleme elle kurulmalı</string>
+    <string name="upd_signature">%1$s sürümü farklı bir anahtarla imzalandı, bu yüzden Android onu bu uygulamanın üzerine kurmaz.\n\n1. Bu uygulamanın ayarlarını not edin: kaldırınca silinirler.\n2. GitHub\'daki sürümler sayfasından Bookr-android.apk dosyasını indirin.\n3. Bu uygulamayı kaldırın, sonra yenisini kurmak için indirilen dosyayı açın.</string>
+    <string name="upd_signature_short">Güncelleme farklı bir anahtarla imzalandı: bu uygulamayı kaldırın, sonra yenisini GitHub\'daki sürümler sayfasından kurun.</string>
+    <string name="upd_open_page">Sürümler sayfasını aç</string>
     <string name="err_password_main">Bookr parolayı kabul etmedi.\n\nAyarlar\'da kontrol edin: Bookr\'da Kurulum &gt; Ağ iş emri görünümü altında belirlenen paroladır.</string>
     <string name="err_unreachable_main">%1$s adresindeki Bookr\'a ulaşılamıyor.\n\nBu telefonun dükkânın Wi-Fi ağında olduğunu ve Bookr\'un ana bilgisayarda açık olduğunu kontrol edin.</string>
     <plurals name="tickets_count">
@@ -27,6 +31,8 @@
     <string name="status_in_progress">Sürüyor</string>
     <string name="status_waiting_parts">Parça bekliyor</string>
     <string name="status_waiting_approval">Onay bekliyor</string>
+    <string name="status_declined">Tahmini ücret reddedildi</string>
+    <string name="status_beyond">Onarımı ekonomik değil</string>
     <string name="status_work_complete">İş tamamlandı</string>
     <string name="status_ready">Teslime hazır</string>
     <string name="filter_all">Tüm açıklar</string>

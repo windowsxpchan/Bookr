@@ -384,7 +384,7 @@ COLORREF ui_ticket_colour(ui_ticket_state s)
 static const wchar_t *const k_ticket_cols[] = {L"Ticket",    L"Received", L"Customer",
                                                L"Description", L"Equipment", L"Status",
                                                L"Total", L"Estimate"};
-static const int k_ticket_widths[] = {80, 95, 150, 180, 130, 120, -75, -75};
+static const int k_ticket_widths[] = {80, 85, 140, 155, 130, 165, -75, -75};
 
 void ui_lv_setup_tickets(HWND lv)
 {
@@ -427,7 +427,9 @@ LRESULT ui_ticket_customdraw(NMLVCUSTOMDRAW *cd)
     case CDDS_ITEMPREPAINT: {
         size_t i = (size_t)cd->nmcd.lItemlParam;
         if (i < g_app.snap.ntickets) {
-            cd->clrTextBk = ui_ticket_colour(ui_ticket_state_of(&g_app.snap.tickets[i]));
+            const wt_ticket *t = &g_app.snap.tickets[i];
+            cd->clrTextBk = wt_ticket_stopped(t) ? theme_colour(TC_STOPPED)
+                                                 : ui_ticket_colour(ui_ticket_state_of(t));
             cd->clrText = theme_text_on(cd->clrTextBk);
         }
         return CDRF_NEWFONT;

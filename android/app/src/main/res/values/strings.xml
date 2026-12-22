@@ -14,6 +14,10 @@
     <string name="upd_failed">The update couldn\'t be downloaded.</string>
     <string name="upd_not_installed">The update wasn\'t installed: %1$s</string>
     <string name="upd_unknown_error">unknown error</string>
+    <string name="upd_signature_title">This update has to be installed by hand</string>
+    <string name="upd_signature">Version %1$s is signed with a different key, so Android won\'t install it over this app.\n\n1. Note this app\'s settings: uninstalling removes them.\n2. Download Bookr-android.apk from the releases page on GitHub.\n3. Uninstall this app, then open the download to install the new one.</string>
+    <string name="upd_signature_short">The update is signed with a different key: uninstall this app, then install the new one from the releases page on GitHub.</string>
+    <string name="upd_open_page">Open the releases page</string>
     <string name="err_password_main">Bookr didn\'t accept the password.\n\nCheck it in Settings: it\'s the one set in Bookr under Setup &gt; Network ticket view.</string>
     <string name="err_unreachable_main">Can\'t reach Bookr at %1$s.\n\nCheck this phone is on the shop\'s Wi-Fi and Bookr is open on the main PC.</string>
     <plurals name="tickets_count">
@@ -27,6 +31,8 @@
     <string name="status_in_progress">In progress</string>
     <string name="status_waiting_parts">Waiting for parts</string>
     <string name="status_waiting_approval">Waiting for approval</string>
+    <string name="status_declined">Estimate declined</string>
+    <string name="status_beyond">Beyond Economical Repair</string>
     <string name="status_work_complete">Work complete</string>
     <string name="status_ready">Ready for collection</string>
     <string name="filter_all">All open</string>

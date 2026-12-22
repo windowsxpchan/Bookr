@@ -89,6 +89,9 @@ wt_status wt_weblink_write_record(FILE *fp, const wt_db *db, const wt_ticket *t)
     bad = bad || put_field(fp, t->serial, 20);
     /* a closed ticket shows as closed, whatever its last status was */
     const char *status = !t->closed ? t->status : t->collected ? "Collected" : "Closed";
+    /* the page's field holds 20: a whole phrase rather than one cut short */
+    if (wt_strcasecmp(status, "Beyond Economical Repair") == 0)
+        status = "Beyond Econ. Repair";
     bad = bad || put_field(fp, status, 20);
     bad = bad || put_field(fp, cdate, 8);
     bad = bad || put_field(fp, ctime, 8);
