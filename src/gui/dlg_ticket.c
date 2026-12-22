@@ -237,6 +237,7 @@ typedef struct {
     wt_ticket shown;  /* the ticket as the form last showed it (no charges) */
     bool have_shown;
     checklist_form checks; /* a new ticket's checklist, saved when it is created */
+    bool compact;          /* a new ticket: no charges yet, so a shorter window */
 } ticket_ctx;
 
 /* After a save the window stays open: the Save button says so briefly. */
@@ -245,6 +246,130 @@ static void show_saved(HWND dlg)
 {
     SetDlgItemTextW(dlg, IDOK, trw(L"Saved"));
     SetTimer(dlg, TIMER_SAVED, 1500, NULL);
+}
+
+/* ------------------------------------------------- the ticket window's look */
+
+/* The two heading fonts are kept for the next ticket window. */
+static void set_fonts(HWND dlg)
+{
+    static HFONT title_font, head_font;
+    static LONG height;
+    LOGFONTW lf;
+    if (!GetObjectW((HFONT)SendMessageW(dlg, WM_GETFONT, 0, 0), sizeof lf, &lf))
+        return;
+    if (!head_font || height != lf.lfHeight) { /* the first time, or another scaling */
+        height = lf.lfHeight;
+        lf.lfWeight = FW_SEMIBOLD;
+        head_font = CreateFontIndirectW(&lf);
+        lf.lfHeight = MulDiv(lf.lfHeight, 3, 2);
+        title_font = CreateFontIndirectW(&lf);
+    }
+    SendDlgItemMessageW(dlg, IDC_T_HEADER, WM_SETFONT, (WPARAM)title_font, FALSE);
+    static const int heads[] = {IDC_T_SEC_DEVICE, IDC_T_SEC_REPAIR, IDC_T_CHARGES_LBL};
+    for (size_t i = 0; i < WT_ARRAY_LEN(heads); i++)
+        SendDlgItemMessageW(dlg, heads[i], WM_SETFONT, (WPARAM)head_font, FALSE);
+}
+
+/* Colours for the headings, the grey line under the title and the rules. */
+static HBRUSH static_colour(HWND ctl, HDC dc)
+{
+    switch (GetDlgCtrlID(ctl)) {
+    case IDC_T_RULE1:
+    case IDC_T_RULE2:
+    case IDC_T_RULE3:
+        return theme_brush(TC_BORDER);
+    case IDC_T_SEC_DEVICE:
+    case IDC_T_SEC_REPAIR:
+    case IDC_T_CHARGES_LBL:
+        SetTextColor(dc, theme_colour(TC_ACCENT));
+        break;
+    case IDC_T_SUB:
+    case IDC_T_APPROVAL:
+        SetTextColor(dc, theme_colour(TC_DIM));
+        break;
+    default:
+        return NULL;
+    }
+    SetBkColor(dc, theme_colour(TC_BG));
+    return theme_brush(TC_BG);
+}
+
+/* Take the charges part out of the window, or put it back: the buttons below
+ * move and the window stays centred where it was, within the screen. */
+static void set_compact(HWND dlg, ticket_ctx *cx, bool on)
+{
+    if (cx->compact == on)
+        return;
+    cx->compact = on;
+    RECT part = {0, 0, 0, 87}; /* from rule 2 to rule 3 */
+    MapDialogRect(dlg, &part);
+    int dy = on ? -part.bottom : part.bottom;
+    static const int below[] = {IDC_T_RULE3, IDC_T_PRINT,  IDC_T_NOTIFY, IDC_T_HISTORY,
+                                IDC_T_CLOSE, IDC_T_REOPEN, IDOK,         IDCANCEL};
+    for (size_t i = 0; i < WT_ARRAY_LEN(below); i++) {
+        HWND c = GetDlgItem(dlg, below[i]);
+        RECT r;
+        GetWindowRect(c, &r);
+        MapWindowPoints(NULL, dlg, (POINT *)&r, 2);
+        SetWindowPos(c, NULL, r.left, r.top + dy, 0, 0,
+                     SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+    RECT w;
+    GetWindowRect(dlg, &w);
+    int height = w.bottom - w.top + dy, top = w.top - dy / 2;
+    MONITORINFO mi = {0};
+    mi.cbSize = sizeof mi;
+    if (GetMonitorInfoW(MonitorFromWindow(dlg, MONITOR_DEFAULTTONEAREST), &mi)) {
+        if (top + height > mi.rcWork.bottom)
+            top = mi.rcWork.bottom - height;
+        if (top < mi.rcWork.top)
+            top = mi.rcWork.top;
+    }
+    SetWindowPos(dlg, NULL, w.left, top, w.right - w.left, height, SWP_NOZORDER | SWP_NOACTIVATE);
+    InvalidateRect(dlg, NULL, TRUE);
+}
+
+/* A long text box's scroll bar shows only while its text doesn't fit. */
+static void fit_scrollbar(HWND edit)
+{
+    HDC dc = GetDC(edit);
+    HGDIOBJ old = SelectObject(dc, (HFONT)SendMessageW(edit, WM_GETFONT, 0, 0));
+    TEXTMETRICW tm;
+    GetTextMetricsW(dc, &tm);
+    SelectObject(dc, old);
+    ReleaseDC(edit, dc);
+    RECT r;
+    SendMessageW(edit, EM_GETRECT, 0, (LPARAM)&r);
+    bool need = SendMessageW(edit, EM_GETLINECOUNT, 0, 0) * tm.tmHeight > r.bottom - r.top;
+    bool shown = (GetWindowLongW(edit, GWL_STYLE) & WS_VSCROLL) != 0;
+    if (need != shown)
+        ShowScrollBar(edit, SB_VERT, need);
+}
+
+/* "Add charge": one button with the four kinds of line under it. */
+static void charge_menu(HWND dlg)
+{
+    static const struct {
+        int id;
+        const wchar_t *text;
+    } items[] = {{IDC_T_ADD_LABOUR, TRW_NOOP(L"Add &labour...")},
+                 {IDC_T_ADD_STOCK, TRW_NOOP(L"Add s&tock...")},
+                 {IDC_T_ADD_PART, TRW_NOOP(L"Add p&art...")},
+                 {IDC_T_ADD_PERCENT, TRW_NOOP(L"Per&centage...")}};
+    HMENU m = CreatePopupMenu();
+    if (!m)
+        return;
+    for (size_t i = 0; i < WT_ARRAY_LEN(items); i++)
+        AppendMenuW(m, MF_STRING, (UINT_PTR)items[i].id, trw(items[i].text));
+    RECT r;
+    GetWindowRect(GetDlgItem(dlg, IDC_T_ADD_CHARGE), &r);
+    TPMPARAMS tp = {sizeof tp, r}; /* open below the button, or above it */
+    int id = TrackPopupMenuEx(m, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_TOPALIGN | TPM_VERTICAL,
+                              r.left, r.bottom, dlg, &tp);
+    DestroyMenu(m);
+    if (id)
+        PostMessageW(dlg, WM_COMMAND, (WPARAM)id, 0);
 }
 
 static const wt_quote *snap_quote(const ticket_ctx *cx)
@@ -367,11 +492,18 @@ static void set_header(HWND dlg, const ticket_ctx *cx, const wt_ticket *t)
         ui_set_window_text(dlg, cap);
         return;
     }
-    snprintf(head, sizeof head, TR("%s %s   |   Customer %u: %s%s%s   |   Received %s%s"),
-             t && t->sale ? TR("Sale") : TR("Ticket"), t ? t->number : TR("(new)"), (unsigned)cn,
-             c ? c->name : (cn == WT_WALK_IN ? "walk-in" : "?"), phone[0] ? ", " : "", phone,
-             recv, t && t->closed ? TR("   |   CLOSED") : "");
+    const char *dot = "  \xC2\xB7  ";
+    snprintf(head, sizeof head, "%s%s%s%s%s",
+             t ? (t->sale ? TR("Sale") : TR("Ticket")) : TR("New ticket"), t ? " " : "",
+             t ? t->number : "", dot, c ? c->name : (cn == WT_WALK_IN ? TR("(walk-in)") : "?"));
     ui_set_text(dlg, IDC_T_HEADER, head);
+    char sub[256], cust[48] = "", got[48];
+    snprintf(got, sizeof got, TR("Received %s"), recv);
+    if (cn != WT_WALK_IN)
+        snprintf(cust, sizeof cust, TR("Customer %u"), (unsigned)cn);
+    snprintf(sub, sizeof sub, "%s%s%s%s%s%s%s", t && t->closed ? TR("Closed") : "",
+             t && t->closed ? dot : "", phone, phone[0] ? dot : "", got, cust[0] ? dot : "", cust);
+    ui_set_text(dlg, IDC_T_SUB, sub);
     char cap[200];
     snprintf(cap, sizeof cap, "%s %s", t && t->sale ? TR("Sale") : TR("Work ticket"),
              t ? t->number : TR("- new"));
@@ -490,12 +622,13 @@ static void load_form(HWND dlg, ticket_ctx *cx)
 
     bool closed = t && t->closed;
     bool existing = t != NULL;
-    int charge_ids[] = {IDC_T_CHARGES_LBL, IDC_T_CHARGES, IDC_T_TOTALS, IDC_T_ADD_LABOUR,
-                        IDC_T_ADD_STOCK, IDC_T_ADD_PART, IDC_T_ADD_PERCENT, IDC_T_REMOVE};
+    int charge_ids[] = {IDC_T_RULE2,  IDC_T_CHARGES_LBL, IDC_T_CHARGES,
+                        IDC_T_TOTALS, IDC_T_ADD_CHARGE,  IDC_T_REMOVE};
+    set_compact(dlg, cx, !existing);
     for (size_t i = 0; i < WT_ARRAY_LEN(charge_ids); i++)
         ui_show(dlg, charge_ids[i], existing);
-    for (size_t i = 3; i < WT_ARRAY_LEN(charge_ids); i++)
-        ui_enable(dlg, charge_ids[i], !closed);
+    ui_show(dlg, IDC_T_ADD_CHARGE, existing && !closed);
+    ui_show(dlg, IDC_T_REMOVE, existing && !closed);
     /* a closed ticket is read-only until reopened */
     int field_ids[] = {IDC_T_DESC, IDC_T_MAKE, IDC_T_MODEL, IDC_T_SERIAL, IDC_T_STATUS,
                        IDC_T_COLLECT_DATE, IDC_T_COLLECT_TIME, IDC_T_COLLECTED, IDC_T_PRIORITY,
@@ -510,8 +643,8 @@ static void load_form(HWND dlg, ticket_ctx *cx)
     ui_show(dlg, IDC_T_HISTORY, existing);
     ui_show(dlg, IDC_T_REOPEN, closed);
     ui_set_text(dlg, IDOK, closed ? "OK" : existing ? TR("Save") : TR("Create"));
-    ui_set_text(dlg, IDC_T_CHARGES_LBL,
-                TR("Charges (saved as soon as you add or remove them; * = not taxed):"));
+    fit_scrollbar(GetDlgItem(dlg, IDC_T_WORK));
+    fit_scrollbar(GetDlgItem(dlg, IDC_T_NOTES));
     sync_collect_controls(dlg);
     if (closed)
         ui_enable(dlg, IDC_T_COLLECT_TIME, false);
@@ -916,6 +1049,13 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             ui_set_date(dlg, IDC_Q_VALID,
                         days > 0 ? wt_date_add_days(wt_date_today(), days) : (wt_date){0, 0, 0});
         }
+        if (!cx->quote) {
+            set_fonts(dlg);
+            wchar_t add[64];
+            _snwprintf(add, 63, L"%ls  \x25BE", trw(L"Add charge")); /* a menu opens */
+            add[63] = 0;
+            SetDlgItemTextW(dlg, IDC_T_ADD_CHARGE, add);
+        }
         const wt_settings *s = &g_app.snap.settings;
         char lbl[32];
         snprintf(lbl, sizeof lbl, "%s:", s->serial_label);
@@ -945,6 +1085,9 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         if (!cx->is_new && !cx->quote)
             SetDlgItemTextW(dlg, IDCANCEL, trw(L"Close"));
         SetFocus(GetDlgItem(dlg, IDC_T_DESC));
+        /* the drop-downs select their text when filled: posted, to come last */
+        PostMessageW(GetDlgItem(dlg, IDC_T_STATUS), CB_SETEDITSEL, 0, MAKELPARAM(-1, 0));
+        PostMessageW(GetDlgItem(dlg, IDC_T_DEPMETHOD), CB_SETEDITSEL, 0, MAKELPARAM(-1, 0));
         return FALSE; /* focus set */
     }
     case WM_NOTIFY: {
@@ -956,6 +1099,8 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             PostMessageW(dlg, WM_COMMAND, IDC_T_REMOVE, 0);
         return TRUE;
     }
+    case WM_CTLCOLORSTATIC:
+        return cx && !cx->quote ? (INT_PTR)static_colour((HWND)lp, (HDC)wp) : FALSE;
     case WM_TIMER:
         if (wp == TIMER_SAVED) {
             KillTimer(dlg, TIMER_SAVED);
@@ -967,6 +1112,9 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         int id = LOWORD(wp);
         if (id == IDC_T_COLLECTED && HIWORD(wp) == BN_CLICKED) {
             sync_collect_controls(dlg);
+        } else if ((id == IDC_T_WORK || id == IDC_T_NOTES) && HIWORD(wp) == EN_CHANGE) {
+            if (!cx->quote)
+                fit_scrollbar((HWND)lp);
         } else if (id == IDC_T_COMPLETED && HIWORD(wp) == BN_CLICKED) {
             /* the status follows the tick */
             wchar_t st[64];
@@ -996,6 +1144,8 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             }
         } else if (id == IDCANCEL) {
             EndDialog(dlg, IDCANCEL);
+        } else if (id == IDC_T_ADD_CHARGE) {
+            charge_menu(dlg);
         } else if (id == IDC_T_ADD_LABOUR || id == IDC_T_ADD_PART || id == IDC_T_ADD_PERCENT) {
             wt_charge c = {0};
             int tmpl = id == IDC_T_ADD_LABOUR ? IDD_LABOUR : id == IDC_T_ADD_PART ? IDD_PART

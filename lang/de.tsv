@@ -2,7 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   Servicevertrag %s: %s%% Rabatt auf Arbeitszeit, %s%% auf Teile
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s installiert: Bookr neu starten, um es zu verwenden
-   |   CLOSED	   |   ABGESCHLOSSEN
    |   CONVERTED to ticket %s	   |   UMGEWANDELT in Auftrag %s
    |   DECLINED	   |   ABGELEHNT
    |   Network view is off: port %d is in use	   |   Netzwerkansicht aus: Port %d ist belegt
@@ -38,7 +37,6 @@
 %s  %s\nIn stock: %lld	%s  %s\nIm Lager: %lld
 %s  %s\nNow in stock: %lld %s	%s  %s\nJetzt im Lager: %lld %s
 %s  %s\nOrdered %lld, received %lld so far.	%s  %s\nBestellt %lld, bisher erhalten %lld.
-%s %s   |   Customer %u: %s%s%s   |   Received %s%s	%s %s   |   Kunde %u: %s%s%s   |   Angenommen %s%s
 %s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?	%s %s %s an Auftrag %s.\n\nAls Arbeitszeit zum Auftrag hinzufügen: %s von %s zu %s pro Stunde?
 %s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.	%s %s %s an Auftrag %s.\n\nDer Auftrag ist %s, die Zeit kann daher nicht hinzugefügt werden.
 %s %s less than a minute on ticket %s, so there is no labour to add.	%s %s weniger als eine Minute an Auftrag %s, es gibt also keine Arbeitszeit hinzuzufügen.
@@ -400,8 +398,6 @@ Change the order line	Bestellzeile ändern
 Changing the line failed	Die Zeile konnte nicht geändert werden
 Charge stock used on &repairs at cost price	Bei &Reparaturen verwendetes Lager zum Einkaufspreis berechnen
 Charges	Positionen
-Charges (saved as soon as you add or remove them; * = not taxed):	Positionen (gespeichert beim Hinzufügen oder Entfernen; * = steuerfrei):
-Charges:	Positionen:
 Charging	Laden
 Chec&klist...	Chec&kliste...
 Check for &updates now	Jetzt nach &Updates suchen
@@ -502,6 +498,7 @@ Currency symbol	Währungssymbol
 Currency:	Währung:
 Current	Aktuell
 Customer	Kunde
+Customer %u	Kunde %u
 Customer %u removed.	Kunde %u entfernt.
 Customer declin&ed	Kunde hat &abgelehnt
 Customer details saved.	Kundendaten gespeichert.
@@ -875,6 +872,7 @@ Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the
 Receive stock	Lager empfangen
 Receive the whole order	Die ganze Bestellung empfangen
 Received	Erhalten
+Received %s	Angenommen %s
 Receiving the item failed	Der Artikel konnte nicht empfangen werden
 Receiving the order failed	Die Bestellung konnte nicht empfangen werden
 Record answer	Antwort erfassen
@@ -914,6 +912,7 @@ Reo&pen	Wieder ö&ffnen
 Reopen this ticket?	Diesen Auftrag wieder öffnen?
 Reorder at	Nachbestellen bei
 Reorder level	Mindestbestand
+Repair	Reparatur
 Repair u&pdate:	Repa&ratur-Update:
 Repair update	Neues zur Reparatur
 Repair update message	Nachricht zum Reparaturstand

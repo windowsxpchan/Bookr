@@ -2,7 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   umowa serwisowa %s: %s%% rabatu na robociznę, %s%% na części
    |   Bookr %s installed: restart Bookr to use it	   |   Zainstalowano Bookr %s: uruchom Bookr ponownie, aby go używać
-   |   CLOSED	   |   ZAMKNIĘTE
    |   CONVERTED to ticket %s	   |   ZAMIENIONE na zlecenie %s
    |   DECLINED	   |   ODRZUCONE
    |   Network view is off: port %d is in use	   |   Widok sieciowy wyłączony: port %d jest zajęty
@@ -38,7 +37,6 @@
 %s  %s\nIn stock: %lld	%s  %s\nW magazynie: %lld
 %s  %s\nNow in stock: %lld %s	%s  %s\nTeraz w magazynie: %lld %s
 %s  %s\nOrdered %lld, received %lld so far.	%s  %s\nZamówiono %lld, dotąd przyjęto %lld.
-%s %s   |   Customer %u: %s%s%s   |   Received %s%s	%s %s   |   Klient %u: %s%s%s   |   Przyjęto %s%s
 %s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?	%s %s %s przy zleceniu %s.\n\nDodać do zlecenia jako robociznę: %s z %s po %s za godzinę?
 %s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.	%s %s %s przy zleceniu %s.\n\nZlecenie jest %s, więc nie można dodać czasu.
 %s %s less than a minute on ticket %s, so there is no labour to add.	%s %s mniej niż minutę przy zleceniu %s, więc nie ma robocizny do dodania.
@@ -400,8 +398,6 @@ Change the order line	Zmień wiersz zamówienia
 Changing the line failed	Nie udało się zmienić wiersza
 Charge stock used on &repairs at cost price	Liczyć towar użyty w &naprawach po cenie zakupu
 Charges	Pozycje
-Charges (saved as soon as you add or remove them; * = not taxed):	Pozycje (zapisywane przy dodaniu lub usunięciu; * = bez VAT):
-Charges:	Pozycje:
 Charging	Ładowanie
 Chec&klist...	&Lista...
 Check for &updates now	Sprawdź &aktualizacje teraz
@@ -502,6 +498,7 @@ Currency symbol	Symbol waluty
 Currency:	Waluta:
 Current	Obecne
 Customer	Klient
+Customer %u	Klient %u
 Customer %u removed.	Usunięto klienta %u.
 Customer declin&ed	Klient &odmówił
 Customer details saved.	Zapisano dane klienta.
@@ -875,6 +872,7 @@ Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the
 Receive stock	Przyjmij towar
 Receive the whole order	Przyjmij całe zamówienie
 Received	Przyjęto
+Received %s	Przyjęto %s
 Receiving the item failed	Nie udało się przyjąć towaru
 Receiving the order failed	Nie udało się przyjąć zamówienia
 Record answer	Zapisz odpowiedź
@@ -914,6 +912,7 @@ Reo&pen	Otwórz &ponownie
 Reopen this ticket?	Otworzyć ponownie to zlecenie?
 Reorder at	Zamawiaj u
 Reorder level	Poziom zamawiania
+Repair	Naprawa
 Repair u&pdate:	Informacja o &naprawie:
 Repair update	Informacja o naprawie
 Repair update message	Wiadomość o postępie naprawy

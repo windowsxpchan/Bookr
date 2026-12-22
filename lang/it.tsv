@@ -2,7 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   contratto di assistenza %s: %s%% di sconto sulla manodopera, %s%% sui ricambi
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s installato: riavvia Bookr per usarlo
-   |   CLOSED	   |   CHIUSO
    |   CONVERTED to ticket %s	   |   CONVERTITO nella scheda %s
    |   DECLINED	   |   RIFIUTATO
    |   Network view is off: port %d is in use	   |   Vista di rete spenta: la porta %d è in uso
@@ -38,7 +37,6 @@
 %s  %s\nIn stock: %lld	%s  %s\nIn magazzino: %lld
 %s  %s\nNow in stock: %lld %s	%s  %s\nOra in magazzino: %lld %s
 %s  %s\nOrdered %lld, received %lld so far.	%s  %s\nOrdinati %lld, ricevuti %lld finora.
-%s %s   |   Customer %u: %s%s%s   |   Received %s%s	%s %s   |   Cliente %u: %s%s%s   |   Ricevuto %s%s
 %s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?	%s %s %s sulla scheda %s.\n\nAggiungerlo alla scheda come manodopera: %s di %s a %s l'ora?
 %s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.	%s %s %s sulla scheda %s.\n\nLa scheda è %s, quindi il tempo non può essere aggiunto.
 %s %s less than a minute on ticket %s, so there is no labour to add.	%s %s meno di un minuto sulla scheda %s, quindi non c'è manodopera da aggiungere.
@@ -400,8 +398,6 @@ Change the order line	Modifica la riga dell'ordine
 Changing the line failed	Impossibile modificare la riga
 Charge stock used on &repairs at cost price	Addebita il magazzino usato nelle &riparazioni a prezzo di costo
 Charges	Voci
-Charges (saved as soon as you add or remove them; * = not taxed):	Voci (salvate appena le aggiungi o rimuovi; * = senza IVA):
-Charges:	Voci:
 Charging	Ricarica
 Chec&klist...	Cont&rollo...
 Check for &updates now	Cerca &aggiornamenti ora
@@ -502,6 +498,7 @@ Currency symbol	Simbolo di valuta
 Currency:	Valuta:
 Current	Attuale
 Customer	Cliente
+Customer %u	Cliente %u
 Customer %u removed.	Cliente %u rimosso.
 Customer declin&ed	Il cliente ha &rifiutato
 Customer details saved.	Dati del cliente salvati.
@@ -875,6 +872,7 @@ Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the
 Receive stock	Ricevi magazzino
 Receive the whole order	Ricevi tutto l'ordine
 Received	Ricevuto
+Received %s	Ricevuto il %s
 Receiving the item failed	Impossibile ricevere l'articolo
 Receiving the order failed	Impossibile ricevere l'ordine
 Record answer	Registra risposta
@@ -914,6 +912,7 @@ Reo&pen	Ria&pri
 Reopen this ticket?	Riaprire questa scheda?
 Reorder at	Riordina da
 Reorder level	Livello di riordino
+Repair	Riparazione
 Repair u&pdate:	Aggiornamento &riparazione:
 Repair update	Aggiornamento sulla riparazione
 Repair update message	Messaggio di aggiornamento riparazione

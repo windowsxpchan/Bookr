@@ -2,7 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   servicecontract %s: %s%% korting op arbeid, %s%% op onderdelen
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s geïnstalleerd: start Bookr opnieuw om het te gebruiken
-   |   CLOSED	   |   GESLOTEN
    |   CONVERTED to ticket %s	   |   OMGEZET in bon %s
    |   DECLINED	   |   AFGEWEZEN
    |   Network view is off: port %d is in use	   |   Netwerkweergave uit: poort %d is in gebruik
@@ -38,7 +37,6 @@
 %s  %s\nIn stock: %lld	%s  %s\nOp voorraad: %lld
 %s  %s\nNow in stock: %lld %s	%s  %s\nNu op voorraad: %lld %s
 %s  %s\nOrdered %lld, received %lld so far.	%s  %s\n%lld besteld, tot nu toe %lld ontvangen.
-%s %s   |   Customer %u: %s%s%s   |   Received %s%s	%s %s   |   Klant %u: %s%s%s   |   Ontvangen %s%s
 %s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?	%s %s %s aan bon %s.\n\nToevoegen aan de bon als arbeid: %s van %s tegen %s per uur?
 %s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.	%s %s %s aan bon %s.\n\nDe bon is %s, dus de tijd kan niet worden toegevoegd.
 %s %s less than a minute on ticket %s, so there is no labour to add.	%s %s minder dan een minuut aan bon %s, dus er is geen arbeid toe te voegen.
@@ -400,8 +398,6 @@ Change the order line	Bestelregel wijzigen
 Changing the line failed	De regel kon niet worden gewijzigd
 Charge stock used on &repairs at cost price	Voorraad gebruikt bij &reparaties tegen inkoopprijs rekenen
 Charges	Regels
-Charges (saved as soon as you add or remove them; * = not taxed):	Regels (opgeslagen zodra u ze toevoegt of verwijdert; * = btw-vrij):
-Charges:	Regels:
 Charging	Opladen
 Chec&klist...	Chec&klist...
 Check for &updates now	Nu op &updates controleren
@@ -502,6 +498,7 @@ Currency symbol	Valutasymbool
 Currency:	Valuta:
 Current	Huidig
 Customer	Klant
+Customer %u	Klant %u
 Customer %u removed.	Klant %u verwijderd.
 Customer declin&ed	Klant heeft &afgewezen
 Customer details saved.	Klantgegevens opgeslagen.
@@ -875,6 +872,7 @@ Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the
 Receive stock	Voorraad ontvangen
 Receive the whole order	Hele bestelling ontvangen
 Received	Ontvangen
+Received %s	Ontvangen %s
 Receiving the item failed	De voorraad kon niet worden ontvangen
 Receiving the order failed	De bestelling kon niet worden ontvangen
 Record answer	Antwoord vastleggen
@@ -914,6 +912,7 @@ Reo&pen	&Heropenen
 Reopen this ticket?	Deze bon heropenen?
 Reorder at	Nabestellen bij
 Reorder level	Bestelniveau
+Repair	Reparatie
 Repair u&pdate:	&Reparatie-info:
 Repair update	Update over de reparatie
 Repair update message	Bericht over de voortgang van de reparatie

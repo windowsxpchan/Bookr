@@ -2,7 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   contrato de assistência %s: %s%% de desconto na mão de obra, %s%% nas peças
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s instalado: reinicie o Bookr para usá-lo
-   |   CLOSED	   |   FECHADA
    |   CONVERTED to ticket %s	   |   CONVERTIDO na ficha %s
    |   DECLINED	   |   RECUSADO
    |   Network view is off: port %d is in use	   |   Vista de rede desligada: a porta %d está em uso
@@ -38,7 +37,6 @@
 %s  %s\nIn stock: %lld	%s  %s\nEm stock: %lld
 %s  %s\nNow in stock: %lld %s	%s  %s\nAgora em stock: %lld %s
 %s  %s\nOrdered %lld, received %lld so far.	%s  %s\nEncomendados %lld, recebidos %lld até agora.
-%s %s   |   Customer %u: %s%s%s   |   Received %s%s	%s %s   |   Cliente %u: %s%s%s   |   Recebido %s%s
 %s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?	%s %s %s na ficha %s.\n\nAdicionar à ficha como mão de obra: %s de %s a %s por hora?
 %s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.	%s %s %s na ficha %s.\n\nA ficha está %s, por isso o tempo não pode ser adicionado.
 %s %s less than a minute on ticket %s, so there is no labour to add.	%s %s menos de um minuto na ficha %s, por isso não há mão de obra a adicionar.
@@ -400,8 +398,6 @@ Change the order line	Alterar linha da encomenda
 Changing the line failed	Não foi possível alterar a linha
 Charge stock used on &repairs at cost price	Cobrar o stock usado em &reparações ao preço de custo
 Charges	Linhas
-Charges (saved as soon as you add or remove them; * = not taxed):	Linhas (guardadas ao adicionar ou remover; * = sem IVA):
-Charges:	Linhas:
 Charging	Carregamento
 Chec&klist...	Verifi&car...
 Check for &updates now	Procurar &atualizações agora
@@ -502,6 +498,7 @@ Currency symbol	Símbolo da moeda
 Currency:	Moeda:
 Current	Atual
 Customer	Cliente
+Customer %u	Cliente %u
 Customer %u removed.	Cliente %u removido.
 Customer declin&ed	O cliente &recusou
 Customer details saved.	Dados do cliente guardados.
@@ -875,6 +872,7 @@ Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the
 Receive stock	Receber stock
 Receive the whole order	Receber a encomenda toda
 Received	Recebido
+Received %s	Recebido %s
 Receiving the item failed	Não foi possível receber o artigo
 Receiving the order failed	Não foi possível receber a encomenda
 Record answer	Registar resposta
@@ -914,6 +912,7 @@ Reo&pen	Rea&brir
 Reopen this ticket?	Reabrir esta ficha?
 Reorder at	Repor a partir de
 Reorder level	Nível de reposição
+Repair	Reparação
 Repair u&pdate:	Atualização da &reparação:
 Repair update	Atualização da reparação
 Repair update message	Mensagem de atualização da reparação

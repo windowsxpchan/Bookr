@@ -1,6 +1,5 @@
    -   service contract %s: %s%% off labour, %s%% off parts
    |   Bookr %s installed: restart Bookr to use it
-   |   CLOSED
    |   CONVERTED to ticket %s
    |   DECLINED
    |   Network view is off: port %d is in use
@@ -38,7 +37,6 @@
 %s  %s\nIn stock: %lld
 %s  %s\nNow in stock: %lld %s
 %s  %s\nOrdered %lld, received %lld so far.
-%s %s   |   Customer %u: %s%s%s   |   Received %s%s
 %s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?
 %s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.
 %s %s less than a minute on ticket %s, so there is no labour to add.
@@ -407,8 +405,6 @@ Charge added: %s %s
 Charge removed: %s %s
 Charge stock used on &repairs at cost price
 Charges
-Charges (saved as soon as you add or remove them; * = not taxed):
-Charges:
 Charging
 Chec&klist...
 Check for &updates now
@@ -514,6 +510,7 @@ Currency symbol
 Currency:
 Current
 Customer
+Customer %u
 Customer %u removed.
 Customer declin&ed
 Customer details saved.
@@ -907,6 +904,7 @@ Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the
 Receive stock
 Receive the whole order
 Received
+Received %s
 Receiving the item failed
 Receiving the order failed
 Record answer
@@ -947,6 +945,7 @@ Reo&pen
 Reopen this ticket?
 Reorder at
 Reorder level
+Repair
 Repair tracking
 Repair tracking (QR code and WebLink)
 Repair u&pdate:

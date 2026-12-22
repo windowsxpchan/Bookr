@@ -2,7 +2,6 @@
 # Missing lines show in English. Check with: perl tools/lang_check.pl
    -   service contract %s: %s%% off labour, %s%% off parts	   -   servis sözleşmesi %s: işçilikte %s%% indirim, parçada %s%%
    |   Bookr %s installed: restart Bookr to use it	   |   Bookr %s kuruldu: kullanmak için Bookr'u yeniden başlatın
-   |   CLOSED	   |   KAPALI
    |   CONVERTED to ticket %s	   |   %s numaralı fişe DÖNÜŞTÜRÜLDÜ
    |   DECLINED	   |   REDDEDİLDİ
    |   Network view is off: port %d is in use	   |   Ağ görünümü kapalı: %d numaralı bağlantı noktası kullanımda
@@ -38,7 +37,6 @@
 %s  %s\nIn stock: %lld	%s  %s\nStokta: %lld
 %s  %s\nNow in stock: %lld %s	%s  %s\nŞimdi stokta: %lld %s
 %s  %s\nOrdered %lld, received %lld so far.	%s  %s\n%lld sipariş edildi, şimdiye kadar %lld teslim alındı.
-%s %s   |   Customer %u: %s%s%s   |   Received %s%s	%s %s   |   Müşteri %u: %s%s%s   |   Alındı %s%s
 %s %s %s on ticket %s.\n\nAdd it to the ticket as labour: %s of %s at %s an hour?	%s %s %s, %s numaralı fişte.\n\nFişe işçilik olarak eklensin mi: %s, %s, saatlik %s?
 %s %s %s on ticket %s.\n\nThe ticket is %s, so the time can't be added to it.	%s %s %s, %s numaralı fişte.\n\nFiş %s, bu yüzden süre eklenemez.
 %s %s less than a minute on ticket %s, so there is no labour to add.	%s %s, %s numaralı fişte bir dakikadan az, bu yüzden eklenecek işçilik yok.
@@ -400,8 +398,6 @@ Change the order line	Sipariş satırını değiştir
 Changing the line failed	Satır değiştirilemedi
 Charge stock used on &repairs at cost price	&Onarımlarda kullanılan stoğu alış fiyatından say
 Charges	Kalemler
-Charges (saved as soon as you add or remove them; * = not taxed):	Kalemler (eklendiğinde veya kaldırıldığında kaydedilir; * = KDV'siz):
-Charges:	Kalemler:
 Charging	Şarj
 Chec&klist...	Kontro&l...
 Check for &updates now	&Güncellemeleri şimdi denetle
@@ -502,6 +498,7 @@ Currency symbol	Para birimi simgesi
 Currency:	Para birimi:
 Current	Mevcut
 Customer	Müşteri
+Customer %u	Müşteri %u
 Customer %u removed.	%u numaralı müşteri silindi.
 Customer declin&ed	Müşteri &reddetti
 Customer details saved.	Müşteri bilgileri kaydedildi.
@@ -875,6 +872,7 @@ Receive everything still to come: %lld unit%s on %zu line%s, at the costs on the
 Receive stock	Stok teslim al
 Receive the whole order	Tüm siparişi teslim al
 Received	Teslim alındı
+Received %s	Teslim alındı: %s
 Receiving the item failed	Stok teslim alınamadı
 Receiving the order failed	Sipariş teslim alınamadı
 Record answer	Yanıtı kaydet
@@ -914,6 +912,7 @@ Reo&pen	Yeniden &aç
 Reopen this ticket?	Bu fiş yeniden açılsın mı?
 Reorder at	Yeniden sipariş yeri
 Reorder level	Sipariş seviyesi
+Repair	Onarım
 Repair u&pdate:	&Onarım bilgisi:
 Repair update	Onarım güncellemesi
 Repair update message	Onarım ilerleme mesajı

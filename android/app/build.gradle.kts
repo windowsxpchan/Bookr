@@ -18,8 +18,8 @@ android {
         applicationId = "app.bookr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2301
-        versionName = "0.23.1"
+        versionCode = 2400
+        versionName = "0.24.0"
     }
 
     signingConfigs {

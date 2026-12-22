@@ -35,7 +35,7 @@ static const COLORREF k_dark[TC_COUNT] = {
     [TC_DIM] = RGB(150, 150, 150),      [TC_BORDER] = RGB(80, 80, 80),
     [TC_MENU] = RGB(43, 43, 43),        [TC_MENU_HOT] = RGB(70, 70, 70),
     [TC_PENDING] = RGB(34, 56, 96),     [TC_COMPLETED] = RGB(30, 80, 44),
-    [TC_STOPPED] = RGB(112, 32, 36),
+    [TC_STOPPED] = RGB(112, 32, 36),   [TC_ACCENT] = RGB(122, 172, 240),
     [TC_WATERMARK] = RGB(120, 132, 142),
 };
 
@@ -72,6 +72,7 @@ static void light_palette(void)
     T.light[TC_MENU_HOT] = GetSysColor(COLOR_HIGHLIGHT);
     T.light[TC_PENDING] = RGB(204, 224, 255);
     T.light[TC_COMPLETED] = RGB(200, 240, 200);
+    T.light[TC_ACCENT] = RGB(0, 84, 166);
     T.light[TC_STOPPED] = RGB(255, 200, 200);
     T.light[TC_WATERMARK] = RGB(52, 64, 70);
 }
