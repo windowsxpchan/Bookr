@@ -183,6 +183,7 @@ static void fill_customer_picker(HWND dlg, uint32_t select)
     char q[128];
     get_search_text(dlg, q, sizeof q);
     ListView_DeleteAllItems(lv);
+    SendMessageW(lv, WM_SETREDRAW, FALSE, 0); /* one redraw at the end, not one per row */
     const wt_db *db = &g_app.snap;
     int pick = 0;
     for (size_t i = 0; i < db->ncustomers; i++) {
@@ -196,6 +197,7 @@ static void fill_customer_picker(HWND dlg, uint32_t select)
         if (c->number == select)
             pick = idx;
     }
+    SendMessageW(lv, WM_SETREDRAW, TRUE, 0);
     ui_lv_select(lv, pick);
 }
 
@@ -244,10 +246,10 @@ static INT_PTR CALLBACK pick_customer_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM
         case IDC_P_NEW: {
             uint32_t n;
             if (dlg_customer_new(dlg, &n) && n) {
-                SetDlgItemTextW(dlg, IDC_P_SEARCH, L"");
-                fill_customer_picker(dlg, n);
+                /* new customer: straight on to the ticket, without refilling the
+                 * list (with many customers that took seconds) */
                 cx->chosen = n;
-                EndDialog(dlg, IDOK); /* new customer: straight on */
+                EndDialog(dlg, IDOK);
             }
             break;
         }
