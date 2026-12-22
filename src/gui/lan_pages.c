@@ -92,7 +92,7 @@ const char *const lan_css[] = {
     /* the counters above the list: four in a row, two on phones */
     ".stats{overflow:hidden;margin:0 -6px 14px}.stats .s{float:left;width:25%;padding:0 6px}"
     ".stat{display:block;background:#2b2b2b;border:1px solid #444;border-left:4px solid #7878e4;"
-    "border-radius:6px;padding:10px 14px;color:#f0f0f0;text-decoration:none;min-height:86px}"
+    "border-radius:6px;padding:10px 14px;color:#f0f0f0;text-decoration:none;min-height:96px}"
     "a.stat:hover{background:#333}.stat.yellow{border-left-color:#e8e470}"
     ".stat.green{border-left-color:#70c880}.stat.red{border-left-color:#ec7474}"
     ".stat b{display:block;font-size:28px;line-height:1.25;font-weight:600}"

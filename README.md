@@ -619,7 +619,9 @@ folder, so **File > Restore backup** can undo it.
 Technicians at their own PCs can work on tickets in a web browser while
 Bookr runs on the main PC. Turn it on in **Setup > Network ticket view**:
 tick it, choose the port (8080) and a password, and Bookr shows the address
-to open on the other PCs, such as `http://192.168.1.20:8080/`.
+to open on the other PCs, such as `http://192.168.1.20:8080/`. The
+[manual's Network ticket view chapter](https://windowsxpchan.github.io/Bookr/manual/network.html)
+covers it all, from logging on to keeping it safe.
 
 From there they can:
 

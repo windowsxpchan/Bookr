@@ -4,7 +4,7 @@ my $VER = do { open my $c, "<", "$FindBin::Bin/../../CMakeLists.txt" or die "CMa
 my ($src, $out) = @ARGV;
 my @groups = (
   ['Start',          [qw(index getting-started faq)]],
-  ['Everyday work',  [qw(tickets customers notifications quotations phone-app)]],
+  ['Everyday work',  [qw(tickets customers notifications quotations network phone-app)]],
   ['Stock',          [qw(stock selling orders)]],
   ['Money',          [qw(accounts contracts reports)]],
   ['Staff',          [qw(scheduler timeclock)]],

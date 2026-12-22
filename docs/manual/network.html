@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network ticket view - Bookr manual</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/bookr.png">
+</head>
+<body>
+<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.25.1</span></div>
+<div class="wrap">
+  <div class="side" role="navigation">
+    <h4 class="first">Start</h4>
+    <a href="index.html">Welcome</a>
+    <a href="getting-started.html">Getting started</a>
+    <a href="faq.html">Questions and fixes</a>
+    <h4>Everyday work</h4>
+    <a href="tickets.html">Work tickets</a>
+    <a href="customers.html">Customers</a>
+    <a href="notifications.html">Telling customers</a>
+    <a href="quotations.html">Quotations</a>
+    <a href="network.html" class="here" aria-current="page">Network ticket view</a>
+    <a href="phone-app.html">Phone app</a>
+    <h4>Stock</h4>
+    <a href="stock.html">Stock</a>
+    <a href="selling.html">Selling and lay-bys</a>
+    <a href="orders.html">Stock orders</a>
+    <h4>Money</h4>
+    <a href="accounts.html">Accounts and invoices</a>
+    <a href="contracts.html">Service contracts</a>
+    <a href="reports.html">Reports</a>
+    <h4>Staff</h4>
+    <a href="scheduler.html">Scheduler</a>
+    <a href="timeclock.html">Time clock</a>
+    <h4>Setting up</h4>
+    <a href="setup.html">Settings and password</a>
+    <a href="printing.html">Receipt printer</a>
+    <a href="data.html">Your data</a>
+    <a href="command-line.html">Command line</a>
+  </div>
+  <div class="main" role="main">
+<h1>Network ticket view</h1>
+<p class="lead">Technicians at their own PCs, laptops and tablets work on the tickets in a web browser, with nothing to install.</p>
+<p>The network ticket view puts Bookr's tickets on every PC, laptop and tablet in the shop. Technicians open it in a web browser at their bench: they see the same tickets as the front desk, add notes, change the status, add parts and labour, and tell customers their repair is ready. There is nothing to install on their machines, and nothing to share: Bookr on the main PC does the work and saves every change to the data folder, as if it were made in Bookr itself.</p>
+<div class="figure"><img src="img/network-list.png" alt="The ticket list in the network view, with the counters above it"><div class="caption">The ticket list in a technician's web browser, with the counters at the top.</div></div>
+<div class="note">Keep Bookr open on the main PC while the others use it. When Bookr closes, the network ticket view stops.</div>
+
+<h2>Turning it on</h2>
+<ol>
+<li>On the main PC, open <span class="ui">Setup &gt; Network ticket view</span>.</li>
+<li>Tick <span class="ui">Turn on the network ticket view</span>. Leave the port at 8080 unless another program uses it.</li>
+<li>Give a password of 4 to 64 characters, so only your staff can get in. With no password, anyone on the shop network can read and change the tickets.</li>
+<li>Press <span class="ui">Save</span>. Bookr shows the address to type on the other PCs, such as <code>http://192.168.1.20:8080/</code>.</li>
+<li>The first time, Windows may ask whether to let Bookr through the firewall: allow it on <b>private networks</b>.</li>
+</ol>
+<p>The address is always at the bottom of Bookr's main window, in the status bar, after <span class="ui">Network view:</span>. The number in it is the main PC's address on the shop network. Most routers give a PC the same address every day, but some change it after a restart: if the other PCs stop connecting, check the status bar for the new address. Your router's settings can usually reserve the address for the main PC, so it never changes.</p>
+<p>To change the password or the port, or turn the view off, open <span class="ui">Setup &gt; Network ticket view</span> again. Leave the password box as it is to keep the old one.</p>
+
+<h2>Logging on</h2>
+<p>On another PC, open a web browser (Edge, Chrome, Firefox or Safari) and type the address. Bookr asks for two things:</p>
+<ul>
+<li><b>The password</b> of the network ticket view, set above. It is not the setup password.</li>
+<li><b>Your name</b>, such as <i>Sam</i>. It is stamped on the notes you add, for example <code>2026-12-13 14:32 Sam: Battery ordered</code>, and on every change in the <a href="tickets.html#history">ticket history</a> as <i>Sam (network)</i>. The browser remembers it next time.</li>
+</ul>
+<p>A technician stays logged on for the working day: after 12 hours without using it, the view asks for the password again. <span class="ui">Log off</span> at the top right logs off straight away, for example on a shared laptop. Add the address to the browser's bookmarks or favourites, so it's one click away.</p>
+
+<h2 id="list">The ticket list</h2>
+<p>The view opens on the open tickets, newest first.</p>
+<ul>
+<li><b>Counters:</b> at the top, the same four as on Bookr's home screen: <span class="ui">Open tickets</span>, <span class="ui">Booked in today</span>, <span class="ui">Completed today</span> and <span class="ui">Last ticket booked at</span>, with the day and ticket number under the time. Click a counter to see those tickets, or the last one to open that ticket.</li>
+<li><b>Tabs:</b> <span class="ui">Open</span>, <span class="ui">Pending</span> (work not complete), <span class="ui">Completed</span> (waiting for collection) and <span class="ui">All tickets</span>, which includes closed ones.</li>
+<li><b>Colours:</b> as in Bookr. Pending tickets are blue, completed ones green, ones not going ahead (estimate declined, or beyond economical repair) red, and closed ones grey.</li>
+<li><b>Search:</b> type a ticket number, part of the customer's name, their phone number, the device's make, model or serial number, or words from the fault or notes, and press <span class="ui">Find</span>. <span class="ui">Clear</span> shows the whole list again.</li>
+</ul>
+<p>Click a ticket to open it. The list keeps itself up to date: when anyone changes a ticket, here, in Bookr or in the phone app, it updates within a few seconds, without pressing anything.</p>
+
+<h2 id="ticket">Working on a ticket</h2>
+<div class="figure"><img src="img/network-view.png" alt="A ticket in the network view"><div class="caption">A ticket in the network view.</div></div>
+<p>A ticket shows the customer and their contact number, the device, its password or PIN, the fault, the estimate and the charges so far, with these to work with:</p>
+<ul>
+<li><b>Status:</b> <span class="ui">Mark work complete</span> ticks the work as complete and sets the status to Work complete. To set any other status, choose it in the list and press <span class="ui">Set</span>.</li>
+<li><b>Notes:</b> type in the box and press <span class="ui">Add note</span>; the note is stamped with the date, time and your name. Each note has <span class="ui">Edit</span> and <span class="ui">Delete</span> buttons. A note that runs over several lines stays one note.</li>
+<li><b>Edit details:</b> the manufacturer, model, serial number, password or PIN, fault, work required, estimated cost, collection date and time, and priority.</li>
+<li><b>Edit customer:</b> the customer's name, contact number and email, for example when they have a new number. The change is to the customer, so it shows on all their tickets; the page warns when they have others.</li>
+<li><b>Estimate approval:</b> shows the customer's answer to the estimate. Press <span class="ui">Record answer</span> to enter or change it.</li>
+<li><b>Booking-in checklist:</b> when the checklist is turned on in Bookr, fill it in or change it here.</li>
+<li><b>Charges:</b> press <span class="ui">Add charge</span> to add a part (description, quantity, price), a stock item by its number or name (taken out of stock, at its own price unless you give one), fixed labour, or hourly labour (time such as 1:30, at the shop's rate unless you give one). The &times; button removes a line, putting a stock item back in stock.</li>
+<li><b>Notify customer:</b> sends the email from the main PC's email account, or opens WhatsApp with the message ready. After a WhatsApp message, a text from the shop phone or a call, press the matching button to record it. See <a href="notifications.html">Telling customers</a>.</li>
+<li><b>History:</b> at the bottom. Click it to open the last ten changes, who made them and when; <span class="ui">Show all</span> lists every one.</li>
+</ul>
+
+<h2 id="saving">How changes are saved</h2>
+<p>There is no Save button for the whole ticket: each change is saved to the data folder the moment you press its button, and it is in Bookr straight away.</p>
+<ul>
+<li><b>Everyone sees it:</b> Bookr's own window, its ticket list and every other browser and phone update by themselves within a few seconds.</li>
+<li><b>Two people at once:</b> if the ticket changes on another computer while you are typing on its page, the page doesn't reload under you. It shows <i>This ticket has been changed on another computer</i>; finish what you are typing, then click <span class="ui">Reload it</span>. If someone has the ticket open in Bookr while you add a note, saving it in Bookr keeps your note: Bookr only saves the boxes changed in its window.</li>
+<li><b>The website:</b> when <a href="setup.html#weblink">WebLink</a> uploads automatically, each change uploads the files again, so the repair status on your website follows.</li>
+<li><b>History:</b> every change goes in the ticket's history with the technician's name.</li>
+</ul>
+
+<h2 id="bookr-only">What stays in Bookr</h2>
+<p>The network ticket view is for working on repairs. These are done at the main PC, in Bookr: booking in a new repair, taking payment and closing tickets, deleting tickets, counter sales and lay-bys, quotations, stock and stock orders, accounts and invoices, reports, and Setup.</p>
+
+<h2 id="phones">Phones and tablets</h2>
+<p>The view works in the web browser of any phone or tablet on the shop's Wi-Fi. On a narrow screen the counters sit two by two, each ticket in the list shows as a card, and the forms fill the width. For Android phones and tablets there is also the <a href="phone-app.html">Bookr app</a>, which finds Bookr by itself and notifies technicians about new repairs.</p>
+
+<h2 id="safety">Keeping it safe</h2>
+<ul>
+<li><b>Always set a password.</b> Anyone who can reach the address can read the customers' details and device passwords without one.</li>
+<li><b>Keep it inside the shop.</b> The view is for the shop's own network. Don't forward its port on your router to reach it from home: the pages aren't encrypted, so they shouldn't cross the internet.</li>
+<li><b>Guest Wi-Fi:</b> if customers use your Wi-Fi, give them a guest network that can't reach your PCs. Most routers have one.</li>
+<li><b>Allow Bookr on private networks only</b> when Windows asks about the firewall, and make sure Windows treats the shop network as private.</li>
+</ul>
+
+<h2 id="problems">If it doesn't work</h2>
+<ul>
+<li><b>The page won't open:</b> check Bookr is open on the main PC, and the status bar shows <span class="ui">Network view:</span> with an address. Type that exact address, including the <code>:8080</code>. The other PC has to be on the same network, not a guest Wi-Fi or mobile data.</li>
+<li><b>It opens on the main PC but not the others:</b> Windows Firewall is blocking Bookr. Open <span class="ui">Windows Security &gt; Firewall &amp; network protection &gt; Allow an app through firewall</span>, and tick Bookr for <b>Private</b>.</li>
+<li><b>The status bar says the port is in use:</b> another program has it. Choose another port, such as 8081, in <span class="ui">Setup &gt; Network ticket view</span>, and use the new address.</li>
+<li><b>It worked yesterday but not today:</b> the main PC's address may have changed. Check the status bar for the new one, and see <i>Turning it on</i> above for keeping it the same.</li>
+<li><b>The password is refused:</b> it is the network ticket view's password, not the setup password. To change it, open <span class="ui">Setup &gt; Network ticket view</span> on the main PC.</li>
+</ul>
+
+<div class="pager"><a class="prev" href="quotations.html">&larr; Quotations</a> <a class="next" href="phone-app.html">Phone app &rarr;</a></div>
+<div class="foot">Bookr 0.25.1</div>
+  </div>
+</div>
+<script type="text/javascript" src="search-index.js"></script>
+<script type="text/javascript" src="search.js"></script>
+</body>
+</html>

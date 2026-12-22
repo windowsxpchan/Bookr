@@ -1,63 +1,80 @@
-<!--phone-app.html|Phone app|The Bookr app for Android puts the tickets in technicians' pockets, and tells them about new repairs.-->
-<p>The Bookr app is a companion to Bookr on the main PC. Technicians use it at the bench to look up tickets, add notes, change the status, add charges and tell customers their repair is ready. It also notifies them as soon as a repair is booked in, and reminds them about jobs that have been In progress for too long. It needs Android 8 or later, and works on phones and tablets.</p>
-<div class="note">The app works through the <a href="setup.html#network">network ticket view</a>, so turn that on in Bookr first. The phone has to be on the shop's Wi-Fi, the same network as the main PC.</div>
+<!--network.html|Network ticket view|Technicians at their own PCs, laptops and tablets work on the tickets in a web browser, with nothing to install.-->
+<p>The network ticket view puts Bookr's tickets on every PC, laptop and tablet in the shop. Technicians open it in a web browser at their bench: they see the same tickets as the front desk, add notes, change the status, add parts and labour, and tell customers their repair is ready. There is nothing to install on their machines, and nothing to share: Bookr on the main PC does the work and saves every change to the data folder, as if it were made in Bookr itself.</p>
+<div class="figure"><img src="img/network-list.png" alt="The ticket list in the network view, with the counters above it"><div class="caption">The ticket list in a technician's web browser, with the counters at the top.</div></div>
+<div class="note">Keep Bookr open on the main PC while the others use it. When Bookr closes, the network ticket view stops.</div>
 
-<h2 id="install">Installing the app</h2>
+<h2>Turning it on</h2>
 <ol>
-<li>In Bookr on the main PC, open <span class="ui">Setup &gt; Network ticket view</span>, tick it, and choose a password. Bookr shows the address the app will use, such as <code>192.168.1.20:8080</code>.</li>
-<li>Copy <code>Bookr-android.apk</code> from the <a href="getting-started.html">download</a> to the phone (or download it on the phone from the releases page) and open it. The first time, Android asks you to allow installing apps from that source.</li>
-<li>Open Bookr on the phone. It looks for Bookr on the shop's Wi-Fi and fills in the address by itself. If it can't find it, press <span class="ui">Find Bookr on this Wi-Fi</span> again, or type the address Bookr showed.</li>
-<li>Type the network ticket view's password, and <span class="ui">Your name</span>: it is stamped on the notes you add.</li>
-<li>Press <span class="ui">Save and connect</span>, and allow notifications when Android asks.</li>
-<li>Press <span class="ui">Let Bookr run in the background</span> and allow it, so Android doesn't stop the checks while the phone is idle.</li>
+<li>On the main PC, open <span class="ui">Setup &gt; Network ticket view</span>.</li>
+<li>Tick <span class="ui">Turn on the network ticket view</span>. Leave the port at 8080 unless another program uses it.</li>
+<li>Give a password of 4 to 64 characters, so only your staff can get in. With no password, anyone on the shop network can read and change the tickets.</li>
+<li>Press <span class="ui">Save</span>. Bookr shows the address to type on the other PCs, such as <code>http://192.168.1.20:8080/</code>.</li>
+<li>The first time, Windows may ask whether to let Bookr through the firewall: allow it on <b>private networks</b>.</li>
 </ol>
-<p>Each technician sets up their own phone with their own name. Google Play Protect may offer to scan the app the first time, because it doesn't come from the Play Store.</p>
+<p>The address is always at the bottom of Bookr's main window, in the status bar, after <span class="ui">Network view:</span>. The number in it is the main PC's address on the shop network. Most routers give a PC the same address every day, but some change it after a restart: if the other PCs stop connecting, check the status bar for the new address. Your router's settings can usually reserve the address for the main PC, so it never changes.</p>
+<p>To change the password or the port, or turn the view off, open <span class="ui">Setup &gt; Network ticket view</span> again. Leave the password box as it is to keep the old one.</p>
+
+<h2>Logging on</h2>
+<p>On another PC, open a web browser (Edge, Chrome, Firefox or Safari) and type the address. Bookr asks for two things:</p>
+<ul>
+<li><b>The password</b> of the network ticket view, set above. It is not the setup password.</li>
+<li><b>Your name</b>, such as <i>Sam</i>. It is stamped on the notes you add, for example <code>2026-12-13 14:32 Sam: Battery ordered</code>, and on every change in the <a href="tickets.html#history">ticket history</a> as <i>Sam (network)</i>. The browser remembers it next time.</li>
+</ul>
+<p>A technician stays logged on for the working day: after 12 hours without using it, the view asks for the password again. <span class="ui">Log off</span> at the top right logs off straight away, for example on a shared laptop. Add the address to the browser's bookmarks or favourites, so it's one click away.</p>
 
 <h2 id="list">The ticket list</h2>
-<p>The app opens on the open tickets, newest first. Each shows its number, the customer, the item and fault, and its status: blue tickets are still being worked on, green ones are complete, and red ones aren't going ahead ("Beyond Economical Repair" or "Estimate declined").</p>
+<p>The view opens on the open tickets, newest first.</p>
 <ul>
-<li><b>Search</b> at the top finds a ticket by number, customer, item or fault.</li>
-<li><b>Filters</b>: <span class="ui">All open</span>, <span class="ui">In progress</span>, <span class="ui">Pending</span> and <span class="ui">Completed</span>.</li>
-<li><b>Refresh</b>: pull the list down. It also refreshes itself every 15 seconds.</li>
-<li><b>Tablets</b>: turned sideways, or on a tablet, the list shows two or three columns.</li>
+<li><b>Counters:</b> at the top, the same four as on Bookr's home screen: <span class="ui">Open tickets</span>, <span class="ui">Booked in today</span>, <span class="ui">Completed today</span> and <span class="ui">Last ticket booked at</span>, with the day and ticket number under the time. Click a counter to see those tickets, or the last one to open that ticket.</li>
+<li><b>Tabs:</b> <span class="ui">Open</span>, <span class="ui">Pending</span> (work not complete), <span class="ui">Completed</span> (waiting for collection) and <span class="ui">All tickets</span>, which includes closed ones.</li>
+<li><b>Colours:</b> as in Bookr. Pending tickets are blue, completed ones green, ones not going ahead (estimate declined, or beyond economical repair) red, and closed ones grey.</li>
+<li><b>Search:</b> type a ticket number, part of the customer's name, their phone number, the device's make, model or serial number, or words from the fault or notes, and press <span class="ui">Find</span>. <span class="ui">Clear</span> shows the whole list again.</li>
 </ul>
-<p><span class="ui">Settings</span> and <span class="ui">Check for app updates</span> are in the menu at the top right.</p>
-
-<h2 id="scan">Scanning a booking slip</h2>
-<p>To open a customer's ticket fast, press the round scan button in the bottom right of the list and point the camera at the barcode on their <a href="printing.html">booking slip</a>. Hold the slip steady inside the box. The app reads the barcode twice before it opens the ticket, so a misread never opens the wrong one. The <span class="ui">Light</span> button turns on the torch in a dim workshop. The first time, the phone asks to let Bookr use the camera.</p>
+<p>Click a ticket to open it. The list keeps itself up to date: when anyone changes a ticket, here, in Bookr or in the phone app, it updates within a few seconds, without pressing anything.</p>
 
 <h2 id="ticket">Working on a ticket</h2>
-<p>Tap a ticket to open it. The page is the same as the network ticket view's, so a technician can:</p>
+<div class="figure"><img src="img/network-view.png" alt="A ticket in the network view"><div class="caption">A ticket in the network view.</div></div>
+<p>A ticket shows the customer and their contact number, the device, its password or PIN, the fault, the estimate and the charges so far, with these to work with:</p>
 <ul>
-<li>add notes, and edit or delete them;</li>
-<li>change the status, and mark the work complete;</li>
-<li>record the customer's answer to the estimate, and fill in the booking-in checklist if it is on;</li>
-<li>edit the ticket's details: the device, its password, the fault, the estimated cost and when it's due;</li>
-<li>edit the customer's name, number and email;</li>
-<li>add or remove charges: parts, stock items and labour;</li>
-<li>notify the customer. Calls, texts, WhatsApp and email open in the phone's own apps.</li>
+<li><b>Status:</b> <span class="ui">Mark work complete</span> ticks the work as complete and sets the status to Work complete. To set any other status, choose it in the list and press <span class="ui">Set</span>.</li>
+<li><b>Notes:</b> type in the box and press <span class="ui">Add note</span>; the note is stamped with the date, time and your name. Each note has <span class="ui">Edit</span> and <span class="ui">Delete</span> buttons. A note that runs over several lines stays one note.</li>
+<li><b>Edit details:</b> the manufacturer, model, serial number, password or PIN, fault, work required, estimated cost, collection date and time, and priority.</li>
+<li><b>Edit customer:</b> the customer's name, contact number and email, for example when they have a new number. The change is to the customer, so it shows on all their tickets; the page warns when they have others.</li>
+<li><b>Estimate approval:</b> shows the customer's answer to the estimate. Press <span class="ui">Record answer</span> to enter or change it.</li>
+<li><b>Booking-in checklist:</b> when the checklist is turned on in Bookr, fill it in or change it here.</li>
+<li><b>Charges:</b> press <span class="ui">Add charge</span> to add a part (description, quantity, price), a stock item by its number or name (taken out of stock, at its own price unless you give one), fixed labour, or hourly labour (time such as 1:30, at the shop's rate unless you give one). The &times; button removes a line, putting a stock item back in stock.</li>
+<li><b>Notify customer:</b> sends the email from the main PC's email account, or opens WhatsApp with the message ready. After a WhatsApp message, a text from the shop phone or a call, press the matching button to record it. See <a href="notifications.html">Telling customers</a>.</li>
+<li><b>History:</b> at the bottom. Click it to open the last ten changes, who made them and when; <span class="ui">Show all</span> lists every one.</li>
 </ul>
-<p>Every change is saved on the main PC straight away, as if it were made in Bookr, and the shop website's repair status follows when automatic WebLink upload is on. Taking payment and closing tickets are done in Bookr itself.</p>
 
-<h2 id="notifications">Notifications</h2>
+<h2 id="saving">How changes are saved</h2>
+<p>There is no Save button for the whole ticket: each change is saved to the data folder the moment you press its button, and it is in Bookr straight away.</p>
 <ul>
-<li><b>New repairs</b>: as soon as a ticket is booked in, for example <code>New repair 00000005: Won't charge (Grace Hopper)</code>. A priority ticket says <code>Priority repair</code>.</li>
-<li><b>Repairs still In progress</b>: when a ticket has been In progress for an hour, and again every hour until its status changes or the work is marked complete. A new ticket counts from when it was booked in; one changed back to In progress counts from then.</li>
+<li><b>Everyone sees it:</b> Bookr's own window, its ticket list and every other browser and phone update by themselves within a few seconds.</li>
+<li><b>Two people at once:</b> if the ticket changes on another computer while you are typing on its page, the page doesn't reload under you. It shows <i>This ticket has been changed on another computer</i>; finish what you are typing, then click <span class="ui">Reload it</span>. If someone has the ticket open in Bookr while you add a note, saving it in Bookr keeps your note: Bookr only saves the boxes changed in its window.</li>
+<li><b>The website:</b> when <a href="setup.html#weblink">WebLink</a> uploads automatically, each change uploads the files again, so the repair status on your website follows.</li>
+<li><b>History:</b> every change goes in the ticket's history with the technician's name.</li>
 </ul>
-<p>Tap a notification to open that ticket. In the app's <span class="ui">Settings</span> you can turn either kind off, and change <span class="ui">Remind after, and then every (minutes)</span> from 60 to anything between 1 and 1440 minutes.</p>
-<p>The phone checks Bookr every 30 seconds while it is on the shop's Wi-Fi, and shows a quiet notification saying how many tickets are open. Away from the shop it can't reach Bookr, and waits until it can. If the main PC's address changes, the app finds Bookr again by itself.</p>
 
-<h2 id="app-language">Language</h2>
-<p>The app follows the phone's language: English, Deutsch, Español, Français, Italiano, Português, Polski, Nederlands or Türkçe. On Android 13 or later you can give the app a language of its own in the phone's <span class="ui">Settings &gt; Apps &gt; Bookr &gt; Language</span>. Ticket notes and other text typed in Bookr show as they were written.</p>
+<h2 id="bookr-only">What stays in Bookr</h2>
+<p>The network ticket view is for working on repairs. These are done at the main PC, in Bookr: booking in a new repair, taking payment and closing tickets, deleting tickets, counter sales and lay-bys, quotations, stock and stock orders, accounts and invoices, reports, and Setup.</p>
 
-<h2 id="app-updates">Updating the app</h2>
-<p>Each time the app opens it checks GitHub for a newer release. If there is one it asks <span class="ui">Update the Bookr app?</span>. Press <span class="ui">Update</span> and it downloads the new app, checks it, and hands it to Android, which asks you to confirm. Android may first ask you to allow Bookr to install apps. To check by hand, use <span class="ui">Check for app updates</span> in the menu. Your settings are kept.</p>
-<p>Phones only accept an update signed with the same key as the app they have. If the key has changed, the app says <span class="ui">This update has to be installed by hand</span>. Note the app's settings, download <code>Bookr-android.apk</code> from the <a href="https://github.com/windowsxpchan/Bookr/releases/latest">releases page</a>, uninstall the old app, then open the download to install the new one. Moving from version 0.22 or earlier to 0.23 needs this once; those older versions only show Android's own error.</p>
+<h2 id="phones">Phones and tablets</h2>
+<p>The view works in the web browser of any phone or tablet on the shop's Wi-Fi. On a narrow screen the counters sit two by two, each ticket in the list shows as a card, and the forms fill the width. For Android phones and tablets there is also the <a href="phone-app.html">Bookr app</a>, which finds Bookr by itself and notifies technicians about new repairs.</p>
 
-<h2 id="app-problems">When the app can't connect</h2>
+<h2 id="safety">Keeping it safe</h2>
 <ul>
-<li><b>It can't find Bookr</b>: check Bookr is running on the main PC with the network ticket view turned on, and the phone is on the shop's Wi-Fi, not mobile data or a guest network. Then type the address Bookr shows under <span class="ui">Setup &gt; Network ticket view</span>.</li>
-<li><b>It found Bookr but won't log on</b>: the password is the network ticket view's password, set in Bookr, not the setup password.</li>
-<li><b>Other PCs can't connect either</b>: Windows Firewall on the main PC may be blocking Bookr. Allow Bookr on private networks.</li>
-<li><b>Notifications stop when the phone is idle</b>: press <span class="ui">Let Bookr run in the background</span> in the app's settings, and allow it. Some phones also need Bookr's battery setting changed to <i>Unrestricted</i>.</li>
+<li><b>Always set a password.</b> Anyone who can reach the address can read the customers' details and device passwords without one.</li>
+<li><b>Keep it inside the shop.</b> The view is for the shop's own network. Don't forward its port on your router to reach it from home: the pages aren't encrypted, so they shouldn't cross the internet.</li>
+<li><b>Guest Wi-Fi:</b> if customers use your Wi-Fi, give them a guest network that can't reach your PCs. Most routers have one.</li>
+<li><b>Allow Bookr on private networks only</b> when Windows asks about the firewall, and make sure Windows treats the shop network as private.</li>
+</ul>
+
+<h2 id="problems">If it doesn't work</h2>
+<ul>
+<li><b>The page won't open:</b> check Bookr is open on the main PC, and the status bar shows <span class="ui">Network view:</span> with an address. Type that exact address, including the <code>:8080</code>. The other PC has to be on the same network, not a guest Wi-Fi or mobile data.</li>
+<li><b>It opens on the main PC but not the others:</b> Windows Firewall is blocking Bookr. Open <span class="ui">Windows Security &gt; Firewall &amp; network protection &gt; Allow an app through firewall</span>, and tick Bookr for <b>Private</b>.</li>
+<li><b>The status bar says the port is in use:</b> another program has it. Choose another port, such as 8081, in <span class="ui">Setup &gt; Network ticket view</span>, and use the new address.</li>
+<li><b>It worked yesterday but not today:</b> the main PC's address may have changed. Check the status bar for the new one, and see <i>Turning it on</i> above for keeping it the same.</li>
+<li><b>The password is refused:</b> it is the network ticket view's password, not the setup password. To change it, open <span class="ui">Setup &gt; Network ticket view</span> on the main PC.</li>
 </ul>
