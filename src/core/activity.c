@@ -781,3 +781,46 @@ void wt_activity_text(const wt_activity *a, const wt_settings *s, char *out, siz
     if (l >= 2 && strcmp(out + l - 2, ", ") == 0)
         out[l - 2] = '\0';
 }
+
+/* ------------------------------------------------------------- counters */
+
+bool wt_ticket_booked_later(const wt_ticket *a, const wt_ticket *b)
+{
+    int c = wt_date_compare(a->received, b->received);
+    if (c != 0)
+        return c > 0;
+    if (a->received_time != b->received_time)
+        return a->received_time > b->received_time;
+    return strcmp(a->number, b->number) > 0;
+}
+
+void wt_ticket_counts_get(const wt_db *db, const char *dir, wt_date today, wt_ticket_counts *out)
+{
+    memset(out, 0, sizeof *out);
+    for (size_t i = 0; i < db->ntickets; i++) {
+        const wt_ticket *t = &db->tickets[i];
+        if (t->sale)
+            continue;
+        out->open += !t->closed;
+        out->booked_today += wt_date_compare(t->received, today) == 0;
+        if (!out->last || wt_ticket_booked_later(t, out->last))
+            out->last = t;
+    }
+    wt_activity *log = NULL;
+    size_t n = 0;
+    if (wt_activity_load(dir, NULL, &log, &n) != WT_OK)
+        return;
+    for (size_t i = 0; i < db->ntickets; i++) {
+        const wt_ticket *t = &db->tickets[i];
+        if (!t->completed || t->sale)
+            continue;
+        for (size_t j = n; j-- > 0;) { /* newest first: the last time it was ticked */
+            const wt_activity *a = &log[j];
+            if (strcmp(a->ticket, t->number) != 0 || strcmp(a->field, "completed") != 0)
+                continue;
+            out->completed_today += strcmp(a->new_value, "yes") == 0 && wt_date_compare(a->date, today) == 0;
+            break;
+        }
+    }
+    wt_activity_free(log, n);
+}

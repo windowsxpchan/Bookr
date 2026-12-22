@@ -89,6 +89,16 @@ const char *const lan_css[] = {
     "table.list tr.row:hover td{background:#3a3a50}"
     "table.list td a{color:#f0f0f0;font-weight:600;text-decoration:none}"
     "table.list .n{text-align:right;white-space:nowrap}table.list .nw{white-space:nowrap}"
+    /* the counters above the list: four in a row, two on phones */
+    ".stats{overflow:hidden;margin:0 -6px 14px}.stats .s{float:left;width:25%;padding:0 6px}"
+    ".stat{display:block;background:#2b2b2b;border:1px solid #444;border-left:4px solid #7878e4;"
+    "border-radius:6px;padding:10px 14px;color:#f0f0f0;text-decoration:none;min-height:86px}"
+    "a.stat:hover{background:#333}.stat.yellow{border-left-color:#e8e470}"
+    ".stat.green{border-left-color:#70c880}.stat.red{border-left-color:#ec7474}"
+    ".stat b{display:block;font-size:28px;line-height:1.25;font-weight:600}"
+    ".stat span{display:block;color:#969696;font-size:13px}"
+    ".stat i{display:block;font-style:normal;color:#969696;font-size:12px;margin-top:2px}"
+    ".stat i em{font-style:normal}"
     ".empty{padding:28px;text-align:center;color:#969696}"
     ".badge{display:inline-block;padding:3px 11px;border-radius:12px;font-size:13px;"
     "font-weight:600;vertical-align:middle;margin-left:10px;background:#7878e4;color:#141414;"
@@ -162,6 +172,7 @@ const char *const lan_css[] = {
     ".head h1{float:none;line-height:1.3;margin:0 0 8px}.head .acts{float:none}.acts>*,.acts>form.inline{margin:0 6px 6px 0}"
     ".tools form{float:none;display:flex;gap:6px}.tools form input{flex:1;min-width:0}.tools .keys{float:none;display:block}.key{margin-left:0}.key~.key{margin-left:10px}"
     ".card{padding:12px}table.info th{width:auto;max-width:40%;white-space:normal}"
+    ".stats .s{width:50%;margin-bottom:12px}.stats{margin-bottom:2px}.stat{min-height:0}"
     "table.info.form th,table.info.form td{display:block;width:auto;max-width:none;padding:2px 0}table.info.form th{padding-top:10px}"
     "table.info.form td input[type=text]{max-width:none}"
     "input,select,textarea{font-size:16px}"
@@ -574,6 +585,38 @@ static bool contains(const char *hay, const char *q)
     return false;
 }
 
+/* The home screen's four counters, above the ticket list. Each opens what it
+ * counts: the open tickets, today's (in the list, newest first), the completed
+ * ones, or the ticket booked in last. */
+static void counters(lan_req *r, const wt_db *db)
+{
+    wt_date today = wt_date_today();
+    wt_ticket_counts tc;
+    wt_ticket_counts_get(db, db->dir, today, &tc);
+    out(r, "<div class=\"stats\">"
+           "<div class=\"s\"><a class=\"stat blue\" href=\"/tickets\"><b>%d</b><span>Open tickets</span></a></div>"
+           "<div class=\"s\"><a class=\"stat yellow\" href=\"/tickets\"><b>%d</b><span>Booked in today</span></a></div>"
+           "<div class=\"s\"><a class=\"stat green\" href=\"/tickets?show=done\"><b>%d</b><span>Completed today</span></a></div>",
+        tc.open, tc.booked_today, tc.completed_today);
+    const wt_ticket *t = tc.last;
+    if (!t) {
+        out(r, "<div class=\"s\"><div class=\"stat red\"><b>&mdash;</b><span>Last ticket booked at</span></div></div></div>");
+        return;
+    }
+    char day[24], tm[6] = "";
+    if (wt_date_compare(t->received, today) == 0)
+        WT_SET(day, "Today");
+    else if (wt_date_compare(t->received, wt_date_add_days(today, -1)) == 0)
+        WT_SET(day, "Yesterday");
+    else
+        wt_date_format_short(t->received, db->settings.date_order, day);
+    if (t->received_time >= 0)
+        wt_time_format(t->received_time, tm);
+    out(r, "<div class=\"s\"><a class=\"stat red\" href=\"/ticket?no=%s\"><b>%s</b><span>Last ticket booked at</span>"
+           "<i>%s#%s</i></a></div></div>",
+        t->number, tm[0] ? tm : day, tm[0] ? F("<em>%s</em> &middot; ", day) : "", t->number);
+}
+
 static void route_tickets(lan_req *r)
 {
     wt_db db;
@@ -588,6 +631,7 @@ static void route_tickets(lan_req *r)
         all_digits = all_digits && *p >= '0' && *p <= '9';
 
     page_begin(r, &db, "Tickets", show);
+    counters(r, &db);
     static const char *const titles[][2] = {{"open", "Open tickets"},
                                             {"pending", "Pending tickets (work not complete)"},
                                             {"done", "Completed, waiting for collection"},

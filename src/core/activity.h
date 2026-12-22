@@ -47,6 +47,18 @@ void wtp_activity_free(wt_db *db);
 wt_status wt_activity_load(const char *dir, const char *ticket, wt_activity **out, size_t *n);
 void wt_activity_free(wt_activity *list, size_t n);
 
+/* The home screen's and network view's counters, for the day given: open
+ * tickets, tickets booked in that day, tickets whose work was marked complete
+ * that day (by the log; still complete now), and the ticket booked in last
+ * (NULL when there are none). Sales are left out. */
+typedef struct {
+    int open, booked_today, completed_today;
+    const wt_ticket *last;
+} wt_ticket_counts;
+void wt_ticket_counts_get(const wt_db *db, const char *dir, wt_date today, wt_ticket_counts *out);
+/* a was booked in after b (by date, then time, then number) */
+bool wt_ticket_booked_later(const wt_ticket *a, const wt_ticket *b);
+
 /* One line in words, in the language in use: "Status: Waiting for parts ->
  * Work complete", "Note added: ...". */
 void wt_activity_text(const wt_activity *a, const wt_settings *s, char *out, size_t size);

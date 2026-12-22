@@ -1909,6 +1909,57 @@ static void activity_lines(const char *ticket, wt_settings *s, char *out, size_t
     wt_activity_free(a, n);
 }
 
+static void test_ticket_counts(void)
+{
+    make_tmp_dir("counts");
+    CHECK(wt_db_init_dir(g_tmp) == WT_OK);
+    wt_db db;
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    wt_ticket_counts tc;
+    wt_ticket_counts_get(&db, g_tmp, wt_date_today(), &tc);
+    CHECK(tc.open == 0 && tc.booked_today == 0 && tc.completed_today == 0 && !tc.last);
+    wt_customer c = {0};
+    WT_SET(c.name, "Ada Lovelace");
+    CHECK(wt_db_add_customer(&db, &c) == WT_OK);
+    wt_date today = wt_date_today();
+    wt_ticket t;
+    wt_ticket_init(&t); /* booked in yesterday, still open */
+    t.customer_no = c.number;
+    t.received = wt_date_add_days(today, -1);
+    WT_SET(t.description, "Screen");
+    CHECK(wt_db_add_ticket(&db, &t) == WT_OK);
+    wt_ticket_init(&t); /* booked in today */
+    t.customer_no = c.number;
+    t.received = today;
+    WT_SET(t.description, "Screen");
+    CHECK(wt_db_add_ticket(&db, &t) == WT_OK);
+    char no[WT_TICKET_NO_LEN + 1];
+    memcpy(no, t.number, sizeof no);
+    wt_ticket_init(&t); /* a counter sale: not counted */
+    t.customer_no = c.number;
+    t.received = today;
+    WT_SET(t.description, "Screen");
+    t.sale = true;
+    CHECK(wt_db_add_ticket(&db, &t) == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_ticket_counts_get(&db, g_tmp, today, &tc);
+    CHECK(tc.open == 2 && tc.booked_today == 1 && tc.completed_today == 0);
+    CHECK(tc.last && strcmp(tc.last->number, no) == 0);
+    wt_db_close(&db);
+
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    wt_ticket *p = wt_db_ticket(&db, no);
+    p->completed = true;
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_ticket_counts_get(&db, g_tmp, today, &tc);
+    CHECK(tc.open == 2 && tc.completed_today == 1);
+    /* the log says today: another day counts none */
+    wt_ticket_counts_get(&db, g_tmp, wt_date_add_days(today, 1), &tc);
+    CHECK(tc.completed_today == 0 && tc.booked_today == 0);
+    wt_db_close(&db);
+    cleanup_tmp_dir();
+}
+
 static void test_activity(void)
 {
     make_tmp_dir("act");
@@ -3253,6 +3304,7 @@ int main(void)
     test_reset();
     test_remove_ticket();
     test_activity();
+    test_ticket_counts();
     test_estimate();
     test_booking();
     if (g_failures) {

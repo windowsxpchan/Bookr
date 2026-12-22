@@ -623,7 +623,9 @@ to open on the other PCs, such as `http://192.168.1.20:8080/`.
 
 From there they can:
 
-- see open, pending and completed tickets, and open one
+- see open, pending and completed tickets, and open one, with the home
+  screen's counters (open, booked in today, completed today, last booked in)
+  at the top
 - add, edit and delete notes (new ones are stamped with their name)
 - change the status and mark work complete
 - edit the ticket's details and the customer's name, number and email

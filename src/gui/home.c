@@ -115,59 +115,17 @@ static void make_fonts(void)
     H.f_tick = CreateFontIndirectW(&lf);
 }
 
-/* Tickets marked work complete today and still complete, from the ticket
- * history: tickets keep no completion date of their own. */
-static int completed_today(const wt_db *db, wt_date today)
-{
-    wt_activity *log = NULL;
-    size_t n = 0;
-    if (wt_activity_load(g_app.dir, NULL, &log, &n) != WT_OK)
-        return 0;
-    int count = 0;
-    for (size_t i = 0; i < db->ntickets; i++) {
-        const wt_ticket *t = &db->tickets[i];
-        if (!t->completed || t->sale)
-            continue;
-        for (size_t j = n; j-- > 0;) { /* newest first: the last time it was ticked */
-            const wt_activity *a = &log[j];
-            if (strcmp(a->ticket, t->number) != 0 || strcmp(a->field, "completed") != 0)
-                continue;
-            count += strcmp(a->new_value, "yes") == 0 && wt_date_compare(a->date, today) == 0;
-            break;
-        }
-    }
-    wt_activity_free(log, n);
-    return count;
-}
-
-static bool booked_later(const wt_ticket *a, const wt_ticket *b)
-{
-    int c = wt_date_compare(a->received, b->received);
-    if (c != 0)
-        return c > 0;
-    if (a->received_time != b->received_time)
-        return a->received_time > b->received_time;
-    return strcmp(a->number, b->number) > 0;
-}
-
+/* The counters' values (worked out in core, shared with the network view) */
 static void gather(void)
 {
     const wt_db *db = &g_app.snap;
     wt_date today = wt_date_today();
-    int open = 0, booked = 0;
-    const wt_ticket *last = NULL;
-    for (size_t i = 0; i < db->ntickets; i++) {
-        const wt_ticket *t = &db->tickets[i];
-        if (t->sale)
-            continue;
-        open += !t->closed;
-        booked += wt_date_compare(t->received, today) == 0;
-        if (!last || booked_later(t, last))
-            last = t;
-    }
-    swprintf(H.values[0], 24, L"%d", open);
-    swprintf(H.values[1], 24, L"%d", booked);
-    swprintf(H.values[2], 24, L"%d", completed_today(db, today));
+    wt_ticket_counts tc;
+    wt_ticket_counts_get(db, g_app.dir, today, &tc);
+    const wt_ticket *last = tc.last;
+    swprintf(H.values[0], 24, L"%d", tc.open);
+    swprintf(H.values[1], 24, L"%d", tc.booked_today);
+    swprintf(H.values[2], 24, L"%d", tc.completed_today);
 
     H.last_sub[0] = 0;
     H.last_number[0] = 0;
@@ -345,7 +303,7 @@ static void gather_rows(void)
         if (t->sale || t->closed)
             continue;
         int at = n;
-        while (at > 0 && booked_later(t, pick[at - 1]))
+        while (at > 0 && wt_ticket_booked_later(t, pick[at - 1]))
             at--;
         if (at >= MAXROWS)
             continue;
