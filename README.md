@@ -225,6 +225,12 @@ Bookr opens on a **home screen** of large buttons for the everyday jobs:
 | STOCK | Find, change, receive, add or remove stock items |
 | QUOTATIONS | Open, expired, declined or converted quotations |
 
+Above the buttons it greets you by the time of day with your shop name, and
+four **counters** show open tickets, tickets booked in today, tickets
+completed today and when the last ticket was booked in. On the right,
+**Latest tickets** lists the newest tickets still in the shop: click one to
+open it, or its ✓ to mark the work complete.
+
 The **toolbar** under the menu has the same jobs plus new quotation, stock
 orders, the scheduler, the time clock, account payment, invoice, service
 contracts, reports, settings and **Log on** (which reads **Log off** while

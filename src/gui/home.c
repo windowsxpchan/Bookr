@@ -1,9 +1,14 @@
-/* Bookr GUI - home screen: nine large coloured buttons for the everyday
- * jobs, with the shop name written large across the background, as the
- * original program opened. */
+/* Bookr GUI - home screen: a greeting and four counters across the top, then
+ * nine large coloured buttons for the everyday jobs, with the shop name
+ * written large across the background, as the original program opened. */
 #include "gui.h"
 
+#include "activity.h"
+#include "strutil.h"
+
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <wchar.h>
 
 typedef struct {
@@ -29,14 +34,499 @@ static const tile k_tiles[] = {
 };
 #define NTILES ((int)(sizeof k_tiles / sizeof k_tiles[0]))
 
+typedef struct {
+    const wchar_t *label;
+    COLORREF colour; /* the bar down its left side */
+} counter;
+
+static const counter k_counters[] = {
+    {TRW_NOOP(L"Open tickets"), BLUE},
+    {TRW_NOOP(L"Booked in today"), YELLOW},
+    {TRW_NOOP(L"Completed today"), RGB(112, 200, 128)},
+    {TRW_NOOP(L"Last ticket booked at"), RED},
+};
+#define NCOUNTERS ((int)(sizeof k_counters / sizeof k_counters[0]))
+
+#define MAXROWS 10
+
 static struct {
     HWND wnd;
     HWND buttons[NTILES];
-    HFONT tile_font;
+    HWND counters[NCOUNTERS];
+    HFONT tile_font, f_hello, f_date, f_label, f_big, f_small;
+    wchar_t values[NCOUNTERS][24];
+    HWND rows[MAXROWS], ticks[MAXROWS], all;
+    HFONT f_row, f_head, f_tick;
+    char row_no[MAXROWS][WT_TICKET_NO_LEN + 1]; /* the tickets in the panel, newest first */
+    int nrows;
+    RECT panel; /* empty when the window is too narrow for it */
+    int right;  /* where the counters end: the date lines up with it */
+    wchar_t last_sub[48];                  /* under the time: "Today  ·  #00000012" */
+    char last_number[WT_TICKET_NO_LEN + 1]; /* "" when there are no tickets */
 } H;
 
 /* 96-DPI sizes */
-enum { TILE_W = 190, TILE_H = 104, GAP = 14, MARGIN = 14, ROWS = (NTILES + 2) / 3 };
+enum {
+    TILE_W = 190, TILE_H = 104, GAP = 14, MARGIN = 14, ROWS = (NTILES + 2) / 3,
+    HELLO_H = 58,                    /* the greeting line */
+    COUNTER_H = 84, COUNTERS_MAX = 900,
+    TILES_TOP = MARGIN + HELLO_H + COUNTER_H + GAP,
+    PANEL_W = 360 /* narrowest */, PANEL_HEAD = 46, ROW_H = 58, TICK_W = 40, ALL_H = 40,
+};
+enum { ID_COUNTER = 0x7F20, ID_ROW = 0x7F30, ID_TICK = 0x7F40, ID_ALL = 0x7F50 };
+
+/* --------------------------------------------------------------- counters */
+
+static HFONT make_font(int pt, int weight)
+{
+    LOGFONTW lf = {0};
+    lf.lfHeight = -ui_scale(H.wnd, pt);
+    lf.lfWeight = weight;
+    lf.lfQuality = CLEARTYPE_QUALITY;
+    wcscpy(lf.lfFaceName, trw(L"Segoe UI"));
+    return CreateFontIndirectW(&lf);
+}
+
+static void free_fonts(void)
+{
+    HFONT *all[] = {&H.f_hello, &H.f_date, &H.f_label, &H.f_big, &H.f_small, &H.f_row, &H.f_head, &H.f_tick};
+    for (size_t i = 0; i < sizeof all / sizeof all[0]; i++) {
+        if (*all[i])
+            DeleteObject(*all[i]);
+        *all[i] = NULL;
+    }
+}
+
+static void make_fonts(void)
+{
+    free_fonts();
+    H.f_hello = make_font(28, FW_SEMIBOLD);
+    H.f_date = make_font(16, FW_NORMAL);
+    H.f_label = make_font(14, FW_NORMAL);
+    H.f_big = make_font(34, FW_SEMIBOLD);
+    H.f_small = make_font(13, FW_NORMAL);
+    H.f_row = make_font(15, FW_SEMIBOLD);
+    H.f_head = make_font(17, FW_SEMIBOLD);
+    LOGFONTW lf = {0};
+    lf.lfHeight = -ui_scale(H.wnd, 20);
+    lf.lfWeight = FW_BOLD;
+    lf.lfQuality = CLEARTYPE_QUALITY;
+    wcscpy(lf.lfFaceName, L"Segoe UI Symbol");
+    H.f_tick = CreateFontIndirectW(&lf);
+}
+
+/* Tickets marked work complete today and still complete, from the ticket
+ * history: tickets keep no completion date of their own. */
+static int completed_today(const wt_db *db, wt_date today)
+{
+    wt_activity *log = NULL;
+    size_t n = 0;
+    if (wt_activity_load(g_app.dir, NULL, &log, &n) != WT_OK)
+        return 0;
+    int count = 0;
+    for (size_t i = 0; i < db->ntickets; i++) {
+        const wt_ticket *t = &db->tickets[i];
+        if (!t->completed || t->sale)
+            continue;
+        for (size_t j = n; j-- > 0;) { /* newest first: the last time it was ticked */
+            const wt_activity *a = &log[j];
+            if (strcmp(a->ticket, t->number) != 0 || strcmp(a->field, "completed") != 0)
+                continue;
+            count += strcmp(a->new_value, "yes") == 0 && wt_date_compare(a->date, today) == 0;
+            break;
+        }
+    }
+    wt_activity_free(log, n);
+    return count;
+}
+
+static bool booked_later(const wt_ticket *a, const wt_ticket *b)
+{
+    int c = wt_date_compare(a->received, b->received);
+    if (c != 0)
+        return c > 0;
+    if (a->received_time != b->received_time)
+        return a->received_time > b->received_time;
+    return strcmp(a->number, b->number) > 0;
+}
+
+static void gather(void)
+{
+    const wt_db *db = &g_app.snap;
+    wt_date today = wt_date_today();
+    int open = 0, booked = 0;
+    const wt_ticket *last = NULL;
+    for (size_t i = 0; i < db->ntickets; i++) {
+        const wt_ticket *t = &db->tickets[i];
+        if (t->sale)
+            continue;
+        open += !t->closed;
+        booked += wt_date_compare(t->received, today) == 0;
+        if (!last || booked_later(t, last))
+            last = t;
+    }
+    swprintf(H.values[0], 24, L"%d", open);
+    swprintf(H.values[1], 24, L"%d", booked);
+    swprintf(H.values[2], 24, L"%d", completed_today(db, today));
+
+    H.last_sub[0] = 0;
+    H.last_number[0] = 0;
+    if (!last) {
+        wcscpy(H.values[3], L"\x2014");
+        return;
+    }
+    WT_SET(H.last_number, last->number);
+    char day[24], tm[6] = "";
+    if (wt_date_compare(last->received, today) == 0)
+        snprintf(day, sizeof day, "%s", TR("Today"));
+    else if (wt_date_compare(last->received, wt_date_add_days(today, -1)) == 0)
+        snprintf(day, sizeof day, "%s", TR("Yesterday"));
+    else
+        wt_date_format_short(last->received, db->settings.date_order, day);
+    if (last->received_time >= 0)
+        wt_time_format(last->received_time, tm);
+    wchar_t *wday = ui_wide(day), *wtm = ui_wide(tm);
+    if (tm[0]) {
+        swprintf(H.values[3], 24, L"%ls", wtm);
+        swprintf(H.last_sub, 48, L"%ls  \x00B7  #%hs", wday, last->number);
+    } else { /* booked with no time: the day in its place */
+        swprintf(H.values[3], 24, L"%ls", wday);
+        swprintf(H.last_sub, 48, L"#%hs", last->number);
+    }
+    free(wday);
+    free(wtm);
+}
+
+static COLORREF blend(COLORREF a, COLORREF b, int pct_b)
+{
+    return RGB((GetRValue(a) * (100 - pct_b) + GetRValue(b) * pct_b) / 100,
+               (GetGValue(a) * (100 - pct_b) + GetGValue(b) * pct_b) / 100,
+               (GetBValue(a) * (100 - pct_b) + GetBValue(b) * pct_b) / 100);
+}
+
+static void put_text(HDC dc, HFONT f, COLORREF c, const wchar_t *s, RECT r, UINT how)
+{
+    SelectObject(dc, f);
+    SetTextColor(dc, c);
+    DrawTextW(dc, s, -1, &r, how | DT_NOPREFIX | DT_SINGLELINE);
+}
+
+/* Wake again just after the clock turns to the next minute. */
+static void next_minute(void)
+{
+    SYSTEMTIME now;
+    GetLocalTime(&now);
+    UINT ms = (UINT)((60 - now.wSecond) * 1000 - now.wMilliseconds + 100);
+    SetTimer(H.wnd, 1, ms, NULL);
+}
+
+/* "Good evening" and today's date, above the counters */
+static void draw_hello(HDC dc, const RECT *rc)
+{
+    SYSTEMTIME now;
+    GetLocalTime(&now);
+    const char *name = g_app.snap.settings.shop_name;
+    char line[200];
+    snprintf(line, sizeof line,
+             now.wHour < 12 ? TR("Good morning, %s") : now.wHour < 18 ? TR("Good afternoon, %s") : TR("Good evening, %s"),
+             name[0] ? name : "Bookr");
+    wchar_t *hello = ui_wide(line);
+    int m = ui_scale(H.wnd, MARGIN);
+    RECT r = {m, m, H.right > m ? H.right : rc->right - m, ui_scale(H.wnd, MARGIN + HELLO_H) - ui_scale(H.wnd, 8)};
+    SetBkMode(dc, TRANSPARENT);
+    HFONT old = SelectObject(dc, H.f_hello);
+    put_text(dc, H.f_hello, theme_colour(TC_TEXT), hello, r, DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
+    free(hello);
+    wchar_t date[120] = L"", clock[40];
+    GetDateFormatW(LOCALE_USER_DEFAULT, DATE_LONGDATE, NULL, NULL, date, 80);
+    if (GetTimeFormatW(LOCALE_USER_DEFAULT, TIME_NOSECONDS, NULL, NULL, clock, 40)) {
+        size_t n = wcslen(date);
+        swprintf(date + n, 120 - n, L"%ls%ls", n ? L"  \x00B7  " : L"", clock);
+    }
+    if (date[0])
+        put_text(dc, H.f_date, theme_colour(TC_DIM), date, r, DT_RIGHT | DT_VCENTER);
+    SelectObject(dc, old);
+}
+
+static void draw_counter(const DRAWITEMSTRUCT *di)
+{
+    int i = (int)(di->CtlID - ID_COUNTER);
+    RECT r = di->rcItem;
+    int w = r.right - r.left, h = r.bottom - r.top;
+    HDC dc = CreateCompatibleDC(di->hDC);
+    HBITMAP bmp = CreateCompatibleBitmap(di->hDC, w, h);
+    HBITMAP old_bmp = SelectObject(dc, bmp);
+    HFONT old_font = SelectObject(dc, H.f_label);
+    bool pressed = di->itemState & ODS_SELECTED;
+
+    RECT box = {0, 0, w, h};
+    COLORREF panel = theme_colour(TC_PANEL), ink = theme_colour(TC_TEXT);
+    HBRUSH fill = CreateSolidBrush(blend(panel, ink, pressed ? 12 : 7));
+    FillRect(dc, &box, fill);
+    DeleteObject(fill);
+    HBRUSH edge = CreateSolidBrush(blend(panel, ink, 16));
+    FrameRect(dc, &box, edge);
+    DeleteObject(edge);
+    RECT bar = {0, 0, ui_scale(H.wnd, 5), h};
+    HBRUSH accent = CreateSolidBrush(k_counters[i].colour);
+    FillRect(dc, &bar, accent);
+    DeleteObject(accent);
+
+    SetBkMode(dc, TRANSPARENT);
+    int pad = ui_scale(H.wnd, 16);
+    RECT lab = {pad, ui_scale(H.wnd, 8), w - ui_scale(H.wnd, 8), ui_scale(H.wnd, 30)};
+    put_text(dc, H.f_label, theme_colour(TC_DIM), trw(k_counters[i].label), lab,
+             DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
+    bool sub = i == 3 && H.last_sub[0];
+    RECT big = {pad, ui_scale(H.wnd, 28), w - ui_scale(H.wnd, 8),
+                sub ? ui_scale(H.wnd, 64) : h - ui_scale(H.wnd, 6)};
+    put_text(dc, H.f_big, ink, H.values[i], big, DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
+    if (sub) {
+        RECT s = {pad, ui_scale(H.wnd, 60), w - ui_scale(H.wnd, 8), h - ui_scale(H.wnd, 4)};
+        put_text(dc, H.f_small, theme_colour(TC_DIM), H.last_sub, s,
+                 DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
+    }
+    if (di->itemState & ODS_FOCUS) {
+        RECT f = box;
+        InflateRect(&f, -ui_scale(H.wnd, 3), -ui_scale(H.wnd, 3));
+        DrawFocusRect(dc, &f);
+    }
+    BitBlt(di->hDC, r.left, r.top, w, h, dc, 0, 0, SRCCOPY);
+    SelectObject(dc, old_font);
+    SelectObject(dc, old_bmp);
+    DeleteObject(bmp);
+    DeleteDC(dc);
+}
+
+/* "Last ticket booked at": open that ticket */
+static void open_last(void)
+{
+    if (!H.last_number[0] || !wt_db_ticket(&g_app.snap, H.last_number))
+        return;
+    char number[WT_TICKET_NO_LEN + 1];
+    WT_SET(number, H.last_number);
+    if (dlg_ticket(g_app.main, number))
+        PostMessageW(g_app.main, WM_COMMAND, IDM_REFRESH_STATUS, 0);
+}
+
+
+/* ------------------------------------------------------- latest tickets */
+
+/* The newest tickets still in the shop, beside the buttons: click one to
+ * open it, or its tick to mark the work complete. */
+
+static void fill_rect(HDC dc, const RECT *r, COLORREF c)
+{
+    HBRUSH b = CreateSolidBrush(c);
+    FillRect(dc, r, b);
+    DeleteObject(b);
+}
+
+static void frame_rect(HDC dc, const RECT *r, COLORREF c)
+{
+    HBRUSH b = CreateSolidBrush(c);
+    FrameRect(dc, r, b);
+    DeleteObject(b);
+}
+
+static COLORREF card_colour(int pct)
+{
+    return blend(theme_colour(TC_PANEL), theme_colour(TC_TEXT), pct);
+}
+
+static void gather_rows(void)
+{
+    const wt_db *db = &g_app.snap;
+    const wt_ticket *pick[MAXROWS];
+    int n = 0;
+    /* keep the newest MAXROWS open tickets, newest first */
+    for (size_t i = 0; i < db->ntickets; i++) {
+        const wt_ticket *t = &db->tickets[i];
+        if (t->sale || t->closed)
+            continue;
+        int at = n;
+        while (at > 0 && booked_later(t, pick[at - 1]))
+            at--;
+        if (at >= MAXROWS)
+            continue;
+        if (n < MAXROWS)
+            n++;
+        for (int j = n - 1; j > at; j--)
+            pick[j] = pick[j - 1];
+        pick[at] = t;
+    }
+    H.nrows = n;
+    for (int i = 0; i < n; i++)
+        WT_SET(H.row_no[i], pick[i]->number);
+}
+
+static const wt_ticket *row_ticket(int i)
+{
+    return i < H.nrows ? wt_db_ticket(&g_app.snap, H.row_no[i]) : NULL;
+}
+
+static void draw_row(const DRAWITEMSTRUCT *di, int i)
+{
+    RECT r = di->rcItem;
+    int w = r.right - r.left, h = r.bottom - r.top;
+    HDC dc = CreateCompatibleDC(di->hDC);
+    HBITMAP bmp = CreateCompatibleBitmap(di->hDC, w, h);
+    HBITMAP old_bmp = SelectObject(dc, bmp);
+    HFONT old_font = SelectObject(dc, H.f_row);
+    RECT box = {0, 0, w, h};
+    bool pressed = di->itemState & ODS_SELECTED;
+    fill_rect(dc, &box, card_colour(pressed ? 13 : 7));
+    SetBkMode(dc, TRANSPARENT);
+
+    const wt_ticket *t = row_ticket(i);
+    if (t) {
+        int pad = ui_scale(H.wnd, 14);
+        /* the status, in a box at the right */
+        const char *status = t->status[0] ? t->status : t->completed ? "Work complete" : "In progress";
+        wchar_t *ws = ui_wide(TR(status));
+        COLORREF pc = wt_ticket_stopped(t) ? theme_colour(TC_STOPPED)
+                      : t->completed       ? theme_colour(TC_COMPLETED)
+                                           : theme_colour(TC_PENDING);
+        SelectObject(dc, H.f_small);
+        RECT calc = {0, 0, 0, 0};
+        DrawTextW(dc, ws, -1, &calc, DT_CALCRECT | DT_SINGLELINE | DT_NOPREFIX);
+        int pw = calc.right + ui_scale(H.wnd, 14), ph = ui_scale(H.wnd, 22);
+        if (pw > w / 2)
+            pw = w / 2;
+        RECT pill = {w - pad - pw + ui_scale(H.wnd, 6), (h - ph) / 2, w - ui_scale(H.wnd, 8),
+                     (h + ph) / 2};
+        fill_rect(dc, &pill, blend(card_colour(7), pc, 35));
+        put_text(dc, H.f_small, theme_colour(TC_TEXT), ws, pill,
+                 DT_CENTER | DT_VCENTER | DT_END_ELLIPSIS);
+        free(ws);
+
+        const wt_customer *c = wt_db_customer(&g_app.snap, t->customer_no);
+        char line1[160], line2[120];
+        snprintf(line1, sizeof line1, "#%s  %s", t->number, c ? c->name : TR("Walk-in"));
+        if (t->manufacturer[0] || t->model[0])
+            snprintf(line2, sizeof line2, "%s %s", t->manufacturer, t->model);
+        else
+            snprintf(line2, sizeof line2, "%s", t->description);
+        wchar_t *w1 = ui_wide(line1), *w2 = ui_wide(line2);
+        RECT l1 = {pad, h / 2 - ui_scale(H.wnd, 21), pill.left - ui_scale(H.wnd, 8), h / 2};
+        put_text(dc, H.f_row, theme_colour(TC_TEXT), w1, l1, DT_LEFT | DT_BOTTOM | DT_END_ELLIPSIS);
+        RECT l2 = {pad, h / 2 + ui_scale(H.wnd, 1), pill.left - ui_scale(H.wnd, 8),
+                   h / 2 + ui_scale(H.wnd, 20)};
+        put_text(dc, H.f_small, theme_colour(TC_DIM), w2, l2, DT_LEFT | DT_TOP | DT_END_ELLIPSIS);
+        free(w1);
+        free(w2);
+        if (t->priority) { /* a red mark down the left edge */
+            RECT p = {0, ui_scale(H.wnd, 8), ui_scale(H.wnd, 4), h - ui_scale(H.wnd, 8)};
+            fill_rect(dc, &p, RED);
+        }
+    }
+    if (di->itemState & ODS_FOCUS) {
+        RECT f = box;
+        InflateRect(&f, -ui_scale(H.wnd, 2), -ui_scale(H.wnd, 2));
+        DrawFocusRect(dc, &f);
+    }
+    BitBlt(di->hDC, r.left, r.top, w, h, dc, 0, 0, SRCCOPY);
+    SelectObject(dc, old_font);
+    SelectObject(dc, old_bmp);
+    DeleteObject(bmp);
+    DeleteDC(dc);
+}
+
+/* the tick beside a row: hollow until the work is complete, then green */
+static void draw_tick(const DRAWITEMSTRUCT *di, int i)
+{
+    RECT r = di->rcItem;
+    HDC dc = di->hDC;
+    const wt_ticket *t = row_ticket(i);
+    bool done = t && t->completed;
+    bool pressed = di->itemState & ODS_SELECTED;
+    COLORREF green = theme_colour(TC_COMPLETED);
+    fill_rect(dc, &r, done ? green : card_colour(pressed ? 20 : 7));
+    frame_rect(dc, &r, done ? green : card_colour(30));
+    SetBkMode(dc, TRANSPARENT);
+    HFONT old = SelectObject(dc, H.f_tick);
+    put_text(dc, H.f_tick, done ? RGB(255, 255, 255) : pressed ? theme_colour(TC_TEXT) : theme_colour(TC_DIM),
+             L"\x2713", r, DT_CENTER | DT_VCENTER);
+    SelectObject(dc, old);
+    if (di->itemState & ODS_FOCUS) {
+        RECT f = r;
+        InflateRect(&f, -ui_scale(H.wnd, 3), -ui_scale(H.wnd, 3));
+        DrawFocusRect(dc, &f);
+    }
+}
+
+static void draw_all(const DRAWITEMSTRUCT *di)
+{
+    RECT r = di->rcItem;
+    fill_rect(di->hDC, &r, card_colour(di->itemState & ODS_SELECTED ? 13 : 4));
+    SetBkMode(di->hDC, TRANSPARENT);
+    wchar_t label[80];
+    swprintf(label, 80, L"%ls  \x2192", trw(L"View all tickets"));
+    HFONT old = SelectObject(di->hDC, H.f_row);
+    put_text(di->hDC, H.f_row, theme_colour(TC_ACCENT), label, r, DT_CENTER | DT_VCENTER);
+    SelectObject(di->hDC, old);
+    if (di->itemState & ODS_FOCUS) {
+        RECT f = r;
+        InflateRect(&f, -ui_scale(H.wnd, 3), -ui_scale(H.wnd, 3));
+        DrawFocusRect(di->hDC, &f);
+    }
+}
+
+static void draw_panel(HDC dc)
+{
+    if (IsRectEmpty(&H.panel))
+        return;
+    fill_rect(dc, &H.panel, card_colour(4));
+    frame_rect(dc, &H.panel, card_colour(14));
+    RECT head = {H.panel.left + ui_scale(H.wnd, 16), H.panel.top, H.panel.right - ui_scale(H.wnd, 16),
+                 H.panel.top + ui_scale(H.wnd, PANEL_HEAD)};
+    SetBkMode(dc, TRANSPARENT);
+    HFONT old = SelectObject(dc, H.f_head);
+    put_text(dc, H.f_head, theme_colour(TC_TEXT), trw(L"Latest tickets"), head, DT_LEFT | DT_VCENTER);
+    if (!H.nrows) {
+        RECT none = head;
+        OffsetRect(&none, 0, ui_scale(H.wnd, PANEL_HEAD));
+        put_text(dc, H.f_small, theme_colour(TC_DIM), trw(L"No open tickets."), none,
+                 DT_LEFT | DT_VCENTER);
+    }
+    SelectObject(dc, old);
+}
+
+/* The tick: mark the work complete, after asking. */
+static void complete_row(int i)
+{
+    const wt_ticket *shown = row_ticket(i);
+    if (!shown || shown->completed)
+        return;
+    char number[WT_TICKET_NO_LEN + 1];
+    WT_SET(number, shown->number);
+    if (ui_msg(g_app.main, MB_YESNO | MB_ICONQUESTION, TR("Mark ticket %s as work complete?"),
+               number) != IDYES)
+        return;
+    wt_db db;
+    if (!app_begin(&db))
+        return;
+    wt_ticket *t = wt_db_ticket(&db, number);
+    if (!t) {
+        app_abort(&db);
+        ui_msg(g_app.main, MB_ICONWARNING, TR("Ticket %s is no longer there."), number);
+        return;
+    }
+    t->completed = true;
+    WT_SET(t->status, "Work complete");
+    if (app_commit(&db))
+        PostMessageW(g_app.main, WM_COMMAND, IDM_REFRESH_STATUS, 0);
+}
+
+static void open_row(int i)
+{
+    if (!row_ticket(i))
+        return;
+    char number[WT_TICKET_NO_LEN + 1];
+    WT_SET(number, H.row_no[i]);
+    if (dlg_ticket(g_app.main, number))
+        PostMessageW(g_app.main, WM_COMMAND, IDM_REFRESH_STATUS, 0);
+}
 
 static void make_tile_font(void)
 {
@@ -53,9 +543,53 @@ static void make_tile_font(void)
 static void layout(void)
 {
     int w = ui_scale(H.wnd, TILE_W), h = ui_scale(H.wnd, TILE_H);
-    int gap = ui_scale(H.wnd, GAP), m = ui_scale(H.wnd, MARGIN);
+    int gap = ui_scale(H.wnd, GAP), m = ui_scale(H.wnd, MARGIN), top = ui_scale(H.wnd, TILES_TOP);
     for (int i = 0; i < NTILES; i++)
-        MoveWindow(H.buttons[i], m + (i % 3) * (w + gap), m + (i / 3) * (h + gap), w, h, TRUE);
+        MoveWindow(H.buttons[i], m + (i % 3) * (w + gap), top + (i / 3) * (h + gap), w, h, TRUE);
+
+    /* The greeting, counters and buttons on the left; the latest tickets in
+     * a column to their right, top to bottom, when there is room. */
+    RECT rc;
+    GetClientRect(H.wnd, &rc);
+    int grid = 3 * w + 2 * gap, row = 5 * w + 5 * gap; /* the counters: buttons and a bit more */
+    int pmin = ui_scale(H.wnd, PANEL_W), pmax = 3 * w + 2 * gap;
+    int avail = rc.right - 2 * m - 2 * gap - pmin; /* left width that leaves room for the panel */
+    bool panel = avail >= grid;
+    if (panel && row > avail)
+        row = avail;
+    if (!panel) { /* no panel: the counters as wide as the window allows */
+        row = rc.right - 2 * m;
+        int most = ui_scale(H.wnd, COUNTERS_MAX);
+        row = row > most ? most : row < grid ? grid : row;
+    }
+    SetRectEmpty(&H.panel);
+    int shown = 0;
+    if (panel) {
+        int pl = m + row + 2 * gap, pw = rc.right - m - pl;
+        pw = pw > pmax ? pmax : pw;
+        int bottom = rc.bottom - m, min_bottom = top + 2 * h + gap;
+        H.panel = (RECT){pl, m, pl + pw, bottom > min_bottom ? bottom : min_bottom};
+        int y = m + ui_scale(H.wnd, PANEL_HEAD), ah = ui_scale(H.wnd, ALL_H);
+        int rh = ui_scale(H.wnd, ROW_H), tw = ui_scale(H.wnd, TICK_W), in = ui_scale(H.wnd, 8);
+        int room = (H.panel.bottom - in - ah - in - y) / (rh + in / 2);
+        shown = H.nrows < room ? H.nrows : room;
+        for (int i = 0; i < shown; i++) {
+            int ry = y + i * (rh + in / 2);
+            MoveWindow(H.rows[i], pl + in, ry, pw - 3 * in - tw, rh, TRUE);
+            MoveWindow(H.ticks[i], pl + pw - in - tw, ry + (rh - tw) / 2, tw, tw, TRUE);
+        }
+        MoveWindow(H.all, pl + in, H.panel.bottom - in - ah, pw - 2 * in, ah, TRUE);
+    }
+    for (int i = 0; i < MAXROWS; i++) {
+        ShowWindow(H.rows[i], i < shown ? SW_SHOWNA : SW_HIDE);
+        ShowWindow(H.ticks[i], i < shown ? SW_SHOWNA : SW_HIDE);
+    }
+    ShowWindow(H.all, panel ? SW_SHOWNA : SW_HIDE);
+    H.right = m + row;
+    int cw = (row - (NCOUNTERS - 1) * gap) / NCOUNTERS;
+    for (int i = 0; i < NCOUNTERS; i++)
+        MoveWindow(H.counters[i], m + i * (cw + gap), ui_scale(H.wnd, MARGIN + HELLO_H), cw,
+                   ui_scale(H.wnd, COUNTER_H), TRUE);
 }
 
 static COLORREF darker(COLORREF c, int pct)
@@ -138,7 +672,7 @@ static void draw_watermark(HDC dc, const RECT *rc)
     DeleteObject(probe);
     /* It goes in the band below the buttons. Slanted 12 degrees, text px high
      * and k*px wide rises by about 0.21*k*px, so the band height limits px. */
-    int grid_bottom = ui_scale(H.wnd, MARGIN + ROWS * (TILE_H + GAP));
+    int grid_bottom = ui_scale(H.wnd, TILES_TOP + ROWS * (TILE_H + GAP));
     int band = height - grid_bottom - ui_scale(H.wnd, 8);
     double k = sz.cx / 100.0;
     int px = sz.cx > 0 ? MulDiv(100, width * 70 / 100, sz.cx) : 100;
@@ -161,6 +695,7 @@ static void draw_watermark(HDC dc, const RECT *rc)
     if (cy > height - px / 4) /* window too short: stay inside it */
         cy = height - px / 4;
     TextOutW(dc, rc->left + width / 2, rc->top + cy, w, len);
+    SetTextAlign(dc, TA_LEFT | TA_TOP);
     SelectObject(dc, old);
     DeleteObject(font);
     free(w);
@@ -177,7 +712,12 @@ static void paint(HWND hwnd)
     HBITMAP bmp = CreateCompatibleBitmap(dc, rc.right, rc.bottom);
     HBITMAP old = SelectObject(mem, bmp);
     FillRect(mem, &rc, theme_brush(TC_PANEL));
-    draw_watermark(mem, &rc);
+    RECT wm = rc; /* the shop name stays left of the panel */
+    if (!IsRectEmpty(&H.panel))
+        wm.right = H.panel.left - ui_scale(H.wnd, GAP);
+    draw_watermark(mem, &wm);
+    draw_hello(mem, &rc);
+    draw_panel(mem);
     BitBlt(dc, 0, 0, rc.right, rc.bottom, mem, 0, 0, SRCCOPY);
     SelectObject(mem, old);
     DeleteObject(bmp);
@@ -188,6 +728,10 @@ static void paint(HWND hwnd)
 static LRESULT CALLBACK home_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
     switch (msg) {
+    case WM_TIMER: /* the clock, and the greeting: morning, afternoon, evening */
+        InvalidateRect(hwnd, NULL, FALSE);
+        next_minute();
+        return 0;
     case WM_SIZE:
         layout();
         InvalidateRect(hwnd, NULL, FALSE);
@@ -197,9 +741,21 @@ static LRESULT CALLBACK home_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     case WM_PAINT:
         paint(hwnd);
         return 0;
-    case WM_DRAWITEM:
-        draw_tile((const DRAWITEMSTRUCT *)lp);
+    case WM_DRAWITEM: {
+        const DRAWITEMSTRUCT *di = (const DRAWITEMSTRUCT *)lp;
+        UINT c = di->CtlID;
+        if (c >= ID_COUNTER && c < ID_COUNTER + NCOUNTERS)
+            draw_counter(di);
+        else if (c >= ID_ROW && c < ID_ROW + MAXROWS)
+            draw_row(di, (int)(c - ID_ROW));
+        else if (c >= ID_TICK && c < ID_TICK + MAXROWS)
+            draw_tick(di, (int)(c - ID_TICK));
+        else if (c == ID_ALL)
+            draw_all(di);
+        else
+            draw_tile(di);
         return TRUE;
+    }
     case WM_COMMAND: {
         int id = LOWORD(wp);
         if (id == IDOK) { /* Enter (via IsDialogMessage): press the focused tile */
@@ -207,10 +763,23 @@ static LRESULT CALLBACK home_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             for (int i = 0; i < NTILES; i++)
                 if (f == H.buttons[i])
                     id = k_tiles[i].id;
+            if (f && GetParent(f) == hwnd && id == IDOK)
+                id = GetDlgCtrlID(f);
             if (id == IDOK)
                 return 0;
         }
-        PostMessageW(g_app.main, WM_COMMAND, (WPARAM)id, 0);
+        if (id == ID_COUNTER + 3)
+            open_last();
+        else if (id >= ID_ROW && id < ID_ROW + MAXROWS)
+            open_row(id - ID_ROW);
+        else if (id >= ID_TICK && id < ID_TICK + MAXROWS)
+            complete_row(id - ID_TICK);
+        else if (id == ID_ALL)
+            PostMessageW(g_app.main, WM_COMMAND, IDM_TICKET_LIST, 0);
+        else if (id >= ID_COUNTER && id < ID_COUNTER + NCOUNTERS)
+            PostMessageW(g_app.main, WM_COMMAND, IDM_TICKET_LIST, 0);
+        else
+            PostMessageW(g_app.main, WM_COMMAND, (WPARAM)id, 0);
         return 0;
     }
     case WM_SETFOCUS:
@@ -250,13 +819,38 @@ HWND home_create(HWND parent)
                                        g_app.inst, NULL);
         SetWindowLongPtrW(H.buttons[i], GWLP_USERDATA, i);
     }
+    for (int i = 0; i < NCOUNTERS; i++)
+        H.counters[i] = CreateWindowExW(0, L"BUTTON", trw(k_counters[i].label),
+                                        WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW |
+                                            (i == 0 ? WS_GROUP : 0),
+                                        0, 0, 0, 0, H.wnd, (HMENU)(INT_PTR)(ID_COUNTER + i),
+                                        g_app.inst, NULL);
+    for (int i = 0; i < MAXROWS; i++) {
+        H.rows[i] = CreateWindowExW(0, L"BUTTON", L"", WS_CHILD | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 0, 0,
+                                    H.wnd, (HMENU)(INT_PTR)(ID_ROW + i), g_app.inst, NULL);
+        H.ticks[i] = CreateWindowExW(0, L"BUTTON", trw(L"Mark work complete"),
+                                     WS_CHILD | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 0, 0, H.wnd,
+                                     (HMENU)(INT_PTR)(ID_TICK + i), g_app.inst, NULL);
+    }
+    H.all = CreateWindowExW(0, L"BUTTON", trw(L"View all tickets"), WS_CHILD | WS_TABSTOP | BS_OWNERDRAW,
+                            0, 0, 0, 0, H.wnd, (HMENU)ID_ALL, g_app.inst, NULL);
+    make_fonts();
+    gather();
+    gather_rows();
+    next_minute();
     return H.wnd;
 }
 
 void home_refresh(void)
 {
-    if (H.wnd)
-        InvalidateRect(H.wnd, NULL, FALSE);
+    if (!H.wnd)
+        return;
+    gather();
+    gather_rows();
+    layout();
+    InvalidateRect(H.wnd, NULL, FALSE);
+    for (HWND c = GetWindow(H.wnd, GW_CHILD); c; c = GetWindow(c, GW_HWNDNEXT))
+        InvalidateRect(c, NULL, FALSE);
 }
 
 void home_dpi_changed(void)
@@ -264,6 +858,7 @@ void home_dpi_changed(void)
     if (!H.wnd)
         return;
     make_tile_font();
+    make_fonts();
     layout();
     home_refresh();
 }
@@ -273,4 +868,5 @@ void home_destroy(void)
     if (H.tile_font)
         DeleteObject(H.tile_font);
     H.tile_font = NULL;
+    free_fonts();
 }

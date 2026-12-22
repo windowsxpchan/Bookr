@@ -345,6 +345,7 @@ Beyond Economical Repair
 Book work
 Book work for your employees (F11)
 Booked in
+Booked in today
 Booked work
 Booking
 Booking the work failed
@@ -471,6 +472,7 @@ Commission is a percentage, up to 100.
 Complete
 Complete sale
 Completed
+Completed today
 Completed, waiting for collection
 Con&vert to ticket
 Contact
@@ -642,6 +644,9 @@ Give a stock number or name.
 Give the FTP server to upload automatically.
 Give the time, such as 1:30 or 1.5 hours.
 Go back
+Good afternoon, %s
+Good evening, %s
+Good morning, %s
 Group
 History
 Holder
@@ -676,7 +681,9 @@ Language and dark mode are in the Setup menu.
 Last month
 Last notified
 Last notified %s %s: %s (%s).
+Last ticket booked at
 Last year
+Latest tickets
 Lay-&bys
 Lay-by
 Lay-by %s
@@ -704,6 +711,7 @@ Making the report failed
 Manual: %s
 Manufacturer
 Mark not complete
+Mark ticket %s as work complete?
 Mark work complete
 Marked as not complete.
 Marked as priority
@@ -748,6 +756,7 @@ No account matches. Untick "Only accounts that owe money" to see them all.
 No accounts yet. A ticket goes on account when it is closed with the payment method "Post to account".
 No employees yet: press Employees... to add them.
 No notes yet.
+No open tickets.
 No payments have been taken on this account.
 No receipt printer is set up yet.\nChoose it in Setup > Settings, under Receipt printer.
 No stock item matches that.
@@ -1262,6 +1271,7 @@ Ticket
 Ticket %s
 Ticket %s deleted. %zu stock item%s went back into stock.
 Ticket %s has an account payment against it. Cancel the payment first (Accounts > Cancel payment).
+Ticket %s is no longer there.
 Ticket %s, %s: every change, newest first.
 Ticket %s, %s\n%s%s%s%s%s
 Ticket %s: no changes recorded yet.
@@ -1318,6 +1328,7 @@ User name
 Valid &until:
 Vibration
 View &changelog
+View all tickets
 WORK TICKET
 Waiting for an answer: %s, asked %s
 Waiting for approval
@@ -1356,6 +1367,7 @@ Work tickets, quotations, customers, stock, stock orders, accounts, service cont
 Working: %s
 Works
 Yes
+Yesterday
 You have the latest version of Bookr (%s).
 Your name
 Your name (for notes)

@@ -41,6 +41,7 @@ bool app_reload(void)
         return false;
     }
     g_app.loaded = true;
+    home_refresh(); /* its counters */
     return true;
 }
 
