@@ -228,7 +228,23 @@ wt_cents wt_ticket_line_amount(const wt_ticket *t, size_t i)
 
 bool wt_ticket_stopped(const wt_ticket *t)
 {
-    return !t->closed && !t->sale &&
-           (wt_strcasecmp(t->status, "Beyond Economical Repair") == 0 ||
-            wt_strcasecmp(t->status, "Estimate declined") == 0);
+    return !t->closed && !t->sale && wt_status_stopped(t->status);
+}
+
+bool wt_status_stopped(const char *status)
+{
+    return wt_strcasecmp(status, "Beyond Economical Repair") == 0 ||
+           wt_strcasecmp(status, "Estimate declined") == 0;
+}
+
+bool wt_ticket_set_status(wt_ticket *t, const char *status)
+{
+    bool was = wt_status_stopped(t->status);
+    if (!WT_SET(t->status, status))
+        return false;
+    if (wt_status_stopped(status))
+        t->completed = true;
+    else if (was)
+        t->completed = false;
+    return true;
 }

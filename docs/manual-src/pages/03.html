@@ -17,7 +17,7 @@
   <tr><td class="ui">Manufacturer, Model</td><td>The make and model of the item.</td></tr>
   <tr><td class="ui">Serial number</td><td>The item's serial or IMEI number. You can rename this box in Settings.</td></tr>
   <tr><td class="ui">Password</td><td>The customer's password or PIN for the device, so you can test it. It prints on the booking slip.</td></tr>
-  <tr><td class="ui">Status</td><td>Where the job is up to. New tickets start as "In progress"; change it to "Waiting for parts" and so on as the job moves on, or type your own. "Beyond Economical Repair" and "Estimate declined" show the ticket in red.</td></tr>
+  <tr><td class="ui">Status</td><td>Where the job is up to. New tickets start as "In progress"; change it to "Waiting for parts" and so on as the job moves on, or type your own. "Beyond Economical Repair" and "Estimate declined" also tick <span class="ui">Work complete</span> and show the ticket in red.</td></tr>
   <tr><td class="ui">Collect on</td><td>The date and time the customer expects to collect. Leave it unticked if there's no date.</td></tr>
   <tr><td class="ui">Priority</td><td>Marks an urgent job.</td></tr>
   <tr><td class="ui">Work complete</td><td>Tick when the job is done: the status changes to "Work complete" and the ticket turns green, waiting for the customer to collect and pay. Untick it and the status goes back to "In progress".</td></tr>
@@ -45,7 +45,7 @@
   <tr><th>Colour</th><th>Means</th></tr>
   <tr><td><span class="swatch" style="background:#22406e"></span> Blue</td><td><b>Pending:</b> work still to do.</td></tr>
   <tr><td><span class="swatch" style="background:#2f7a3c"></span> Green</td><td><b>Completed:</b> the work is done and the item is waiting to be collected and paid for.</td></tr>
-  <tr><td><span class="swatch" style="background:#a83238"></span> Red</td><td><b>Not going ahead:</b> the status is "Beyond Economical Repair" or "Estimate declined". The ticket still counts as pending until you mark the work complete or close it.</td></tr>
+  <tr><td><span class="swatch" style="background:#a83238"></span> Red</td><td><b>Not going ahead:</b> the status is "Beyond Economical Repair" or "Estimate declined". No more work will be done, so the ticket counts as completed, waiting to be collected.</td></tr>
   <tr><td><span class="swatch" style="background:#ffffff"></span> White</td><td><b>Closed:</b> collected and paid, or put on an account.</td></tr>
 </table>
 
@@ -64,7 +64,7 @@
 <h2 id="approval">The customer's approval of the estimate</h2>
 <p>When the customer answers your estimate, press <span class="ui">Approval...</span> on the saved ticket. Choose <b>Approved</b>, <b>Declined</b> or <b>Asked, waiting for an answer</b>, and fill in the price they were given, who answered and how (in person, by phone and so on). Bookr adds the date and time.</p>
 <ul>
-  <li>The status follows: "Waiting for approval" while you wait, "In progress" once approved and "Estimate declined" if they say no.</li>
+  <li>The status follows: "Waiting for approval" while you wait, "In progress" once approved and "Estimate declined" if they say no, which also marks the work complete.</li>
   <li>If you change the estimate after it was approved, the ticket says so, as a reminder to ask again.</li>
   <li>Every answer is kept in the ticket's <span class="ui">History</span>, and an approval prints on the slip.</li>
 </ul>

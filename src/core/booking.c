@@ -97,6 +97,8 @@ wt_status wt_ticket_set_approval(wt_ticket *t, wt_approval state, wt_cents amoun
                                  const char *by, const char *method, wt_date date, int time)
 {
     static const char waiting[] = "Waiting for approval", declined[] = "Estimate declined";
+    /* complete only because they declined: a new answer still changes it */
+    bool follow = !t->completed || wt_strcasecmp(t->status, declined) == 0;
     bool was_asked = wt_strcasecmp(t->status, waiting) == 0 ||
                      wt_strcasecmp(t->status, declined) == 0;
     if (state == WT_APPROVAL_NONE) {
@@ -105,8 +107,8 @@ wt_status wt_ticket_set_approval(wt_ticket *t, wt_approval state, wt_cents amoun
         t->approval_by[0] = t->approval_method[0] = '\0';
         t->approval_date = (wt_date){0, 0, 0};
         t->approval_time = -1;
-        if (was_asked && !t->completed)
-            WT_SET(t->status, "In progress");
+        if (was_asked && follow)
+            wt_ticket_set_status(t, "In progress");
         return WT_OK;
     }
     bool answer = state == WT_APPROVAL_APPROVED || state == WT_APPROVAL_DECLINED;
@@ -120,13 +122,13 @@ wt_status wt_ticket_set_approval(wt_ticket *t, wt_approval state, wt_cents amoun
     WT_SET(t->approval_method, method);
     t->approval_date = date;
     t->approval_time = time;
-    if (!t->completed) {
+    if (follow) {
         if (state == WT_APPROVAL_WAITING)
-            WT_SET(t->status, waiting);
+            wt_ticket_set_status(t, waiting);
         else if (state == WT_APPROVAL_DECLINED)
-            WT_SET(t->status, declined);
+            wt_ticket_set_status(t, declined);
         else if (was_asked)
-            WT_SET(t->status, "In progress");
+            wt_ticket_set_status(t, "In progress");
     }
     return WT_OK;
 }

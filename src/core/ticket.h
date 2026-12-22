@@ -135,6 +135,14 @@ bool wt_ticket_matches(const wt_ticket *t, const char *query);
  * "Estimate declined"): shown in red in the ticket lists. */
 bool wt_ticket_stopped(const wt_ticket *t);
 
+/* Those two statuses also mean the work is complete: nothing more will be
+ * done, and the item waits to be collected. */
+bool wt_status_stopped(const char *status);
+
+/* Set the status. One of those two marks the work complete, and changing from
+ * one of them to anything else takes that back. False if it is too long. */
+bool wt_ticket_set_status(wt_ticket *t, const char *status);
+
 /* True for a closed ticket paid by WT_POST_TO_ACCOUNT (any letter case). */
 bool wt_ticket_on_account(const wt_ticket *t);
 

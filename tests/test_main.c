@@ -3092,8 +3092,10 @@ static void test_booking(void)
     CHECK(p->approval == WT_APPROVAL_WAITING); /* refused: nothing changed */
     CHECK(wt_ticket_set_approval(p, WT_APPROVAL_DECLINED, 8999, "Ada", "Email", d, 600) == WT_OK);
     CHECK_STR(p->status, "Estimate declined");
+    CHECK(p->completed); /* nothing more to do: it waits to be collected */
     CHECK(wt_ticket_set_approval(p, WT_APPROVAL_APPROVED, 8999, "Ada Lovelace", "Phone", d, 14 * 60 + 5) == WT_OK);
     CHECK_STR(p->status, "In progress");
+    CHECK(!p->completed); /* they changed their mind */
     wt_approval_text(p, &db.settings, text, sizeof text);
     CHECK_STR(text, "Approved: \xC2\xA3" "89.99 by Ada Lovelace, Phone, 22/12/2026 14:05");
     CHECK(!wt_approval_outdated(p));
@@ -3149,6 +3151,20 @@ static void test_booking(void)
     CHECK_STR(nacts ? acts[nacts - 1].who : "", "Sam (network)");
     wt_activity_free(acts, nacts);
 
+    /* the two statuses that end a repair complete the work, and undo it */
+    p->completed = false;
+    CHECK(wt_ticket_set_status(p, "beyond economical repair") && p->completed);
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_DECLINED, 100, "Ada", "Phone", d, 600) == WT_OK);
+    CHECK_STR(p->status, "beyond economical repair");
+    CHECK(wt_ticket_set_approval(p, WT_APPROVAL_APPROVED, 8999, "Ada", "Phone", d, 600) == WT_OK);
+    CHECK(p->completed); /* only "Estimate declined" follows a new answer */
+    CHECK(wt_ticket_set_status(p, "In progress") && !p->completed);
+    p->completed = true;
+    CHECK(wt_ticket_set_status(p, "Work complete") && p->completed);
+    CHECK(wt_ticket_set_status(p, "Ready for collection") && p->completed);
+    CHECK(!wt_ticket_set_status(p, "A status that is far too long to fit in the box"));
+    CHECK(wt_ticket_set_status(p, "In progress"));
+    p->completed = false;
     /* red in the lists: the repair isn't going ahead */
     CHECK(!wt_ticket_stopped(p));
     CHECK(WT_SET(p->status, "Beyond Economical Repair"));
@@ -3157,6 +3173,7 @@ static void test_booking(void)
     wt_db again;
     CHECK(wt_db_open(&again, g_tmp, false, NULL) == WT_OK);
     CHECK_STR(wt_db_ticket(&again, "1")->status, "Beyond Economical Repair");
+    CHECK(wt_db_ticket(&again, "1")->completed); /* saved without the mark */
     wt_db_close(&again);
     FILE *web = tmpfile();
     CHECK(web && wt_weblink_write_record(web, &db, p) == WT_OK);

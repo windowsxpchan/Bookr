@@ -1243,10 +1243,8 @@ static void route_status(lan_req *r)
     }
     WT_SET(t->status, st);
     /* the tick follows the status both ways, as in the ticket window */
-    if (_stricmp(st, "Work complete") == 0 || _stricmp(st, "Ready for collection") == 0)
-        t->completed = true;
-    else
-        t->completed = false;
+    t->completed = _stricmp(st, "Work complete") == 0 ||
+                   _stricmp(st, "Ready for collection") == 0 || wt_status_stopped(st);
     if (commit(r, &db))
         redirect(r, "/ticket?no=%s&msg=%s", no, U(F("Status set to %s.", st)));
 }
@@ -1822,7 +1820,7 @@ static void route_complete(lan_req *r)
     if (on)
         WT_SET(t->status, "Work complete");
     else if (_stricmp(t->status, "Work complete") == 0 ||
-             _stricmp(t->status, "Ready for collection") == 0)
+             _stricmp(t->status, "Ready for collection") == 0 || wt_status_stopped(t->status))
         WT_SET(t->status, "In progress");
     if (commit(r, &db))
         redirect(r, "/ticket?no=%s&msg=%s", no,
@@ -1847,7 +1845,7 @@ static void route_notify(lan_req *r)
     }
     const wt_customer *c = wt_db_customer(&db, t->customer_no);
     const wt_settings *s = &db.settings;
-    wt_note_kind kind = t->completed ? WT_NOTE_READY : WT_NOTE_UPDATE;
+    wt_note_kind kind = t->completed && !wt_ticket_stopped(t) ? WT_NOTE_READY : WT_NOTE_UPDATE;
     if (P(r, "kind"))
         wt_note_kind_parse(P(r, "kind"), &kind);
 

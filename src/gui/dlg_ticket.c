@@ -237,6 +237,7 @@ typedef struct {
     wt_ticket shown;  /* the ticket as the form last showed it (no charges) */
     bool have_shown;
     checklist_form checks; /* a new ticket's checklist, saved when it is created */
+    bool stopped;          /* the status box holds one that completes the work */
     bool compact;          /* a new ticket: no charges yet, so a shorter window */
 } ticket_ctx;
 
@@ -521,6 +522,30 @@ static void set_header(HWND dlg, const ticket_ctx *cx, const wt_ticket *t)
     ui_set_window_text(dlg, cap);
 }
 
+/* The "Work complete" tick follows the status: picking one from the list sets
+ * or clears it, as in the network ticket view; while typing, only the statuses
+ * that end a repair do. */
+static void status_changed(HWND dlg, ticket_ctx *cx, bool picked)
+{
+    wchar_t w[64] = L"";
+    LRESULT sel = SendDlgItemMessageW(dlg, IDC_T_STATUS, CB_GETCURSEL, 0, 0);
+    if (!picked) /* the box's text lags behind the list, so read the list then */
+        GetDlgItemTextW(dlg, IDC_T_STATUS, w, 64);
+    else if (sel < 0 || SendDlgItemMessageW(dlg, IDC_T_STATUS, CB_GETLBTEXTLEN, (WPARAM)sel, 0) >= 64 ||
+             SendDlgItemMessageW(dlg, IDC_T_STATUS, CB_GETLBTEXT, (WPARAM)sel, (LPARAM)w) <= 0)
+        return;
+    char *u = ui_utf8(w);
+    const char *st = wt_tr_back(u);
+    bool stopped = wt_status_stopped(st);
+    if (picked)
+        ui_set_check(dlg, IDC_T_COMPLETED, stopped || wt_strcasecmp(st, "Work complete") == 0 ||
+                                               wt_strcasecmp(st, "Ready for collection") == 0);
+    else if (stopped != cx->stopped)
+        ui_set_check(dlg, IDC_T_COMPLETED, stopped);
+    cx->stopped = stopped;
+    free(u);
+}
+
 static void sync_collect_controls(HWND dlg)
 {
     bool has_date = wt_date_is_set(ui_get_date(dlg, IDC_T_COLLECT_DATE));
@@ -605,6 +630,7 @@ static void load_form(HWND dlg, ticket_ctx *cx)
         ui_set_text(dlg, IDC_T_MODEL, t->model);
         ui_set_text(dlg, IDC_T_SERIAL, t->serial);
         ui_set_text(dlg, IDC_T_STATUS, TR(t->status));
+        cx->stopped = wt_status_stopped(t->status);
         ui_set_text(dlg, IDC_T_PASSCODE, t->device_password);
         ui_set_text(dlg, IDC_T_WORK, t->work_required);
         ui_set_text(dlg, IDC_T_NOTES, t->notes);
@@ -678,7 +704,7 @@ static bool read_form(HWND dlg, wt_ticket *f)
     }
     f->priority = ui_get_check(dlg, IDC_T_PRIORITY);
     f->collected = ui_get_check(dlg, IDC_T_COLLECTED);
-    f->completed = ui_get_check(dlg, IDC_T_COMPLETED);
+    f->completed = ui_get_check(dlg, IDC_T_COMPLETED) || wt_status_stopped(f->status);
     f->collect_date = ui_get_date(dlg, IDC_T_COLLECT_DATE);
     f->collect_time = wt_date_is_set(f->collect_date) ? ui_get_time(dlg, IDC_T_COLLECT_TIME) : -1;
     if (f->deposit && !f->deposit_method[0])
@@ -1121,8 +1147,13 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             GetDlgItemTextW(dlg, IDC_T_STATUS, st, 64);
             if (ui_get_check(dlg, IDC_T_COMPLETED))
                 ui_set_text(dlg, IDC_T_STATUS, TR("Work complete"));
-            else if (_wcsicmp(st, trw(L"Work complete")) == 0 || _wcsicmp(st, L"Work complete") == 0)
+            else if (cx->stopped || _wcsicmp(st, trw(L"Work complete")) == 0 ||
+                     _wcsicmp(st, L"Work complete") == 0)
                 ui_set_text(dlg, IDC_T_STATUS, TR("In progress"));
+            cx->stopped = false;
+        } else if (id == IDC_T_STATUS && !cx->quote &&
+                   (HIWORD(wp) == CBN_SELCHANGE || HIWORD(wp) == CBN_EDITCHANGE)) {
+            status_changed(dlg, cx, HIWORD(wp) == CBN_SELCHANGE);
         } else if (id == IDOK && cx->quote) {
             const wt_quote *q = snap_quote(cx);
             if (cx->is_new)

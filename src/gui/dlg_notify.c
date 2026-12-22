@@ -171,7 +171,8 @@ static INT_PTR CALLBACK notify_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         ui_set_text(dlg, IDC_NF_HEAD, head);
         ui_combo_add(dlg, IDC_NF_KIND, wt_note_kind_label(WT_NOTE_READY));
         ui_combo_add(dlg, IDC_NF_KIND, wt_note_kind_label(WT_NOTE_UPDATE));
-        SendDlgItemMessageW(dlg, IDC_NF_KIND, CB_SETCURSEL, t->completed ? 0 : 1, 0);
+        SendDlgItemMessageW(dlg, IDC_NF_KIND, CB_SETCURSEL,
+                            t->completed && !wt_ticket_stopped(t) ? 0 : 1, 0);
         fill_message(dlg, cx);
         show_last(dlg, cx);
         ui_enable(dlg, IDC_NF_EMAIL, c && c->email[0]);

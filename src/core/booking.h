@@ -42,8 +42,8 @@ extern const char *const wt_approval_methods[WT_APPROVAL_METHODS]; /* "In person
 /* Record the customer's answer (or, with WT_APPROVAL_WAITING, that they have
  * been asked). The price must be more than 0, and an answer needs a name.
  * WT_APPROVAL_NONE clears it. The status follows while the work isn't
- * complete: "Waiting for approval", "Estimate declined", and back to "In
- * progress" once approved. */
+ * complete: "Waiting for approval", "Estimate declined" (which completes the
+ * work: see wt_ticket_set_status), and back to "In progress" once approved. */
 wt_status wt_ticket_set_approval(wt_ticket *t, wt_approval state, wt_cents amount,
                                  const char *by, const char *method, wt_date date, int time);
 

@@ -946,6 +946,11 @@ static int cmd_ticket(cmd_ctx *cx)
                 } else {
                     if (wt_args_has(a, "priority"))
                         copy.priority = !copy.priority;
+                    /* the work-complete mark follows the status */
+                    char status[sizeof copy.status];
+                    WT_SET(status, copy.status);
+                    WT_SET(copy.status, t->status);
+                    wt_ticket_set_status(&copy, status);
                     wt_ticket_free(t);
                     *t = copy;
                     copy.charges = NULL;
@@ -956,15 +961,15 @@ static int cmd_ticket(cmd_ctx *cx)
         } else if (strcmp(sub, "status") == 0) {
             if (a->npos != 3)
                 rc = usage_error("usage: ticket status NUMBER \"Waiting for parts\"");
-            else if (!WT_SET(t->status, a->pos[2]))
-                rc = usage_error("status is limited to 20 characters");
+            else if (!wt_ticket_set_status(t, a->pos[2]))
+                rc = usage_error("status is limited to 40 characters");
             else
                 rc = save_db(&db);
         } else if (strcmp(sub, "complete") == 0 || strcmp(sub, "pending") == 0) {
             t->completed = strcmp(sub, "complete") == 0;
             if (t->completed)
                 WT_SET(t->status, "Work complete");
-            else if (strcmp(t->status, "Work complete") == 0)
+            else if (strcmp(t->status, "Work complete") == 0 || wt_status_stopped(t->status))
                 WT_SET(t->status, "In progress");
             if ((rc = save_db(&db)) == 0)
                 printf("Ticket %s marked %s\n", t->number, t->completed ? "complete" : "pending");

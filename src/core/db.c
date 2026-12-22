@@ -603,6 +603,8 @@ static wt_status parse_ticket_fields(const char *const *f, size_t n, wt_ticket *
         return WT_ERR_PARSE;
     if (n > 22 && wtp_parse_bool(f[22], &t.completed) != WT_OK)
         return WT_ERR_PARSE;
+    if (wt_status_stopped(t.status)) /* also when set by 0.23 to 0.24.0 */
+        t.completed = true;
     if (t.closed && !wt_date_is_set(t.closed_on)) /* closed before stage 4 */
         t.closed_on = wt_date_is_set(t.collect_date) ? t.collect_date : t.received;
     *out = t;

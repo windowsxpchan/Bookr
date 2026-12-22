@@ -291,7 +291,7 @@ before any charges are added.
 |---|---|
 | Blue | Pending: work still to do |
 | Green | Completed: work done, waiting to be collected and paid |
-| Red | Not going ahead: the status is "Beyond Economical Repair" or "Estimate declined" |
+| Red | Not going ahead: the status is "Beyond Economical Repair" or "Estimate declined". Counts as completed |
 | White | Closed: collected and paid, or posted to an account |
 
 Ticket numbers are 8 characters, and typing `178` finds `00000178`. You can
