@@ -59,7 +59,7 @@ the old till PC under the counter to the newest laptop.
   </tr>
   <tr>
     <td width="28%">🌙 <b>Easy on the eyes</b></td>
-    <td>Dark by default, light when you want it, big home-screen buttons and keyboard shortcuts for the everyday jobs.</td>
+    <td>Dark by default, light when you want it, big home-screen buttons and keyboard shortcuts for the everyday jobs, and the day's tickets at a glance.</td>
   </tr>
   <tr>
     <td width="28%">🔄 <b>Looks after itself</b></td>
