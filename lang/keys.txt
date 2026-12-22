@@ -752,7 +752,6 @@ New ticket
 New work ticket (F2)
 No account matches. Untick "Only accounts that owe money" to see them all.
 No accounts yet. A ticket goes on account when it is closed with the payment method "Post to account".
-No changes recorded yet.
 No employees yet: press Employees... to add them.
 No notes yet.
 No payments have been taken on this account.

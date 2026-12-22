@@ -140,6 +140,19 @@ const char *const lan_css[] = {
     ".note:first-child{border-top:0}.nt{flex:1;white-space:pre-wrap;word-wrap:break-word;line-height:1.6;min-width:0}"
     ".na{white-space:nowrap}.na>*{margin-left:4px}.btn.sm,button.sm{height:26px;line-height:24px;padding:0 9px;font-size:13px}"
     "#changed{display:none}"
+    /* folded parts: a form behind a button, the history behind its heading */
+    "summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}"
+    "summary h2{display:inline;margin:0}"
+    "summary.head2:before{content:'';display:inline-block;border:5px solid transparent;border-left-color:#969696;"
+    "border-right-width:0;margin-right:8px}"
+    "details[open]>summary.head2:before{transform:rotate(90deg)}"
+    "details[open]>summary.head2{margin-bottom:10px}"
+    "details.act{margin-top:10px}details.act[open]>summary{display:none}details.act .addline{margin-top:0}"
+    ".set{display:flex;gap:6px;margin:0}.set select{flex:1;min-width:0;max-width:260px}"
+    ".addnote{display:flex;flex-wrap:wrap;gap:8px}.addnote textarea{min-height:44px;height:44px}"
+    ".addnote textarea:focus,.addnote textarea:valid{height:84px}"
+    ".addnote input{flex:1;min-width:0;max-width:220px;margin-left:auto}"
+    "button.x{background:none;border-color:transparent;color:#969696}"
     /* phones and narrow windows */
     "@media (max-width:820px){"
     ".top,.top .in{height:auto}.top .in{overflow:hidden;padding:0 10px;position:relative}.brand span{display:inline}"
@@ -160,6 +173,7 @@ const char *const lan_css[] = {
     "table.stack tr.pending{background:#223860}table.stack tr.done{background:#1e502c}"
     "table.stack tr.stopped{background:#702024}"
     ".scroll table.list{min-width:0}.scroll table.list th,.scroll table.list td{padding:6px 5px;font-size:13px}"
+    ".addnote input{max-width:none;margin-left:0}"
     ".mark{display:none}}",
     NULL};
 
@@ -305,6 +319,7 @@ static void live_script(lan_req *r, bool guard)
     out(r, "<script>(function(){var stamp='%016llx',busy=false;"
            "function typing(){var a=document.activeElement,t=document.getElementsByTagName("
            "'textarea');for(var i=0;i<t.length;i++)if(t[i].value!='')return true;"
+           "if(document.querySelector&&document.querySelector('details.act[open]'))return true;"
            "return a&&(a.tagName=='INPUT'||a.tagName=='TEXTAREA'||a.tagName=='SELECT');}"
            "function poll(){if(busy)return;busy=true;var x=window.XMLHttpRequest?"
            "new XMLHttpRequest():new ActiveXObject('Microsoft.XMLHTTP');"
@@ -665,11 +680,10 @@ static void history_card(lan_req *r, const wt_db *db, const char *no)
         return;
     bool all = strcmp(PV(r, "history", ""), "all") == 0;
     size_t shown = all || n <= 10 ? n : 10;
-    out(r, "<div class=\"card\" id=\"history\"><h2>History</h2>");
-    if (!n) {
-        out(r, "<p class=\"muted\" style=\"margin:0\">No changes recorded yet.</p></div>");
+    if (!n)
         return;
-    }
+    out(r, "<details class=\"card\" id=\"history\"%s><summary class=\"head2\"><h2>History</h2> "
+           "<span class=\"muted small\">(%zu)</span></summary>", all ? " open" : "", n);
     out(r, "<div class=\"scroll\"><table class=\"list hist\"><tr><th>When</th><th>Who</th>"
            "<th>Change</th></tr>");
     for (size_t k = 0; k < shown; k++) {
@@ -686,7 +700,7 @@ static void history_card(lan_req *r, const wt_db *db, const char *no)
     if (shown < n)
         out(r, "<p class=\"small\" style=\"margin:8px 0 0\"><a href=\"/ticket?no=%s&amp;history=all"
                "#history\">Show all %zu changes</a></p>", no, n);
-    out(r, "</div>");
+    out(r, "</details>");
     wt_activity_free(list, n);
 }
 
@@ -694,20 +708,26 @@ static void history_card(lan_req *r, const wt_db *db, const char *no)
 static void booking_cards(lan_req *r, const wt_db *db, const wt_ticket *t, const wt_customer *c)
 {
     char text[400];
-    if (!t->closed || t->approval != WT_APPROVAL_NONE) {
+    bool approval = !t->closed || t->approval != WT_APPROVAL_NONE;
+    bool checks = db->settings.checklist || wt_check_any(t);
+    bool pair = approval && checks; /* side by side */
+    if (pair)
+        out(r, "<div class=\"grid\"><div class=\"half\">");
+    if (approval) {
         out(r, "<div class=\"card\"><h2>Estimate approval</h2>");
         wt_approval_text(t, &db->settings, text, sizeof text);
-        out(r, "<p style=\"margin:0 0 10px\"%s>%s</p>", text[0] ? "" : " class=\"muted\"",
+        out(r, "<p style=\"margin:0\"%s>%s</p>", text[0] ? "" : " class=\"muted\"",
             text[0] ? E(text) : "Nothing recorded yet.");
         if (wt_approval_outdated(t))
-            out(r, "<div class=\"msg warn\">The estimate has changed since the customer approved "
+            out(r, "<div class=\"msg warn\" style=\"margin:10px 0 0\">The estimate has changed since the customer approved "
                    "it.</div>");
         if (!t->closed) {
             char price[24] = "";
             wt_cents v = t->estimate ? t->estimate : t->approval_amount;
             if (v > 0)
                 wt_format_fixed2(v, price);
-            out(r, "<form method=\"post\" action=\"/ticket/approval\" class=\"addline\">"
+            out(r, "<details class=\"act\"><summary class=\"btn plain\">Record answer</summary>"
+                   "<form method=\"post\" action=\"/ticket/approval\" class=\"addline\">"
                    "<input type=\"hidden\" name=\"no\" value=\"%s\"><select name=\"answer\">"
                    "<option value=\"approved\">Approved</option>"
                    "<option value=\"declined\"%s>Declined</option>"
@@ -724,30 +744,36 @@ static void booking_cards(lan_req *r, const wt_db *db, const wt_ticket *t, const
                 out(r, "<option value=\"%s\"%s>%s</option>", wt_approval_methods[i],
                     strcmp(t->approval_method, wt_approval_methods[i]) == 0 ? " selected" : "",
                     wt_approval_methods[i]);
-            out(r, "</select><button type=\"submit\">Record answer</button></form>");
+            out(r, "</select><button type=\"submit\">Record answer</button></form></details>");
         }
         out(r, "</div>");
     }
-    if (!db->settings.checklist && !wt_check_any(t))
+    if (!checks)
         return;
+    const char *end = pair ? "</div></div></div>" : "</div>";
+    if (pair)
+        out(r, "</div><div class=\"half\">");
     out(r, "<div class=\"card\"><h2>Booking-in checklist%s</h2>",
         t->closed ? "" : F(" <a class=\"edit\" href=\"/ticket/checklist?no=%s\">Edit checklist</a>",
                            t->number));
     if (!wt_check_any(t)) {
-        out(r, "<p class=\"muted\" style=\"margin:0\">Nothing recorded yet.</p></div>");
+        out(r, "<p class=\"muted\" style=\"margin:0\">Nothing recorded yet.</p>%s", end);
         return;
     }
     out(r, "<table class=\"info\">");
-    for (int a = WT_CHECK_WORKS; a < WT_CHECK_ANSWERS; a++) {
-        char items[500];
-        wt_check_list(t->checklist, (wt_check_answer)a, items, sizeof items);
-        if (items[0])
-            out(r, "<tr><th>%s</th><td>%s</td></tr>", wt_check_answer_label((wt_check_answer)a),
-                E(items));
-    }
+    /* what needs attention first; what works is last */
+    static const wt_check_answer order[] = {WT_CHECK_FAULT, WT_CHECK_UNTESTED, WT_CHECK_WORKS};
     if (t->condition[0])
         out(r, "<tr><th>Existing damage</th><td>%s</td></tr>", E(t->condition));
-    out(r, "</table></div>");
+    for (size_t k = 0; k < WT_ARRAY_LEN(order); k++) {
+        wt_check_answer a = order[k];
+        char items[500];
+        wt_check_list(t->checklist, a, items, sizeof items);
+        if (items[0])
+            out(r, "<tr><th>%s</th><td>%s</td></tr>", wt_check_answer_label(a),
+                E(items));
+    }
+    out(r, "</table>%s", end);
 }
 
 static void route_ticket(lan_req *r)
@@ -822,8 +848,9 @@ static void route_ticket(lan_req *r)
     if (t->work_required[0])
         out(r, "<tr><th>Work required</th><td class=\"pl\">%s</td></tr>", E(t->work_required));
     if (!t->closed) {
-        out(r, "<tr><th>Status</th><td><form method=\"post\" action=\"/ticket/status\">"
-               "<input type=\"hidden\" name=\"no\" value=\"%s\"><select name=\"status\">",
+        out(r, "<tr><th>Status</th><td><form method=\"post\" action=\"/ticket/status\" class=\"set\" "
+               "autocomplete=\"off\"><input type=\"hidden\" name=\"no\" value=\"%s\"><select name=\"status\" "
+               "onchange=\"document.getElementById('set').style.display=''\">",
             t->number);
         bool listed = false;
         for (size_t i = 0; i < WT_ARRAY_LEN(k_statuses); i++) {
@@ -834,7 +861,9 @@ static void route_ticket(lan_req *r)
         }
         if (!listed && t->status[0])
             out(r, "<option selected>%s</option>", E(t->status));
-        out(r, "</select> <button class=\"plain\" type=\"submit\">Set</button></form></td></tr>");
+        out(r, "</select><button id=\"set\" type=\"submit\">Set</button></form>"
+               /* only wanted once another status is chosen */
+               "<script>document.getElementById('set').style.display='none';</script></td></tr>");
     }
     out(r, "</table></div></div></div>");
 
@@ -845,9 +874,9 @@ static void route_ticket(lan_req *r)
     {
         size_t ns[MAX_NOTES], nl[MAX_NOTES];
         size_t nn = note_split(t->notes, ns, nl);
-        if (!nn)
-            out(r, "<pre class=\"notes\"><span class=\"muted\">No notes yet.</span></pre>");
-        else
+        if (!nn && t->closed)
+            out(r, "<p class=\"muted\" style=\"margin:0\">No notes yet.</p>");
+        if (nn)
             out(r, "<div class=\"notelist\">");
         for (size_t i = 0; i < nn; i++) {
             char one[WT_LONG_TEXT];
@@ -869,12 +898,12 @@ static void route_ticket(lan_req *r)
             out(r, "</div>");
     }
     if (!t->closed)
-        out(r, "<form method=\"post\" action=\"/ticket/note\">"
+        out(r, "<form method=\"post\" action=\"/ticket/note\" class=\"addnote\">"
                "<input type=\"hidden\" name=\"no\" value=\"%s\">"
-               "<textarea name=\"note\" maxlength=\"900\" placeholder=\"Add a note\"></textarea>"
-               "<div class=\"row2\"><div class=\"r\"><label>Your name</label>"
-               "<input type=\"text\" name=\"who\" value=\"%s\" maxlength=\"30\" size=\"16\"> "
-               "<button type=\"submit\">Add note</button></div></div></form>",
+               "<textarea name=\"note\" maxlength=\"900\" required placeholder=\"Add a note\"></textarea>"
+               "<input type=\"text\" name=\"who\" value=\"%s\" maxlength=\"30\" size=\"16\" "
+               "placeholder=\"Your name\" title=\"Your name\">"
+               "<button class=\"plain\" type=\"submit\">Add note</button></form>",
             t->number, E(r->who));
     else
         out(r, "<p class=\"muted small\">This ticket is closed, so it can't be changed here."
@@ -884,7 +913,7 @@ static void route_ticket(lan_req *r)
     /* charges */
     out(r, "<div class=\"card\"><h2>Charges</h2>");
     if (!t->ncharges) {
-        out(r, "<p class=\"muted\" style=\"margin:0 0 10px\">None yet.</p>");
+        out(r, "<p class=\"muted\" style=\"margin:0\">None yet.</p>");
     } else {
         out(r, "<div class=\"scroll\"><table class=\"list\"><tr><th>Description</th><th class=\"n\">Qty</th>"
                "<th class=\"n\">Each</th><th class=\"n\">Amount</th>%s</tr>",
@@ -912,7 +941,7 @@ static void route_ticket(lan_req *r)
                        "action=\"/ticket/charge\" onsubmit=\"return confirm('Remove this "
                        "charge?')\"><input type=\"hidden\" name=\"no\" value=\"%s\">"
                        "<input type=\"hidden\" name=\"remove\" value=\"%zu\"><input "
-                       "type=\"hidden\" name=\"d\" value=\"%s\"><button class=\"plain sm\" "
+                       "type=\"hidden\" name=\"d\" value=\"%s\"><button class=\"x sm\" "
                        "type=\"submit\" title=\"Remove\">&times;</button></form></td>",
                     t->number, i, E(ch->description));
             out(r, "</tr>");
@@ -937,6 +966,9 @@ static void route_ticket(lan_req *r)
     if (!t->closed) {
         char rate[24];
         wt_format_fixed2(db.settings.labour_rate, rate);
+        /* open again after adding one: there are often several */
+        out(r, "<details class=\"act\"%s><summary class=\"btn plain\">Add charge</summary>",
+            PV(r, "add", "")[0] ? " open" : "");
         out(r, "<form method=\"post\" action=\"/ticket/charge\" class=\"addline\">"
                "<input type=\"hidden\" name=\"no\" value=\"%s\">"
                "<select name=\"type\" id=\"ctype\" onchange=\"chType()\">"
@@ -954,7 +986,7 @@ static void route_ticket(lan_req *r)
                "placeholder=\"1:30\" title=\"Time, hours:minutes\" style=\"display:none\">"
                "<input type=\"text\" name=\"price\" id=\"cprice\" size=\"8\" "
                "placeholder=\"Price\" data-rate=\"%s\">"
-               "<button type=\"submit\">Add charge</button></form>"
+               "<button type=\"submit\">Add charge</button></form></details>"
                "<script>function chType(){var t=document.getElementById('ctype').value,"
                "g=function(i){return document.getElementById(i)},s=function(i,v){"
                "g(i).style.display=v?'':'none'};s('cdesc',t!='stock');s('citem',t=='stock');"
@@ -1710,11 +1742,11 @@ static void route_charge(lan_req *r)
         }
         if (err) {
             wt_db_close(&db);
-            redirect(r, "%s&err=%s", back, U(err));
+            redirect(r, "%s&add=1&err=%s", back, U(err));
             return;
         }
         if (commit(r, &db))
-            redirect(r, "%s&msg=%s", back, U(F("Added %s.", item->description)));
+            redirect(r, "%s&add=1&msg=%s", back, U(F("Added %s.", item->description)));
         return;
     }
 
@@ -1762,7 +1794,7 @@ static void route_charge(lan_req *r)
     }
     if (err) {
         wt_db_close(&db);
-        redirect(r, "%s&err=%s", back, U(err));
+        redirect(r, "%s&add=1&err=%s", back, U(err));
         return;
     }
     if (strcmp(type, "flat") == 0 && wt_is_blank(t->description))
@@ -1775,7 +1807,7 @@ static void route_charge(lan_req *r)
         return;
     }
     if (commit(r, &db))
-        redirect(r, "%s&msg=%s", back, U(F("Added %s.", c.description)));
+        redirect(r, "%s&add=1&msg=%s", back, U(F("Added %s.", c.description)));
 }
 
 static void route_complete(lan_req *r)
