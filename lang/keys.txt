@@ -664,6 +664,7 @@ Importing failed: %s. Nothing was changed.
 Importing first deletes every customer and ticket here, with their quotations, contracts, lay-bys and account payments, then adds the ones in the old files.\n\nStock, suppliers, employees and settings stay. A copy of the data as it is now is kept first.\n\nGo ahead?
 In person
 In progress
+In progress tickets
 In stock
 Include each ticket's &details (work required, notes)
 Installing Bookr %s...

@@ -586,7 +586,7 @@ static bool contains(const char *hay, const char *q)
 }
 
 /* The home screen's four counters, above the ticket list. Each opens what it
- * counts: the open tickets, today's (in the list, newest first), the completed
+ * counts: the tickets in progress, today's (in the list, newest first), the completed
  * ones, or the ticket booked in last. */
 static void counters(lan_req *r, const wt_db *db)
 {
@@ -594,10 +594,10 @@ static void counters(lan_req *r, const wt_db *db)
     wt_ticket_counts tc;
     wt_ticket_counts_get(db, db->dir, today, &tc);
     out(r, "<div class=\"stats\">"
-           "<div class=\"s\"><a class=\"stat blue\" href=\"/tickets\"><b>%d</b><span>Open tickets</span></a></div>"
+           "<div class=\"s\"><a class=\"stat blue\" href=\"/tickets?show=progress\"><b>%d</b><span>In progress tickets</span></a></div>"
            "<div class=\"s\"><a class=\"stat yellow\" href=\"/tickets\"><b>%d</b><span>Booked in today</span></a></div>"
            "<div class=\"s\"><a class=\"stat green\" href=\"/tickets?show=done\"><b>%d</b><span>Completed today</span></a></div>",
-        tc.open, tc.booked_today, tc.completed_today);
+        tc.in_progress, tc.booked_today, tc.completed_today);
     const wt_ticket *t = tc.last;
     if (!t) {
         out(r, "<div class=\"s\"><div class=\"stat red\"><b>&mdash;</b><span>Last ticket booked at</span></div></div></div>");
@@ -623,7 +623,7 @@ static void route_tickets(lan_req *r)
     if (!open_db(r, &db, false))
         return;
     const char *show = PV(r, "show", "open");
-    if (strcmp(show, "pending") && strcmp(show, "done") && strcmp(show, "all"))
+    if (strcmp(show, "progress") && strcmp(show, "pending") && strcmp(show, "done") && strcmp(show, "all"))
         show = "open";
     const char *find = PV(r, "find", "");
     bool all_digits = find[0] != '\0';
@@ -633,6 +633,7 @@ static void route_tickets(lan_req *r)
     page_begin(r, &db, "Tickets", show);
     counters(r, &db);
     static const char *const titles[][2] = {{"open", "Open tickets"},
+                                            {"progress", "In progress tickets"},
                                             {"pending", "Pending tickets (work not complete)"},
                                             {"done", "Completed, waiting for collection"},
                                             {"all", "All tickets"}};
@@ -662,6 +663,8 @@ static void route_tickets(lan_req *r)
         if (t->sale)
             continue;
         if (strcmp(show, "all") != 0 && t->closed)
+            continue;
+        if (strcmp(show, "progress") == 0 && !wt_ticket_in_progress(t))
             continue;
         if (strcmp(show, "pending") == 0 && t->completed)
             continue;

@@ -1917,7 +1917,7 @@ static void test_ticket_counts(void)
     CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
     wt_ticket_counts tc;
     wt_ticket_counts_get(&db, g_tmp, wt_date_today(), &tc);
-    CHECK(tc.open == 0 && tc.booked_today == 0 && tc.completed_today == 0 && !tc.last);
+    CHECK(tc.in_progress == 0 && tc.booked_today == 0 && tc.completed_today == 0 && !tc.last);
     wt_customer c = {0};
     WT_SET(c.name, "Ada Lovelace");
     CHECK(wt_db_add_customer(&db, &c) == WT_OK);
@@ -1943,7 +1943,7 @@ static void test_ticket_counts(void)
     CHECK(wt_db_add_ticket(&db, &t) == WT_OK);
     CHECK(wt_db_save(&db) == WT_OK);
     wt_ticket_counts_get(&db, g_tmp, today, &tc);
-    CHECK(tc.open == 2 && tc.booked_today == 1 && tc.completed_today == 0);
+    CHECK(tc.in_progress == 2 && tc.booked_today == 1 && tc.completed_today == 0);
     CHECK(tc.last && strcmp(tc.last->number, no) == 0);
     wt_db_close(&db);
 
@@ -1952,10 +1952,15 @@ static void test_ticket_counts(void)
     p->completed = true;
     CHECK(wt_db_save(&db) == WT_OK);
     wt_ticket_counts_get(&db, g_tmp, today, &tc);
-    CHECK(tc.open == 2 && tc.completed_today == 1);
+    CHECK(tc.in_progress == 1 && tc.completed_today == 1);
     /* the log says today: another day counts none */
     wt_ticket_counts_get(&db, g_tmp, wt_date_add_days(today, 1), &tc);
     CHECK(tc.completed_today == 0 && tc.booked_today == 0);
+    /* any other status is open, but not in progress */
+    for (size_t i = 0; i < db.ntickets; i++)
+        CHECK(wt_ticket_set_status(&db.tickets[i], "Waiting for parts"));
+    wt_ticket_counts_get(&db, g_tmp, today, &tc);
+    CHECK(tc.in_progress == 0 && tc.booked_today == 1);
     wt_db_close(&db);
     cleanup_tmp_dir();
 }

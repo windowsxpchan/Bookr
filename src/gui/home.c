@@ -40,7 +40,7 @@ typedef struct {
 } counter;
 
 static const counter k_counters[] = {
-    {TRW_NOOP(L"Open tickets"), BLUE},
+    {TRW_NOOP(L"In progress tickets"), BLUE},
     {TRW_NOOP(L"Booked in today"), YELLOW},
     {TRW_NOOP(L"Completed today"), RGB(112, 200, 128)},
     {TRW_NOOP(L"Last ticket booked at"), RED},
@@ -123,7 +123,7 @@ static void gather(void)
     wt_ticket_counts tc;
     wt_ticket_counts_get(db, g_app.dir, today, &tc);
     const wt_ticket *last = tc.last;
-    swprintf(H.values[0], 24, L"%d", tc.open);
+    swprintf(H.values[0], 24, L"%d", tc.in_progress);
     swprintf(H.values[1], 24, L"%d", tc.booked_today);
     swprintf(H.values[2], 24, L"%d", tc.completed_today);
 

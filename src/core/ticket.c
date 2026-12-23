@@ -231,6 +231,11 @@ bool wt_ticket_stopped(const wt_ticket *t)
     return !t->closed && !t->sale && wt_status_stopped(t->status);
 }
 
+bool wt_ticket_in_progress(const wt_ticket *t)
+{
+    return !t->closed && !t->sale && !t->completed && wt_strcasecmp(t->status, "In progress") == 0;
+}
+
 bool wt_status_stopped(const char *status)
 {
     return wt_strcasecmp(status, "Beyond Economical Repair") == 0 ||

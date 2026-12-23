@@ -801,7 +801,7 @@ void wt_ticket_counts_get(const wt_db *db, const char *dir, wt_date today, wt_ti
         const wt_ticket *t = &db->tickets[i];
         if (t->sale)
             continue;
-        out->open += !t->closed;
+        out->in_progress += wt_ticket_in_progress(t);
         out->booked_today += wt_date_compare(t->received, today) == 0;
         if (!out->last || wt_ticket_booked_later(t, out->last))
             out->last = t;

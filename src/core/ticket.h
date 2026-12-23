@@ -135,6 +135,9 @@ bool wt_ticket_matches(const wt_ticket *t, const char *query);
  * "Estimate declined"): shown in red in the ticket lists. */
 bool wt_ticket_stopped(const wt_ticket *t);
 
+/* An open ticket with the status "In progress" whose work isn't complete. */
+bool wt_ticket_in_progress(const wt_ticket *t);
+
 /* Those two statuses also mean the work is complete: nothing more will be
  * done, and the item waits to be collected. */
 bool wt_status_stopped(const char *status);
