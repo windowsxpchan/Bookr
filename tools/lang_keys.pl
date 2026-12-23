@@ -10,7 +10,7 @@ sub add {
     my $s = unesc_c(shift);
     (my $w = $s) =~ s/%[-+ 0#]*\d*(?:\.\d+)?(?:ll|l|z|h)?[a-zA-Z]//g;
     return unless $w =~ /[A-Za-z]{2,}/;
-    return if $s =~ m{^(?:[/,]|Accept:|Cache-Control|Software\\|Bookr(?:Home|Main|-updater)?$|DataFolder$|AutoUpdate$|image/|HH:MM$|YYYY-MM-DD$|MMMM yyyy$)|\.h$|\\r|^\s*\xE2\x80\xA2|\xC3\xA9 \xC3\xBC|12\.34|^%s - Bookr$};
+    return if $s =~ m{^(?:[/,]|Accept:|Cache-Control|Software\\|Bookr(?:Home|Main|Latest|-updater)?$|LatestPanel$|DataFolder$|AutoUpdate$|image/|HH:MM$|YYYY-MM-DD$|MMMM yyyy$)|\.h$|\\r|^\s*\xE2\x80\xA2|\xC3\xA9 \xC3\xBC|12\.34|^%s - Bookr$};
     return if $s =~ m{://} || ($s !~ /\w+ \w+ \w+/ && $s =~ m{^\.|\.(?:exe|html?|tsv|txt|dat|css|js|png|ico|json|php|pdf|lock|tmp|bak|csv)\b});
     return if $s =~ m{^[a-z_]+$|^[A-Z_]{2,}$|^[A-Za-z_]+\(|^(?:Arial|Consolas|Segoe[^"]*|Button|ComboBox|Static|Bookr-windows-|Bookr |Tahoma|Courier New|SysDateTimePick32|BookrBold|BookrLangDone|BookrPage)$|^HTTP/|\\\\};
     $k{esc($s)} = 1;

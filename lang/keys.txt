@@ -886,6 +886,7 @@ Priority
 Priority job
 Priority removed
 Problem
+Put back at the right
 QUOTATIONS
 Qty
 Quantity

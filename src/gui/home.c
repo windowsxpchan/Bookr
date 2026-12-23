@@ -1,6 +1,8 @@
 /* Bookr GUI - home screen: a greeting and four counters across the top, then
  * nine large coloured buttons for the everyday jobs, with the shop name
- * written large across the background, as the original program opened. */
+ * written large across the background, as the original program opened. The
+ * latest tickets are in a small window of their own at the right, which can
+ * be moved and resized. */
 #include "gui.h"
 
 #include "activity.h"
@@ -10,6 +12,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+
+#define REG_KEY L"Software\\Bookr"
 
 typedef struct {
     int id;            /* command sent to the main window */
@@ -47,7 +51,7 @@ static const counter k_counters[] = {
 };
 #define NCOUNTERS ((int)(sizeof k_counters / sizeof k_counters[0]))
 
-#define MAXROWS 10
+#define MAXROWS 24
 
 static struct {
     HWND wnd;
@@ -55,11 +59,12 @@ static struct {
     HWND counters[NCOUNTERS];
     HFONT tile_font, f_hello, f_date, f_label, f_big, f_small;
     wchar_t values[NCOUNTERS][24];
-    HWND rows[MAXROWS], ticks[MAXROWS], all;
+    HWND pan; /* the latest tickets: a small window of its own inside this one */
+    HWND rows[MAXROWS], ticks[MAXROWS], all, dock;
     HFONT f_row, f_head, f_tick;
     char row_no[MAXROWS][WT_TICKET_NO_LEN + 1]; /* the tickets in the panel, newest first */
     int nrows;
-    RECT panel; /* empty when the window is too narrow for it */
+    RECT panel; /* its usual place, at the right; empty when there is no room */
     int right;  /* where the counters end: the date lines up with it */
     wchar_t last_sub[48];                  /* under the time: "Today  ·  #00000012" */
     char last_number[WT_TICKET_NO_LEN + 1]; /* "" when there are no tickets */
@@ -71,9 +76,9 @@ enum {
     HELLO_H = 58,                    /* the greeting line */
     COUNTER_H = 84, COUNTERS_MAX = 900,
     TILES_TOP = MARGIN + HELLO_H + COUNTER_H + GAP,
-    PANEL_W = 360 /* narrowest */, PANEL_HEAD = 46, ROW_H = 58, TICK_W = 40, ALL_H = 40,
+    PANEL_W = 360 /* narrowest at the right */, PANEL_MIN_W = 280, GRIP = 7, PANEL_HEAD = 38, ROW_H = 58, TICK_W = 40, ALL_H = 40,
 };
-enum { ID_COUNTER = 0x7F20, ID_ROW = 0x7F30, ID_TICK = 0x7F40, ID_ALL = 0x7F50 };
+enum { ID_COUNTER = 0x7F20, ID_ROW = 0x7E00, ID_TICK = 0x7E40, ID_ALL = 0x7F50, ID_DOCK = 0x7F51 };
 
 /* --------------------------------------------------------------- counters */
 
@@ -403,7 +408,7 @@ static void draw_tick(const DRAWITEMSTRUCT *di, int i)
     frame_rect(dc, &r, done ? green : card_colour(30));
     SetBkMode(dc, TRANSPARENT);
     HFONT old = SelectObject(dc, H.f_tick);
-    put_text(dc, H.f_tick, done ? RGB(255, 255, 255) : pressed ? theme_colour(TC_TEXT) : theme_colour(TC_DIM),
+    put_text(dc, H.f_tick, done || pressed ? theme_colour(TC_TEXT) : theme_colour(TC_DIM),
              L"\x2713", r, DT_CENTER | DT_VCENTER);
     SelectObject(dc, old);
     if (di->itemState & ODS_FOCUS) {
@@ -430,24 +435,333 @@ static void draw_all(const DRAWITEMSTRUCT *di)
     }
 }
 
-static void draw_panel(HDC dc)
+/* ---- the panel's window: moved by its title bar, sized by its edges ---- */
+
+/* Where the user put it, in 96-DPI units: x from the home screen's left edge,
+ * or from its right edge when it sits in the right half, so it keeps its
+ * place when the window is resized. Until moved it stays at the right. */
+static struct {
+    bool on;
+    int from_right, x, y, w, h;
+} g_float;
+
+static struct {
+    int hit; /* HTCAPTION, HTLEFT ... while the mouse button is down, else 0 */
+    POINT at;
+    RECT start;
+} g_drag;
+
+static int unscale(int px)
 {
-    if (IsRectEmpty(&H.panel))
+    return MulDiv(px, 960, ui_scale(H.wnd, 960));
+}
+
+static void float_load(void)
+{
+    int v[6];
+    DWORD size = sizeof v;
+    if (RegGetValueW(HKEY_CURRENT_USER, REG_KEY, L"LatestPanel", RRF_RT_REG_BINARY, NULL, v, &size) !=
+            ERROR_SUCCESS ||
+        size != sizeof v)
         return;
-    fill_rect(dc, &H.panel, card_colour(4));
-    frame_rect(dc, &H.panel, card_colour(14));
-    RECT head = {H.panel.left + ui_scale(H.wnd, 16), H.panel.top, H.panel.right - ui_scale(H.wnd, 16),
-                 H.panel.top + ui_scale(H.wnd, PANEL_HEAD)};
-    SetBkMode(dc, TRANSPARENT);
+    for (int i = 1; i < 6; i++)
+        if (v[i] < 0 || v[i] > 20000)
+            return;
+    g_float.on = v[0] == 1;
+    g_float.from_right = v[1] != 0;
+    g_float.x = v[2];
+    g_float.y = v[3];
+    g_float.w = v[4];
+    g_float.h = v[5];
+}
+
+static void float_save(void)
+{
+    HKEY k;
+    if (RegCreateKeyExW(HKEY_CURRENT_USER, REG_KEY, 0, NULL, 0, KEY_SET_VALUE, NULL, &k, NULL) !=
+        ERROR_SUCCESS)
+        return;
+    if (g_float.on) {
+        int v[6] = {1, g_float.from_right, g_float.x, g_float.y, g_float.w, g_float.h};
+        RegSetValueExW(k, L"LatestPanel", 0, REG_BINARY, (const BYTE *)v, sizeof v);
+    } else {
+        RegDeleteValueW(k, L"LatestPanel");
+    }
+    RegCloseKey(k);
+}
+
+static int pan_min_h(void)
+{
+    return ui_scale(H.wnd, PANEL_HEAD + 8 + ROW_H + 8 + ALL_H + 8);
+}
+
+static RECT pan_rect(void) /* in the home screen's coordinates */
+{
+    RECT r;
+    GetWindowRect(H.pan, &r);
+    MapWindowPoints(NULL, H.wnd, (POINT *)&r, 2);
+    return r;
+}
+
+static int clamp(int v, int lo, int hi)
+{
+    return v > hi ? (hi < lo ? lo : hi) : v < lo ? lo : v;
+}
+
+/* the panel's own controls */
+static void pan_layout(void)
+{
+    RECT rc;
+    GetClientRect(H.pan, &rc);
+    int in = ui_scale(H.wnd, 8), y = ui_scale(H.wnd, PANEL_HEAD) + in, ah = ui_scale(H.wnd, ALL_H);
+    int rh = ui_scale(H.wnd, ROW_H), tw = ui_scale(H.wnd, TICK_W);
+    int room = (rc.bottom - in - ah - in - y + in / 2) / (rh + in / 2);
+    int shown = H.nrows < room ? H.nrows : room;
+    for (int i = 0; i < MAXROWS; i++) {
+        if (i < shown) {
+            int ry = y + i * (rh + in / 2);
+            MoveWindow(H.rows[i], in, ry, rc.right - 3 * in - tw, rh, TRUE);
+            MoveWindow(H.ticks[i], rc.right - in - tw, ry + (rh - tw) / 2, tw, tw, TRUE);
+        }
+        ShowWindow(H.rows[i], i < shown ? SW_SHOWNA : SW_HIDE);
+        ShowWindow(H.ticks[i], i < shown ? SW_SHOWNA : SW_HIDE);
+    }
+    MoveWindow(H.all, in, rc.bottom - in - ah, rc.right - 2 * in, ah, TRUE);
+    ShowWindow(H.all, SW_SHOWNA);
+    int d = ui_scale(H.wnd, 26), top = (ui_scale(H.wnd, PANEL_HEAD) - d) / 2;
+    MoveWindow(H.dock, rc.right - in - d, top, d, d, TRUE);
+    ShowWindow(H.dock, g_float.on ? SW_SHOWNA : SW_HIDE);
+}
+
+/* Put the panel where it belongs: where the user left it, kept inside the
+ * window, or its usual place. */
+static void pan_place(void)
+{
+    if (g_drag.hit) { /* being dragged: leave it in the user's hand */
+        pan_layout();
+        return;
+    }
+    RECT rc, r = H.panel;
+    GetClientRect(H.wnd, &rc);
+    if (g_float.on) {
+        int w = clamp(ui_scale(H.wnd, g_float.w), ui_scale(H.wnd, PANEL_MIN_W), rc.right);
+        int h = clamp(ui_scale(H.wnd, g_float.h), pan_min_h(), rc.bottom);
+        int x = ui_scale(H.wnd, g_float.x);
+        x = clamp(g_float.from_right ? rc.right - x - w : x, 0, rc.right - w);
+        int y = clamp(ui_scale(H.wnd, g_float.y), 0, rc.bottom - h);
+        r = (RECT){x, y, x + w, y + h};
+    }
+    if (IsRectEmpty(&r)) {
+        ShowWindow(H.pan, SW_HIDE);
+        return;
+    }
+    SetWindowPos(H.pan, HWND_TOP, r.left, r.top, r.right - r.left, r.bottom - r.top,
+                 SWP_NOACTIVATE | SWP_SHOWWINDOW);
+    pan_layout();
+}
+
+static void pan_dock(void)
+{
+    g_float.on = false;
+    float_save();
+    pan_place();
+    InvalidateRect(H.pan, NULL, FALSE);
+}
+
+static int pan_hit(int x, int y)
+{
+    RECT rc;
+    GetClientRect(H.pan, &rc);
+    int g = ui_scale(H.wnd, GRIP), corner = 2 * g;
+    bool l = x < g, r = x >= rc.right - g, t = y < g, b = y >= rc.bottom - g;
+    if (l || r || t || b) { /* near a corner counts as the corner */
+        l = x < corner, r = x >= rc.right - corner, t = y < corner, b = y >= rc.bottom - corner;
+        return t && l ? HTTOPLEFT : t && r ? HTTOPRIGHT : b && l ? HTBOTTOMLEFT : b && r ? HTBOTTOMRIGHT
+               : l ? HTLEFT : r ? HTRIGHT : t ? HTTOP : HTBOTTOM;
+    }
+    return y < ui_scale(H.wnd, PANEL_HEAD) ? HTCAPTION : HTCLIENT;
+}
+
+static void pan_drag(POINT p) /* the mouse, on the screen */
+{
+    RECT rc, r = g_drag.start;
+    GetClientRect(H.wnd, &rc);
+    int dx = p.x - g_drag.at.x, dy = p.y - g_drag.at.y, hit = g_drag.hit;
+    int mw = ui_scale(H.wnd, PANEL_MIN_W), mh = pan_min_h();
+    if (hit == HTCAPTION) {
+        int w = r.right - r.left, h = r.bottom - r.top;
+        r.left = clamp(r.left + dx, 0, rc.right - w);
+        r.top = clamp(r.top + dy, 0, rc.bottom - h);
+        r.right = r.left + w;
+        r.bottom = r.top + h;
+    }
+    if (hit == HTLEFT || hit == HTTOPLEFT || hit == HTBOTTOMLEFT)
+        r.left = clamp(r.left + dx, 0, r.right - mw);
+    if (hit == HTRIGHT || hit == HTTOPRIGHT || hit == HTBOTTOMRIGHT)
+        r.right = clamp(r.right + dx, r.left + mw, rc.right);
+    if (hit == HTTOP || hit == HTTOPLEFT || hit == HTTOPRIGHT)
+        r.top = clamp(r.top + dy, 0, r.bottom - mh);
+    if (hit == HTBOTTOM || hit == HTBOTTOMLEFT || hit == HTBOTTOMRIGHT)
+        r.bottom = clamp(r.bottom + dy, r.top + mh, rc.bottom);
+    RECT now = pan_rect();
+    if (EqualRect(&now, &r))
+        return;
+    g_float.on = true;
+    MoveWindow(H.pan, r.left, r.top, r.right - r.left, r.bottom - r.top, TRUE);
+    UpdateWindow(H.pan);
+    UpdateWindow(H.wnd);
+}
+
+/* The mouse button is up: remember the place. */
+static void pan_drop(void)
+{
+    int hit = g_drag.hit;
+    g_drag.hit = 0;
+    if (!hit || !g_float.on)
+        return;
+    RECT rc, r = pan_rect();
+    GetClientRect(H.wnd, &rc);
+    int near_by = ui_scale(H.wnd, 14);
+    if (hit == HTCAPTION && !IsRectEmpty(&H.panel) && abs(r.left - H.panel.left) < near_by &&
+        abs(r.top - H.panel.top) < near_by && r.right - r.left == H.panel.right - H.panel.left &&
+        r.bottom - r.top == H.panel.bottom - H.panel.top) { /* back where it was */
+        pan_dock();
+        return;
+    }
+    g_float.from_right = r.left + r.right > rc.right;
+    g_float.x = unscale(g_float.from_right ? rc.right - r.right : r.left);
+    g_float.y = unscale(r.top);
+    g_float.w = unscale(r.right - r.left);
+    g_float.h = unscale(r.bottom - r.top);
+    float_save();
+    pan_layout();
+    InvalidateRect(H.pan, NULL, FALSE);
+}
+
+static void pan_paint(void)
+{
+    PAINTSTRUCT ps;
+    HDC wdc = BeginPaint(H.pan, &ps);
+    RECT rc;
+    GetClientRect(H.pan, &rc);
+    HDC dc = CreateCompatibleDC(wdc);
+    HBITMAP bmp = CreateCompatibleBitmap(wdc, rc.right, rc.bottom);
+    HBITMAP old_bmp = SelectObject(dc, bmp);
     HFONT old = SelectObject(dc, H.f_head);
-    put_text(dc, H.f_head, theme_colour(TC_TEXT), trw(L"Latest tickets"), head, DT_LEFT | DT_VCENTER);
+    fill_rect(dc, &rc, card_colour(4));
+
+    /* the title bar */
+    RECT bar = {0, 0, rc.right, ui_scale(H.wnd, PANEL_HEAD)};
+    fill_rect(dc, &bar, card_colour(g_drag.hit == HTCAPTION ? 17 : 11));
+    RECT line = {0, bar.bottom - ui_scale(H.wnd, 2), rc.right, bar.bottom};
+    fill_rect(dc, &line, BLUE);
+    int dot = ui_scale(H.wnd, 2), step = ui_scale(H.wnd, 5); /* six dots: it can be dragged */
+    int gx = ui_scale(H.wnd, 14), gy = (line.top - 2 * step - dot) / 2;
+    for (int i = 0; i < 6; i++) {
+        RECT d = {gx + (i % 2) * step, gy + (i / 2) * step, 0, 0};
+        d.right = d.left + dot;
+        d.bottom = d.top + dot;
+        fill_rect(dc, &d, theme_colour(TC_DIM));
+    }
+    SetBkMode(dc, TRANSPARENT);
+    RECT head = {gx + 2 * step + ui_scale(H.wnd, 8), 0, rc.right - ui_scale(H.wnd, 40), line.top};
+    put_text(dc, H.f_head, theme_colour(TC_TEXT), trw(L"Latest tickets"), head,
+             DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
     if (!H.nrows) {
-        RECT none = head;
-        OffsetRect(&none, 0, ui_scale(H.wnd, PANEL_HEAD));
+        RECT none = {gx, bar.bottom, rc.right - gx, bar.bottom + ui_scale(H.wnd, 46)};
         put_text(dc, H.f_small, theme_colour(TC_DIM), trw(L"No open tickets."), none,
                  DT_LEFT | DT_VCENTER);
     }
+    frame_rect(dc, &rc, card_colour(g_float.on ? 28 : 14));
+    BitBlt(wdc, 0, 0, rc.right, rc.bottom, dc, 0, 0, SRCCOPY);
     SelectObject(dc, old);
+    SelectObject(dc, old_bmp);
+    DeleteObject(bmp);
+    DeleteDC(dc);
+    EndPaint(H.pan, &ps);
+}
+
+/* the button that puts the panel back at the right */
+static void draw_dock(const DRAWITEMSTRUCT *di)
+{
+    RECT r = di->rcItem;
+    fill_rect(di->hDC, &r, card_colour(di->itemState & ODS_SELECTED ? 26 : 11));
+    SetBkMode(di->hDC, TRANSPARENT);
+    HFONT old = SelectObject(di->hDC, H.f_tick);
+    put_text(di->hDC, H.f_tick, theme_colour(TC_DIM), L"\x21E5", r, DT_CENTER | DT_VCENTER);
+    SelectObject(di->hDC, old);
+    if (di->itemState & ODS_FOCUS)
+        DrawFocusRect(di->hDC, &r);
+}
+
+static LRESULT CALLBACK pan_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+{
+    switch (msg) {
+    case WM_SIZE:
+        if (H.pan) {
+            pan_layout();
+            RedrawWindow(hwnd, NULL, NULL, RDW_INVALIDATE | RDW_ALLCHILDREN);
+        }
+        return 0;
+    case WM_ERASEBKGND:
+        return 1;
+    case WM_PAINT:
+        pan_paint();
+        return 0;
+    case WM_SETCURSOR:
+        if ((HWND)wp == hwnd) {
+            POINT p;
+            GetCursorPos(&p);
+            ScreenToClient(hwnd, &p);
+            int hit = g_drag.hit ? g_drag.hit : pan_hit(p.x, p.y);
+            LPCWSTR c = hit == HTCAPTION                               ? IDC_SIZEALL
+                        : hit == HTLEFT || hit == HTRIGHT              ? IDC_SIZEWE
+                        : hit == HTTOP || hit == HTBOTTOM              ? IDC_SIZENS
+                        : hit == HTTOPLEFT || hit == HTBOTTOMRIGHT     ? IDC_SIZENWSE
+                        : hit == HTTOPRIGHT || hit == HTBOTTOMLEFT     ? IDC_SIZENESW
+                                                                       : IDC_ARROW;
+            SetCursor(LoadCursorW(NULL, c));
+            return TRUE;
+        }
+        break;
+    case WM_LBUTTONDOWN: {
+        int hit = pan_hit((short)LOWORD(lp), (short)HIWORD(lp));
+        if (hit == HTCLIENT)
+            return 0;
+        g_drag.hit = hit;
+        g_drag.at = (POINT){(short)LOWORD(lp), (short)HIWORD(lp)};
+        ClientToScreen(hwnd, &g_drag.at);
+        g_drag.start = pan_rect();
+        SetCapture(hwnd);
+        InvalidateRect(hwnd, NULL, FALSE);
+        return 0;
+    }
+    case WM_MOUSEMOVE:
+        if (g_drag.hit) {
+            POINT p = {(short)LOWORD(lp), (short)HIWORD(lp)};
+            ClientToScreen(hwnd, &p);
+            pan_drag(p);
+        }
+        return 0;
+    case WM_LBUTTONUP:
+        if (g_drag.hit)
+            ReleaseCapture(); /* WM_CAPTURECHANGED does the rest */
+        return 0;
+    case WM_CAPTURECHANGED:
+        pan_drop();
+        InvalidateRect(hwnd, NULL, FALSE);
+        return 0;
+    case WM_LBUTTONDBLCLK:
+        if (pan_hit((short)LOWORD(lp), (short)HIWORD(lp)) == HTCAPTION)
+            pan_dock();
+        return 0;
+    case WM_DRAWITEM:
+    case WM_COMMAND:
+        return SendMessageW(H.wnd, msg, wp, lp);
+    default:
+        break;
+    }
+    return DefWindowProcW(hwnd, msg, wp, lp);
 }
 
 /* The tick: mark the work complete, after asking. */
@@ -521,28 +835,13 @@ static void layout(void)
         row = row > most ? most : row < grid ? grid : row;
     }
     SetRectEmpty(&H.panel);
-    int shown = 0;
     if (panel) {
         int pl = m + row + 2 * gap, pw = rc.right - m - pl;
         pw = pw > pmax ? pmax : pw;
         int bottom = rc.bottom - m, min_bottom = top + 2 * h + gap;
         H.panel = (RECT){pl, m, pl + pw, bottom > min_bottom ? bottom : min_bottom};
-        int y = m + ui_scale(H.wnd, PANEL_HEAD), ah = ui_scale(H.wnd, ALL_H);
-        int rh = ui_scale(H.wnd, ROW_H), tw = ui_scale(H.wnd, TICK_W), in = ui_scale(H.wnd, 8);
-        int room = (H.panel.bottom - in - ah - in - y) / (rh + in / 2);
-        shown = H.nrows < room ? H.nrows : room;
-        for (int i = 0; i < shown; i++) {
-            int ry = y + i * (rh + in / 2);
-            MoveWindow(H.rows[i], pl + in, ry, pw - 3 * in - tw, rh, TRUE);
-            MoveWindow(H.ticks[i], pl + pw - in - tw, ry + (rh - tw) / 2, tw, tw, TRUE);
-        }
-        MoveWindow(H.all, pl + in, H.panel.bottom - in - ah, pw - 2 * in, ah, TRUE);
     }
-    for (int i = 0; i < MAXROWS; i++) {
-        ShowWindow(H.rows[i], i < shown ? SW_SHOWNA : SW_HIDE);
-        ShowWindow(H.ticks[i], i < shown ? SW_SHOWNA : SW_HIDE);
-    }
-    ShowWindow(H.all, panel ? SW_SHOWNA : SW_HIDE);
+    pan_place();
     H.right = m + row;
     int cw = (row - (NCOUNTERS - 1) * gap) / NCOUNTERS;
     for (int i = 0; i < NCOUNTERS; i++)
@@ -675,7 +974,6 @@ static void paint(HWND hwnd)
         wm.right = H.panel.left - ui_scale(H.wnd, GAP);
     draw_watermark(mem, &wm);
     draw_hello(mem, &rc);
-    draw_panel(mem);
     BitBlt(dc, 0, 0, rc.right, rc.bottom, mem, 0, 0, SRCCOPY);
     SelectObject(mem, old);
     DeleteObject(bmp);
@@ -710,6 +1008,8 @@ static LRESULT CALLBACK home_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             draw_tick(di, (int)(c - ID_TICK));
         else if (c == ID_ALL)
             draw_all(di);
+        else if (c == ID_DOCK)
+            draw_dock(di);
         else
             draw_tile(di);
         return TRUE;
@@ -721,7 +1021,7 @@ static LRESULT CALLBACK home_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             for (int i = 0; i < NTILES; i++)
                 if (f == H.buttons[i])
                     id = k_tiles[i].id;
-            if (f && GetParent(f) == hwnd && id == IDOK)
+            if (f && (GetParent(f) == hwnd || GetParent(f) == H.pan) && id == IDOK)
                 id = GetDlgCtrlID(f);
             if (id == IDOK)
                 return 0;
@@ -732,6 +1032,8 @@ static LRESULT CALLBACK home_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             open_row(id - ID_ROW);
         else if (id >= ID_TICK && id < ID_TICK + MAXROWS)
             complete_row(id - ID_TICK);
+        else if (id == ID_DOCK)
+            pan_dock();
         else if (id == ID_ALL)
             PostMessageW(g_app.main, WM_COMMAND, IDM_TICKET_LIST, 0);
         else if (id >= ID_COUNTER && id < ID_COUNTER + NCOUNTERS)
@@ -771,7 +1073,7 @@ HWND home_create(HWND parent)
             if (*p == L'\n')
                 *p = L' ';
         H.buttons[i] = CreateWindowExW(0, L"BUTTON", name,
-                                       WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW |
+                                       WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_TABSTOP | BS_OWNERDRAW |
                                            (i == 0 ? WS_GROUP : 0),
                                        0, 0, 0, 0, H.wnd, (HMENU)(INT_PTR)k_tiles[i].id,
                                        g_app.inst, NULL);
@@ -779,19 +1081,30 @@ HWND home_create(HWND parent)
     }
     for (int i = 0; i < NCOUNTERS; i++)
         H.counters[i] = CreateWindowExW(0, L"BUTTON", trw(k_counters[i].label),
-                                        WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW |
+                                        WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_TABSTOP | BS_OWNERDRAW |
                                             (i == 0 ? WS_GROUP : 0),
                                         0, 0, 0, 0, H.wnd, (HMENU)(INT_PTR)(ID_COUNTER + i),
                                         g_app.inst, NULL);
+    wc.lpfnWndProc = pan_proc;
+    wc.style = CS_DBLCLKS;
+    wc.hCursor = NULL;
+    wc.lpszClassName = L"BookrLatest";
+    RegisterClassExW(&wc);
+    H.pan = CreateWindowExW(WS_EX_CONTROLPARENT, wc.lpszClassName, trw(L"Latest tickets"),
+                            WS_CHILD | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, 0, 0, 0, 0, H.wnd, NULL,
+                            g_app.inst, NULL);
+    float_load();
     for (int i = 0; i < MAXROWS; i++) {
         H.rows[i] = CreateWindowExW(0, L"BUTTON", L"", WS_CHILD | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 0, 0,
-                                    H.wnd, (HMENU)(INT_PTR)(ID_ROW + i), g_app.inst, NULL);
+                                    H.pan, (HMENU)(INT_PTR)(ID_ROW + i), g_app.inst, NULL);
         H.ticks[i] = CreateWindowExW(0, L"BUTTON", trw(L"Mark work complete"),
-                                     WS_CHILD | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 0, 0, H.wnd,
+                                     WS_CHILD | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 0, 0, H.pan,
                                      (HMENU)(INT_PTR)(ID_TICK + i), g_app.inst, NULL);
     }
     H.all = CreateWindowExW(0, L"BUTTON", trw(L"View all tickets"), WS_CHILD | WS_TABSTOP | BS_OWNERDRAW,
-                            0, 0, 0, 0, H.wnd, (HMENU)ID_ALL, g_app.inst, NULL);
+                            0, 0, 0, 0, H.pan, (HMENU)ID_ALL, g_app.inst, NULL);
+    H.dock = CreateWindowExW(0, L"BUTTON", trw(L"Put back at the right"), WS_CHILD | WS_TABSTOP | BS_OWNERDRAW,
+                             0, 0, 0, 0, H.pan, (HMENU)ID_DOCK, g_app.inst, NULL);
     make_fonts();
     gather();
     gather_rows();
@@ -806,9 +1119,7 @@ void home_refresh(void)
     gather();
     gather_rows();
     layout();
-    InvalidateRect(H.wnd, NULL, FALSE);
-    for (HWND c = GetWindow(H.wnd, GW_CHILD); c; c = GetWindow(c, GW_HWNDNEXT))
-        InvalidateRect(c, NULL, FALSE);
+    RedrawWindow(H.wnd, NULL, NULL, RDW_INVALIDATE | RDW_ALLCHILDREN);
 }
 
 void home_dpi_changed(void)

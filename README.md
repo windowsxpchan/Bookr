@@ -229,7 +229,8 @@ Above the buttons it greets you by the time of day with your shop name, and
 four **counters** show tickets in progress, tickets booked in today,
 tickets completed today and when the last ticket was booked in. On the
 right, **Latest tickets** lists the newest tickets still in the shop: click
-one to open it, or its ✓ to mark the work complete.
+one to open it, or its ✓ to mark the work complete. Drag its title bar to
+move it, or an edge to resize it; the arrow in its title bar puts it back.
 
 The **toolbar** under the menu has the same jobs plus new quotation, stock
 orders, the scheduler, the time clock, account payment, invoice, service
