@@ -140,7 +140,7 @@ Get the latest version from the
 |---|---|
 | `Bookr-<version>-windows-x64.zip` | Bookr for 64-bit Windows: both programs and the manual (HTML and PDF) |
 | `Bookr-<version>-windows-x86.zip` | The same for 32-bit Windows |
-| `Bookr-android.apk` | The Android app for technicians' phones |
+| `Bookr-android.apk` | The Android app for technicians' phones: only in releases where the app changed, most recently [0.24.2](https://github.com/windowsxpchan/Bookr/releases/tag/v0.24.2) |
 | `Bookr-<version>-weblink-pages.zip` | The WebLink PHP pages for the shop website |
 | `Bookr-windows-*.exe`, `bookr-cli-windows-*.exe` | The plain programs that automatic updates download |
 
@@ -290,6 +290,12 @@ before any charges are added.
 - **Save** keeps the window open. **Print slip** saves any changes first, so
   the slip matches the screen.
 - Ticking **Work complete** sets the status to "Work complete".
+- **Checklist** (optional; turn it on in Settings) records what works on a
+  device as it is handed over, and any damage it already has. Each item is
+  Works, Fault or Not tested, and the answers print on the slip.
+- **Approval** records the customer's answer to the estimate: approved,
+  declined, or still waiting, with the price, who answered and how. The
+  status follows the answer.
 - **Close ticket** takes the payment and marks the job collected. Closed
   tickets are read-only until reopened.
 - **History** shows every change to the ticket, newest first: when, who (the
@@ -342,11 +348,11 @@ Set it up in **Setup > Settings**, under **Receipt printer**:
   Greek or Cyrillic letter print as typed. Barcodes and QR codes are unchanged.
 - **Footer**: terms and conditions for every slip.
 - **QR code** (in the **Repair tracking** section): **Print a QR code customers
-  scan to track their repair** is ticked to start with; type the address of your WebLink status page, such as
-  `https://www.myshop.co.uk/repairs/`. The code opens that page with the
-  ticket number and the last 4 digits of the customer's phone number filled
-  in, so their repair shows straight away. Sales, and customers with no phone
-  number, get no QR code.
+  scan to track their repair** is ticked to start with; type the address of
+  your WebLink status page, such as `https://www.myshop.co.uk/repairs/`. The
+  code opens that page with the ticket number and the last 4 digits of the
+  customer's phone number filled in, so their repair shows straight away.
+  Sales, and customers with no phone number, get no QR code.
 - **Print test slip** checks the set-up before you save it.
 
 On a new ticket, **Create and print** saves it and prints the slip in one
@@ -614,7 +620,7 @@ folder, so **File > Restore backup** can undo it.
 
 ## Network ticket view
 
-![A ticket in the network view](docs/manual/img/network-view.png)
+![The ticket list in the network view](docs/manual/img/network-list.png)
 
 Technicians at their own PCs can work on tickets in a web browser while
 Bookr runs on the main PC. Turn it on in **Setup > Network ticket view**:
@@ -625,14 +631,17 @@ covers it all, from logging on to keeping it safe.
 
 From there they can:
 
-- see open, pending and completed tickets, and open one, with the home
-  screen's counters (in progress, booked in today, completed today, last booked in)
-  at the top
+- see the home screen's counters at the top: tickets in progress, booked in
+  today, completed today and the last one booked in
+- list open, pending, completed or all tickets, search them, and open one
 - add, edit and delete notes (new ones are stamped with their name)
 - change the status and mark work complete
 - edit the ticket's details and the customer's name, number and email
 - add or remove charges
+- fill in the booking-in checklist and record the customer's approval of the
+  estimate
 - notify the customer
+- see the ticket's history
 
 Changes are saved like any change in Bookr, and the pages refresh by
 themselves when tickets change. The first time, Windows may ask to let Bookr
@@ -640,7 +649,9 @@ through the firewall: allow it on private networks.
 
 ## Android app
 
-The Android app (`Bookr-android.apk`, Android 8 or later) gives technicians
+The Android app (Android 8 or later; get `Bookr-android.apk` from the
+[0.24.2 release](https://github.com/windowsxpchan/Bookr/releases/tag/v0.24.2),
+the newest with the app) gives technicians
 the network ticket view on their phones:
 
 - **Notifications** about new repairs, and about repairs still "In progress"
@@ -698,8 +709,9 @@ layouts of the original WorkTracer pages, so those pages work too:
 
 ## Command line
 
-`bookr-cli` does everything the Windows program does. Run `bookr-cli help`
-for every command. The data folder is `./data`, or `$BOOKR_DATA`, or
+`bookr-cli` does nearly everything the Windows program does, except the
+booking-in checklist, estimate approvals and the network ticket view. Run
+`bookr-cli help` for every command. The data folder is `./data`, or `$BOOKR_DATA`, or
 `-d FOLDER`.
 
 Tickets:
@@ -809,8 +821,8 @@ nothing extra. The manual's sources and the PDF build are in
 
 Every push to `main` and every pull request is built and tested on GitHub, for
 64-bit and 32-bit Windows ([`checks.yml`](.github/workflows/checks.yml)). It
-also checks that the translations match the program's text and that the
-version number is the same everywhere.
+also checks that the translations match the program's text, that the version
+number is the same everywhere, and that the HTML manual matches its sources.
 
 ### Releasing
 
@@ -818,8 +830,10 @@ The version is set in `CMakeLists.txt`, `src/cli/main.c`,
 `src/gui/bookr.rc`, `src/gui/gui.h`, `src/gui/bookr.manifest` and
 `android/app/build.gradle.kts`. Every release must carry the four plain
 programs (`Bookr-windows-x64.exe`, `Bookr-windows-x86.exe`,
-`bookr-cli-windows-x64.exe` and `bookr-cli-windows-x86.exe`) and
-`Bookr-android.apk` as assets, or installed copies can't update to it.
+`bookr-cli-windows-x64.exe` and `bookr-cli-windows-x86.exe`) as assets, or
+installed copies can't update to it. Phones are only offered an update when
+the latest release has `Bookr-android.apk`; without it they stay on the
+version they have.
 
 Two scripts do the work, from Git Bash:
 
@@ -873,11 +887,12 @@ lang/            the translations: one English<TAB>translation file each,
                  built into Bookr.exe
 tools/           lang_keys.pl lists the texts to translate, lang_check.pl
                  checks the lang files, android_strings.pl writes the
-                 app's strings.xml files
+                 app's strings.xml files, build_pdf.sh makes the PDF
+                 manual, release.sh makes and publishes a release
 android/         the Android app (Kotlin)
 weblink/         the WebLink PHP pages
 tests/           unit tests (wt_tests)
 docs/manual/     the user manual (HTML)
 docs/manual-src/ the manual's sources and the PDF build
-res/             the program icon
+res/             the program icon and the README banner
 ```
