@@ -9,7 +9,7 @@
 <link rel="icon" href="img/bookr.png">
 </head>
 <body>
-<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.26.0</span></div>
+<div class="top"><form class="search" action="search.html" method="get" role="search"><label for="q" class="hide">Search the manual</label><input type="text" id="q" name="q" autocomplete="off" placeholder="Search the manual" title="Search the manual"><button type="submit">Search</button></form><img src="img/bookr.png" alt=""><a href="index.html">Bookr manual</a><span>version 0.27.0</span></div>
 <div class="wrap">
   <div class="side" role="navigation">
     <h4 class="first">Start</h4>
@@ -65,6 +65,7 @@
   <tr><td colspan="2"><b>Receipt printer</b></td></tr>
   <tr><td class="ui">Printer, paper, copies, footer and the tick boxes</td><td>See <a href="printing.html">Receipt printer</a>.</td></tr>
   <tr><td colspan="2"><b>Repair tracking</b></td></tr>
+  <tr><td class="ui">Forget the device's password once it is collected</td><td>Removes the customer's password or PIN from a ticket when the device is collected, as it isn't needed any more. On to start with. Backups made earlier still hold it.</td></tr>
   <tr><td class="ui">Use the booking-in checklist</td><td>Adds a <span class="ui">Checklist</span> button to tickets, for what works when a device is handed over. Off to start with; see <a href="tickets.html#checklist">Booking-in checklist</a>.</td></tr>
   <tr><td class="ui">Print a QR code customers scan to track their repair</td><td>Puts a QR code on booking slips that opens your WebLink repair status page; see <a href="printing.html#qr">QR code</a>.</td></tr>
   <tr><td class="ui">WebLink page</td><td>The address of your WebLink repair status page, which the QR code opens.</td></tr>
@@ -94,7 +95,16 @@
 <h3>Uploading automatically by FTP</h3>
 <p>Bookr can send the files to your website itself. In <span class="ui">Setup &gt; WebLink upload (FTP)</span>, fill in the server, port (usually 21), user name, password and the folder that holds the WebLink pages (for example <code>/public_html/repairs</code>); your web host gives these. Press <span class="ui">Upload now</span> to check them. Tick <span class="ui">Upload automatically after every change</span> and Bookr sends the files in the background whenever a ticket, customer, stock item or setting is saved, so the status page is always up to date. The status bar shows when the last upload finished, or why it failed. The password is kept on each PC only, so enter it on every PC that saves changes. On the command line it is <code>bookr-cli weblink upload</code> and <code>bookr-cli weblink password</code>.</p>
 <p>Tick <span class="ui">Encrypt the upload (FTPS)</span> if your web host offers FTPS (also called FTP over TLS). Without it, the password and files are sent unencrypted. With it, Bookr checks the server's certificate and never falls back to an unencrypted upload, so use the server name your host gives for FTPS, and port 21 unless they say 990. SFTP is something different and isn't supported.</p>
-<div class="figure"><img src="img/weblink-upload.png" alt="The WebLink upload (FTP) window"><div class="caption">Setup &gt; WebLink upload (FTP): your web host's FTP details, and the ticks that upload after every change and encrypt the upload.</div></div>
+<h3 id="protect">Protecting the customers' details</h3>
+<p>The files hold customers' names, the last 4 digits of their phone numbers and their repairs. Unprotected, anyone who guesses the address of <code>upload.dat</code> on your website can download it. To stop that:</p>
+<ol class="steps">
+  <li>Upload the WebLink pages from Bookr 0.27 or later to your website, over the old ones. If you typed your shop's name into <code>weblink.php</code>, type it into the new one too.</li>
+  <li>In <span class="ui">Setup &gt; WebLink upload (FTP)</span>, tick <span class="ui">Protect the customers' details from being downloaded</span>.</li>
+  <li>Press <span class="ui">Upload now</span>, then <span class="ui">Save</span>. Bookr sends the files in a form only the pages can read, with names ending in <code>.dat.php</code>, and deletes the old <code>.dat</code> files from the website.</li>
+</ol>
+<p>To check it worked, open your status page's address with <code>upload.dat</code> on the end: it should say the page isn't found. If you upload by hand, delete the old <code>.dat</code> files from the website yourself. Shops that start with Bookr 0.27 or later have this ticked already.</p>
+<p>The status page also stops people guessing phone digits: after 20 wrong tries from one place, or 30 for one ticket, it asks them to wait up to an hour.</p>
+<div class="figure"><img src="img/weblink-upload.png" alt="The WebLink upload (FTP) window"><div class="caption">Setup &gt; WebLink upload (FTP): your web host's FTP details, and the ticks that encrypt the upload, send it after every change and protect the customers' details.</div></div>
 
 <h2 id="network">Network ticket view: tickets on the other PCs</h2>
 <p>Technicians at their own PCs, laptops and tablets can work on the tickets in a web browser. Turn it on in <span class="ui">Setup &gt; Network ticket view</span>: tick it, keep the port (8080), give a password and press <span class="ui">Save</span>. Bookr shows the address to open on the other PCs. <a href="network.html">Network ticket view</a> has the whole story: logging on, the ticket list, working on a ticket, keeping it safe and what to do if it doesn't connect.</p>
@@ -103,7 +113,7 @@
 <p>Technicians can also carry the tickets on an Android phone, with notifications about new repairs and a scanner for booking slips. See <a href="phone-app.html">Phone app</a>.</p>
 
 <div class="pager"><a class="prev" href="timeclock.html">&larr; Time clock</a> <a class="next" href="printing.html">Receipt printer &rarr;</a></div>
-<div class="foot">Bookr 0.26.0</div>
+<div class="foot">Bookr 0.27.0</div>
   </div>
 </div>
 <script type="text/javascript" src="search-index.js"></script>

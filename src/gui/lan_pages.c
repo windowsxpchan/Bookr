@@ -2026,14 +2026,18 @@ static void route_logon(lan_req *r, const wt_db *db)
     if (back[0] != '/' || back[1] == '/' || back[1] == '\\')
         back = "/tickets";
     if (r->post) {
-        if (wt_password_check(PV(r, "pw", ""), db->settings.lan_hash)) {
+        bool locked = lan_locked(r);
+        if (!locked && wt_password_check(PV(r, "pw", ""), db->settings.lan_hash)) {
             lan_log_on(r);
             if (P(r, "who") && P(r, "who")[0])
                 remember_who(r, P(r, "who"));
             redirect(r, "%s", back);
             return;
         }
-        r->err = "That isn't the password.";
+        if (!locked)
+            lan_wrong_password(r, PV(r, "pw", ""));
+        r->err = lan_locked(r) ? "Too many wrong passwords. Wait 5 minutes, then try again."
+                               : "That isn't the password.";
     }
     page_begin(r, db, "Log on", NULL);
     out(r, "<div class=\"narrow\"><div class=\"card\"><div class=\"logo\"><img "

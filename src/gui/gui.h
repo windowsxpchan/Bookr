@@ -158,12 +158,13 @@ void ui_logon(HWND owner); /* log on, or off when on */
 bool dlg_passwords(HWND owner);
 
 /* backup and restore (dlg_backup.c) */
-#define WT_GUI_VERSION "0.26.0"
+#define WT_GUI_VERSION "0.27.0"
 
 /* updates from GitHub (update.c) */
 #define WM_BOOKR_UPDATE (WM_APP + 40) /* wParam: UPDATE_*, lParam: asked by the user */
 enum { UPDATE_LATEST, UPDATE_INSTALLED, UPDATE_FAILED };
 #define WM_BOOKR_UPDATE_FOUND (WM_APP + 41) /* a newer version is downloading */
+#define WM_APP_BACKUP (WM_APP + 43)         /* the daily backup had a problem; wParam: wt_status */
 #define WM_BOOKR_CHANGELOG (WM_APP + 42)    /* lParam: the changes as malloc'd text */
 enum { UPDATE_PHASE_IDLE, UPDATE_PHASE_CHECKING, UPDATE_PHASE_DOWNLOADING, UPDATE_PHASE_INSTALLING };
 bool update_auto(void);
@@ -186,6 +187,10 @@ bool dlg_restore(HWND owner); /* true if the data changed */
 bool dlg_import_old(HWND owner);
 bool dlg_reset(HWND owner);
 bool ui_backup_on_close(HWND owner); /* false: stay open */
+void backup_tick(HWND wnd);          /* now and then: makes the daily backup when due */
+void backup_look_again(void);        /* the folder or the setting changed */
+void backup_report(wt_status st);    /* WM_APP_BACKUP: tell the user when nothing else is open */
+void backup_wait(void);              /* before closing: let one under way finish */
 
 /* customer notifications (dlg_notify.c) */
 bool dlg_notify(HWND owner, const char *ticket_no); /* true if one was recorded */

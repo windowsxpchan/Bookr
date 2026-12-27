@@ -1,0 +1,11 @@
+# Stops visitors downloading the files Bookr uploads (Apache web servers).
+# The WebLink pages can still read them.
+<FilesMatch "\.dat(\.uploading)?$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

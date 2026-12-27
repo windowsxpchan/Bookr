@@ -125,6 +125,7 @@
 &File	&Bestand
 &First payment:	&Eerste betaling:
 &Folder:	&Map:
+&Forget the device's password once it is collected	&Wachtwoord van het apparaat vergeten na het ophalen
 &From:	&Van:
 &Help	&Help
 &Holidays and breaks...	&Vakanties en pauzes...
@@ -182,6 +183,7 @@
 &Print slip	Bon&briefje afdrukken
 &Print worksheet...	Werkblad &afdrukken...
 &Priority	&Prioriteit
+&Protect the customers' details from being downloaded	&Klantgegevens beschermen tegen downloaden
 &Quantity received:	Ontvangen &aantal:
 &Quantity:	&Aantal:
 &Quotations	&Offertes
@@ -327,9 +329,11 @@ Asked, waiting for an answer	Gevraagd, wacht op antwoord
 B&rowse...	Blade&ren...
 Back &up now	Nu &back-up maken
 Back up &to:	Back-up &naar:
+Back up by &itself once a day, keeping the last 14	Eén keer per dag &zelf een back-up maken, de laatste 14 bewaren
 Back up the data to %s before closing?	Een back-up van de gegevens naar %s maken voor het sluiten?
 Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s	Back-up van %zu gegevensbestanden (%zu bonnen, %zu klanten, %zu voorraadartikelen) gemaakt naar:\n\n%s
 Backing up to %s failed: %s.	De back-up naar %s is mislukt: %s.
+Backups you make yourself are kept until you delete them, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Uw eigen back-ups blijven tot u ze verwijdert; een oudere wordt nooit overschreven. Vertrouw niet op een back-up van nadat er iets misging.
 Balance	Saldo
 Balance due: %s%s\nThe ticket will be marked collected and closed.	Te betalen: %s%s\nDe bon wordt als opgehaald gemarkeerd en gesloten.
 Bank transfer	Bankoverschrijving
@@ -554,7 +558,6 @@ E&xit	&Afsluiten
 EDIT\nTICKET	BON\nBEWERKEN
 Each	St.
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Elke back-up is een nieuwe map met datum hierin. Liefst een usb-stick: een kopie op dezelfde computer helpt niet als de schijf kapotgaat.
-Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Elke back-up blijft tot u hem verwijdert, dus een oudere goede wordt nooit overschreven. Vertrouw niet op een back-up gemaakt na een probleem.
 Earphones	Oordopjes
 Earpiece	Oorspeaker
 Edit	Bewerken
@@ -711,6 +714,7 @@ NEW\nTICKET	NIEUWE\nBON
 Name	Naam
 Name or number	Naam of nummer
 Ne&w ticket...	Nie&uwe bon...
+Needs the WebLink pages from Bookr 0.27 or later on your website: older ones can't read the protected files. Upload the new pages first.	Hiervoor zijn de WebLink-pagina's van Bookr 0.27 of nieuwer op uw website nodig: oudere kunnen de beschermde bestanden niet lezen. Upload eerst de nieuwe pagina's.
 Network ticket view	Netwerkweergave van bonnen
 New &cost price:	Nieuwe &inkoopprijs:
 New account holder	Nieuwe rekeninghouder
@@ -1240,7 +1244,10 @@ Time, hours:minutes	Tijd, uren:minuten
 To	Tot
 To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.	Om Bookr te gebruiken zonder de instellingsopdrachten (bonnen, klanten, verkoop en de rest van het dagelijkse werk), klik op Doorgaan.
 Today	Vandaag
+Today's automatic backup couldn't be made in %s, so it is in the data folder's backups folder instead. That won't help if this disk fails.\n\nIs the flash drive plugged in? File > Back up data shows the folder.	De automatische back-up van vandaag kon niet worden gemaakt in %s en staat daarom in de map backups van de gegevensmap. Dat helpt niet als deze schijf kapotgaat.\n\nZit de USB-stick erin? Bestand > Back-up van gegevens toont de map.
+Today's automatic backup failed: %s.\n\nMake one yourself with File > Back up data, and check the folder there.	De automatische back-up van vandaag is mislukt: %s.\n\nMaak er zelf een met Bestand > Back-up van gegevens en controleer daar de map.
 Today, %s.  %zu booked.	Vandaag, %s.  %zu geboekt.
+Too many wrong passwords. Wait 5 minutes, then try again.	Te veel verkeerde wachtwoorden. Wacht 5 minuten en probeer het opnieuw.
 Total	Totaal
 Total: %s%s	Totaal: %s%s
 Track your repair: %s	Volg uw reparatie: %s
@@ -1276,6 +1283,7 @@ Waiting for approval	Wacht op akkoord
 Waiting for parts	Wacht op onderdelen
 Walk-in	Passant
 WebLink export failed	WebLink-export mislukt
+WebLink files written to:\n%s\n\nUpload the four files there (%s and so on) to the folder on your website that holds the WebLink pages.	WebLink-bestanden opgeslagen in:\n%s\n\nUpload de vier bestanden daar (%s enzovoort) naar de map op uw website met de WebLink-pagina's.
 WebLink page:	WebLink-pagina:
 WebLink upload (FTP)	WebLink-upload (FTP)
 Wed	Wo
@@ -1291,6 +1299,7 @@ Who answered	Wie antwoordde
 Wi-Fi	Wifi
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows gebruikt een thema met hoog contrast, dus Bookr gebruikt de kleuren daarvan.
 Wireless charging and NFC	Draadloos laden en NFC
+With no folder chosen, these go in the data folder's backups folder.	Zonder gekozen map komen deze in de map backups van de gegevensmap.
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Zonder wachtwoord kan iedereen in het winkelnetwerk bonnen lezen en wijzigen. Gebruiken zonder wachtwoord?
 Without FTPS the password and files are sent unencrypted.	Zonder FTPS gaan het wachtwoord en de bestanden onversleuteld mee.
 Wor&k / notes:	Wer&k / notities:
@@ -1351,7 +1360,6 @@ Old WorkTracer data	Oude WorkTracer-gegevens
 Old customers file (customers.dat)	Oud klantenbestand (customers.dat)
 Old tickets file (ticket.dat)	Oud bonnenbestand (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	De handleiding is niet gevonden. Zet de map "manual" naast Bookr.exe.
-WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	WebLink-bestanden opgeslagen in:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat en currency.dat naast de WebLink-PHP-pagina's op uw website.
 Shop details	Winkelgegevens
 Prices and tax	Prijzen en btw
 Tickets and numbering	Bonnen en nummering

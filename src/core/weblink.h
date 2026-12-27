@@ -31,6 +31,16 @@
 
 wt_status wt_weblink_write_record(FILE *fp, const wt_db *db, const wt_ticket *t);
 wt_status wt_weblink_write_stock_record(FILE *fp, const wt_stock_item *s);
+
+/* The names of the four files: upload.dat, sname.dat, webstock.dat and
+ * currency.dat. Anyone who knows the address can download those from a website,
+ * customers' names and all, unless the server is told to block them. Protected
+ * ones (the weblink_protect setting) end in .php and open with a line of PHP
+ * that sends nothing; the pages from Bookr 0.27 on read both kinds. */
+#define WT_WEBLINK_FILE_COUNT 4
+const char *const *wt_weblink_names(bool protect);
+
+/* Write the files into out_dir, and remove the other kind from it. */
 wt_status wt_weblink_export(const wt_db *db, const char *out_dir);
 
 #endif

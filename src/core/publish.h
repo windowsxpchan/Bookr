@@ -20,17 +20,16 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#define WT_WEBLINK_FILE_COUNT 4
-extern const char *const wt_weblink_files[WT_WEBLINK_FILE_COUNT];
-
 /* Upload the files named in files[] from local_dir into remote_dir (may be
  * "", the login folder). Each goes up under a temporary name and is then
  * renamed, so the web pages never read a half-sent file. On failure err
- * gets a readable reason, with the server's reply where there is one. tls:
+ * gets a readable reason, with the server's reply where there is one. Once all
+ * are up, the files named in gone[] are deleted from the server. tls:
  * FTPS (AUTH TLS, or encrypted from the start on port 990). */
 wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
                         const char *password, const char *remote_dir, const char *local_dir,
-                        const char *const *files, size_t nfiles, char *err, size_t errsize);
+                        const char *const *files, size_t nfiles, const char *const *gone,
+                        size_t ngone, char *err, size_t errsize);
 
 /* The FTP password on this PC. Saving "" or NULL removes it. */
 wt_status wt_ftp_password_save(const char *pw);

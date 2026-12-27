@@ -28,7 +28,7 @@
 #  include <shellapi.h>
 #endif
 
-#define WT_VERSION "0.26.0"
+#define WT_VERSION "0.27.0"
 
 static const wt_optspec OPTIONS[] = {
     /* customer fields */
@@ -4075,6 +4075,7 @@ static void print_help(void)
     puts("weblink\n"
          "  weblink export [FOLDER]                write upload.dat, sname.dat, webstock.dat\n"
          "                                         and currency.dat for the WebLink PHP pages\n"
+         "                                         (.dat.php with weblink_protect yes)\n"
          "                                         (default DATA/weblink)\n"
          "  weblink upload                         write them and send them to the FTP server\n"
          "                                         set with: settings set ftp_host HOST, ftp_port,\n"

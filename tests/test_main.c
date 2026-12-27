@@ -532,6 +532,18 @@ static void test_stock_items(void)
     CHECK_EQ_I(wt_stock_markup_price(333, 3333), 444); /* 3.33 + 1.11 */
 }
 
+static bool file_contains(const char *path, const char *needle)
+{
+    FILE *fp = wt_fopen(path, "rb");
+    if (!fp)
+        return false;
+    static char buf[65536];
+    size_t n = fread(buf, 1, sizeof buf - 1, fp);
+    fclose(fp);
+    buf[n] = 0;
+    return strstr(buf, needle) != NULL;
+}
+
 static void test_stock_db(void)
 {
     make_tmp_dir("stock");
@@ -675,9 +687,27 @@ static void test_stock_db(void)
     CHECK(strncmp(rec + 99 + 44, "metre", 5) == 0);
     CHECK(strncmp(rec + 99 + 60, "          97      ", 18) == 0); /* blank price */
 
-    /* the full export writes all four files */
+    /* a new shop's files are protected: a line of PHP first, then the same data */
+    CHECK(db.settings.weblink_protect);
     CHECK(wt_weblink_export(&db, g_tmp) == WT_OK);
-    char *cu = wt_path_join(g_tmp, "currency.dat");
+    char *cu = wt_path_join(g_tmp, "currency.dat.php");
+    CHECK(file_contains(cu, "<?php http_response_code(404); exit; __halt_compiler(); ?>\n\xC2\xA3"));
+    free(cu);
+    cu = wt_path_join(g_tmp, "currency.dat");
+    CHECK(!wt_file_exists(cu));
+    free(cu);
+
+    /* the full export writes all four files, and removes the protected ones */
+    CHECK(wt_settings_set(&db.settings, "weblink_protect", "no") == WT_OK);
+    CHECK(wt_weblink_export(&db, g_tmp) == WT_OK);
+    for (size_t i = 0; i < WT_WEBLINK_FILE_COUNT; i++) {
+        char *a = wt_path_join(g_tmp, wt_weblink_names(false)[i]);
+        char *b = wt_path_join(g_tmp, wt_weblink_names(true)[i]);
+        CHECK(wt_file_exists(a) && !wt_file_exists(b));
+        free(a);
+        free(b);
+    }
+    cu = wt_path_join(g_tmp, "currency.dat");
     fp = fopen(cu, "rb");
     char cur[8] = {0};
     CHECK(fp && fread(cur, 1, sizeof cur - 1, fp) == 2);
@@ -704,18 +734,6 @@ static void add_flat_ticket(wt_db *db, uint32_t cust, wt_cents amount, const cha
     CHECK(wt_db_add_ticket(db, &t) == WT_OK);
     wt_strcpy(number, WT_TICKET_NO_LEN + 1, t.number);
     wt_ticket_free(&t);
-}
-
-static bool file_contains(const char *path, const char *needle)
-{
-    FILE *fp = wt_fopen(path, "rb");
-    if (!fp)
-        return false;
-    static char buf[65536];
-    size_t n = fread(buf, 1, sizeof buf - 1, fp);
-    fclose(fp);
-    buf[n] = 0;
-    return strstr(buf, needle) != NULL;
 }
 
 static void test_accounts(void)
@@ -1537,6 +1555,158 @@ static void test_backup(void)
     rm_dir_files(folder);
     rm_dir_files(usb);
     rm_dir_files(data);
+    cleanup_tmp_dir();
+}
+
+/* A folder that looks like an automatic backup of data. */
+static void fake_auto(const char *parent, const char *name, const char *data)
+{
+    char *d = wt_path_join(parent, name);
+    wt_mkdir(d);
+    char *p = wt_path_join(d, "backup-info.txt");
+    FILE *fp = wt_fopen(p, "wb");
+    if (fp) {
+        fprintf(fp, "Bookr backup\nfrom\t%s\n", data);
+        fclose(fp);
+    }
+    free(p);
+    free(d);
+}
+
+static void rm_all_in(const char *parent)
+{
+    char **names;
+    size_t n;
+    if (wt_list_folders(parent, "", &names, &n) == WT_OK) {
+        for (size_t i = 0; i < n; i++) {
+            char *p = wt_path_join(parent, names[i]);
+            if (p && names[i][0] != '.')
+                rm_dir_files(p);
+            free(p);
+        }
+        wt_free_list(names, n);
+    }
+    rm_dir_files(parent);
+}
+
+static size_t count_named(const char *parent, const char *prefix)
+{
+    char **names;
+    size_t n = 0;
+    if (wt_list_folders(parent, prefix, &names, &n) == WT_OK)
+        wt_free_list(names, n);
+    return n;
+}
+
+static void test_backup_auto(void)
+{
+    make_tmp_dir("ba");
+    char data[600], usb[600], own[700], gone[700], name[60];
+    snprintf(data, sizeof data, "%s/data", g_tmp);
+    snprintf(usb, sizeof usb, "%s/usb", g_tmp);
+    snprintf(own, sizeof own, "%s/backups", data);
+    snprintf(gone, sizeof gone, "%s/no/such/drive", g_tmp);
+    CHECK(wt_db_init_dir(data) == WT_OK);
+    bool made, instead;
+
+    /* no folder chosen: the data folder's own backups, once a day */
+    CHECK(wt_backup_auto(data, "", "t", &made, &instead) == WT_OK);
+    CHECK(made && !instead);
+    CHECK_EQ_I(count_named(own, "Automatic backup 20"), 1);
+    CHECK(wt_backup_auto(data, "", "t", &made, &instead) == WT_OK);
+    CHECK(!made && !instead);
+
+    /* a folder that can't be used: today's is in the data folder already */
+    CHECK(wt_backup_auto(data, gone, "t", &made, &instead) == WT_OK);
+    CHECK(!made && !instead);
+    rm_all_in(own);
+    CHECK(wt_backup_auto(data, gone, "t", &made, &instead) == WT_OK);
+    CHECK(made && instead);
+    CHECK_EQ_I(count_named(own, "Automatic backup "), 1);
+
+    /* the folder works again: it gets one, and only its own old ones go */
+    wt_mkdir(usb);
+    for (int i = 1; i <= 16; i++) {
+        snprintf(name, sizeof name, "Automatic backup 2026-01-%02d 090000", i);
+        fake_auto(usb, name, data);
+    }
+    fake_auto(usb, "Automatic backup 2025-01-01 090000", "C:/another shop");
+    fake_auto(usb, "Bookr backup 2025-01-01 090000", data);
+    CHECK(wt_backup_auto(data, usb, "t", &made, &instead) == WT_OK);
+    CHECK(made && !instead);
+    CHECK_EQ_I(count_named(usb, "Automatic backup "), WT_BACKUP_KEEP + 1);
+    CHECK_EQ_I(count_named(usb, "Automatic backup 2025-01-01"), 1); /* the other shop's */
+    CHECK_EQ_I(count_named(usb, "Automatic backup 2026-01-03"), 0);
+    CHECK_EQ_I(count_named(usb, "Automatic backup 2026-01-04"), 1);
+    CHECK_EQ_I(count_named(usb, "Bookr backup "), 1); /* made by hand: kept */
+
+    /* another PC, which hasn't got that drive, sees that today's is done */
+    CHECK(wt_backup_auto(data, gone, "t", &made, &instead) == WT_OK);
+    CHECK(!made && !instead);
+
+    /* damaged data isn't kept as a backup */
+    rm_all_in(own);
+    char *p = wt_path_join(data, "tickets.tsv");
+    FILE *fp = wt_fopen(p, "wb");
+    if (fp) {
+        fputs("# bookr-tickets v1\nnot\ta\tticket\n", fp);
+        fclose(fp);
+    }
+    free(p);
+    CHECK(wt_backup_auto(data, "", "t", &made, &instead) == WT_ERR_PARSE);
+    CHECK(!made);
+    CHECK_EQ_I(count_named(own, "Automatic backup "), 0);
+
+    rm_all_in(own);
+    rm_all_in(usb);
+    rm_dir_files(data);
+    cleanup_tmp_dir();
+}
+
+/* A device's password is forgotten once the device is collected. */
+static void test_clear_passwords(void)
+{
+    make_tmp_dir("cp");
+    CHECK(wt_db_init_dir(g_tmp) == WT_OK);
+    wt_db db;
+    CHECK(wt_db_open(&db, g_tmp, true, NULL) == WT_OK);
+    wt_customer c = {0};
+    WT_SET(c.name, "Ada Lovelace");
+    CHECK(wt_db_add_customer(&db, &c) == WT_OK);
+    char a[WT_TICKET_NO_LEN + 1], b[WT_TICKET_NO_LEN + 1];
+    add_flat_ticket(&db, c.number, 1000, "One", a);
+    add_flat_ticket(&db, c.number, 1000, "Two", b);
+    WT_SET(wt_db_ticket(&db, a)->device_password, "4711");
+    WT_SET(wt_db_ticket(&db, b)->device_password, "4712");
+    CHECK(wt_settings_set(&db.settings, "clear_passwords", "no") == WT_OK);
+    wt_db_ticket(&db, a)->collected = true;
+    CHECK(wt_db_save(&db) == WT_OK);
+    CHECK_STR(wt_db_ticket(&db, a)->device_password, "4711"); /* turned off: kept */
+    CHECK(wt_settings_set(&db.settings, "clear_passwords", "yes") == WT_OK);
+    CHECK(wt_db_save(&db) == WT_OK);
+    wt_db_close(&db);
+    CHECK(wt_db_open(&db, g_tmp, false, NULL) == WT_OK);
+    CHECK_STR(wt_db_ticket(&db, a)->device_password, "");
+    CHECK_STR(wt_db_ticket(&db, b)->device_password, "4712"); /* still in the shop */
+    wt_db_close(&db);
+    char *t = wt_path_join(g_tmp, "tickets.tsv"), *l = wt_path_join(g_tmp, "activity.tsv");
+    CHECK(!file_contains(t, "4711"));
+    CHECK(!file_contains(l, "\tpassword")); /* nobody changed it, so it isn't in the history */
+    free(t);
+    free(l);
+
+    /* data from before these settings: passwords go, WebLink files stay as they were */
+    char *s = wt_path_join(g_tmp, "settings.tsv");
+    FILE *fp = wt_fopen(s, "wb");
+    if (fp) {
+        fputs("# bookr-settings v1\nshop_name\tOld shop\n", fp);
+        fclose(fp);
+    }
+    free(s);
+    CHECK(wt_db_open(&db, g_tmp, false, NULL) == WT_OK);
+    CHECK_STR(db.settings.shop_name, "Old shop");
+    CHECK(db.settings.clear_passwords && db.settings.backup_auto && !db.settings.weblink_protect);
+    wt_db_close(&db);
     cleanup_tmp_dir();
 }
 
@@ -3301,6 +3471,8 @@ int main(void)
     test_timeclock();
     test_passwords();
     test_backup();
+    test_backup_auto();
+    test_clear_passwords();
     test_notify();
     test_smtp();
     test_layby();

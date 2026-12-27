@@ -7,6 +7,7 @@
 #include <bcrypt.h>
 
 #include "lan.h"
+#include "sha256.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -79,6 +80,56 @@ void lan_log_off(lan_req *r)
     if (s)
         s->token[0] = '\0';
     r->session[0] = '\0';
+}
+
+/* ----------------------------------------------------- wrong passwords */
+
+typedef struct {
+    char peer[46];
+    int wrong;
+    ULONGLONG last;
+    uint8_t last_pw[WT_SHA256_LEN]; /* a phone retrying one old password isn't guessing */
+} guesser;
+
+static guesser g_guessers[64];
+
+static guesser *find_guesser(const char *peer)
+{
+    ULONGLONG now = GetTickCount64();
+    for (size_t i = 0; i < WT_ARRAY_LEN(g_guessers); i++) {
+        guesser *g = &g_guessers[i];
+        if (g->wrong && now - g->last > LAN_WAIT_MIN * 60000ull)
+            memset(g, 0, sizeof *g);
+        if (g->wrong && strcmp(g->peer, peer) == 0)
+            return g;
+    }
+    return NULL;
+}
+
+bool lan_locked(const lan_req *r)
+{
+    const guesser *g = find_guesser(r->peer);
+    return g && g->wrong >= LAN_TRIES;
+}
+
+void lan_wrong_password(const lan_req *r, const char *pw)
+{
+    uint8_t h[WT_SHA256_LEN];
+    wt_sha256(pw, strlen(pw), h);
+    guesser *g = find_guesser(r->peer);
+    if (g && memcmp(g->last_pw, h, sizeof h) == 0)
+        return;
+    if (!g) {
+        g = &g_guessers[0]; /* a free place, or else the oldest */
+        for (size_t i = 0; i < WT_ARRAY_LEN(g_guessers) && g->wrong; i++)
+            if (!g_guessers[i].wrong || g_guessers[i].last < g->last)
+                g = &g_guessers[i];
+        memset(g, 0, sizeof *g);
+        WT_SET(g->peer, r->peer);
+    }
+    g->wrong++;
+    g->last = GetTickCount64();
+    memcpy(g->last_pw, h, sizeof h);
 }
 
 /* ------------------------------------------------------------ requests */
@@ -368,6 +419,12 @@ static void handle(SOCKET s)
     r.dir = g_dir;
     r.status = 200;
     r.ctype = "text/html; charset=utf-8";
+    struct sockaddr_in from_addr;
+    int from_len = sizeof from_addr;
+    if (getpeername(s, (struct sockaddr *)&from_addr, &from_len) == 0) {
+        const unsigned char *b = (const unsigned char *)&from_addr.sin_addr;
+        snprintf(r.peer, sizeof r.peer, "%u.%u.%u.%u", b[0], b[1], b[2], b[3]);
+    }
 
     char target[2048] = "";
     if (sscanf(buf, "%7s %2047s", r.method, target) != 2) {

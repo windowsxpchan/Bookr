@@ -46,6 +46,7 @@ typedef struct {
     size_t nparams;
     char host[128];
     char session[65]; /* the session cookie, or "" */
+    char peer[46];    /* the address of the PC asking */
     char who[61];     /* the technician's name (cookie), or "" */
     bool post;
     const char *dir;  /* the data folder */
@@ -72,6 +73,12 @@ void lan_error_page(lan_req *r, int status, const char *fmt, ...);
 bool lan_logged_on(const lan_req *r);
 void lan_log_on(lan_req *r);
 void lan_log_off(lan_req *r);
+/* Wrong passwords, counted per PC: after LAN_TRIES different ones that PC has to
+ * wait LAN_WAIT_MIN minutes. lan_locked: is it waiting now? */
+#define LAN_TRIES 5
+#define LAN_WAIT_MIN 5
+bool lan_locked(const lan_req *r);
+void lan_wrong_password(const lan_req *r, const char *pw);
 
 /* ---- the pages (lan_pages.c) ---- */
 

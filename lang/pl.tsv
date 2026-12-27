@@ -125,6 +125,7 @@
 &File	&Plik
 &First payment:	&Pierwsza wpłata:
 &Folder:	&Folder:
+&Forget the device's password once it is collected	&Zapomnij hasło urządzenia po odbiorze
 &From:	&Od:
 &Help	Pomo&c
 &Holidays and breaks...	&Urlopy i przerwy...
@@ -182,6 +183,7 @@
 &Print slip	&Drukuj paragon
 &Print worksheet...	&Drukuj kartę pracy...
 &Priority	&Priorytet
+&Protect the customers' details from being downloaded	&Chroń dane klientów przed pobraniem
 &Quantity received:	&Przyjęta ilość:
 &Quantity:	&Ilość:
 &Quotations	&Wyceny
@@ -327,9 +329,11 @@ Asked, waiting for an answer	Zapytano, czekamy na odpowiedź
 B&rowse...	Prze&glądaj...
 Back &up now	&Kopia zapasowa teraz
 Back up &to:	Kopia zapasowa &do:
+Back up by &itself once a day, keeping the last 14	Twórz kopię &automatycznie raz dziennie, zachowując 14 ostatnich
 Back up the data to %s before closing?	Zrobić kopię zapasową danych do %s przed zamknięciem?
 Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s	Skopiowano %zu plików danych (zlecenia: %zu, klienci: %zu, towary: %zu) do:\n\n%s
 Backing up to %s failed: %s.	Kopia zapasowa do %s nie powiodła się: %s.
+Backups you make yourself are kept until you delete them, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Twoje własne kopie pozostają, dopóki ich nie usuniesz; starsza nigdy nie jest nadpisywana. Nie polegaj na kopii zrobionej po awarii.
 Balance	Saldo
 Balance due: %s%s\nThe ticket will be marked collected and closed.	Saldo do zapłaty: %s%s\nZlecenie zostanie oznaczone jako odebrane i zamknięte.
 Bank transfer	Przelew bankowy
@@ -554,7 +558,6 @@ E&xit	&Zakończ
 EDIT\nTICKET	EDYTUJ\nZLECENIE
 Each	Szt.
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Każda kopia to nowy folder z datą w środku. Najlepiej pendrive: kopia na tym samym komputerze nie pomoże, gdy padnie jego dysk.
-Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Każda kopia zostaje, dopóki jej nie usuniesz, więc starsza dobra kopia nigdy nie jest nadpisywana. Nie polegaj na kopii zrobionej po problemie.
 Earphones	Słuchawki
 Earpiece	Głośnik rozmów
 Edit	Edytuj
@@ -711,6 +714,7 @@ NEW\nTICKET	NOWE\nZLECENIE
 Name	Nazwa
 Name or number	Nazwa lub numer
 Ne&w ticket...	No&we zlecenie...
+Needs the WebLink pages from Bookr 0.27 or later on your website: older ones can't read the protected files. Upload the new pages first.	Wymaga na stronie internetowej stron WebLink z Bookr 0.27 lub nowszego: starsze nie odczytają chronionych plików. Najpierw prześlij nowe strony.
 Network ticket view	Sieciowy widok zleceń
 New &cost price:	Nowa cena &zakupu:
 New account holder	Nowy posiadacz konta
@@ -1240,7 +1244,10 @@ Time, hours:minutes	Czas, godziny:minuty
 To	Do
 To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.	Aby używać Bookr bez poleceń ustawień (zlecenia, klienci, sprzedaż i reszta codziennej pracy), kliknij Dalej.
 Today	Dziś
+Today's automatic backup couldn't be made in %s, so it is in the data folder's backups folder instead. That won't help if this disk fails.\n\nIs the flash drive plugged in? File > Back up data shows the folder.	Dzisiejszej automatycznej kopii nie udało się zrobić w %s, więc jest w folderze backups w folderze danych. To nie pomoże, jeśli ten dysk ulegnie awarii.\n\nCzy pendrive jest podłączony? Plik > Kopia zapasowa danych pokazuje folder.
+Today's automatic backup failed: %s.\n\nMake one yourself with File > Back up data, and check the folder there.	Dzisiejsza automatyczna kopia nie powiodła się: %s.\n\nZrób ją samodzielnie przez Plik > Kopia zapasowa danych i sprawdź tam folder.
 Today, %s.  %zu booked.	Dziś, %s.  Zarezerwowano: %zu.
+Too many wrong passwords. Wait 5 minutes, then try again.	Zbyt wiele błędnych haseł. Poczekaj 5 minut i spróbuj ponownie.
 Total	Razem
 Total: %s%s	Razem: %s%s
 Track your repair: %s	Śledź swoją naprawę: %s
@@ -1276,6 +1283,7 @@ Waiting for approval	Czeka na akceptację
 Waiting for parts	Czeka na części
 Walk-in	Przygodny
 WebLink export failed	Eksport WebLink nie powiódł się
+WebLink files written to:\n%s\n\nUpload the four files there (%s and so on) to the folder on your website that holds the WebLink pages.	Pliki WebLink zapisano w:\n%s\n\nPrześlij cztery pliki stamtąd (%s itd.) do folderu na swojej stronie, w którym są strony WebLink.
 WebLink page:	Strona WebLink:
 WebLink upload (FTP)	Wysyłanie WebLink (FTP)
 Wed	Śr
@@ -1291,6 +1299,7 @@ Who answered	Kto odpowiedział
 Wi-Fi	Wi-Fi
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows używa motywu o dużym kontraście, więc Bookr używa jego kolorów.
 Wireless charging and NFC	Ładowanie bezprzewodowe i NFC
+With no folder chosen, these go in the data folder's backups folder.	Bez wybranego folderu trafiają do folderu backups w folderze danych.
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Bez hasła każdy w sieci sklepu może czytać i zmieniać zlecenia. Używać bez hasła?
 Without FTPS the password and files are sent unencrypted.	Bez FTPS hasło i pliki są wysyłane bez szyfrowania.
 Wor&k / notes:	Pra&ca / notatki:
@@ -1351,7 +1360,6 @@ Old WorkTracer data	Stare dane WorkTracer
 Old customers file (customers.dat)	Stary plik klientów (customers.dat)
 Old tickets file (ticket.dat)	Stary plik zleceń (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	Nie znaleziono instrukcji. Umieść folder „manual” obok Bookr.exe.
-WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	Pliki WebLink zapisano w:\n%s\n\nPrześlij upload.dat, sname.dat, webstock.dat i currency.dat obok stron PHP WebLink na swojej stronie.
 Shop details	Dane sklepu
 Prices and tax	Ceny i podatki
 Tickets and numbering	Zlecenia i numeracja

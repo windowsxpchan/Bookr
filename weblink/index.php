@@ -17,6 +17,9 @@ if ($no !== '' || $tel !== '') {
         $error = 'Please enter the ticket number from your booking slip.';
     } elseif (!preg_match('/^\d{4}$/', $tel)) {
         $error = 'Please enter the last 4 digits of your phone number.';
+    } elseif (wl_locked($want)) {
+        http_response_code(429);
+        $error = 'There have been too many wrong tries. Please try again in an hour, or phone us.';
     } else {
         $tickets = wl_tickets();
         if ($tickets === null) {
@@ -29,6 +32,7 @@ if ($no !== '' || $tel !== '') {
                 }
             }
             if (!$found) {
+                wl_wrong($want);
                 $error = 'No repair matches that ticket number and phone number. Please check '
                        . 'them against your booking slip.';
             }

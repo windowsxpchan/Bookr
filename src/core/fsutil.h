@@ -50,6 +50,11 @@ typedef struct {
 wt_status wt_list_files(const char *dir, const char *suffix, char ***names, size_t *count);
 void wt_free_list(char **names, size_t count);
 
+/* The folders directly in dir whose names start with prefix; links to
+ * folders elsewhere are left out. Freed the same way. */
+wt_status wt_list_folders(const char *dir, const char *prefix, char ***names, size_t *count);
+int wt_rmdir(const char *path); /* an empty folder only; 0 = removed */
+
 wt_status wt_lock_acquire(wt_lock *lk, const char *path, int timeout_ms);
 void wt_lock_release(wt_lock *lk);
 

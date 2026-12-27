@@ -125,6 +125,7 @@
 &File	&Dosya
 &First payment:	&İlk ödeme:
 &Folder:	&Klasör:
+&Forget the device's password once it is collected	Cihaz teslim alınınca &parolasını unut
 &From:	&Kimden:
 &Help	&Yardım
 &Holidays and breaks...	&Tatiller ve molalar...
@@ -182,6 +183,7 @@
 &Print slip	Fişi &yazdır
 &Print worksheet...	İş kâğıdını &yazdır...
 &Priority	&Öncelik
+&Protect the customers' details from being downloaded	&Müşteri bilgilerini indirilmeye karşı koru
 &Quantity received:	Teslim alınan &miktar:
 &Quantity:	&Miktar:
 &Quotations	&Teklifler
@@ -327,9 +329,11 @@ Asked, waiting for an answer	Soruldu, yanıt bekleniyor
 B&rowse...	Gö&zat...
 Back &up now	Şimdi &yedekle
 Back up &to:	&Yedek hedefi:
+Back up by &itself once a day, keeping the last 14	Günde bir kez &kendiliğinden yedekle, son 14 yedeği sakla
 Back up the data to %s before closing?	Kapatmadan önce veriler %s konumuna yedeklensin mi?
 Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s	%zu veri dosyası (%zu fiş, %zu müşteri, %zu stok ürünü) şuraya yedeklendi:\n\n%s
 Backing up to %s failed: %s.	%s konumuna yedekleme başarısız: %s.
+Backups you make yourself are kept until you delete them, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Kendi yedekleriniz siz silene kadar saklanır; eskisinin üzerine yazılmaz. Bir sorundan sonra yapılmış yedeğe güvenmeyin.
 Balance	Bakiye
 Balance due: %s%s\nThe ticket will be marked collected and closed.	Ödenecek bakiye: %s%s\nFiş teslim alındı olarak işaretlenip kapatılacak.
 Bank transfer	Banka havalesi
@@ -554,7 +558,6 @@ E&xit	&Çıkış
 EDIT\nTICKET	FİŞİ\nDÜZENLE
 Each	Adet
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Her yedek, içinde tarih olan yeni bir klasördür. En iyisi USB bellek: aynı bilgisayardaki bir kopya, diski bozulursa işe yaramaz.
-Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Her yedek siz silene kadar kalır, böylece eski iyi bir yedeğin üzerine asla yazılmaz. Bir sorundan sonra alınmış yedeğe güvenmeyin.
 Earphones	Kulaklık
 Earpiece	Ahize
 Edit	Düzenle
@@ -711,6 +714,7 @@ NEW\nTICKET	YENİ\nFİŞ
 Name	Ad
 Name or number	Ad veya numara
 Ne&w ticket...	Ye&ni fiş...
+Needs the WebLink pages from Bookr 0.27 or later on your website: older ones can't read the protected files. Upload the new pages first.	Web sitenizde Bookr 0.27 veya sonrasının WebLink sayfaları gerekir: eskileri korunan dosyaları okuyamaz. Önce yeni sayfaları yükleyin.
 Network ticket view	Ağ fiş görünümü
 New &cost price:	Yeni &alış fiyatı:
 New account holder	Yeni hesap sahibi
@@ -1240,7 +1244,10 @@ Time, hours:minutes	Süre, saat:dakika
 To	Kime
 To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.	Bookr'u ayar komutları olmadan kullanmak için (fişler, müşteriler, satışlar ve günlük işin geri kalanı) Devam'a tıklayın.
 Today	Bugün
+Today's automatic backup couldn't be made in %s, so it is in the data folder's backups folder instead. That won't help if this disk fails.\n\nIs the flash drive plugged in? File > Back up data shows the folder.	Bugünkü otomatik yedek %s içinde yapılamadı, bu yüzden veri klasöründeki backups klasöründe. Bu disk bozulursa işe yaramaz.\n\nUSB bellek takılı mı? Dosya > Verileri yedekle klasörü gösterir.
+Today's automatic backup failed: %s.\n\nMake one yourself with File > Back up data, and check the folder there.	Bugünkü otomatik yedek başarısız oldu: %s.\n\nDosya > Verileri yedekle ile kendiniz yapın ve oradaki klasörü denetleyin.
 Today, %s.  %zu booked.	Bugün, %s.  %zu randevu.
+Too many wrong passwords. Wait 5 minutes, then try again.	Çok fazla yanlış parola. 5 dakika bekleyip yeniden deneyin.
 Total	Toplam
 Total: %s%s	Toplam: %s%s
 Track your repair: %s	Onarımınızı takip edin: %s
@@ -1276,6 +1283,7 @@ Waiting for approval	Onay bekliyor
 Waiting for parts	Parça bekliyor
 Walk-in	Ayaküstü
 WebLink export failed	WebLink dışa aktarma başarısız
+WebLink files written to:\n%s\n\nUpload the four files there (%s and so on) to the folder on your website that holds the WebLink pages.	WebLink dosyaları şuraya yazıldı:\n%s\n\nOradaki dört dosyayı (%s vb.) web sitenizde WebLink sayfalarının bulunduğu klasöre yükleyin.
 WebLink page:	WebLink sayfası:
 WebLink upload (FTP)	WebLink yükleme (FTP)
 Wed	Çar
@@ -1291,6 +1299,7 @@ Who answered	Kim yanıtladı
 Wi-Fi	Wi-Fi
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows yüksek karşıtlık teması kullanıyor, bu yüzden Bookr onun renklerini kullanıyor.
 Wireless charging and NFC	Kablosuz şarj ve NFC
+With no folder chosen, these go in the data folder's backups folder.	Klasör seçilmezse bunlar veri klasöründeki backups klasörüne gider.
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Parola olmadan dükkân ağındaki herkes fişleri okuyup değiştirebilir. Parolasız kullanılsın mı?
 Without FTPS the password and files are sent unencrypted.	FTPS olmadan parola ve dosyalar şifrelenmeden gönderilir.
 Wor&k / notes:	İş / &notlar:
@@ -1351,7 +1360,6 @@ Old WorkTracer data	Eski WorkTracer verileri
 Old customers file (customers.dat)	Eski müşteri dosyası (customers.dat)
 Old tickets file (ticket.dat)	Eski iş emri dosyası (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	Kılavuz bulunamadı. "manual" klasörünü Bookr.exe'nin yanına koyun.
-WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	WebLink dosyaları şuraya yazıldı:\n%s\n\nupload.dat, sname.dat, webstock.dat ve currency.dat dosyalarını web sitenizdeki WebLink PHP sayfalarının yanına yükleyin.
 Shop details	Dükkân bilgileri
 Prices and tax	Fiyatlar ve vergi
 Tickets and numbering	Fişler ve numaralandırma

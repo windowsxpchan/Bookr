@@ -69,6 +69,9 @@ void wt_settings_defaults(wt_settings *s)
     s->ftp_port = 21;
     s->lan_port = 8080;
     s->receipt_qr = true; /* prints once a WebLink page is given */
+    s->backup_auto = true;
+    s->clear_passwords = true;
+    s->weblink_protect = true;
     s->day_start = 9 * 60;
     s->day_end = 18 * 60;
     s->slot_minutes = 30;
@@ -87,6 +90,7 @@ static const char *const SETTING_KEYS[] = {
     "lan_on", "lan_port", "lan_hash",
     "receipt_qr", "weblink_url", "receipt_image",
     "checklist", "ftp_tls",
+    "backup_auto", "clear_passwords", "weblink_protect",
 };
 
 static wt_status set_text(char *dst, size_t sz, const char *v)
@@ -318,12 +322,17 @@ wt_status wt_settings_set(wt_settings *s, const char *key, const char *value)
     }
     if (strcmp(key, "receipt_auto") == 0 || strcmp(key, "receipt_cut") == 0 ||
         strcmp(key, "receipt_qr") == 0 || strcmp(key, "receipt_image") == 0 ||
-        strcmp(key, "checklist") == 0 || strcmp(key, "ftp_tls") == 0) {
+        strcmp(key, "checklist") == 0 || strcmp(key, "ftp_tls") == 0 ||
+        strcmp(key, "backup_auto") == 0 || strcmp(key, "clear_passwords") == 0 ||
+        strcmp(key, "weblink_protect") == 0) {
         bool *b = strcmp(key, "receipt_auto") == 0 ? &s->receipt_auto
                   : strcmp(key, "receipt_cut") == 0 ? &s->receipt_cut
                   : strcmp(key, "receipt_qr") == 0 ? &s->receipt_qr
                   : strcmp(key, "checklist") == 0 ? &s->checklist
-                  : strcmp(key, "ftp_tls") == 0 ? &s->ftp_tls : &s->receipt_image;
+                  : strcmp(key, "ftp_tls") == 0 ? &s->ftp_tls
+                  : strcmp(key, "backup_auto") == 0 ? &s->backup_auto
+                  : strcmp(key, "clear_passwords") == 0 ? &s->clear_passwords
+                  : strcmp(key, "weblink_protect") == 0 ? &s->weblink_protect : &s->receipt_image;
         if (strcmp(value, "yes") == 0)
             *b = true;
         else if (strcmp(value, "no") == 0)
@@ -400,6 +409,9 @@ bool wt_settings_get(const wt_settings *s, size_t index, const char **key,
     case 49: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->receipt_image ? "yes" : "no"); break;
     case 50: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->checklist ? "yes" : "no"); break;
     case 51: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->ftp_tls ? "yes" : "no"); break;
+    case 52: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->backup_auto ? "yes" : "no"); break;
+    case 53: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->clear_passwords ? "yes" : "no"); break;
+    case 54: wt_strcpy(value, WT_SETTING_VALUE_MAX, s->weblink_protect ? "yes" : "no"); break;
     default: return false;
     }
     return true;
@@ -810,6 +822,9 @@ wt_status wt_db_open(wt_db *db, const char *dir, bool for_write, wt_db_error *er
 {
     memset(db, 0, sizeof *db);
     wt_settings_defaults(&db->settings);
+    /* data from before 0.27 doesn't say: its website may still have pages that
+     * can't read the protected files */
+    db->settings.weblink_protect = false;
     if (err)
         *err = (wt_db_error){NULL, 0};
 
@@ -1104,6 +1119,11 @@ wt_status wt_db_save(wt_db *db)
 {
     if (!db->lock.lock_path)
         return WT_ERR_CONFLICT; /* opened read-only */
+    if (db->settings.clear_passwords) { /* no longer needed once it is back with its owner */
+        for (size_t i = 0; i < db->ntickets; i++)
+            if (db->tickets[i].collected)
+                memset(db->tickets[i].device_password, 0, sizeof db->tickets[i].device_password);
+    }
     char *path = wt_path_join(db->dir, F_SETTINGS);
     if (!path)
         return WT_ERR_NOMEM;

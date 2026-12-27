@@ -125,6 +125,7 @@
 &File	&File
 &First payment:	&Primo pagamento:
 &Folder:	&Cartella:
+&Forget the device's password once it is collected	&Dimentica la password del dispositivo dopo il ritiro
 &From:	&Da:
 &Help	&Aiuto
 &Holidays and breaks...	&Ferie e pause...
@@ -182,6 +183,7 @@
 &Print slip	&Stampa ricevuta
 &Print worksheet...	&Stampa foglio di lavoro...
 &Priority	&Priorità
+&Protect the customers' details from being downloaded	&Proteggi i dati dei clienti dal download
 &Quantity received:	&Quantità ricevuta:
 &Quantity:	&Quantità:
 &Quotations	&Preventivi
@@ -327,9 +329,11 @@ Asked, waiting for an answer	Chiesto, in attesa di risposta
 B&rowse...	Sf&oglia...
 Back &up now	&Backup ora
 Back up &to:	Backup &in:
+Back up by &itself once a day, keeping the last 14	Esegui un backup &automatico al giorno, conservando gli ultimi 14
 Back up the data to %s before closing?	Fare il backup dei dati in %s prima di chiudere?
 Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s	Backup di %zu file di dati (%zu schede, %zu clienti, %zu articoli) in:\n\n%s
 Backing up to %s failed: %s.	Backup in %s non riuscito: %s.
+Backups you make yourself are kept until you delete them, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	I backup fatti da lei restano finché non li elimina; nessuno viene sovrascritto. Non si affidi a un backup fatto dopo un problema.
 Balance	Saldo
 Balance due: %s%s\nThe ticket will be marked collected and closed.	Saldo dovuto: %s%s\nLa scheda sarà segnata come ritirata e chiusa.
 Bank transfer	Bonifico bancario
@@ -554,7 +558,6 @@ E&xit	&Esci
 EDIT\nTICKET	MODIFICA\nSCHEDA
 Each	Cad.
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Ogni backup è una nuova cartella datata qui dentro. Meglio una chiavetta USB: una copia sullo stesso computer non serve se il suo disco si guasta.
-Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Ogni backup resta finché non lo elimini, quindi un backup buono più vecchio non viene mai sovrascritto. Non fidarti di un backup fatto dopo un problema.
 Earphones	Auricolari
 Earpiece	Capsula auricolare
 Edit	Modifica
@@ -711,6 +714,7 @@ NEW\nTICKET	NUOVA\nSCHEDA
 Name	Nome
 Name or number	Nome o numero
 Ne&w ticket...	N&uova scheda...
+Needs the WebLink pages from Bookr 0.27 or later on your website: older ones can't read the protected files. Upload the new pages first.	Richiede sul sito le pagine WebLink di Bookr 0.27 o successivo: quelle precedenti non leggono i file protetti. Carichi prima le nuove pagine.
 Network ticket view	Vista schede in rete
 New &cost price:	Nuovo prezzo di &costo:
 New account holder	Nuovo titolare di conto
@@ -1240,7 +1244,10 @@ Time, hours:minutes	Tempo, ore:minuti
 To	A
 To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.	Per usare Bookr senza i comandi di configurazione (schede, clienti, vendite e il resto del lavoro quotidiano), fai clic su Continua.
 Today	Oggi
+Today's automatic backup couldn't be made in %s, so it is in the data folder's backups folder instead. That won't help if this disk fails.\n\nIs the flash drive plugged in? File > Back up data shows the folder.	Il backup automatico di oggi non è riuscito in %s, quindi si trova nella cartella backups della cartella dati. Non servirà se questo disco si guasta.\n\nLa chiavetta USB è collegata? File > Backup dei dati mostra la cartella.
+Today's automatic backup failed: %s.\n\nMake one yourself with File > Back up data, and check the folder there.	Il backup automatico di oggi non è riuscito: %s.\n\nNe faccia uno con File > Backup dei dati e controlli lì la cartella.
 Today, %s.  %zu booked.	Oggi, %s.  %zu prenotati.
+Too many wrong passwords. Wait 5 minutes, then try again.	Troppe password errate. Attenda 5 minuti e riprovi.
 Total	Totale
 Total: %s%s	Totale: %s%s
 Track your repair: %s	Segui la tua riparazione: %s
@@ -1276,6 +1283,7 @@ Waiting for approval	In attesa di approvazione
 Waiting for parts	In attesa di ricambi
 Walk-in	Occasionale
 WebLink export failed	Esportazione WebLink non riuscita
+WebLink files written to:\n%s\n\nUpload the four files there (%s and so on) to the folder on your website that holds the WebLink pages.	File WebLink salvati in:\n%s\n\nCarichi i quattro file che si trovano lì (%s e così via) nella cartella del sito che contiene le pagine WebLink.
 WebLink page:	Pagina WebLink:
 WebLink upload (FTP)	Caricamento WebLink (FTP)
 Wed	Mer
@@ -1291,6 +1299,7 @@ Who answered	Chi ha risposto
 Wi-Fi	Wi-Fi
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows usa un tema a contrasto elevato, quindi Bookr usa i suoi colori.
 Wireless charging and NFC	Ricarica wireless e NFC
+With no folder chosen, these go in the data folder's backups folder.	Senza una cartella scelta, vanno nella cartella backups della cartella dati.
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Senza password, chiunque nella rete del negozio può leggere e modificare le schede. Usarla senza password?
 Without FTPS the password and files are sent unencrypted.	Senza FTPS, password e file vengono inviati in chiaro.
 Wor&k / notes:	La&voro / note:
@@ -1351,7 +1360,6 @@ Old WorkTracer data	Vecchi dati WorkTracer
 Old customers file (customers.dat)	Vecchio file clienti (customers.dat)
 Old tickets file (ticket.dat)	Vecchio file schede (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	Manuale non trovato. Mettere la cartella "manual" accanto a Bookr.exe.
-WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	File WebLink salvati in:\n%s\n\nCaricare upload.dat, sname.dat, webstock.dat e currency.dat accanto alle pagine PHP di WebLink sul sito.
 Shop details	Dati del negozio
 Prices and tax	Prezzi e tasse
 Tickets and numbering	Schede e numerazione

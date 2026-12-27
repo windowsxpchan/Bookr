@@ -125,6 +125,7 @@
 &File	&Fichier
 &First payment:	&Premier paiement :
 &Folder:	&Dossier :
+&Forget the device's password once it is collected	&Oublier le mot de passe de l'appareil une fois récupéré
 &From:	&De :
 &Help	&Aide
 &Holidays and breaks...	&Congés et pauses...
@@ -182,6 +183,7 @@
 &Print slip	&Imprimer le ticket
 &Print worksheet...	&Feuille de travail...
 &Priority	&Priorité
+&Protect the customers' details from being downloaded	&Protéger les données des clients contre le téléchargement
 &Quantity received:	&Quantité reçue :
 &Quantity:	&Quantité :
 &Quotations	&Devis
@@ -327,9 +329,11 @@ Asked, waiting for an answer	Demandé, en attente de réponse
 B&rowse...	Pa&rcourir...
 Back &up now	&Sauvegarder
 Back up &to:	Sauvegarder &vers :
+Back up by &itself once a day, keeping the last 14	Sauvegarde &automatique chaque jour (14 gardées)
 Back up the data to %s before closing?	Sauvegarder les données vers %s avant de fermer ?
 Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s	%zu fichiers de données sauvegardés (%zu fiches, %zu clients, %zu articles) vers :\n\n%s
 Backing up to %s failed: %s.	La sauvegarde vers %s a échoué : %s.
+Backups you make yourself are kept until you delete them, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Vos propres sauvegardes sont gardées jusqu'à ce que vous les supprimiez ; aucune n'est écrasée. Ne vous fiez pas à une sauvegarde faite après un problème.
 Balance	Solde
 Balance due: %s%s\nThe ticket will be marked collected and closed.	Solde dû : %s%s\nLa fiche sera marquée retirée et clôturée.
 Bank transfer	Virement bancaire
@@ -554,7 +558,6 @@ E&xit	&Quitter
 EDIT\nTICKET	MODIFIER\nFICHE
 Each	Unité
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Chaque sauvegarde est un nouveau dossier daté à l'intérieur de celui-ci. Une clé USB est idéale : une copie sur le même ordinateur ne sert à rien si son disque tombe en panne.
-Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Chaque sauvegarde est gardée jusqu'à ce que vous la supprimiez : une ancienne bonne sauvegarde n'est jamais écrasée. Ne vous fiez pas à une sauvegarde faite après un problème.
 Earphones	Écouteurs
 Earpiece	Écouteur interne
 Edit	Modifier
@@ -711,6 +714,7 @@ NEW\nTICKET	NOUVELLE\nFICHE
 Name	Nom
 Name or number	Nom ou numéro
 Ne&w ticket...	Nou&velle fiche...
+Needs the WebLink pages from Bookr 0.27 or later on your website: older ones can't read the protected files. Upload the new pages first.	Nécessite sur votre site les pages WebLink de Bookr 0.27 ou plus récent : les anciennes ne savent pas lire les fichiers protégés. Envoyez d'abord les nouvelles pages.
 Network ticket view	Vue des fiches en réseau
 New &cost price:	Nouveau prix d'&achat :
 New account holder	Nouveau titulaire de compte
@@ -1240,7 +1244,10 @@ Time, hours:minutes	Temps, heures:minutes
 To	À
 To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.	Pour utiliser Bookr sans les commandes de configuration (fiches, clients, ventes et le reste du travail courant), cliquez sur Continuer.
 Today	Aujourd'hui
+Today's automatic backup couldn't be made in %s, so it is in the data folder's backups folder instead. That won't help if this disk fails.\n\nIs the flash drive plugged in? File > Back up data shows the folder.	La sauvegarde automatique du jour n'a pas pu être faite dans %s ; elle est donc dans le dossier backups du dossier de données. Cela n'aidera pas si ce disque tombe en panne.\n\nLa clé USB est-elle branchée ? Fichier > Sauvegarder les données montre le dossier.
+Today's automatic backup failed: %s.\n\nMake one yourself with File > Back up data, and check the folder there.	La sauvegarde automatique du jour a échoué : %s.\n\nFaites-en une avec Fichier > Sauvegarder les données et vérifiez-y le dossier.
 Today, %s.  %zu booked.	Aujourd'hui, %s.  %zu réservés.
+Too many wrong passwords. Wait 5 minutes, then try again.	Trop de mots de passe incorrects. Attendez 5 minutes, puis réessayez.
 Total	Total
 Total: %s%s	Total : %s%s
 Track your repair: %s	Suivez votre réparation : %s
@@ -1276,6 +1283,7 @@ Waiting for approval	En attente d'accord
 Waiting for parts	En attente de pièces
 Walk-in	De passage
 WebLink export failed	L'export WebLink a échoué
+WebLink files written to:\n%s\n\nUpload the four files there (%s and so on) to the folder on your website that holds the WebLink pages.	Fichiers WebLink enregistrés dans :\n%s\n\nEnvoyez les quatre fichiers qui s'y trouvent (%s, etc.) dans le dossier de votre site qui contient les pages WebLink.
 WebLink page:	Page WebLink :
 WebLink upload (FTP)	Envoi WebLink (FTP)
 Wed	Mer
@@ -1291,6 +1299,7 @@ Who answered	Qui a répondu
 Wi-Fi	Wi-Fi
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows utilise un thème à contraste élevé, Bookr utilise donc ses couleurs.
 Wireless charging and NFC	Charge sans fil et NFC
+With no folder chosen, these go in the data folder's backups folder.	Sans dossier choisi, elles vont dans le dossier backups du dossier de données.
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Sans mot de passe, n'importe qui sur le réseau de la boutique peut lire et modifier les fiches. Continuer sans mot de passe ?
 Without FTPS the password and files are sent unencrypted.	Sans FTPS, le mot de passe et les fichiers sont envoyés en clair.
 Wor&k / notes:	Trava&il / notes :
@@ -1351,7 +1360,6 @@ Old WorkTracer data	Anciennes données WorkTracer
 Old customers file (customers.dat)	Ancien fichier clients (customers.dat)
 Old tickets file (ticket.dat)	Ancien fichier de fiches (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	Manuel introuvable. Placez le dossier « manual » à côté de Bookr.exe.
-WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	Fichiers WebLink enregistrés dans :\n%s\n\nEnvoyez upload.dat, sname.dat, webstock.dat et currency.dat à côté des pages PHP WebLink de votre site.
 Shop details	Coordonnées du magasin
 Prices and tax	Prix et taxes
 Tickets and numbering	Fiches et numérotation

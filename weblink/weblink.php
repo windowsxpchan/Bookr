@@ -7,6 +7,10 @@
  *   sname.dat     the name of the serial number field
  *   webstock.dat  the stock items marked for the web, for stock.php
  *   currency.dat  the currency sign
+ *
+ * With "Protect the customers' details" ticked in Bookr (Setup > WebLink
+ * upload), the names end in .dat.php instead. Those open with a line of PHP
+ * that sends nothing, so nobody can download them.
  */
 
 /* Where the .dat files are. By default, this folder. */
@@ -29,11 +33,75 @@ function wl_read($name)
 {
     global $WEBLINK_DATA;
     $path = $WEBLINK_DATA . '/' . $name;
-    if (!is_file($path)) {
+    if (is_file($path . '.php')) {
+        $path .= '.php';
+    } elseif (!is_file($path)) {
         return null;
     }
     $data = file_get_contents($path);
-    return $data === false ? null : $data;
+    if ($data === false) {
+        return null;
+    }
+    if (strncmp($data, '<?php', 5) === 0) { /* a protected file: skip its first line */
+        $nl = strpos($data, "\n");
+        $data = $nl === false ? '' : (string)substr($data, $nl + 1);
+    }
+    return $data;
+}
+
+/* ---- wrong guesses ----
+ * Four digits can be guessed by trying them all, so wrong answers are counted
+ * for the visitor's address and for the ticket, over WL_GUESS_TIME seconds.
+ * The counts are small files in the server's temporary folder. */
+const WL_GUESS_TIME = 3600;
+const WL_GUESS_VISITOR = 20;
+const WL_GUESS_TICKET = 30;
+
+/* The times of the wrong answers for $key that still count; adds one if $add. */
+function wl_guesses($key, $add)
+{
+    $path = sys_get_temp_dir() . '/bookr-' . sha1(__DIR__ . '|' . $key);
+    if (!$add && !is_file($path)) {
+        return 0;
+    }
+    $fp = @fopen($path, 'c+');
+    if (!$fp) {
+        return 0; /* nowhere to count: the page still works */
+    }
+    flock($fp, LOCK_EX);
+    $now = time();
+    $times = [];
+    foreach (explode(' ', (string)stream_get_contents($fp)) as $t) {
+        if ((int)$t > $now - WL_GUESS_TIME) {
+            $times[] = (int)$t;
+        }
+    }
+    if ($add) {
+        $times[] = $now;
+        $times = array_slice($times, -100);
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, implode(' ', $times));
+    }
+    fclose($fp);
+    return count($times);
+}
+
+function wl_visitor()
+{
+    return 'ip ' . (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '');
+}
+
+function wl_locked($ticket)
+{
+    return wl_guesses(wl_visitor(), false) >= WL_GUESS_VISITOR
+        || wl_guesses('ticket ' . $ticket, false) >= WL_GUESS_TICKET;
+}
+
+function wl_wrong($ticket)
+{
+    wl_guesses(wl_visitor(), true);
+    wl_guesses('ticket ' . $ticket, true);
 }
 
 function wl_small($name, $default)

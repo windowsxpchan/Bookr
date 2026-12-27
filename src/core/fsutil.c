@@ -298,7 +298,32 @@ static bool ends_with(const char *s, const char *suffix)
     return a >= b && ci_cmp(s + a - b, suffix) == 0;
 }
 
-wt_status wt_list_files(const char *dir, const char *suffix, char ***names, size_t *count)
+#ifndef _WIN32
+static bool is_folder(const char *dir, const char *name)
+{
+    char *p = wt_path_join(dir, name);
+    struct stat sb;
+    bool yes = p && lstat(p, &sb) == 0 && S_ISDIR(sb.st_mode);
+    free(p);
+    return yes;
+}
+#endif
+
+int wt_rmdir(const char *path)
+{
+#ifdef _WIN32
+    wchar_t *wp = widen(path);
+    int rc = wp && RemoveDirectoryW(wp) ? 0 : -1;
+    free(wp);
+    return rc;
+#else
+    return rmdir(path);
+#endif
+}
+
+/* Files ending in suffix, or folders starting with prefix. */
+static wt_status list_dir(const char *dir, const char *suffix, const char *prefix, char ***names,
+                          size_t *count)
 {
     *names = NULL;
     *count = 0;
@@ -316,7 +341,9 @@ wt_status wt_list_files(const char *dir, const char *suffix, char ***names, size
     if (h == INVALID_HANDLE_VALUE)
         return GetLastError() == ERROR_FILE_NOT_FOUND ? WT_OK : WT_ERR_IO;
     do {
-        if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+        bool folder = (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+        if (folder != (prefix != NULL) ||
+            (folder && (fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)))
             continue;
         char name[MAX_PATH * 3];
         if (!WideCharToMultiByte(CP_UTF8, 0, fd.cFileName, -1, name, sizeof name, NULL, NULL))
@@ -328,10 +355,10 @@ wt_status wt_list_files(const char *dir, const char *suffix, char ***names, size
     struct dirent *e;
     while ((e = readdir(d)) != NULL) {
         const char *name = e->d_name;
-        if (name[0] == '.')
+        if (name[0] == '.' || (prefix && !is_folder(dir, name)))
             continue;
 #endif
-        if (!ends_with(name, suffix))
+        if (prefix ? strncmp(name, prefix, strlen(prefix)) != 0 : !ends_with(name, suffix))
             continue;
         if (*count == cap) {
             cap = cap ? cap * 2 : 32;
@@ -363,6 +390,16 @@ wt_status wt_list_files(const char *dir, const char *suffix, char ***names, size
         *count = 0;
     }
     return st;
+}
+
+wt_status wt_list_files(const char *dir, const char *suffix, char ***names, size_t *count)
+{
+    return list_dir(dir, suffix, NULL, names, count);
+}
+
+wt_status wt_list_folders(const char *dir, const char *prefix, char ***names, size_t *count)
+{
+    return list_dir(dir, NULL, prefix, names, count);
 }
 
 void wt_free_list(char **names, size_t count)

@@ -600,6 +600,7 @@ BEGIN
     LTEXT           "S&ales numbering:", -1, 118, 603, 90, 8
     COMBOBOX        IDC_ST_SALENUM, 212, 601, 200, 60, CBS_DROPDOWNLIST | WS_TABSTOP
     AUTOCHECKBOX    "Use the booking-in checklist (what works when a device is handed over)", IDC_ST_CHECKLIST, 118, 623, 294, 10
+    AUTOCHECKBOX    "&Forget the device's password once it is collected", IDC_ST_CLEARPW, 118, 637, 294, 10
 
     // page 3: receipt printer (y 727)
     LTEXT           "Receipt printer (booking slips)", 4834, 118, 727, 295, 12
@@ -656,8 +657,8 @@ END
 // ------------------------------------------------------------- version
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 0,26,0,0
-PRODUCTVERSION 0,26,0,0
+FILEVERSION 0,27,0,0
+PRODUCTVERSION 0,27,0,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -666,9 +667,9 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription", "Bookr work ticket tracking"
-            VALUE "FileVersion", "0.26.0"
+            VALUE "FileVersion", "0.27.0"
             VALUE "ProductName", "Bookr"
-            VALUE "ProductVersion", "0.26.0"
+            VALUE "ProductVersion", "0.27.0"
         END
     END
     BLOCK "VarFileInfo"
@@ -1187,7 +1188,7 @@ BEGIN
     PUSHBUTTON      "Cancel", IDCANCEL, 243, 207, 50, 14
 END
 
-IDD_BACKUP DIALOGEX 0, 0, 300, 112
+IDD_BACKUP DIALOGEX 0, 0, 300, 138
 STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Data backup"
 FONT 9, "Segoe UI"
@@ -1196,10 +1197,12 @@ BEGIN
     LTEXT           "Back up &to:", -1, 7, 33, 44, 8
     EDITTEXT        IDC_BK_FOLDER, 54, 31, 184, 13, ES_AUTOHSCROLL
     PUSHBUTTON      "&Browse...", IDC_BK_BROWSE, 243, 30, 50, 14
-    AUTOCHECKBOX    "&Offer a backup each time Bookr closes", IDC_BK_PROMPT, 54, 52, 239, 10
-    LTEXT           "Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.", -1, 7, 68, 286, 18
-    DEFPUSHBUTTON   "Back &up now", IDOK, 179, 91, 60, 14
-    PUSHBUTTON      "Close", IDCANCEL, 243, 91, 50, 14
+    AUTOCHECKBOX    "Back up by &itself once a day, keeping the last 14", IDC_BK_AUTO, 54, 50, 239, 10
+    LTEXT           "With no folder chosen, these go in the data folder's backups folder.", -1, 65, 61, 228, 8
+    AUTOCHECKBOX    "&Offer a backup each time Bookr closes", IDC_BK_PROMPT, 54, 75, 239, 10
+    LTEXT           "Backups you make yourself are kept until you delete them, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.", -1, 7, 91, 286, 18
+    DEFPUSHBUTTON   "Back &up now", IDOK, 179, 117, 60, 14
+    PUSHBUTTON      "Close", IDCANCEL, 243, 117, 50, 14
 END
 
 IDD_HISTORY DIALOGEX 0, 0, 440, 240
@@ -1335,7 +1338,7 @@ BEGIN
     PUSHBUTTON      "Cancel", IDCANCEL, 273, 270, 50, 14
 END
 
-IDD_WEBLINK DIALOGEX 0, 0, 330, 212
+IDD_WEBLINK DIALOGEX 0, 0, 330, 244
 STYLE DS_MODALFRAME | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "WebLink upload (FTP)"
 FONT 9, "Segoe UI"
@@ -1356,10 +1359,12 @@ BEGIN
     AUTOCHECKBOX    "&Encrypt the upload (FTPS), if your web host offers it", IDC_WL_TLS, 7, 114, 316, 10
     LTEXT           "Without FTPS the password and files are sent unencrypted.", -1, 18, 126, 305, 8
     AUTOCHECKBOX    "Upload &automatically after every change (new or edited tickets, stock...)", IDC_WL_AUTO, 7, 142, 316, 10
-    PUSHBUTTON      "Upload &now", IDC_WL_UPLOAD, 7, 160, 64, 14
-    LTEXT           "", IDC_WL_STATUS, 76, 162, 247, 26
-    DEFPUSHBUTTON   "Save", IDOK, 219, 192, 50, 14
-    PUSHBUTTON      "Cancel", IDCANCEL, 273, 192, 50, 14
+    AUTOCHECKBOX    "&Protect the customers' details from being downloaded", IDC_WL_PROTECT, 7, 158, 316, 10
+    LTEXT           "Needs the WebLink pages from Bookr 0.27 or later on your website: older ones can't read the protected files. Upload the new pages first.", -1, 18, 170, 305, 18
+    PUSHBUTTON      "Upload &now", IDC_WL_UPLOAD, 7, 192, 64, 14
+    LTEXT           "", IDC_WL_STATUS, 76, 194, 247, 26
+    DEFPUSHBUTTON   "Save", IDOK, 219, 224, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 273, 224, 50, 14
 END
 
 IDD_LAYBY DIALOGEX 0, 0, 340, 220

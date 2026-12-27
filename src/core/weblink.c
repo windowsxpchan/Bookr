@@ -1,5 +1,6 @@
 #include "weblink.h"
 
+#include "fsutil.h"
 #include "strutil.h"
 
 #include <stdlib.h>
@@ -117,10 +118,33 @@ wt_status wt_weblink_write_record(FILE *fp, const wt_db *db, const wt_ticket *t)
     return bad ? WT_ERR_IO : WT_OK;
 }
 
+static const char *const k_plain[WT_WEBLINK_FILE_COUNT] = {"upload.dat", "sname.dat",
+                                                           "webstock.dat", "currency.dat"};
+static const char *const k_protected[WT_WEBLINK_FILE_COUNT] = {
+    "upload.dat.php", "sname.dat.php", "webstock.dat.php", "currency.dat.php"};
+
+const char *const *wt_weblink_names(bool protect)
+{
+    return protect ? k_protected : k_plain;
+}
+
+/* The first line of a protected file. Asked for directly, the web server runs
+ * it as PHP and sends nothing; __halt_compiler() keeps PHP from ever reading
+ * the data after it. The WebLink pages skip this line. */
+#define GUARD "<?php http_response_code(404); exit; __halt_compiler(); ?>\n"
+
+static wt_status open_file(wt_atomic_file *af, const wt_db *db, const char *path)
+{
+    wt_status st = wt_atomic_open(af, path);
+    if (st == WT_OK && db->settings.weblink_protect && fputs(GUARD, af->fp) < 0)
+        st = WT_ERR_IO;
+    return st;
+}
+
 static wt_status write_upload(const wt_db *db, const char *path)
 {
-    wt_atomic_file af;
-    wt_status st = wt_atomic_open(&af, path);
+    wt_atomic_file af = {0};
+    wt_status st = open_file(&af, db, path);
     for (size_t i = 0; st == WT_OK && i < db->ntickets; i++)
         st = wt_weblink_write_record(af.fp, db, &db->tickets[i]);
     if (st != WT_OK) {
@@ -149,8 +173,8 @@ wt_status wt_weblink_write_stock_record(FILE *fp, const wt_stock_item *s)
 
 static wt_status write_webstock(const wt_db *db, const char *path)
 {
-    wt_atomic_file af;
-    wt_status st = wt_atomic_open(&af, path);
+    wt_atomic_file af = {0};
+    wt_status st = open_file(&af, db, path);
     for (size_t i = 0; st == WT_OK && i < db->nstock; i++) {
         if (db->stock[i].web)
             st = wt_weblink_write_stock_record(af.fp, &db->stock[i]);
@@ -164,12 +188,15 @@ static wt_status write_webstock(const wt_db *db, const char *path)
 }
 
 /* A small file holding one flattened, length-limited text value. */
-static wt_status write_text_file(const char *path, const char *text, size_t max)
+static wt_status write_text_file(const wt_db *db, const char *path, const char *text, size_t max)
 {
-    wt_atomic_file af;
-    wt_status st = wt_atomic_open(&af, path);
-    if (st != WT_OK)
+    wt_atomic_file af = {0};
+    wt_status st = open_file(&af, db, path);
+    if (st != WT_OK) {
+        if (af.fp)
+            wt_atomic_abort(&af);
         return st;
+    }
     char buf[64];
     flatten(text, buf, max < sizeof buf ? max : sizeof buf - 1);
     if (fputs(buf, af.fp) < 0) {
@@ -184,23 +211,32 @@ wt_status wt_weblink_export(const wt_db *db, const char *out_dir)
     wt_status st = wt_mkdir(out_dir);
     if (st != WT_OK)
         return st;
-    char *up = wt_path_join(out_dir, "upload.dat");
-    char *sn = wt_path_join(out_dir, "sname.dat");
-    char *ws = wt_path_join(out_dir, "webstock.dat");
-    char *cu = wt_path_join(out_dir, "currency.dat");
+    const char *const *names = wt_weblink_names(db->settings.weblink_protect);
+    char *up = wt_path_join(out_dir, names[0]);
+    char *sn = wt_path_join(out_dir, names[1]);
+    char *ws = wt_path_join(out_dir, names[2]);
+    char *cu = wt_path_join(out_dir, names[3]);
     if (!up || !sn || !ws || !cu)
         st = WT_ERR_NOMEM;
     if (st == WT_OK)
         st = write_upload(db, up);
     if (st == WT_OK)
-        st = write_text_file(sn, db->settings.serial_label, 20);
+        st = write_text_file(db, sn, db->settings.serial_label, 20);
     if (st == WT_OK)
         st = write_webstock(db, ws);
     if (st == WT_OK)
-        st = write_text_file(cu, db->settings.currency, 4);
+        st = write_text_file(db, cu, db->settings.currency, 4);
     free(up);
     free(sn);
     free(ws);
     free(cu);
+    /* the other kind, from before the setting was changed, would be out of date */
+    const char *const *old = wt_weblink_names(!db->settings.weblink_protect);
+    for (size_t i = 0; st == WT_OK && i < WT_WEBLINK_FILE_COUNT; i++) {
+        char *p = wt_path_join(out_dir, old[i]);
+        if (p)
+            wt_remove(p);
+        free(p);
+    }
     return st;
 }

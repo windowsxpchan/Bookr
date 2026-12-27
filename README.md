@@ -590,6 +590,9 @@ doesn't protect the data files themselves. If you forget it, delete
 - **File > Back up data** copies every data file into a new dated folder
   inside the folder you choose; a flash drive is best. Tick **Offer a backup
   each time Bookr closes** to be asked on exit.
+- **Once a day Bookr backs up by itself** to the same folder, checks the copy
+  and keeps the last 14. Without a folder, or when it can't be reached (Bookr
+  warns you), the backup goes in the data folder's `backups` folder.
 - **File > Restore backup** checks the backup and shows what's in it before
   you confirm. The current data is saved first to the data folder's
   `backups` folder, so a restore can be undone.
@@ -697,11 +700,26 @@ password and files travel unencrypted. With it, the server's certificate must
 be valid, and Bookr never falls back to plain FTP. Each file is sent under a
 temporary name and then renamed, so the pages never read a half-sent file.
 
+### Protecting the customers' details
+
+The files hold customers' names, phone digits and repairs, and anyone who
+guesses the address can download a plain `upload.dat`. Tick **Protect the
+customers' details from being downloaded** and Bookr sends them as
+`upload.dat.php` and so on, which the web server never shows, and deletes the
+plain ones from the site. It is on for new data folders. For a website set up
+before 0.27, **upload the new PHP pages first**: older pages can't read the
+protected files.
+
+The status page also limits wrong guesses: 20 an hour from one address, 30 an
+hour for one ticket.
+
 ![The WebLink upload (FTP) window](docs/manual/img/weblink-upload.png)
 
 Without FTP, **File > Export WebLink files** (Ctrl+U) writes the files to
 `weblink\` in the data folder to upload by hand. They use the fixed-width
-layouts of the original WorkTracer pages, so those pages work too:
+layouts of the original WorkTracer pages, so with the protection off those
+pages work too. Protected files have one line of PHP in front and `.php` on
+the name:
 
 - `upload.dat` and `sname.dat`: repair status, including each ticket's
   estimated cost, manufacturer and model.

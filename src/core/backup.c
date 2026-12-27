@@ -70,7 +70,10 @@ static void stamp(char *out, size_t size, bool for_name)
     strftime(out, size, for_name ? "%Y-%m-%d %H%M%S" : "%Y-%m-%d %H:%M", &tmv);
 }
 
-static wt_status write_info(const char *folder, const char *version, size_t files)
+/* from: the data folder it is a copy of. Pruning goes by it, so two shops can
+ * keep their backups in one folder. */
+static wt_status write_info(const char *folder, const char *version, size_t files,
+                            const char *from)
 {
     char *p = wt_path_join(folder, INFO_FILE);
     if (!p)
@@ -83,9 +86,9 @@ static wt_status write_info(const char *folder, const char *version, size_t file
     char when[40];
     stamp(when, sizeof when, false);
     fprintf(af.fp,
-            "Bookr backup\nmade\t%s\nversion\t%s\nfiles\t%zu\n\n"
+            "Bookr backup\nmade\t%s\nversion\t%s\nfiles\t%zu\nfrom\t%s\n\n"
             "To restore it, choose File > Restore backup in Bookr and pick this folder.\n",
-            when, version ? version : "", files);
+            when, version ? version : "", files, from);
     return wt_atomic_commit(&af);
 }
 
@@ -161,16 +164,37 @@ static bool same_folder(const char *a, const char *b)
     return wt_strcasecmp(x, y) == 0;
 }
 
+/* Remove a backup: its data files and backup-info.txt, then the folder if
+ * nothing else is in it. */
+static void remove_backup(const char *folder)
+{
+    char **names;
+    size_t n;
+    if (wt_list_files(folder, ".tsv", &names, &n) != WT_OK)
+        return;
+    for (size_t i = 0; i <= n; i++) {
+        char *p = wt_path_join(folder, i < n ? names[i] : INFO_FILE);
+        if (p)
+            wt_remove(p);
+        free(p);
+    }
+    wt_free_list(names, n);
+    wt_rmdir(folder);
+}
+
 static wt_status make_locked(const char *data_dir, const char *dest_parent, const char *prefix,
                              const char *version, char *out, size_t size)
 {
     char folder[1024];
     wt_status st = new_folder(dest_parent, prefix, folder, sizeof folder);
     size_t copied = 0;
+    if (st != WT_OK)
+        return st;
+    st = copy_set(data_dir, folder, &copied);
     if (st == WT_OK)
-        st = copy_set(data_dir, folder, &copied);
-    if (st == WT_OK)
-        st = write_info(folder, version, copied);
+        st = write_info(folder, version, copied, data_dir);
+    if (st != WT_OK)
+        remove_backup(folder); /* half a backup is worse than none */
     if (st == WT_OK && out)
         wt_strcpy(out, size, folder);
     return st;
@@ -296,5 +320,124 @@ wt_status wt_backup_keep(const char *data_dir, const char *prefix, const char *v
         return WT_ERR_NOMEM;
     wt_status st = make_locked(data_dir, keep, prefix, version, out, size);
     free(keep);
+    return st;
+}
+
+/* ---- the daily automatic backup ---- */
+
+#define AUTO "Automatic backup "
+#define DONE_FILE "automatic-backup.txt" /* the day dest last got one, for the other PCs */
+
+/* Does the folder's backup-info.txt say it is a copy of data_dir? */
+static bool is_copy_of(const char *folder, const char *data_dir)
+{
+    char *p = wt_path_join(folder, INFO_FILE);
+    FILE *fp = p ? wt_fopen(p, "rb") : NULL;
+    free(p);
+    if (!fp)
+        return false;
+    char line[1100];
+    bool yes = false;
+    while (!yes && fgets(line, sizeof line, fp)) {
+        line[strcspn(line, "\r\n")] = '\0';
+        yes = strncmp(line, "from\t", 5) == 0 && same_folder(line + 5, data_dir);
+    }
+    fclose(fp);
+    return yes;
+}
+
+static int newest_first(const void *a, const void *b)
+{
+    return strcmp(*(char *const *)b, *(char *const *)a); /* the names hold the date */
+}
+
+/* This data's automatic backups in parent: is there one from day? With
+ * keep > 0, the older ones past that many are removed. */
+static bool look_over(const char *parent, const char *data_dir, const char *day, size_t keep)
+{
+    char **names;
+    size_t n, mine = 0;
+    bool found = false;
+    if (wt_list_folders(parent, AUTO, &names, &n) != WT_OK)
+        return false;
+    if (n > 1)
+        qsort(names, n, sizeof *names, newest_first);
+    for (size_t i = 0; i < n; i++) {
+        char *p = wt_path_join(parent, names[i]);
+        if (p && is_copy_of(p, data_dir)) {
+            mine++;
+            if (strncmp(names[i] + strlen(AUTO), day, 10) == 0)
+                found = true;
+            if (keep && mine > keep)
+                remove_backup(p);
+        }
+        free(p);
+    }
+    wt_free_list(names, n);
+    return found;
+}
+
+static wt_status make_checked(const char *data_dir, const char *parent, const char *version)
+{
+    char folder[1024];
+    wt_backup_info info;
+    /* AUTO without its last space, which the date brings */
+    wt_status st = make_locked(data_dir, parent, "Automatic backup", version, folder, sizeof folder);
+    if (st != WT_OK)
+        return st;
+    if ((st = wt_backup_check(folder, &info)) != WT_OK)
+        remove_backup(folder);
+    return st;
+}
+
+wt_status wt_backup_auto(const char *data_dir, const char *dest, const char *version, bool *made,
+                         bool *instead)
+{
+    *made = *instead = false;
+    char day[40];
+    stamp(day, sizeof day, false);
+    day[10] = '\0';
+    char *own = wt_path_join(data_dir, "backups");
+    char *mark = own ? wt_path_join(own, DONE_FILE) : NULL;
+    bool elsewhere = dest && dest[0] && !same_folder(dest, data_dir);
+    locks l;
+    wt_status st = mark ? lock_all(&l, data_dir) : WT_ERR_NOMEM;
+    if (st != WT_OK)
+        goto done;
+    if (elsewhere) {
+        char seen[16] = "";
+        FILE *fp = wt_fopen(mark, "rb");
+        if (fp) {
+            if (!fgets(seen, sizeof seen, fp))
+                seen[0] = '\0';
+            fclose(fp);
+        }
+        if (strncmp(seen, day, 10) != 0 && !look_over(dest, data_dir, day, 0)) {
+            st = make_checked(data_dir, dest, version);
+            if (st == WT_OK) {
+                *made = true;
+                look_over(dest, data_dir, day, WT_BACKUP_KEEP);
+                wt_mkdir(own);
+                if ((fp = wt_fopen(mark, "wb")) != NULL) {
+                    fprintf(fp, "%s\n", day);
+                    fclose(fp);
+                }
+            }
+        }
+    }
+    if ((!elsewhere || st != WT_OK) && !look_over(own, data_dir, day, 0)) {
+        *instead = elsewhere;
+        st = make_checked(data_dir, own, version);
+        if (st == WT_OK) {
+            *made = true;
+            look_over(own, data_dir, day, WT_BACKUP_KEEP);
+        }
+    } else if (elsewhere) {
+        st = WT_OK; /* dest has one, or this was tried and told already today */
+    }
+    unlock_all(&l);
+done:
+    free(mark);
+    free(own);
     return st;
 }

@@ -94,6 +94,9 @@ typedef struct {
     bool receipt_image;           /* draw the text as a picture: every accent and the euro sign */
     char weblink_url[201];        /* the status page, e.g. https://shop.example/repairs/ */
     bool checklist;               /* use the booking-in checklist */
+    bool backup_auto;             /* a backup by itself, once a day (wt_backup_auto) */
+    bool clear_passwords;         /* forget a device's password once it is collected */
+    bool weblink_protect;         /* WebLink files the web server won't show (weblink.h) */
 } wt_settings;
 
 #define WT_SETTING_VALUE_MAX 256 /* longest setting value, with its NUL */

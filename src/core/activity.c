@@ -396,6 +396,9 @@ static void ticket_changed(writer *w, const wt_ticket *a, const wt_ticket *b)
         field_value(b, i, y, sizeof y);
         if (strcmp(x, y) == 0)
             continue;
+        if (k_fields[i].type == T_SECRET && !y[0] && b->collected &&
+            w->db->settings.clear_passwords)
+            continue; /* forgotten by Bookr on collection, not changed by anyone */
         if (k_fields[i].type == T_SECRET)
             put(w, no, "set", k_fields[i].key, NULL, NULL);
         else

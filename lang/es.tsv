@@ -125,6 +125,7 @@
 &File	&Archivo
 &First payment:	&Primer pago:
 &Folder:	&Carpeta:
+&Forget the device's password once it is collected	&Olvidar la contraseña del dispositivo al recogerlo
 &From:	&De:
 &Help	A&yuda
 &Holidays and breaks...	&Vacaciones y descansos...
@@ -182,6 +183,7 @@
 &Print slip	&Imprimir resguardo
 &Print worksheet...	&Imprimir hoja de trabajo...
 &Priority	&Prioridad
+&Protect the customers' details from being downloaded	&Proteger los datos de los clientes contra descargas
 &Quantity received:	&Cantidad recibida:
 &Quantity:	&Cantidad:
 &Quotations	&Presupuestos
@@ -327,9 +329,11 @@ Asked, waiting for an answer	Preguntado, esperando respuesta
 B&rowse...	E&xaminar...
 Back &up now	Hacer &copia ahora
 Back up &to:	Copiar &en:
+Back up by &itself once a day, keeping the last 14	Hacer una copia automática al &día y guardar las últimas 14
 Back up the data to %s before closing?	¿Hacer una copia de los datos en %s antes de cerrar?
 Backed up %zu data files (%zu tickets, %zu customers, %zu stock items) to:\n\n%s	Se han copiado %zu archivos de datos (%zu tickets, %zu clientes, %zu artículos) en:\n\n%s
 Backing up to %s failed: %s.	No se pudo hacer la copia en %s: %s.
+Backups you make yourself are kept until you delete them, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Las copias que hace usted se conservan hasta que las borre; nunca se sobrescribe una anterior. No confíe en una hecha después de un fallo.
 Balance	Saldo
 Balance due: %s%s\nThe ticket will be marked collected and closed.	Saldo pendiente: %s%s\nEl ticket se marcará como recogido y cerrado.
 Bank transfer	Transferencia bancaria
@@ -554,7 +558,6 @@ E&xit	&Salir
 EDIT\nTICKET	EDITAR\nTICKET
 Each	Unidad
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Cada copia es una carpeta nueva con fecha dentro de esta. Lo mejor es una memoria USB: una copia en el mismo ordenador no sirve si falla su disco.
-Each backup is kept until you delete it, so an older good one is never overwritten. Don't rely on a backup made after something went wrong.	Cada copia se guarda hasta que la elimine, así que nunca se sobrescribe una copia buena anterior. No confíe en una copia hecha después de que algo fallara.
 Earphones	Auriculares
 Earpiece	Auricular
 Edit	Editar
@@ -711,6 +714,7 @@ NEW\nTICKET	NUEVO\nTICKET
 Name	Nombre
 Name or number	Nombre o número
 Ne&w ticket...	Nue&vo ticket...
+Needs the WebLink pages from Bookr 0.27 or later on your website: older ones can't read the protected files. Upload the new pages first.	Necesita en su web las páginas WebLink de Bookr 0.27 o posterior: las anteriores no pueden leer los archivos protegidos. Suba primero las páginas nuevas.
 Network ticket view	Vista de tickets en red
 New &cost price:	Nuevo precio de &coste:
 New account holder	Nuevo titular de cuenta
@@ -1240,7 +1244,10 @@ Time, hours:minutes	Tiempo, horas:minutos
 To	A
 To use Bookr without the setup commands (tickets, customers, sales and the rest of the everyday work), click Continue.	Para usar Bookr sin los comandos de configuración (tickets, clientes, ventas y el resto del trabajo diario), pulse Continuar.
 Today	Hoy
+Today's automatic backup couldn't be made in %s, so it is in the data folder's backups folder instead. That won't help if this disk fails.\n\nIs the flash drive plugged in? File > Back up data shows the folder.	La copia automática de hoy no se pudo hacer en %s, así que está en la carpeta backups de la carpeta de datos. Eso no servirá si falla este disco.\n\n¿Está conectada la memoria USB? Archivo > Copia de seguridad muestra la carpeta.
+Today's automatic backup failed: %s.\n\nMake one yourself with File > Back up data, and check the folder there.	La copia automática de hoy ha fallado: %s.\n\nHaga una con Archivo > Copia de seguridad y compruebe allí la carpeta.
 Today, %s.  %zu booked.	Hoy, %s.  %zu reservados.
+Too many wrong passwords. Wait 5 minutes, then try again.	Demasiadas contraseñas incorrectas. Espere 5 minutos y vuelva a intentarlo.
 Total	Total
 Total: %s%s	Total: %s%s
 Track your repair: %s	Siga su reparación: %s
@@ -1276,6 +1283,7 @@ Waiting for approval	Esperando aprobación
 Waiting for parts	Esperando piezas
 Walk-in	De paso
 WebLink export failed	No se pudo exportar WebLink
+WebLink files written to:\n%s\n\nUpload the four files there (%s and so on) to the folder on your website that holds the WebLink pages.	Archivos WebLink guardados en:\n%s\n\nSuba los cuatro archivos de esa carpeta (%s, etc.) a la carpeta de su web que contiene las páginas WebLink.
 WebLink page:	Página WebLink:
 WebLink upload (FTP)	Subida de WebLink (FTP)
 Wed	Mié
@@ -1291,6 +1299,7 @@ Who answered	Quién respondió
 Wi-Fi	Wi-Fi
 Windows is using a high-contrast theme, so Bookr uses its colours.	Windows usa un tema de alto contraste, así que Bookr usa sus colores.
 Wireless charging and NFC	Carga inalámbrica y NFC
+With no folder chosen, these go in the data folder's backups folder.	Si no elige carpeta, van a la carpeta backups de la carpeta de datos.
 With no password, anyone on the shop network can read and change the tickets. Use no password?	Sin contraseña, cualquiera en la red de la tienda puede leer y cambiar los tickets. ¿Usar sin contraseña?
 Without FTPS the password and files are sent unencrypted.	Sin FTPS, la contraseña y los archivos se envían sin cifrar.
 Wor&k / notes:	Traba&jo / notas:
@@ -1351,7 +1360,6 @@ Old WorkTracer data	Datos antiguos de WorkTracer
 Old customers file (customers.dat)	Archivo antiguo de clientes (customers.dat)
 Old tickets file (ticket.dat)	Archivo antiguo de órdenes (ticket.dat)
 The manual wasn't found. Put the "manual" folder next to Bookr.exe.	No se encontró el manual. Ponga la carpeta "manual" junto a Bookr.exe.
-WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and currency.dat next to the WebLink PHP pages on your web site.	Archivos WebLink guardados en:\n%s\n\nSuba upload.dat, sname.dat, webstock.dat y currency.dat junto a las páginas PHP de WebLink en su sitio web.
 Shop details	Datos de la tienda
 Prices and tax	Precios e impuestos
 Tickets and numbering	Tickets y numeración

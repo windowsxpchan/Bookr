@@ -12,8 +12,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-const char *const wt_weblink_files[WT_WEBLINK_FILE_COUNT] = {"upload.dat", "sname.dat",
-                                                             "webstock.dat", "currency.dat"};
+/* The name a file has while it is being sent. It keeps the ending, so a
+ * protected file is never readable on the website, not even half-sent. */
+#define TMP_NAME "uploading-%s"
 
 char *wt_weblink_dir(const char *data_dir)
 {
@@ -205,7 +206,8 @@ static wt_status ftps_put(wt_conn *c, const char *host, const char *addr, const 
 
 static wt_status ftps_session(wt_conn *c, const char *host, int port, const char *user,
                               const char *password, const char *dir, const char *local_dir,
-                              const char *const *files, size_t nfiles, char *err, size_t errsize)
+                              const char *const *files, size_t nfiles, const char *const *gone,
+                              size_t ngone, char *err, size_t errsize)
 {
     char text[512];
     int code;
@@ -249,7 +251,7 @@ static wt_status ftps_session(wt_conn *c, const char *host, int port, const char
     for (size_t i = 0; st == WT_OK && i < nfiles; i++) {
         char *local = wt_path_join(local_dir, files[i]);
         char tmpname[80];
-        snprintf(tmpname, sizeof tmpname, "%s.uploading", files[i]);
+        snprintf(tmpname, sizeof tmpname, TMP_NAME, files[i]);
         st = local ? ftps_put(c, host, addr, local, tmpname, err, errsize) : WT_ERR_NOMEM;
         free(local);
         if (st != WT_OK)
@@ -264,6 +266,12 @@ static wt_status ftps_session(wt_conn *c, const char *host, int port, const char
             st = ftp_failed(c, what, code, text);
         }
     }
+    for (size_t i = 0; st == WT_OK && i < ngone; i++) {
+        /* 550: not there, as usual */
+        code = ftp_cmd(c, "DELE", gone[i], text, sizeof text);
+        if (code < 0)
+            st = ftp_failed(c, "Removing the old files failed", code, text);
+    }
     if (st == WT_OK)
         ftp_cmd(c, "QUIT", NULL, text, sizeof text); /* the files are up; its reply doesn't matter */
     return st;
@@ -271,7 +279,8 @@ static wt_status ftps_session(wt_conn *c, const char *host, int port, const char
 
 static wt_status ftps_upload(const char *host, int port, const char *user, const char *password,
                              const char *remote_dir, const char *local_dir,
-                             const char *const *files, size_t nfiles, char *err, size_t errsize)
+                             const char *const *files, size_t nfiles, const char *const *gone,
+                             size_t ngone, char *err, size_t errsize)
 {
     user = user && user[0] ? user : "anonymous";
     password = password ? password : "";
@@ -290,7 +299,7 @@ static wt_status ftps_upload(const char *host, int port, const char *user, const
     if (c) {
         wt_conn_init(c, "FTP server", err, errsize);
         st = ftps_session(c, host, port > 0 ? port : 21, user, password, remote_dir, local_dir,
-                          files, nfiles, err, errsize);
+                          files, nfiles, gone, ngone, err, errsize);
         wt_conn_close(c);
         SecureZeroMemory(c, sizeof *c);
         free(c);
@@ -303,7 +312,8 @@ static wt_status ftps_upload(const char *host, int port, const char *user, const
 
 wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
                         const char *password, const char *remote_dir, const char *local_dir,
-                        const char *const *files, size_t nfiles, char *err, size_t errsize)
+                        const char *const *files, size_t nfiles, const char *const *gone,
+                        size_t ngone, char *err, size_t errsize)
 {
     err[0] = '\0';
     if (!host || !host[0]) {
@@ -311,8 +321,8 @@ wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
         return WT_ERR_INVALID;
     }
     if (tls)
-        return ftps_upload(host, port, user, password, remote_dir, local_dir, files, nfiles, err,
-                           errsize);
+        return ftps_upload(host, port, user, password, remote_dir, local_dir, files, nfiles, gone,
+                           ngone, err, errsize);
     wt_status st = WT_OK;
     wchar_t *whost = widen(host), *wuser = widen(user && user[0] ? user : "anonymous"),
             *wpw = widen(password ? password : ""), *wdir = widen(remote_dir ? remote_dir : "");
@@ -347,7 +357,7 @@ wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
     for (size_t i = 0; st == WT_OK && i < nfiles; i++) {
         char *local = wt_path_join(local_dir, files[i]);
         char tmpname[80];
-        snprintf(tmpname, sizeof tmpname, "%s.uploading", files[i]);
+        snprintf(tmpname, sizeof tmpname, TMP_NAME, files[i]);
         wchar_t *wlocal = local ? widen(local) : NULL, *wname = widen(files[i]),
                 *wtmp = widen(tmpname);
         if (!wlocal || !wname || !wtmp) {
@@ -371,6 +381,12 @@ wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
         free(wlocal);
         free(wname);
         free(wtmp);
+    }
+    for (size_t i = 0; st == WT_OK && i < ngone; i++) {
+        wchar_t *w = widen(gone[i]);
+        if (w)
+            FtpDeleteFileW(ftp, w); /* it usually isn't there */
+        free(w);
     }
 done:
     if (ftp)
@@ -448,6 +464,7 @@ typedef struct {
     char host[121];
     int port;
     bool tls;
+    bool protect;
     char user[81];
     char folder[241];
     char *local; /* malloc'd */
@@ -460,6 +477,7 @@ static job make_job(const wt_db *db)
     WT_SET(j.host, db->settings.ftp_host);
     j.port = db->settings.ftp_port;
     j.tls = db->settings.ftp_tls;
+    j.protect = db->settings.weblink_protect;
     WT_SET(j.user, db->settings.ftp_user);
     WT_SET(j.folder, db->settings.ftp_folder);
     j.local = wt_weblink_dir(db->dir);
@@ -474,7 +492,8 @@ static wt_status run_job(const job *j, const char *password, char *err, size_t e
     else
         wt_ftp_password_load(pw, sizeof pw);
     wt_status st = wt_ftp_upload(j->host, j->port, j->tls, j->user, pw, j->folder, j->local,
-                                 wt_weblink_files, WT_WEBLINK_FILE_COUNT, err, errsize);
+                                 wt_weblink_names(j->protect), WT_WEBLINK_FILE_COUNT,
+                                 wt_weblink_names(!j->protect), WT_WEBLINK_FILE_COUNT, err, errsize);
     SecureZeroMemory(pw, sizeof pw);
     return st;
 }
@@ -608,8 +627,10 @@ void wt_weblink_publish_status(char *out, size_t size)
 
 wt_status wt_ftp_upload(const char *host, int port, bool tls, const char *user,
                         const char *password, const char *remote_dir, const char *local_dir,
-                        const char *const *files, size_t nfiles, char *err, size_t errsize)
+                        const char *const *files, size_t nfiles, const char *const *gone,
+                        size_t ngone, char *err, size_t errsize)
 {
+    (void)gone, (void)ngone;
     (void)tls, (void)host, (void)port, (void)user, (void)password, (void)remote_dir, (void)local_dir;
     (void)files, (void)nfiles;
     snprintf(err, errsize, "FTP upload needs Windows.");

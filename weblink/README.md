@@ -10,17 +10,30 @@ Two PHP pages for the shop's website, written for Bookr:
 
 ## Setting up
 
-1. Upload `weblink.php`, `index.php` and `stock.php` to a folder on your web
-   host (any PHP 7.0 or later).
+1. Upload `weblink.php`, `index.php`, `stock.php` and `.htaccess` to a folder
+   on your web host (any PHP 7.0 or later). If the folder already has a
+   `.htaccess` of its own, add the lines from this one to it instead.
 2. Open `weblink.php` and set `$WEBLINK_SHOP` to the shop's name.
 3. In Bookr, choose **Setup > Export WebLink files** (or run
    `bookr-cli weblink export FOLDER`) and upload the four files it writes
-   (`upload.dat`, `sname.dat`, `webstock.dat`, `currency.dat`) to the same
-   folder. Do this whenever you want the website brought up to date.
+   (`upload.dat.php`, `sname.dat.php`, `webstock.dat.php` and
+   `currency.dat.php`, or the same names ending in `.dat`) to the same folder. Do this whenever you want the website brought up to date.
 
-To keep the `.dat` files somewhere else, set `$WEBLINK_DATA` in
-`weblink.php`. Keeping them outside the web root stops anyone downloading
-them directly; otherwise block `*.dat` in the web server's settings.
+## Keeping the customers' details private
+
+The files hold customers' names, phone digits and repairs. Tick **Protect the
+customers' details from being downloaded** in **Setup > WebLink upload (FTP)**:
+the files then end in `.dat.php` and send nothing when opened directly. When
+updating an older website, upload these pages first, then tick it, press
+**Upload now**, and check that no plain `.dat` files are left in the folder.
+
+`.htaccess` blocks plain `.dat` files on Apache servers. Others, such as nginx,
+ignore it, so use the protection there. The files can also go somewhere else,
+outside the web root: set `$WEBLINK_DATA` in `weblink.php`.
+
+After 20 wrong tries in an hour from one address, or 30 for one ticket, the
+status page refuses more. If your site is behind a proxy, all visitors may
+share one address; raise `WL_GUESS_VISITOR` in `weblink.php` then.
 
 A ticket only shows when both the ticket number and the phone digits match,
 and customers without a phone number can't be looked up.

@@ -157,9 +157,9 @@ static void export_weblink(HWND hwnd)
         ui_error(hwnd, TR("WebLink export failed"), st);
     else
         ui_msg(hwnd, MB_ICONINFORMATION,
-               "WebLink files written to:\n%s\n\nUpload upload.dat, sname.dat, webstock.dat and "
-               "currency.dat next to the WebLink PHP pages on your web site.",
-               out);
+               TR("WebLink files written to:\n%s\n\nUpload the four files there (%s and so on) to the "
+               "folder on your website that holds the WebLink pages."),
+               out, wt_weblink_names(g_app.snap.settings.weblink_protect)[0]);
     free(out);
 }
 
@@ -475,6 +475,7 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     case WM_TIMER:
         if (wp == 77) {
             offer_restart(hwnd);
+            backup_tick(hwnd);
             static char last[400];
             char now[400];
             wt_weblink_publish_status(now, sizeof now);
@@ -487,6 +488,9 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
                 refresh_view();
         }
         return 0;
+    case WM_APP_BACKUP:
+        backup_report((wt_status)wp);
+        return 0;
     case WM_CLOSE:
         if (!wt_weblink_publish_wait(0)) { /* let a WebLink upload finish */
             HCURSOR old = SetCursor(LoadCursorW(NULL, IDC_WAIT));
@@ -498,6 +502,7 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         return 0;
     case WM_DESTROY:
         lan_stop();
+        backup_wait();
         if (W.font)
             DeleteObject(W.font);
         toolbar_destroy();
