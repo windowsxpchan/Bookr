@@ -28,7 +28,7 @@
 #  include <shellapi.h>
 #endif
 
-#define WT_VERSION "0.27.1"
+#define WT_VERSION "0.27.2"
 
 static const wt_optspec OPTIONS[] = {
     /* customer fields */
