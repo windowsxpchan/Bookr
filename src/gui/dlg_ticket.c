@@ -1279,8 +1279,9 @@ static INT_PTR CALLBACK ticket_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             } else {
                 /* save what is on screen first, so the slip shows it */
                 const wt_ticket *t = snap_ticket(cx);
-                if (t && (t->closed || transact(dlg, cx, NULL, NULL))) {
-                    if (!t->closed)
+                bool closed = t && t->closed; /* saving reloads the data, which frees t */
+                if (t && (closed || transact(dlg, cx, NULL, NULL))) {
+                    if (!closed)
                         show_saved(dlg);
                     ui_print_slip(dlg, cx->number, false);
                 }

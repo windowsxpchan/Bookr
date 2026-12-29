@@ -484,17 +484,132 @@ static job make_job(const wt_db *db)
     return j;
 }
 
+/* ---- a private copy to upload from ----
+ * Windows won't replace a file that is being read, so uploading straight from
+ * the data folder made the next save wait for a slow upload, and then fail to
+ * write the files. They are copied to this user's temporary folder first. */
+
+#define STAGE_PREFIX "bookr-upload-"
+
+static char *temp_dir(void)
+{
+    wchar_t w[MAX_PATH + 1];
+    DWORD n = GetTempPathW(MAX_PATH + 1, w);
+    if (n == 0 || n > MAX_PATH)
+        return NULL;
+    int size = WideCharToMultiByte(CP_UTF8, 0, w, -1, NULL, 0, NULL, NULL);
+    char *s = size > 0 ? malloc((size_t)size) : NULL;
+    if (s && !WideCharToMultiByte(CP_UTF8, 0, w, -1, s, size, NULL, NULL)) {
+        free(s);
+        s = NULL;
+    }
+    return s;
+}
+
+static void stage_remove(const char *dir)
+{
+    for (int k = 0; k < 2; k++)
+        for (size_t i = 0; i < WT_WEBLINK_FILE_COUNT; i++) {
+            char *p = wt_path_join(dir, wt_weblink_names(k != 0)[i]);
+            if (p)
+                wt_remove(p);
+            free(p);
+        }
+    wt_rmdir(dir);
+}
+
+/* Remove copies left by a Bookr that was closed in the middle of an upload. */
+static void stage_clean(const char *temp)
+{
+    char **names;
+    size_t n;
+    if (wt_list_folders(temp, STAGE_PREFIX, &names, &n) != WT_OK)
+        return;
+    for (size_t i = 0; i < n; i++) {
+        DWORD pid = (DWORD)strtoul(names[i] + strlen(STAGE_PREFIX), NULL, 10);
+        HANDLE h = pid ? OpenProcess(SYNCHRONIZE, FALSE, pid) : NULL;
+        if (h) {
+            CloseHandle(h); /* still running, perhaps still uploading */
+        } else if (pid && GetLastError() == ERROR_INVALID_PARAMETER) { /* no such program */
+            char *dir = wt_path_join(temp, names[i]);
+            if (dir)
+                stage_remove(dir);
+            free(dir);
+        }
+    }
+    wt_free_list(names, n);
+}
+
+static bool copy_file(const char *from, const char *to)
+{
+    FILE *in = NULL;
+    /* a save may be replacing it at this moment: try for up to 2 seconds */
+    for (int tries = 0; !(in = wt_fopen(from, "rb")) && tries < 40; tries++)
+        Sleep(50);
+    if (!in)
+        return false;
+    FILE *out = wt_fopen(to, "wb");
+    bool ok = out != NULL;
+    char buf[8192];
+    size_t n;
+    while (ok && (n = fread(buf, 1, sizeof buf, in)) > 0)
+        ok = fwrite(buf, 1, n, out) == n;
+    ok = ok && !ferror(in);
+    fclose(in);
+    if (out && fclose(out) != 0)
+        ok = false;
+    return ok;
+}
+
+/* Copy the files into a new folder; its path (malloc'd), or NULL. */
+static char *stage_files(const char *local, const char *const *files, size_t nfiles)
+{
+    static volatile LONG count;
+    char *temp = temp_dir();
+    if (!temp)
+        return NULL;
+    stage_clean(temp);
+    char name[60];
+    snprintf(name, sizeof name, STAGE_PREFIX "%lu-%ld", (unsigned long)GetCurrentProcessId(),
+             (long)InterlockedIncrement(&count));
+    char *dir = wt_path_join(temp, name);
+    free(temp);
+    if (!dir)
+        return NULL;
+    bool ok = wt_mkdir(dir) == WT_OK;
+    for (size_t i = 0; ok && i < nfiles; i++) {
+        char *from = wt_path_join(local, files[i]), *to = wt_path_join(dir, files[i]);
+        ok = from && to && copy_file(from, to);
+        free(from);
+        free(to);
+    }
+    if (!ok) {
+        stage_remove(dir);
+        free(dir);
+        dir = NULL;
+    }
+    return dir;
+}
+
 static wt_status run_job(const job *j, const char *password, char *err, size_t errsize)
 {
+    const char *const *files = wt_weblink_names(j->protect);
+    char *stage = stage_files(j->local, files, WT_WEBLINK_FILE_COUNT);
+    if (!stage) {
+        snprintf(err, errsize, "The WebLink files couldn't be copied for sending.");
+        return WT_ERR_IO;
+    }
     char pw[256] = "";
     if (password)
         wt_strcpy(pw, sizeof pw, password);
     else
         wt_ftp_password_load(pw, sizeof pw);
-    wt_status st = wt_ftp_upload(j->host, j->port, j->tls, j->user, pw, j->folder, j->local,
-                                 wt_weblink_names(j->protect), WT_WEBLINK_FILE_COUNT,
+    wt_status st = wt_ftp_upload(j->host, j->port, j->tls, j->user, pw, j->folder, stage,
+                                 files, WT_WEBLINK_FILE_COUNT,
                                  wt_weblink_names(!j->protect), WT_WEBLINK_FILE_COUNT, err, errsize);
     SecureZeroMemory(pw, sizeof pw);
+    stage_remove(stage);
+    free(stage);
     return st;
 }
 
