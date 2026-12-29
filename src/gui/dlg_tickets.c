@@ -1,6 +1,9 @@
 /* Bookr GUI - the "Open tickets" popup: every ticket, filtered to all,
  * completed or pending ones, with rows coloured by state (pending blue,
- * completed green, closed white). */
+ * completed green, closed white).
+ *
+ * The list is a virtual one: it holds no text, only asks for the rows on
+ * screen, so it opens and searches at once however many tickets there are. */
 #include "gui.h"
 
 #include "strutil.h"
@@ -12,7 +15,15 @@
 enum { SHOW_ALL, SHOW_COMPLETED, SHOW_PENDING };
 
 typedef struct {
+    size_t index; /* in g_app.snap when the list was filled */
+    char number[WT_TICKET_NO_LEN + 1];
+    wchar_t *key; /* only while sorting */
+} list_row;
+
+typedef struct {
     HWND list;
+    list_row *rows;
+    size_t nrows;
     int sort_col;
     bool sort_desc;
     bool changed; /* something was saved: the main window refreshes */
@@ -30,23 +41,105 @@ static bool wanted(const wt_ticket *t, int show)
     }
 }
 
-static bool matches(const wt_db *db, const wt_ticket *t, const char *q)
+/* The ticket of a row, as an index in g_app.snap; SIZE_MAX if it is gone. The
+ * snapshot may have been reloaded since the list was filled. */
+static size_t row_ticket(const list_ctx *cx, int row)
 {
-    if (!*q || wt_ticket_matches(t, q))
-        return true;
+    const wt_db *db = &g_app.snap;
+    if (row < 0 || (size_t)row >= cx->nrows)
+        return SIZE_MAX;
+    const list_row *r = &cx->rows[row];
+    if (r->index < db->ntickets && strcmp(db->tickets[r->index].number, r->number) == 0)
+        return r->index;
+    for (size_t i = 0; i < db->ntickets; i++)
+        if (strcmp(db->tickets[i].number, r->number) == 0)
+            return i;
+    return SIZE_MAX;
+}
+
+static int by_number(const void *a, const void *b)
+{
+    uint32_t x = *(const uint32_t *)a, y = *(const uint32_t *)b;
+    return x < y ? -1 : x > y;
+}
+
+/* The numbers of the customers whose name has q in it, sorted. */
+static uint32_t *find_customers(const wt_db *db, const char *q, size_t *n)
+{
+    *n = 0;
+    uint32_t *found = *q && db->ncustomers ? malloc(db->ncustomers * sizeof *found) : NULL;
+    if (!found)
+        return NULL;
     for (size_t k = 0; k < db->ncustomers; k++)
-        if (db->customers[k].number == t->customer_no)
-            return wt_icontains(db->customers[k].name, q);
-    return false;
+        if (wt_icontains(db->customers[k].name, q))
+            found[(*n)++] = db->customers[k].number;
+    qsort(found, *n, sizeof *found, by_number);
+    return found;
+}
+
+static int row_order(const list_row *a, const list_row *b)
+{
+    return a->key && b->key ? ui_compare_cells(a->key, b->key) : 0;
+}
+
+static int row_up(const void *a, const void *b)
+{
+    const list_row *x = a, *y = b;
+    int r = row_order(x, y);
+    return r ? r : x->index < y->index ? -1 : x->index > y->index;
+}
+
+static int row_down(const void *a, const void *b)
+{
+    const list_row *x = a, *y = b;
+    int r = row_order(y, x);
+    return r ? r : x->index < y->index ? -1 : x->index > y->index;
+}
+
+static void sort_rows(list_ctx *cx)
+{
+    if (cx->sort_col < 0 || !cx->nrows)
+        return;
+    for (size_t i = 0; i < cx->nrows; i++) {
+        wchar_t cell[256];
+        ui_ticket_cell(row_ticket(cx, (int)i), cx->sort_col, cell, 256);
+        cx->rows[i].key = _wcsdup(cell);
+    }
+    qsort(cx->rows, cx->nrows, sizeof *cx->rows, cx->sort_desc ? row_down : row_up);
+    for (size_t i = 0; i < cx->nrows; i++) {
+        free(cx->rows[i].key);
+        cx->rows[i].key = NULL;
+    }
+}
+
+/* Show the rows as they are now, with this ticket (or else the first) selected. */
+static void show_rows(list_ctx *cx, const char *number)
+{
+    int pick = 0;
+    for (size_t i = 0; number[0] && i < cx->nrows; i++)
+        if (strcmp(cx->rows[i].number, number) == 0) {
+            pick = (int)i;
+            break;
+        }
+    ListView_SetItemState(cx->list, -1, 0, LVIS_SELECTED | LVIS_FOCUSED);
+    ListView_SetItemCountEx(cx->list, (int)cx->nrows, 0);
+    ui_lv_select(cx->list, pick);
+    InvalidateRect(cx->list, NULL, FALSE);
+}
+
+static void selected_number(const list_ctx *cx, char out[WT_TICKET_NO_LEN + 1])
+{
+    int sel = ui_lv_selected(cx->list);
+    out[0] = 0;
+    if (sel >= 0 && (size_t)sel < cx->nrows)
+        memcpy(out, cx->rows[sel].number, WT_TICKET_NO_LEN + 1);
 }
 
 static void fill(HWND dlg, list_ctx *cx)
 {
     /* keep the selected ticket selected */
-    wchar_t key[64] = L"";
-    int sel = ui_lv_selected(cx->list);
-    if (sel >= 0)
-        ListView_GetItemText(cx->list, sel, 0, key, 64);
+    char keep[WT_TICKET_NO_LEN + 1];
+    selected_number(cx, keep);
 
     int show = (int)SendDlgItemMessageW(dlg, IDC_TL_FILTER, CB_GETCURSEL, 0, 0);
     char q[128];
@@ -54,30 +147,32 @@ static void fill(HWND dlg, list_ctx *cx)
         q[0] = 0;
     wt_trim(q);
 
-    SendMessageW(cx->list, WM_SETREDRAW, FALSE, 0);
-    ListView_DeleteAllItems(cx->list);
     const wt_db *db = &g_app.snap;
-    int n = 0;
+    list_row *rows = calloc(db->ntickets ? db->ntickets : 1, sizeof *rows);
+    if (!rows) {
+        ui_error(dlg, TR("Cannot open the data folder"), WT_ERR_NOMEM);
+        return;
+    }
+    size_t nfound, count = 0;
+    uint32_t *found = find_customers(db, q, &nfound);
     for (size_t i = 0; i < db->ntickets; i++) {
         const wt_ticket *t = &db->tickets[i];
-        if (wanted(t, show) && matches(db, t, q)) {
-            ui_lv_add_ticket(cx->list, i);
-            n++;
-        }
+        if (!wanted(t, show))
+            continue;
+        if (q[0] && !wt_ticket_matches(t, q) &&
+            !(nfound && bsearch(&t->customer_no, found, nfound, sizeof *found, by_number)))
+            continue;
+        rows[count].index = i;
+        WT_SET(rows[count].number, t->number);
+        count++;
     }
-    if (cx->sort_col >= 0)
-        ui_lv_sort(cx->list, cx->sort_col, cx->sort_desc);
-    int pick = 0;
-    for (int i = 0; key[0] && i < n; i++) {
-        wchar_t k[64];
-        ListView_GetItemText(cx->list, i, 0, k, 64);
-        if (wcscmp(k, key) == 0) {
-            pick = i;
-            break;
-        }
-    }
-    ui_lv_select(cx->list, pick);
-    SendMessageW(cx->list, WM_SETREDRAW, TRUE, 0);
+    free(found);
+    free(cx->rows);
+    cx->rows = rows;
+    cx->nrows = count;
+    sort_rows(cx);
+    show_rows(cx, keep);
+    int n = (int)count;
 
     static const char *const what[3][2] = {
         {TR_NOOP("%d tickets"), TR_NOOP("%d ticket")},
@@ -93,7 +188,7 @@ static void fill(HWND dlg, list_ctx *cx)
 static void delete_selected(HWND dlg, list_ctx *cx)
 {
     int i = ui_lv_selected(cx->list);
-    size_t idx = i < 0 ? SIZE_MAX : (size_t)ui_lv_tag(cx->list, i);
+    size_t idx = i < 0 ? SIZE_MAX : row_ticket(cx, i);
     if (idx >= g_app.snap.ntickets) {
         ui_msg(dlg, MB_ICONINFORMATION, TR("Choose the ticket to delete first."));
         return;
@@ -139,7 +234,7 @@ static void open_selected(HWND dlg, list_ctx *cx)
     int i = ui_lv_selected(cx->list);
     if (i < 0)
         return;
-    size_t idx = (size_t)ui_lv_tag(cx->list, i);
+    size_t idx = row_ticket(cx, i);
     if (idx >= g_app.snap.ntickets)
         return;
     char num[WT_TICKET_NO_LEN + 1];
@@ -218,9 +313,29 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         NMHDR *nm = (NMHDR *)lp;
         if (nm->idFrom != IDC_TL_LIST)
             break;
+        if (nm->code == LVN_GETDISPINFOW) {
+            LVITEMW *it = &((NMLVDISPINFOW *)nm)->item;
+            if (it->mask & LVIF_TEXT)
+                ui_ticket_cell(row_ticket(cx, it->iItem), it->iSubItem, it->pszText, it->cchTextMax);
+            return TRUE;
+        }
+        if (nm->code == LVN_ODFINDITEMW) { /* typing a ticket number in the list */
+            const NMLVFINDITEMW *f = (const NMLVFINDITEMW *)nm;
+            int hit = -1, n = (int)cx->nrows;
+            char *want = (f->lvfi.flags & (LVFI_STRING | LVFI_PARTIAL)) ? ui_utf8(f->lvfi.psz) : NULL;
+            for (int k = 0; want && want[0] && k < n && hit < 0; k++) {
+                int row = ((f->iStart < 0 ? 0 : f->iStart) + k) % n;
+                if (wt_istarts_with(cx->rows[row].number, want))
+                    hit = row;
+            }
+            free(want);
+            SetWindowLongPtrW(dlg, DWLP_MSGRESULT, hit);
+            return TRUE;
+        }
         if (nm->code == NM_CUSTOMDRAW) {
+            NMLVCUSTOMDRAW *cd = (NMLVCUSTOMDRAW *)nm;
             SetWindowLongPtrW(dlg, DWLP_MSGRESULT,
-                              ui_ticket_customdraw((NMLVCUSTOMDRAW *)nm));
+                              ui_ticket_customdraw(cd, row_ticket(cx, (int)cd->nmcd.dwItemSpec)));
             return TRUE;
         }
         if (nm->code == NM_DBLCLK) {
@@ -231,7 +346,10 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             int col = ((NMLISTVIEW *)nm)->iSubItem;
             cx->sort_desc = cx->sort_col == col ? !cx->sort_desc : false;
             cx->sort_col = col;
-            ui_lv_sort(cx->list, cx->sort_col, cx->sort_desc);
+            char keep[WT_TICKET_NO_LEN + 1];
+            selected_number(cx, keep);
+            sort_rows(cx);
+            show_rows(cx, keep);
             return TRUE;
         }
         break;
@@ -246,7 +364,7 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
             open_selected(dlg, cx);
         else if (id == IDC_TL_NOTIFY) {
             int i = ui_lv_selected(cx->list);
-            size_t idx = i < 0 ? SIZE_MAX : (size_t)ui_lv_tag(cx->list, i);
+            size_t idx = i < 0 ? SIZE_MAX : row_ticket(cx, i);
             if (idx >= g_app.snap.ntickets) {
                 ui_msg(dlg, MB_ICONINFORMATION, TR("Choose the ticket first."));
             } else {
@@ -278,6 +396,9 @@ static INT_PTR CALLBACK list_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         KillTimer(dlg, 1);
         for (int s = 0; s < 3; s++)
             DeleteObject(cx->key_brush[s]);
+        free(cx->rows);
+        cx->rows = NULL;
+        cx->nrows = 0;
         break;
     }
     return FALSE;

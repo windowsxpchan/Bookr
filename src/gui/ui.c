@@ -340,21 +340,24 @@ typedef struct {
     bool desc;
 } sort_ctx;
 
+int ui_compare_cells(const wchar_t *a, const wchar_t *b)
+{
+    /* numeric columns compare as numbers */
+    wchar_t *ea, *eb;
+    double na = wcstod(a, &ea), nb = wcstod(b, &eb);
+    if (ea != a && eb != b && *ea == 0 && *eb == 0)
+        return na < nb ? -1 : na > nb;
+    return CompareStringEx(LOCALE_NAME_USER_DEFAULT, NORM_IGNORECASE | SORT_DIGITSASNUMBERS, a, -1,
+                           b, -1, NULL, NULL, 0) - 2;
+}
+
 static int CALLBACK lv_compare(LPARAM a, LPARAM b, LPARAM lp)
 {
     const sort_ctx *s = (const sort_ctx *)lp;
     wchar_t ta[256], tb[256];
     ListView_GetItemText(s->lv, (int)a, s->col, ta, 256);
     ListView_GetItemText(s->lv, (int)b, s->col, tb, 256);
-    /* numeric columns compare as numbers */
-    wchar_t *ea, *eb;
-    double na = wcstod(ta, &ea), nb = wcstod(tb, &eb);
-    int r;
-    if (ea != ta && eb != tb && *ea == 0 && *eb == 0)
-        r = na < nb ? -1 : na > nb;
-    else
-        r = CompareStringEx(LOCALE_NAME_USER_DEFAULT, NORM_IGNORECASE | SORT_DIGITSASNUMBERS,
-                            ta, -1, tb, -1, NULL, NULL, 0) - 2;
+    int r = ui_compare_cells(ta, tb);
     return s->desc ? -r : r;
 }
 
@@ -391,41 +394,55 @@ void ui_lv_setup_tickets(HWND lv)
     ui_lv_setup(lv, k_ticket_cols, k_ticket_widths, (int)WT_ARRAY_LEN(k_ticket_cols));
 }
 
-void ui_lv_add_ticket(HWND lv, size_t index)
+void ui_ticket_cell(size_t index, int col, wchar_t *out, int size)
 {
+    if (size <= 0)
+        return;
+    out[0] = 0;
     const wt_db *db = &g_app.snap;
+    if (index >= db->ntickets)
+        return;
     const wt_ticket *t = &db->tickets[index];
-    const wt_customer *c = NULL;
-    for (size_t k = 0; k < db->ncustomers; k++) {
-        if (db->customers[k].number == t->customer_no) {
-            c = &db->customers[k];
-            break;
-        }
+    char buf[80] = "";
+    const char *s = buf;
+    switch (col) {
+    case 0: snprintf(buf, sizeof buf, "%s%s", t->number, t->priority ? " !" : ""); break;
+    case 1: wt_date_format(t->received, buf); break;
+    case 2: {
+        const wt_customer *c = wt_db_customer(&g_app.snap, t->customer_no);
+        s = c ? c->name : (t->customer_no == WT_WALK_IN ? TR("(walk-in)") : "?");
+        break;
     }
-    char recv[11], equip[64], total[24], estimate[24], num[16];
-    wt_date_format(t->received, recv);
-    snprintf(equip, sizeof equip, "%s %s", t->manufacturer, t->model);
-    wt_format_fixed2(wt_ticket_totals(t, db->settings.tax_rate_bp).total, total);
-    estimate[0] = 0; /* blank when no estimate was given */
-    if (t->estimate > 0)
-        wt_format_fixed2(t->estimate, estimate);
-    snprintf(num, sizeof num, "%s%s", t->number, t->priority ? " !" : "");
-    const char *name = c ? c->name : (t->customer_no == WT_WALK_IN ? TR("(walk-in)") : "?");
-    const char *status = t->closed      ? TR("Closed")
-                         : t->status[0] ? TR(t->status)
-                         : t->completed ? TR("Completed")
-                                        : TR("Pending");
-    const char *cells[] = {num, recv, name, t->description, wt_trim(equip), status, total, estimate};
-    ui_lv_add(lv, (LPARAM)index, cells, 8);
+    case 3: s = t->description; break;
+    case 4:
+        snprintf(buf, sizeof buf, "%s %s", t->manufacturer, t->model);
+        s = wt_trim(buf);
+        break;
+    case 5:
+        s = t->closed      ? TR("Closed")
+            : t->status[0] ? TR(t->status)
+            : t->completed ? TR("Completed")
+                           : TR("Pending");
+        break;
+    case 6: wt_format_fixed2(wt_ticket_totals(t, db->settings.tax_rate_bp).total, buf); break;
+    case 7:
+        if (t->estimate > 0) /* blank when no estimate was given */
+            wt_format_fixed2(t->estimate, buf);
+        break;
+    default: break;
+    }
+    wchar_t *w = ui_wide(s);
+    wcsncpy(out, w, (size_t)size - 1);
+    out[size - 1] = 0;
+    free(w);
 }
 
-LRESULT ui_ticket_customdraw(NMLVCUSTOMDRAW *cd)
+LRESULT ui_ticket_customdraw(NMLVCUSTOMDRAW *cd, size_t i)
 {
     switch (cd->nmcd.dwDrawStage) {
     case CDDS_PREPAINT:
         return CDRF_NOTIFYITEMDRAW;
-    case CDDS_ITEMPREPAINT: {
-        size_t i = (size_t)cd->nmcd.lItemlParam;
+    case CDDS_ITEMPREPAINT:
         if (i < g_app.snap.ntickets) {
             const wt_ticket *t = &g_app.snap.tickets[i];
             cd->clrTextBk = wt_ticket_stopped(t) ? theme_colour(TC_STOPPED)
@@ -433,7 +450,6 @@ LRESULT ui_ticket_customdraw(NMLVCUSTOMDRAW *cd)
             cd->clrText = theme_text_on(cd->clrTextBk);
         }
         return CDRF_NEWFONT;
-    }
     default:
         return CDRF_DODEFAULT;
     }

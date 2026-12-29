@@ -89,15 +89,16 @@ int ui_lv_selected(HWND lv);           /* index or -1 */
 LPARAM ui_lv_tag(HWND lv, int index);
 void ui_lv_select(HWND lv, int index);
 void ui_lv_sort(HWND lv, int col, bool desc);
+int ui_compare_cells(const wchar_t *a, const wchar_t *b); /* the order it sorts in */
 
-/* Ticket lists (main window and the ticket list popup): rows are tagged
- * with the ticket's index in g_app.snap and coloured by state. */
+/* The ticket list: rows are coloured by state. Tickets are given by their
+ * index in g_app.snap. */
 typedef enum { UI_TICKET_PENDING, UI_TICKET_COMPLETED, UI_TICKET_CLOSED } ui_ticket_state;
 ui_ticket_state ui_ticket_state_of(const wt_ticket *t);
 COLORREF ui_ticket_colour(ui_ticket_state s); /* blue, green, white */
 void ui_lv_setup_tickets(HWND lv);
-void ui_lv_add_ticket(HWND lv, size_t index);
-LRESULT ui_ticket_customdraw(NMLVCUSTOMDRAW *cd); /* reply to NM_CUSTOMDRAW */
+void ui_ticket_cell(size_t index, int col, wchar_t *out, int size); /* a cell's text */
+LRESULT ui_ticket_customdraw(NMLVCUSTOMDRAW *cd, size_t index); /* reply to NM_CUSTOMDRAW */
 
 int ui_msg(HWND owner, UINT flags, const char *fmt, ...);
 void ui_error(HWND owner, const char *what, wt_status st);
