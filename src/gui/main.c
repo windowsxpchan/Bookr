@@ -295,6 +295,7 @@ static void on_command(HWND hwnd, int id)
     case IDM_LAYBY_LIST: changed = dlg_layby_list(hwnd); break;
     case IDM_LOGON: ui_logon(hwnd); update_status(); break;
     case IDM_REFRESH_STATUS: update_status(); break;
+    case IDM_HOME_CUSTOMISE: home_customise(); break;
     case IDM_DARK_MODE: set_dark(hwnd, !theme_dark()); break;
     case IDM_REFRESH:
         app_reload();
@@ -624,7 +625,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
         if (TranslateAcceleratorW(g_app.main, accel, &msg))
             continue;
         /* Tab, arrow keys and Enter move between and press the home tiles */
-        if (W.home && IsWindowVisible(W.home) && IsChild(W.home, msg.hwnd) &&
+        if (W.home && IsWindowVisible(W.home) && (msg.hwnd == W.home || IsChild(W.home, msg.hwnd)) &&
             IsDialogMessageW(W.home, &msg))
             continue;
         TranslateMessage(&msg);

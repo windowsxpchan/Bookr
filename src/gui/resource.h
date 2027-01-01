@@ -59,6 +59,7 @@
 #define IDM_LAN_SETUP 1098
 #define IDM_UPDATE_NOW 1099
 #define IDM_UPDATE_AUTO 1100
+#define IDM_HOME_CUSTOMISE 1101
 #define IDM_LANG_FIRST 1200 /* 1200-1219: the Language menu */
 
 /* main window controls */

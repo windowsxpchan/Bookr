@@ -10,6 +10,7 @@
 #include "numbering.h"
 #include "receipt.h"
 #include "strutil.h"
+#include "tiles.h"
 #include "tsv.h"
 #include "weblink.h"
 #include "import_old.h"
@@ -3446,6 +3447,65 @@ static void test_booking(void)
     cleanup_tmp_dir();
 }
 
+/* the home screen's buttons: saved text, moving, and fitting them in */
+static void test_tiles(void)
+{
+    static const char *const names[] = {"a", "bb", "ccc", "dddd", "e"};
+    wt_tile t[5];
+    char buf[64];
+    size_t n = wt_tiles_parse("ccc:ff8000,zz:112233,a,ccc,bb:12345,dddd:12345G,", names, 5, t);
+    CHECK_EQ_I(n, 4); /* the unknown one and the repeat are left out */
+    CHECK(t[0].kind == 2 && t[0].colour == 0xFF8000);
+    CHECK(t[1].kind == 0 && t[1].colour == WT_TILE_USUAL);
+    CHECK(t[2].kind == 1 && t[2].colour == WT_TILE_USUAL);
+    CHECK(t[3].kind == 3 && t[3].colour == WT_TILE_USUAL);
+    CHECK(wt_tiles_format(t, n, names, buf, sizeof buf));
+    CHECK_STR(buf, "ccc:FF8000,a,bb,dddd");
+    CHECK(!wt_tiles_format(t, n, names, buf, 20));
+    CHECK(wt_tiles_format(t, n, names, buf, 21));
+    CHECK(!wt_tiles_format(t, n, names, buf, 0));
+    t[1].colour = 0; /* black is a colour too */
+    CHECK(wt_tiles_format(t, 2, names, buf, sizeof buf));
+    CHECK_STR(buf, "ccc:FF8000,a:000000");
+    CHECK(wt_tiles_format(t, 0, names, buf, sizeof buf));
+    CHECK_STR(buf, "");
+    CHECK_EQ_I(wt_tiles_parse("", names, 5, t), 0);
+    CHECK_EQ_I(wt_tiles_parse(",,:,:FF0000,A", names, 5, t), 0);
+
+    n = wt_tiles_parse("a,bb,ccc,dddd,e", names, 5, t);
+    wt_tiles_move(t, n, 0, 3);
+    wt_tiles_format(t, n, names, buf, sizeof buf);
+    CHECK_STR(buf, "bb,ccc,dddd,a,e");
+    wt_tiles_move(t, n, 4, 1);
+    wt_tiles_format(t, n, names, buf, sizeof buf);
+    CHECK_STR(buf, "bb,e,ccc,dddd,a");
+    wt_tiles_move(t, n, 2, 2);
+    wt_tiles_move(t, n, 5, 0);
+    wt_tiles_move(t, n, 0, 5);
+    wt_tiles_remove(t, &n, 4);
+    wt_tiles_remove(t, &n, 0);
+    wt_tiles_remove(t, &n, 3);
+    wt_tiles_format(t, n, names, buf, sizeof buf);
+    CHECK_STR(buf, "e,ccc,dddd");
+    CHECK(wt_tiles_find(t, n, 3) == 2 && wt_tiles_find(t, n, 0) == -1);
+
+    wt_tile_space s = {1000, 800, 190, 104, 120, 48, 14, 3, 110};
+    wt_tile_grid g = wt_tiles_grid(9, &s);
+    CHECK(g.cols == 3 && g.rows == 3 && g.w == 190 && g.h == 104);
+    g = wt_tiles_grid(0, &s);
+    CHECK(g.cols == 3 && g.rows == 0);
+    /* whatever the number and the window, they fit, or are as small as they go */
+    for (s.width = 598; s.width <= 1600; s.width += 167)
+        for (s.height = 100; s.height <= 1000; s.height += 50)
+            for (size_t k = 1; k <= 30; k++) {
+                g = wt_tiles_grid(k, &s);
+                int wide = g.cols * (g.w + s.gap) - s.gap, high = g.rows * (g.h + s.gap) - s.gap;
+                CHECK(wide <= s.width && g.w >= s.min_w && g.w <= s.w);
+                CHECK(g.h >= s.min_h && g.h <= s.h && (high <= s.height || g.h == s.min_h));
+                CHECK((size_t)(g.cols * g.rows) >= k && g.cols >= 3);
+            }
+}
+
 int main(void)
 {
     srand((unsigned)time(NULL));
@@ -3484,6 +3544,7 @@ int main(void)
     test_ticket_counts();
     test_estimate();
     test_booking();
+    test_tiles();
     if (g_failures) {
         fprintf(stderr, "%d of %d checks FAILED\n", g_failures, g_checks);
         return 1;

@@ -5,6 +5,8 @@ MDL2 Assets on Windows 10), coloured to match the home screen buttons.
  * Without either font (Windows 7 and 8) the icons are drawn by hand. */
 #include "gui.h"
 
+#include "strutil.h"
+
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -52,6 +54,17 @@ static const tool k_tools[] = {
 };
 #define NTOOLS ((int)(sizeof k_tools / sizeof k_tools[0]))
 
+/* Icons of the home screen's other buttons, which aren't on the toolbar */
+static const struct {
+    int id;
+    wchar_t glyph;
+} k_more[] = {
+    {IDM_ADD_STOCK, 0xECC8},  {IDM_LOW_STOCK, 0xE7BA},  {IDM_NEW_ORDER, 0xE7BF}, {IDM_SUPPLIERS, 0xE779},
+    {IDM_STATEMENT, 0xE9F9},  {IDM_HOLDERS, 0xE77B},    {IDM_LAYBY_LIST, 0xE8EC}, {IDM_NEW_LAYBY, 0xE718},
+    {IDM_NOTIFY, 0xE715},     {IDM_WORKSHEET, 0xE9D5},  {IDM_EMPLOYEES, 0xE902}, {IDM_BACKUP, 0xE74E},
+    {IDM_MANUAL, 0xE897},
+};
+
 enum { ICON = 24 }; /* 96-DPI icon size */
 
 static struct {
@@ -81,6 +94,16 @@ static bool have_font(const wchar_t *face)
     EnumFontFamiliesExW(dc, &lf, font_found, (LPARAM)&found, 0);
     ReleaseDC(NULL, dc);
     return found;
+}
+
+static HFONT icon_font(int size)
+{
+    LOGFONTW lf = {0};
+    lf.lfHeight = -size * 5 / 6; /* the icons fill about the em square */
+    lf.lfQuality = ANTIALIASED_QUALITY;
+    lf.lfCharSet = DEFAULT_CHARSET;
+    wcscpy(lf.lfFaceName, T.face);
+    return CreateFontIndirectW(&lf);
 }
 
 /* One icon: the glyph drawn white on black, whose brightness becomes the
@@ -221,6 +244,7 @@ static void draw_shape(HDC dc, int size, int id)
         poly(q, b, 5);
         break;
     }
+    case IDM_WORKSHEET:
     case IDM_TICKET_LIST: /* list */
         outline(q, 2);
         for (int i = 0; i < 3; i++) {
@@ -242,6 +266,8 @@ static void draw_shape(HDC dc, int size, int id)
         person(q, 10, 2, 1);
         plus(q, 19, 8, 3);
         break;
+    case IDM_HOLDERS:
+    case IDM_EMPLOYEES:
     case IDM_CUSTOMER_LIST:
         person(q, 8, 4, 0.85);
         person(q, 16, 2, 0.85);
@@ -254,6 +280,57 @@ static void draw_shape(HDC dc, int size, int id)
         line(q, 9, 12, 15, 12);
         break;
     }
+    case IDM_ADD_STOCK: { /* box with a plus */
+        outline(q, 1.8);
+        rect(q, 3, 8, 21, 21);
+        double top[] = {2, 4, 22, 4, 22, 8, 2, 8};
+        poly(q, top, 4);
+        plus(q, 12, 14.5, 3.5);
+        break;
+    }
+    case IDM_LOW_STOCK: { /* warning triangle */
+        outline(q, 1.8);
+        double t[] = {12, 3, 22, 21, 2, 21};
+        poly(q, t, 3);
+        outline(q, 2.2);
+        line(q, 12, 9.5, 12, 14.5);
+        line(q, 12, 17.8, 12, 18);
+        break;
+    }
+    case IDM_LAYBY_LIST:
+    case IDM_NEW_LAYBY: { /* price tag */
+        outline(q, 1.8);
+        double t[] = {3, 3, 12, 3, 21.5, 12.5, 12.5, 21.5, 3, 12};
+        poly(q, t, 5);
+        if (id == IDM_NEW_LAYBY)
+            plus(q, 11.5, 11.5, 3);
+        else
+            circle(q, 7.5, 7.5, 1.3);
+        break;
+    }
+    case IDM_NOTIFY: /* envelope */
+        outline(q, 1.8);
+        rect(q, 2, 5, 22, 19);
+        line(q, 2, 5.5, 12, 13);
+        line(q, 12, 13, 22, 5.5);
+        break;
+    case IDM_BACKUP: /* disk */
+        outline(q, 1.8);
+        rect(q, 3, 3, 21, 21);
+        rect(q, 7.5, 3, 16.5, 9);
+        rect(q, 6.5, 13, 17.5, 21);
+        break;
+    case IDM_MANUAL: /* open book */
+        outline(q, 1.8);
+        rect(q, 2, 4.5, 12, 19.5);
+        rect(q, 12, 4.5, 22, 19.5);
+        line(q, 5, 9, 9, 9);
+        line(q, 5, 12.5, 9, 12.5);
+        line(q, 15, 9, 19, 9);
+        line(q, 15, 12.5, 19, 12.5);
+        break;
+    case IDM_NEW_ORDER:
+    case IDM_SUPPLIERS:
     case IDM_ORDER_LIST: /* lorry */
         outline(q, 1.8);
         rect(q, 1.5, 6, 14, 16);
@@ -301,6 +378,7 @@ static void draw_shape(HDC dc, int size, int id)
         line(q, 4.5, 9, 4.5, 9.5);
         line(q, 19.5, 14.5, 19.5, 15);
         break;
+    case IDM_STATEMENT:
     case IDM_INVOICE:
         document(q);
         outline(q, 1.6);
@@ -407,6 +485,25 @@ static HBITMAP draw_icon(int size, int id, COLORREF colour)
     return small;
 }
 
+/* A command's icon in one colour, for the home screen's buttons: a bitmap to
+ * be drawn with GdiAlphaBlend and deleted by the caller, or NULL. */
+HBITMAP toolbar_icon(int id, int size, COLORREF colour)
+{
+    wchar_t glyph = 0;
+    for (int i = 0; i < NTOOLS; i++)
+        if (k_tools[i].id == id)
+            glyph = k_tools[i].glyph;
+    for (size_t i = 0; i < WT_ARRAY_LEN(k_more); i++)
+        if (k_more[i].id == id)
+            glyph = k_more[i].glyph;
+    if (!T.face[0] || !glyph)
+        return draw_icon(size, id, colour);
+    HFONT font = icon_font(size);
+    HBITMAP b = render_icon(font, size, glyph, colour);
+    DeleteObject(font);
+    return b;
+}
+
 /* In dark mode the icon colours are lightened so they read on dark grey. */
 static COLORREF icon_colour(COLORREF c)
 {
@@ -434,12 +531,7 @@ static void make_images(void)
         }
         return;
     }
-    LOGFONTW lf = {0};
-    lf.lfHeight = -size * 5 / 6; /* the icons fill about the em square */
-    lf.lfQuality = ANTIALIASED_QUALITY;
-    lf.lfCharSet = DEFAULT_CHARSET;
-    wcscpy(lf.lfFaceName, T.face);
-    HFONT font = CreateFontIndirectW(&lf);
+    HFONT font = icon_font(size);
     T.images = ImageList_Create(size, size, ILC_COLOR32, NTOOLS, 0);
     for (int i = 0; i < NTOOLS; i++) {
         if (!k_tools[i].id)

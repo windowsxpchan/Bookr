@@ -284,6 +284,7 @@ Account: %s\nBalance owed: %s	Hesap: %s\nÖdenecek bakiye: %s
 Add	Ekle
 Add &break...	&Mola ekle...
 Add &labour...	&İşçilik ekle...
+Add a button	Düğme ekle
 Add a customer	Müşteri ekle
 Add a note	Not ekle
 Add as &labour	&İşçilik olarak ekle
@@ -328,6 +329,7 @@ Asked the customer to approve %s	Müşteriden %s için onay istendi
 Asked, waiting for an answer	Soruldu, yanıt bekleniyor
 B&rowse...	Gö&zat...
 Back &up now	Şimdi &yedekle
+Back up	Yedekle
 Back up &to:	&Yedek hedefi:
 Back up by &itself once a day, keeping the last 14	Günde bir kez &kendiliğinden yedekle, son 14 yedeği sakla
 Back up the data to %s before closing?	Kapatmadan önce veriler %s konumuna yedeklensin mi?
@@ -341,6 +343,7 @@ Based on labour &and stock (not labour only)	İşçilik &ve stokta (yalnızca i�
 Before import	İçe aktarmadan önce
 Before reset	Sıfırlamadan önce
 Beyond Economical Repair	Onarımı ekonomik değil
+Blue	Mavi
 Book work	İş planla
 Book work for your employees (F11)	Çalışanlarınıza iş planlayın (F11)
 Booked in	Alındı
@@ -371,7 +374,6 @@ C&ollected	&Teslim alındı
 C&ontact number:	İ&letişim numarası:
 C&ost price:	&Alış fiyatı:
 CUSTOMER COPY	MÜŞTERİ NÜSHASI
-CUSTOMERS	MÜŞTERİLER
 Ca&ncel payment	Ödemeyi i&ptal et
 Cancel	İptal
 Cancel &lay-by	&Emaneti iptal et
@@ -459,6 +461,7 @@ Co&ntracts	Söz&leşmeler
 Collect on	Teslim tarihi
 Collect on:	Teslim tarihi:
 Collected on	Teslim alındı
+Colour	Renk
 Commission	Komisyon
 Commission is a percentage, up to 100.	Komisyon 100'e kadar bir yüzdedir.
 Complete	Tamamla
@@ -513,6 +516,8 @@ Customer: %s (%u)	Müşteri: %s (%u)
 Customer: walk-in	Müşteri: ayaküstü
 Customers	Müşteriler
 Customers file	Müşteri dosyası
+Customise &home screen	Ana ekranı ö&zelleştir
+Customise home screen	Ana ekranı özelleştir
 Cut the paper after each slip (auto cutter)	Her fişten sonra kâğıdı kes (otomatik kesici)
 D&eposit:	&Kapora:
 D&iscount %:	İn&dirim %:
@@ -547,15 +552,16 @@ Disc.	İnd.
 Discount	İndirim
 Discount on &labour %:	&İşçilik indirimi %:
 Discount\t-	İndirim\t-
+Done	Bitti
 Done. The data as it was before is kept in:\n%s\n\nTo undo, use File > Restore backup and choose that folder.	Tamam. Önceki veriler şurada:\n%s\n\nGeri almak için Dosya > Yedeği geri yükle'yi kullanın ve o klasörü seçin.
 Double-click a line to go to that day.	O güne gitmek için bir satıra çift tıklayın.
 Downloading Bookr %s...  %.1f MB	Bookr %s indiriliyor...  %.1f MB
 Downloading Bookr %s...  %.1f MB of %.1f MB	Bookr %s indiriliyor...  %.1f MB / %.1f MB
+Drag a button or counter to move it. Click it to change its colour or remove it.	Taşımak için bir düğmeyi veya sayacı sürükleyin. Rengini değiştirmek veya kaldırmak için tıklayın.
 Due	Beklenen
 E&dit...	Dü&zenle...
 E&mployee:	&Çalışan:
 E&xit	&Çıkış
-EDIT\nTICKET	FİŞİ\nDÜZENLE
 Each	Adet
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Her yedek, içinde tarih olan yeni bir klasördür. En iyisi USB bellek: aynı bilgisayardaki bir kopya, diski bozulursa işe yaramaz.
 Earphones	Kulaklık
@@ -630,6 +636,8 @@ Give a stock number or name.	Bir stok numarası veya ad girin.
 Give the FTP server to upload automatically.	Otomatik yükleme için FTP sunucusunu girin.
 Give the time, such as 1:30 or 1.5 hours.	Süreyi girin, ör. 1:30 veya 1.5 saat.
 Go back	Geri
+Green	Yeşil
+Grey	Gri
 Group	Grup
 Holder	Sahip
 Holder no.:	Sahip no.:
@@ -682,11 +690,13 @@ Log on to the setup commands, or log off	Ayar komutları için oturum aç ya da 
 Logged off: the setup commands need the password again.	Oturum kapatıldı: ayar komutları yine parola sorar.
 Logging on	Oturum aç
 Loudspeaker	Hoparlör
+Low stock	Azalan stok
 Low stock only	Yalnızca azalanlar
 Lunch	Öğle yemeği
 M&odel:	M&odel:
 Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory now.	%s numaralı tekliften (%s) bir fiş oluşturulsun mu?\n\nTeklifteki stok şimdi stoktan düşülür.
 Making the report failed	Rapor oluşturulamadı
+Manual	Kılavuz
 Manual: %s	Kılavuz: %s
 Manufacturer	Üretici
 Mark not complete	Tamamlanmadı olarak işaretle
@@ -708,9 +718,8 @@ Mon	Pzt
 Money owing	Alacaklar
 Month/day/year	Ay/gün/yıl
 More than one stock item matches that: type more of its name or its stock number.	Birden fazla stok ürünü eşleşiyor: adın daha fazlasını ya da stok numarasını yazın.
-NEW\nCUSTOMER	YENİ\nMÜŞTERİ
-NEW\nSTOCK ITEM	YENİ\nÜRÜN
-NEW\nTICKET	YENİ\nFİŞ
+Move earlier	Öne taşı
+Move later	Arkaya taşı
 Name	Ad
 Name or number	Ad veya numara
 Ne&w ticket...	Ye&ni fiş...
@@ -724,6 +733,8 @@ New employee	Yeni çalışan
 New lay-by	Yeni emanet
 New quotation (F9)	Yeni teklif (F9)
 New quote	Yeni teklif
+New stock item	Yeni ürün
+New stock order	Yeni stok siparişi
 New supplier	Yeni tedarikçi
 New ticket	Yeni fiş
 New work ticket (F2)	Yeni onarım fişi (F2)
@@ -762,7 +773,6 @@ Number, name, email, or the last 4 digits of the phone number:	Numara, ad, e-pos
 Number, name, phone or email	Numara, ad, telefon veya e-posta
 O&pen ticket	Fişi a&ç
 OK	Tamam
-OPEN\nTICKETS	AÇIK\nFİŞLER
 Off	Kapalı
 On	Açık
 On the other PCs, open this address in a web browser:	Diğer bilgisayarlarda bu adresi bir tarayıcıda açın:
@@ -773,6 +783,7 @@ Open in WhatsApp	WhatsApp'ta aç
 In progress tickets	Süren fişler
 Open tickets	Açık fişler
 Or&ders	Si&parişler
+Orange	Turuncu
 Order	Sipariş
 Order %s has been deleted on another computer.	%s numaralı sipariş başka bir bilgisayarda silindi.
 Order %s to %s (supplier %u)\nCreated %s	%s numaralı sipariş, %s'den (tedarikçi %u)\nOluşturuldu %s
@@ -783,6 +794,8 @@ Order qt&y:	Sipariş &miktarı:
 Order quantity	Sipariş miktarı
 Ordered	Sipariş edildi
 Orders	Siparişler
+Original colour	Özgün renk
+Other colour...	Başka renk...
 Out of memory making the slip.	Fişi oluşturmak için yeterli bellek yok.
 Out of memory.	Yeterli bellek yok.
 Outstanding	Ödenmedi
@@ -823,6 +836,7 @@ Phone	Telefon
 Phone: %s	Telefon: %s
 Phoned	Telefonla arandı
 Phoned them	Arandı
+Pink	Pembe
 Please enter the setup &password:	&Ayar parolasını girin:
 Port	Bağlantı noktası
 Post to account	Hesaba
@@ -850,7 +864,8 @@ Printer:	Yazıcı:
 Priority	Öncelik
 Priority job	Öncelikli iş
 Problem	Sorun
-QUOTATIONS	TEKLİFLER
+Purple	Mor
+Put the home screen's buttons and counters back to how they were at first?	Ana ekrandaki düğmeler ve sayaçlar ilk hallerine döndürülsün mü?
 Qty	Miktar
 Quantity	Miktar
 Quantity received	Teslim alınan miktar
@@ -886,6 +901,7 @@ Recorded: waiting for the customer to answer.	Kaydedildi: müşterinin yanıtı 
 Recording the approval failed: %s.	Onay kaydedilemedi: %s.
 Recording the notification failed	Bildirim kaydedilemedi
 Recording the sale failed	Satış kaydedilemedi
+Red	Kırmızı
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	%s müşteriye teslim edilsin mi? Tamamen ödendi; bundan sonra ödemeleri iptal edilemez.
 Releasing the item failed	Ürün teslim edilemedi
 Reload it	Yeniden yükle
@@ -893,6 +909,7 @@ Remove	Kaldır
 Remove %s, with their own holidays and breaks?	%s, tatilleri ve molalarıyla birlikte kaldırılsın mı?
 Remove account holder %u, %s?	%u numaralı hesap sahibi, %s kaldırılsın mı?
 Remove customer %u, %s?	%u numaralı müşteri, %s kaldırılsın mı?
+Remove from home screen	Ana ekrandan kaldır
 Remove quotation %s, %s?%s	%s numaralı teklif, %s kaldırılsın mı?%s
 Remove service contract %s?	%s numaralı servis sözleşmesi kaldırılsın mı?
 Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the description and price.	%s numaralı stok ürünü, %s kaldırılsın mı?\n\nOnu kullanan fişler açıklama ve fiyatın kendi kopyasını tutar.
@@ -925,6 +942,7 @@ Reports	Raporlar
 Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.	Raporlar tarayıcınızda yazdırmaya hazır açılır. Tablo kopyası, tablo programınızda açılır.
 Reports to view, print or open as a spreadsheet (F12)	Görüntülemek, yazdırmak veya tablo olarak açmak için raporlar (F12)
 Reserve number when a ticket starts (network)	Fiş açılırken numara ayır (ağ)
+Reset	Sıfırla
 Reset database	Veritabanını sıfırla
 Resetting failed: %s. Nothing was deleted.	Sıfırlama başarısız: %s. Hiçbir şey silinmedi.
 Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\nIt replaces all the current data, on every computer that shares the data folder. The data as it is now is kept in the data folder's backups folder first.	Bu yedek geri yüklensin mi%s?\n\n%s\n%zu fiş, %zu müşteri, %zu stok ürünü.\n\nBu, veri klasörünü paylaşan her bilgisayarda tüm mevcut verilerin yerine geçer. Önce mevcut veriler veri klasörünün yedek klasörüne konur.
@@ -937,10 +955,8 @@ S&erial number:	&Seri numarası:
 S&etup	&Kurulum
 S&uppliers...	&Tedarikçiler...
 SALE	SATIŞ
-SELL\nSTOCK	STOK\nSAT
 SHOP COPY	DÜKKÂN NÜSHASI
 STARTTLS (usually port 587)	STARTTLS (genellikle 587 numaralı bağlantı noktası)
-STOCK	STOK
 Sale	Satış
 Sale %s recorded: %s%s paid by %s.	%s numaralı satış kaydedildi: %s%s, %s ile ödendi.
 Sales price	Satış fiyatı
@@ -1074,6 +1090,7 @@ Tax	KDV
 Tax rate	KDV oranı
 Tax registration number	Vergi numarası
 Te&xt printed on service contracts (terms):	Servis sözleşmelerinde yazdırılan &metin (şartlar):
+Teal	Camgöbeği
 Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.	Dükkân ağındaki diğer bilgisayarlardaki teknisyenler fişleri bir tarayıcıda açabilir: okuyabilir, not ekleyebilir, durumu değiştirebilir, işi tamamlandı olarak işaretleyebilir ve müşteriye bildirebilir. Değişiklikler, Bookr'da olduğu gibi buraya kaydedilir ve açıksa WebLink dosyalarını yükler.
 Tel. %s	Tel. %s
 Test &to:	Deneme &hedefi:
@@ -1313,6 +1330,7 @@ Work ticket	Onarım fişi
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Fişler, teklifler, müşteriler, stok, stok siparişleri, hesaplar, servis sözleşmeleri, raporlar, takvim ve mesai.\n\nF2 yeni fiş   F3 fişi düzenle   Ctrl+T fiş listesi\nF4 stok ekle   F5 stok listesi   F6 sat\nF7 hesap ödemesi   F8 fatura yazdır\nF9 yeni teklif   Ctrl+Q teklifler   Ctrl+K müşteriler\nF11 takvim (içinde F10 / F12: önceki / sonraki gün)\nCtrl+O stok siparişleri   Ctrl+Shift+O yeni stok siparişi\nCtrl+L mesai\nCtrl+J servis sözleşmeleri   F12 raporlar\nCtrl+R yenile   Ctrl+U WebLink dosyaları
 Working: %s	Çalışıyor: %s
 Works	Çalışıyor
+Yellow	Sarı
 Yes	Evet
 You have the latest version of Bookr (%s).	En son Bookr sizde (%s).
 Your name	Adınız

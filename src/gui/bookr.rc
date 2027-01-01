@@ -115,6 +115,7 @@ BEGIN
         MENUITEM "&Network ticket view...", IDM_LAN_SETUP
         MENUITEM "&Refresh\tCtrl+R", IDM_REFRESH
         MENUITEM SEPARATOR
+        MENUITEM "Customise &home screen", IDM_HOME_CUSTOMISE
         MENUITEM "&Dark mode", IDM_DARK_MODE
     END
     POPUP "&Help"

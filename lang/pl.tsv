@@ -284,6 +284,7 @@ Account: %s\nBalance owed: %s	Konto: %s\nSaldo do zapłaty: %s
 Add	Dodaj
 Add &break...	Dodaj &przerwę...
 Add &labour...	Dodaj &robociznę...
+Add a button	Dodaj przycisk
 Add a customer	Dodaj klienta
 Add a note	Dodaj notatkę
 Add as &labour	Dodaj jako &robociznę
@@ -328,6 +329,7 @@ Asked the customer to approve %s	Poproszono klienta o akceptację %s
 Asked, waiting for an answer	Zapytano, czekamy na odpowiedź
 B&rowse...	Prze&glądaj...
 Back &up now	&Kopia zapasowa teraz
+Back up	Kopia zapasowa
 Back up &to:	Kopia zapasowa &do:
 Back up by &itself once a day, keeping the last 14	Twórz kopię &automatycznie raz dziennie, zachowując 14 ostatnich
 Back up the data to %s before closing?	Zrobić kopię zapasową danych do %s przed zamknięciem?
@@ -341,6 +343,7 @@ Based on labour &and stock (not labour only)	Na robociznę &i towar (nie tylko r
 Before import	Przed importem
 Before reset	Przed wyzerowaniem
 Beyond Economical Repair	Naprawa nieopłacalna
+Blue	Niebieski
 Book work	Zaplanuj pracę
 Book work for your employees (F11)	Planuj pracę pracowników (F11)
 Booked in	Przyjęto
@@ -371,7 +374,6 @@ C&ollected	&Odebrane
 C&ontact number:	Numer k&ontaktowy:
 C&ost price:	Cena &zakupu:
 CUSTOMER COPY	KOPIA KLIENTA
-CUSTOMERS	KLIENCI
 Ca&ncel payment	A&nuluj płatność
 Cancel	Anuluj
 Cancel &lay-by	Anuluj &rezerwację
@@ -459,6 +461,7 @@ Co&ntracts	U&mowy
 Collect on	Odbiór dnia
 Collect on:	Odbiór dnia:
 Collected on	Odebrano dnia
+Colour	Kolor
 Commission	Prowizja
 Commission is a percentage, up to 100.	Prowizja to procent, do 100.
 Complete	Zakończ
@@ -513,6 +516,8 @@ Customer: %s (%u)	Klient: %s (%u)
 Customer: walk-in	Klient: przygodny
 Customers	Klienci
 Customers file	Plik klientów
+Customise &home screen	Dostosuj ekran &główny
+Customise home screen	Dostosuj ekran główny
 Cut the paper after each slip (auto cutter)	Obcinaj papier po każdym paragonie (automatyczny obcinacz)
 D&eposit:	Za&liczka:
 D&iscount %:	Ra&bat %:
@@ -547,15 +552,16 @@ Disc.	Rab.
 Discount	Rabat
 Discount on &labour %:	Rabat na &robociznę %:
 Discount\t-	Rabat\t-
+Done	Gotowe
 Done. The data as it was before is kept in:\n%s\n\nTo undo, use File > Restore backup and choose that folder.	Gotowe. Poprzednie dane są w:\n%s\n\nAby cofnąć, użyj Plik > Przywróć kopię zapasową i wybierz ten folder.
 Double-click a line to go to that day.	Kliknij dwukrotnie wiersz, aby przejść do tego dnia.
 Downloading Bookr %s...  %.1f MB	Pobieranie Bookr %s...  %.1f MB
 Downloading Bookr %s...  %.1f MB of %.1f MB	Pobieranie Bookr %s...  %.1f MB z %.1f MB
+Drag a button or counter to move it. Click it to change its colour or remove it.	Przeciągnij przycisk lub licznik, aby go przesunąć. Kliknij go, aby zmienić kolor lub go usunąć.
 Due	Termin
 E&dit...	E&dytuj...
 E&mployee:	&Pracownik:
 E&xit	&Zakończ
-EDIT\nTICKET	EDYTUJ\nZLECENIE
 Each	Szt.
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Każda kopia to nowy folder z datą w środku. Najlepiej pendrive: kopia na tym samym komputerze nie pomoże, gdy padnie jego dysk.
 Earphones	Słuchawki
@@ -630,6 +636,8 @@ Give a stock number or name.	Podaj numer magazynowy lub nazwę.
 Give the FTP server to upload automatically.	Podaj serwer FTP do automatycznego wysyłania.
 Give the time, such as 1:30 or 1.5 hours.	Podaj czas, np. 1:30 lub 1.5 godziny.
 Go back	Wstecz
+Green	Zielony
+Grey	Szary
 Group	Grupa
 Holder	Posiadacz
 Holder no.:	Nr posiadacza:
@@ -682,11 +690,13 @@ Log on to the setup commands, or log off	Zaloguj się do poleceń ustawień albo
 Logged off: the setup commands need the password again.	Wylogowano: polecenia ustawień znowu pytają o hasło.
 Logging on	Logowanie
 Loudspeaker	Głośnik
+Low stock	Na wyczerpaniu
 Low stock only	Tylko na wyczerpaniu
 Lunch	Obiad
 M&odel:	M&odel:
 Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory now.	Utworzyć zlecenie z wyceny %s, %s?\n\nTowar z wyceny zostaje teraz zdjęty ze stanu.
 Making the report failed	Nie udało się utworzyć raportu
+Manual	Podręcznik
 Manual: %s	Podręcznik: %s
 Manufacturer	Producent
 Mark not complete	Oznacz jako nieukończone
@@ -708,9 +718,8 @@ Mon	Pon
 Money owing	Należności
 Month/day/year	Miesiąc/dzień/rok
 More than one stock item matches that: type more of its name or its stock number.	Pasuje więcej niż jeden towar: wpisz więcej nazwy albo numer magazynowy.
-NEW\nCUSTOMER	NOWY\nKLIENT
-NEW\nSTOCK ITEM	NOWY\nTOWAR
-NEW\nTICKET	NOWE\nZLECENIE
+Move earlier	Przesuń wcześniej
+Move later	Przesuń dalej
 Name	Nazwa
 Name or number	Nazwa lub numer
 Ne&w ticket...	No&we zlecenie...
@@ -724,6 +733,8 @@ New employee	Nowy pracownik
 New lay-by	Nowa rezerwacja
 New quotation (F9)	Nowa wycena (F9)
 New quote	Nowa wycena
+New stock item	Nowy towar
+New stock order	Nowe zamówienie towaru
 New supplier	Nowy dostawca
 New ticket	Nowe zlecenie
 New work ticket (F2)	Nowe zlecenie naprawy (F2)
@@ -762,7 +773,6 @@ Number, name, email, or the last 4 digits of the phone number:	Numer, nazwisko, 
 Number, name, phone or email	Numer, nazwisko, telefon lub e-mail
 O&pen ticket	O&twórz zlecenie
 OK	OK
-OPEN\nTICKETS	OTWARTE\nZLECENIA
 Off	Wył.
 On	Wł.
 On the other PCs, open this address in a web browser:	Na pozostałych komputerach otwórz ten adres w przeglądarce:
@@ -773,6 +783,7 @@ Open in WhatsApp	Otwórz w WhatsAppie
 In progress tickets	Zlecenia w toku
 Open tickets	Otwarte zlecenia
 Or&ders	Zamó&wienia
+Orange	Pomarańczowy
 Order	Zamówienie
 Order %s has been deleted on another computer.	Zamówienie %s zostało usunięte na innym komputerze.
 Order %s to %s (supplier %u)\nCreated %s	Zamówienie %s u %s (dostawca %u)\nUtworzono %s
@@ -783,6 +794,8 @@ Order qt&y:	&Ilość do zamówienia:
 Order quantity	Ilość do zamówienia
 Ordered	Zamówiono
 Orders	Zamówienia
+Original colour	Pierwotny kolor
+Other colour...	Inny kolor...
 Out of memory making the slip.	Za mało pamięci, aby utworzyć paragon.
 Out of memory.	Za mało pamięci.
 Outstanding	Niezapłacone
@@ -823,6 +836,7 @@ Phone	Telefon
 Phone: %s	Telefon: %s
 Phoned	Telefonicznie
 Phoned them	Zadzwoniono
+Pink	Różowy
 Please enter the setup &password:	Wpisz &hasło ustawień:
 Port	Port
 Post to account	Na konto
@@ -850,7 +864,8 @@ Printer:	Drukarka:
 Priority	Priorytet
 Priority job	Praca priorytetowa
 Problem	Problem
-QUOTATIONS	WYCENY
+Purple	Fioletowy
+Put the home screen's buttons and counters back to how they were at first?	Przywrócić przyciski i liczniki ekranu głównego do początkowego stanu?
 Qty	Ilość
 Quantity	Ilość
 Quantity received	Przyjęta ilość
@@ -886,6 +901,7 @@ Recorded: waiting for the customer to answer.	Zapisano: czekamy na odpowiedź kl
 Recording the approval failed: %s.	Nie udało się zapisać akceptacji: %s.
 Recording the notification failed	Nie udało się zapisać powiadomienia
 Recording the sale failed	Nie udało się zapisać sprzedaży
+Red	Czerwony
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	Wydać %s klientowi? Jest w pełni opłacone; potem jego płatności nie można już anulować.
 Releasing the item failed	Nie udało się wydać towaru
 Reload it	Wczytaj ponownie
@@ -893,6 +909,7 @@ Remove	Usuń
 Remove %s, with their own holidays and breaks?	Usunąć %s, razem z jego urlopami i przerwami?
 Remove account holder %u, %s?	Usunąć posiadacza konta %u, %s?
 Remove customer %u, %s?	Usunąć klienta %u, %s?
+Remove from home screen	Usuń z ekranu głównego
 Remove quotation %s, %s?%s	Usunąć wycenę %s, %s?%s
 Remove service contract %s?	Usunąć umowę serwisową %s?
 Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the description and price.	Usunąć towar %s, %s?\n\nZlecenia, które go użyły, zachowują własną kopię opisu i ceny.
@@ -925,6 +942,7 @@ Reports	Raporty
 Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.	Raporty otwierają się w przeglądarce, gotowe do druku. Kopia arkusza otwiera się w Twoim programie arkuszy kalkulacyjnych.
 Reports to view, print or open as a spreadsheet (F12)	Raporty do podglądu, druku lub otwarcia jako arkusz (F12)
 Reserve number when a ticket starts (network)	Rezerwuj numer przy otwarciu zlecenia (sieć)
+Reset	Przywróć
 Reset database	Wyzeruj bazę danych
 Resetting failed: %s. Nothing was deleted.	Wyzerowanie nie powiodło się: %s. Nic nie zostało usunięte.
 Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\nIt replaces all the current data, on every computer that shares the data folder. The data as it is now is kept in the data folder's backups folder first.	Przywrócić tę kopię zapasową%s?\n\n%s\nZlecenia: %zu, klienci: %zu, towary: %zu.\n\nZastępuje wszystkie obecne dane, na każdym komputerze korzystającym z folderu danych. Najpierw obecne dane są zapisywane w folderze kopii folderu danych.
@@ -937,10 +955,8 @@ S&erial number:	Numer &seryjny:
 S&etup	&Ustawienia
 S&uppliers...	Dos&tawcy...
 SALE	SPRZEDAŻ
-SELL\nSTOCK	SPRZEDAJ\nTOWAR
 SHOP COPY	KOPIA SKLEPU
 STARTTLS (usually port 587)	STARTTLS (zwykle port 587)
-STOCK	MAGAZYN
 Sale	Sprzedaż
 Sale %s recorded: %s%s paid by %s.	Zapisano sprzedaż %s: %s%s zapłacono formą %s.
 Sales price	Cena sprzedaży
@@ -1074,6 +1090,7 @@ Tax	VAT
 Tax rate	Stawka VAT
 Tax registration number	NIP
 Te&xt printed on service contracts (terms):	&Tekst drukowany na umowach serwisowych (warunki):
+Teal	Morski
 Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.	Technicy na innych komputerach w sieci sklepu mogą otwierać zlecenia w przeglądarce: czytać je, dodawać notatki, zmieniać status, oznaczać pracę jako ukończoną i powiadamiać klienta. Zmiany zapisują się tutaj, jak w Bookr, i wysyłają pliki WebLink, jeśli to włączone.
 Tel. %s	Tel. %s
 Test &to:	Test &do:
@@ -1313,6 +1330,7 @@ Work ticket	Zlecenie naprawy
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Zlecenia, wyceny, klienci, magazyn, zamówienia towaru, konta, umowy serwisowe, raporty, terminarz i czas pracy.\n\nF2 nowe zlecenie   F3 edytuj zlecenie   Ctrl+T lista zleceń\nF4 dodaj towar   F5 lista magazynu   F6 sprzedaj\nF7 wpłata na konto   F8 drukuj fakturę\nF9 nowa wycena   Ctrl+Q wyceny   Ctrl+K klienci\nF11 terminarz (w nim F10 / F12: poprzedni / następny dzień)\nCtrl+O zamówienia towaru   Ctrl+Shift+O nowe zamówienie towaru\nCtrl+L czas pracy\nCtrl+J umowy serwisowe   F12 raporty\nCtrl+R odśwież   Ctrl+U pliki WebLink
 Working: %s	Działa: %s
 Works	Działa
+Yellow	Żółty
 Yes	Tak
 You have the latest version of Bookr (%s).	Masz najnowszą wersję Bookr (%s).
 Your name	Twoje imię

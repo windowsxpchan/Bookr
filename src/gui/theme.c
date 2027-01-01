@@ -60,11 +60,14 @@ static struct {
     HRESULT(WINAPI *dwm_set)(HWND, DWORD, LPCVOID, DWORD);
 } T;
 
+static bool high_contrast(void);
+
 static void light_palette(void)
 {
+    bool contrast = high_contrast(); /* then every colour behind text is Windows' */
     T.light[TC_BG] = GetSysColor(COLOR_BTNFACE);
     T.light[TC_FIELD] = GetSysColor(COLOR_WINDOW);
-    T.light[TC_PANEL] = RGB(236, 236, 236);
+    T.light[TC_PANEL] = contrast ? GetSysColor(COLOR_WINDOW) : RGB(236, 236, 236);
     T.light[TC_TEXT] = GetSysColor(COLOR_WINDOWTEXT);
     T.light[TC_DIM] = GetSysColor(COLOR_GRAYTEXT);
     T.light[TC_BORDER] = GetSysColor(COLOR_3DSHADOW);
@@ -74,7 +77,7 @@ static void light_palette(void)
     T.light[TC_COMPLETED] = RGB(200, 240, 200);
     T.light[TC_ACCENT] = RGB(0, 84, 166);
     T.light[TC_STOPPED] = RGB(255, 200, 200);
-    T.light[TC_WATERMARK] = RGB(52, 64, 70);
+    T.light[TC_WATERMARK] = contrast ? GetSysColor(COLOR_GRAYTEXT) : RGB(52, 64, 70);
 }
 
 bool theme_dark(void)

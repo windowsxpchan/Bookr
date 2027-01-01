@@ -52,6 +52,7 @@ add_library(wtcore STATIC
     src/core/netconn.c
     src/core/smtp.c
     src/core/publish.c
+    src/core/tiles.c
 )
 target_include_directories(wtcore PUBLIC src/core)
 if(WIN32)

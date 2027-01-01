@@ -287,6 +287,7 @@ Account: %s\nBalance owed: %s
 Add
 Add &break...
 Add &labour...
+Add a button
 Add a customer
 Add a note
 Add as &labour
@@ -333,6 +334,7 @@ Asked the customer to approve %s
 Asked, waiting for an answer
 B&rowse...
 Back &up now
+Back up
 Back up &to:
 Back up by &itself once a day, keeping the last 14
 Back up the data to %s before closing?
@@ -346,6 +348,7 @@ Based on labour &and stock (not labour only)
 Before import
 Before reset
 Beyond Economical Repair
+Blue
 Book work
 Book work for your employees (F11)
 Booked in
@@ -377,7 +380,6 @@ C&ollected
 C&ontact number:
 C&ost price:
 CUSTOMER COPY
-CUSTOMERS
 Ca&ncel payment
 Cancel
 Cancel &lay-by
@@ -471,6 +473,7 @@ Collected
 Collected on
 Collected unticked
 Collection time
+Colour
 Commission
 Commission is a percentage, up to 100.
 Complete
@@ -529,6 +532,8 @@ Customer: walk-in
 Customers
 Customers can follow their repair on your shop's website with the WebLink pages.
 Customers file
+Customise &home screen
+Customise home screen
 Cut the paper after each slip (auto cutter)
 D&eposit:
 D&iscount %:
@@ -563,15 +568,16 @@ Disc.
 Discount
 Discount on &labour %:
 Discount\t-
+Done
 Done. The data as it was before is kept in:\n%s\n\nTo undo, use File > Restore backup and choose that folder.
 Double-click a line to go to that day.
 Downloading Bookr %s...  %.1f MB
 Downloading Bookr %s...  %.1f MB of %.1f MB
+Drag a button or counter to move it. Click it to change its colour or remove it.
 Due
 E&dit...
 E&mployee:
 E&xit
-EDIT\nTICKET
 Each
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.
 Earphones
@@ -650,6 +656,8 @@ Go back
 Good afternoon, %s
 Good evening, %s
 Good morning, %s
+Green
+Grey
 Group
 History
 Holder
@@ -707,11 +715,13 @@ Log on to the setup commands, or log off
 Logged off: the setup commands need the password again.
 Logging on
 Loudspeaker
+Low stock
 Low stock only
 Lunch
 M&odel:
 Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory now.
 Making the report failed
+Manual
 Manual: %s
 Manufacturer
 Mark not complete
@@ -738,9 +748,8 @@ Money owing
 Month/day/year
 More settings
 More than one stock item matches that: type more of its name or its stock number.
-NEW\nCUSTOMER
-NEW\nSTOCK ITEM
-NEW\nTICKET
+Move earlier
+Move later
 Name
 Name or number
 Ne&w ticket...
@@ -754,6 +763,8 @@ New employee
 New lay-by
 New quotation (F9)
 New quote
+New stock item
+New stock order
 New supplier
 New ticket
 New work ticket (F2)
@@ -796,7 +807,6 @@ Number, name, email, or the last 4 digits of the phone number:
 Number, name, phone or email
 O&pen ticket
 OK
-OPEN\nTICKETS
 Off
 Old WorkTracer data
 Old customers file (customers.dat)
@@ -809,6 +819,7 @@ Open
 Open in WhatsApp
 Open tickets
 Or&ders
+Orange
 Order
 Order %s has been deleted on another computer.
 Order %s to %s (supplier %u)\nCreated %s
@@ -819,6 +830,8 @@ Order qt&y:
 Order quantity
 Ordered
 Orders
+Original colour
+Other colour...
 Out of memory making the slip.
 Out of memory.
 Outstanding
@@ -861,6 +874,7 @@ Phone
 Phone: %s
 Phoned
 Phoned them
+Pink
 Please enter the setup &password:
 Port
 Post to account
@@ -890,8 +904,9 @@ Priority
 Priority job
 Priority removed
 Problem
+Purple
 Put back at the right
-QUOTATIONS
+Put the home screen's buttons and counters back to how they were at first?
 Qty
 Quantity
 Quantity received
@@ -928,6 +943,7 @@ Recorded: waiting for the customer to answer.
 Recording the approval failed: %s.
 Recording the notification failed
 Recording the sale failed
+Red
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.
 Releasing the item failed
 Reload it
@@ -935,6 +951,7 @@ Remove
 Remove %s, with their own holidays and breaks?
 Remove account holder %u, %s?
 Remove customer %u, %s?
+Remove from home screen
 Remove quotation %s, %s?%s
 Remove service contract %s?
 Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the description and price.
@@ -970,6 +987,7 @@ Reports
 Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.
 Reports to view, print or open as a spreadsheet (F12)
 Reserve number when a ticket starts (network)
+Reset
 Reset database
 Resetting failed: %s. Nothing was deleted.
 Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\nIt replaces all the current data, on every computer that shares the data folder. The data as it is now is kept in the data folder's backups folder first.
@@ -982,10 +1000,8 @@ S&erial number:
 S&etup
 S&uppliers...
 SALE
-SELL\nSTOCK
 SHOP COPY
 STARTTLS (usually port 587)
-STOCK
 Sale
 Sale %s recorded: %s%s paid by %s.
 Sales price
@@ -1120,6 +1136,7 @@ Tax
 Tax rate
 Tax registration number
 Te&xt printed on service contracts (terms):
+Teal
 Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.
 Tel. %s
 Test &to:
@@ -1376,6 +1393,7 @@ Work ticket
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files
 Working: %s
 Works
+Yellow
 Yes
 Yesterday
 You have the latest version of Bookr (%s).

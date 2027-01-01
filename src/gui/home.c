@@ -1,13 +1,18 @@
 /* Bookr GUI - home screen: a greeting and four counters across the top, then
- * nine large coloured buttons for the everyday jobs, with the shop name
- * written large across the background, as the original program opened. The
- * latest tickets are in a small window of their own at the right, which can
- * be moved and resized. */
+ * large buttons for the everyday jobs, with the shop name written large
+ * across the background, as the original program opened. Which buttons and
+ * counters are shown, their order and their colours are the user's choice,
+ * made by right-clicking one or in Setup > Customise home screen. The latest
+ * tickets are in a small window of their own at the right, which can be
+ * moved and resized. */
 #include "gui.h"
 
 #include "activity.h"
 #include "strutil.h"
+#include "tiles.h"
 
+#include <commdlg.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,48 +20,86 @@
 
 #define REG_KEY L"Software\\Bookr"
 
+#define YELLOW RGB(242, 184, 48)
+#define ORANGE RGB(238, 124, 50)
+#define RED RGB(226, 82, 82)
+#define PINK RGB(214, 84, 148)
+#define PURPLE RGB(142, 98, 216)
+#define BLUE RGB(76, 122, 232)
+#define TEAL RGB(24, 158, 168)
+#define GREEN RGB(54, 166, 102)
+#define GREY RGB(118, 128, 142)
+
+/* the colours offered; any other can be mixed */
+static const struct {
+    const wchar_t *name;
+    COLORREF colour;
+} k_palette[] = {
+    {TRW_NOOP(L"Yellow"), YELLOW}, {TRW_NOOP(L"Orange"), ORANGE}, {TRW_NOOP(L"Red"), RED},
+    {TRW_NOOP(L"Pink"), PINK},     {TRW_NOOP(L"Purple"), PURPLE}, {TRW_NOOP(L"Blue"), BLUE},
+    {TRW_NOOP(L"Teal"), TEAL},     {TRW_NOOP(L"Green"), GREEN},   {TRW_NOOP(L"Grey"), GREY},
+};
+#define NPALETTE ((int)WT_ARRAY_LEN(k_palette))
+
 typedef struct {
-    int id;            /* command sent to the main window */
+    const char *name; /* in the saved layout: never change one */
+    int id;           /* command sent to the main window */
     const wchar_t *text;
     COLORREF colour;
-} tile;
+} item;
 
-#define YELLOW RGB(232, 228, 112)
-#define RED RGB(236, 116, 116)
-#define BLUE RGB(120, 120, 228)
-
-static const tile k_tiles[] = {
-    {IDM_NEW_TICKET, TRW_NOOP(L"NEW\nTICKET"), YELLOW},
-    {IDM_FIND, TRW_NOOP(L"EDIT\nTICKET"), YELLOW},
-    {IDM_SELL, TRW_NOOP(L"SELL\nSTOCK"), RED},
-    {IDM_ADD_CUSTOMER, TRW_NOOP(L"NEW\nCUSTOMER"), BLUE},
-    {IDM_ADD_STOCK, TRW_NOOP(L"NEW\nSTOCK ITEM"), BLUE},
-    {IDM_TICKET_LIST, TRW_NOOP(L"OPEN\nTICKETS"), BLUE},
-    {IDM_CUSTOMER_LIST, TRW_NOOP(L"CUSTOMERS"), BLUE},
-    {IDM_STOCK_LIST, TRW_NOOP(L"STOCK"), BLUE},
-    {IDM_QUOTE_LIST, TRW_NOOP(L"QUOTATIONS"), BLUE},
+/* Every button there can be. The first NUSUAL are shown until the user
+ * chooses others. */
+static const item k_tiles[] = {
+    {"new_ticket", IDM_NEW_TICKET, TRW_NOOP(L"New ticket"), YELLOW},
+    {"edit_ticket", IDM_FIND, TRW_NOOP(L"Edit ticket"), YELLOW},
+    {"sell", IDM_SELL, TRW_NOOP(L"Sell stock"), RED},
+    {"new_customer", IDM_ADD_CUSTOMER, TRW_NOOP(L"New customer"), BLUE},
+    {"new_stock", IDM_ADD_STOCK, TRW_NOOP(L"New stock item"), BLUE},
+    {"tickets", IDM_TICKET_LIST, TRW_NOOP(L"Open tickets"), BLUE},
+    {"customers", IDM_CUSTOMER_LIST, TRW_NOOP(L"Customers"), BLUE},
+    {"stock", IDM_STOCK_LIST, TRW_NOOP(L"Stock"), BLUE},
+    {"quotes", IDM_QUOTE_LIST, TRW_NOOP(L"Quotations"), BLUE},
+    {"new_quote", IDM_NEW_QUOTE, TRW_NOOP(L"New quote"), BLUE},
+    {"notify", IDM_NOTIFY, TRW_NOOP(L"Notify customer"), YELLOW},
+    {"time_clock", IDM_TIMECLOCK, TRW_NOOP(L"Time clock"), TEAL},
+    {"scheduler", IDM_SCHEDULER, TRW_NOOP(L"Scheduler"), TEAL},
+    {"worksheet", IDM_WORKSHEET, TRW_NOOP(L"Print worksheet"), TEAL},
+    {"employees", IDM_EMPLOYEES, TRW_NOOP(L"Employees"), TEAL},
+    {"low_stock", IDM_LOW_STOCK, TRW_NOOP(L"Low stock"), ORANGE},
+    {"orders", IDM_ORDER_LIST, TRW_NOOP(L"Stock orders"), ORANGE},
+    {"new_order", IDM_NEW_ORDER, TRW_NOOP(L"New stock order"), ORANGE},
+    {"suppliers", IDM_SUPPLIERS, TRW_NOOP(L"Suppliers"), ORANGE},
+    {"laybys", IDM_LAYBY_LIST, TRW_NOOP(L"Lay-bys"), PURPLE},
+    {"new_layby", IDM_NEW_LAYBY, TRW_NOOP(L"New lay-by"), PURPLE},
+    {"payment", IDM_ACCEPT_PAYMENT, TRW_NOOP(L"Accept payment"), GREEN},
+    {"invoice", IDM_INVOICE, TRW_NOOP(L"Print invoice"), GREEN},
+    {"statement", IDM_STATEMENT, TRW_NOOP(L"Account statement"), GREEN},
+    {"holders", IDM_HOLDERS, TRW_NOOP(L"Account holders"), GREEN},
+    {"contracts", IDM_CONTRACT_LIST, TRW_NOOP(L"Service contracts"), GREEN},
+    {"reports", IDM_REPORTS, TRW_NOOP(L"Reports"), GREY},
+    {"backup", IDM_BACKUP, TRW_NOOP(L"Back up"), GREY},
+    {"settings", IDM_SETTINGS, TRW_NOOP(L"Settings"), GREY},
+    {"manual", IDM_MANUAL, TRW_NOOP(L"Manual"), GREY},
 };
-#define NTILES ((int)(sizeof k_tiles / sizeof k_tiles[0]))
+enum { NTILES = WT_ARRAY_LEN(k_tiles), NUSUAL = 9 };
 
-typedef struct {
-    const wchar_t *label;
-    COLORREF colour; /* the bar down its left side */
-} counter;
-
-static const counter k_counters[] = {
-    {TRW_NOOP(L"In progress tickets"), BLUE},
-    {TRW_NOOP(L"Booked in today"), YELLOW},
-    {TRW_NOOP(L"Completed today"), RGB(112, 200, 128)},
-    {TRW_NOOP(L"Last ticket booked at"), RED},
+static const item k_counters[] = {
+    {"in_progress", 0, TRW_NOOP(L"In progress tickets"), BLUE},
+    {"booked_today", 0, TRW_NOOP(L"Booked in today"), YELLOW},
+    {"completed_today", 0, TRW_NOOP(L"Completed today"), GREEN},
+    {"last_ticket", 0, TRW_NOOP(L"Last ticket booked at"), RED},
 };
-#define NCOUNTERS ((int)(sizeof k_counters / sizeof k_counters[0]))
+enum { NCOUNTERS = WT_ARRAY_LEN(k_counters) };
 
 #define MAXROWS 24
 
 static struct {
     HWND wnd;
-    HWND buttons[NTILES];
-    HWND counters[NCOUNTERS];
+    HWND buttons[NTILES], counters[NCOUNTERS]; /* by their place in the tables above */
+    HWND add, done, reset;                     /* shown while customising */
+    HWND hot;                                  /* the button the mouse is over */
+    bool editing;
     HFONT tile_font, f_hello, f_date, f_label, f_big, f_small;
     wchar_t values[NCOUNTERS][24];
     HWND pan; /* the latest tickets: a small window of its own inside this one */
@@ -66,19 +109,115 @@ static struct {
     int nrows;
     RECT panel; /* its usual place, at the right; empty when there is no room */
     int right;  /* where the counters end: the date lines up with it */
+    int bottom; /* where the buttons end */
     wchar_t last_sub[48];                  /* under the time: "Today  ·  #00000012" */
     char last_number[WT_TICKET_NO_LEN + 1]; /* "" when there are no tickets */
 } H;
 
+/* What is shown, in order: the buttons, and the counters. */
+typedef struct {
+    const item *items; /* every one there can be */
+    int nitems, nusual;
+    HWND *wnds;
+    const wchar_t *reg; /* where it is saved */
+    wt_tile t[NTILES];
+    size_t n;
+    RECT slot[NTILES]; /* the place of each one shown */
+} group;
+static group g_groups[2] = {
+    {.items = k_tiles, .nitems = NTILES, .nusual = NUSUAL, .wnds = H.buttons, .reg = L"HomeButtons"},
+    {.items = k_counters, .nitems = NCOUNTERS, .nusual = NCOUNTERS, .wnds = H.counters, .reg = L"HomeCounters"},
+};
+#define TILES (&g_groups[0])
+#define COUNTERS (&g_groups[1])
+
 /* 96-DPI sizes */
 enum {
-    TILE_W = 190, TILE_H = 104, GAP = 14, MARGIN = 14, ROWS = (NTILES + 2) / 3,
+    TILE_W = 190, TILE_H = 104, TILE_MIN_W = 124, TILE_MIN_H = 44, COLS = 3, GAP = 14, MARGIN = 14,
     HELLO_H = 58,                    /* the greeting line */
-    COUNTER_H = 84, COUNTERS_MAX = 900,
-    TILES_TOP = MARGIN + HELLO_H + COUNTER_H + GAP,
+    COUNTER_H = 84, COUNTERS_MAX = 900, COUNTER_MAX_W = 320,
+    SPARE = 110,                     /* under the buttons, for the shop name */
+    CORNER = 10, CROSS = 30,         /* the remove cross, while customising */
     PANEL_W = 360 /* narrowest at the right */, PANEL_MIN_W = 280, GRIP = 7, PANEL_HEAD = 38, ROW_H = 58, TICK_W = 40, ALL_H = 40,
 };
-enum { ID_COUNTER = 0x7F20, ID_ROW = 0x7E00, ID_TICK = 0x7E40, ID_ALL = 0x7F50, ID_DOCK = 0x7F51 };
+enum { ID_COUNTER = 0x7F20, ID_ROW = 0x7E00, ID_TICK = 0x7E40, ID_ALL = 0x7F50, ID_DOCK = 0x7F51,
+       ID_ADD = 0x7F52, ID_DONE = 0x7F53, ID_RESET = 0x7F54 };
+
+/* ---------------------------------------------------- what is shown */
+
+static void item_names(const group *g, const char *names[NTILES])
+{
+    for (int i = 0; i < g->nitems; i++)
+        names[i] = g->items[i].name;
+}
+
+static void group_usual(group *g)
+{
+    g->n = (size_t)g->nusual;
+    for (int i = 0; i < g->nusual; i++)
+        g->t[i] = (wt_tile){i, WT_TILE_USUAL};
+}
+
+static void group_load(group *g)
+{
+    const char *names[NTILES];
+    wchar_t buf[1024];
+    DWORD size = sizeof buf;
+    group_usual(g);
+    if (RegGetValueW(HKEY_CURRENT_USER, REG_KEY, g->reg, RRF_RT_REG_SZ, NULL, buf, &size) != ERROR_SUCCESS)
+        return;
+    item_names(g, names);
+    char *s = ui_utf8(buf);
+    wt_tile t[NTILES];
+    size_t n = wt_tiles_parse(s, names, (size_t)g->nitems, t);
+    if (n || !s[0]) { /* "" is none at all, by choice */
+        memcpy(g->t, t, sizeof t);
+        g->n = n;
+    }
+    free(s);
+}
+
+static void group_save(const group *g)
+{
+    const char *names[NTILES];
+    char text[1024];
+    HKEY k;
+    item_names(g, names);
+    bool usual = g->n == (size_t)g->nusual;
+    for (size_t i = 0; i < g->n && usual; i++)
+        usual = g->t[i].kind == (int)i && g->t[i].colour == WT_TILE_USUAL;
+    if (!wt_tiles_format(g->t, g->n, names, text, sizeof text) ||
+        RegCreateKeyExW(HKEY_CURRENT_USER, REG_KEY, 0, NULL, 0, KEY_SET_VALUE, NULL, &k, NULL) != ERROR_SUCCESS)
+        return;
+    if (usual) {
+        RegDeleteValueW(k, g->reg);
+    } else {
+        wchar_t *w = ui_wide(text);
+        RegSetValueExW(k, g->reg, 0, REG_SZ, (const BYTE *)w, (DWORD)((wcslen(w) + 1) * sizeof *w));
+        free(w);
+    }
+    RegCloseKey(k);
+}
+
+/* The group a button belongs to and its place there; NULL when it's neither
+ * one of the large buttons nor a counter, or isn't shown. */
+static group *find_shown(HWND w, size_t *at)
+{
+    for (size_t j = 0; w && j < WT_ARRAY_LEN(g_groups); j++)
+        for (size_t i = 0; i < g_groups[j].n; i++)
+            if (g_groups[j].wnds[g_groups[j].t[i].kind] == w) {
+                *at = i;
+                return &g_groups[j];
+            }
+    return NULL;
+}
+
+static COLORREF shown_colour(const group *g, size_t at)
+{
+    uint32_t c = g->t[at].colour;
+    return c == WT_TILE_USUAL ? g->items[g->t[at].kind].colour
+                              : RGB((c >> 16) & 255, (c >> 8) & 255, c & 255);
+}
 
 /* --------------------------------------------------------------- counters */
 
@@ -198,6 +337,20 @@ static void draw_hello(HDC dc, const RECT *rc)
     RECT r = {m, m, H.right > m ? H.right : rc->right - m, ui_scale(H.wnd, MARGIN + HELLO_H) - ui_scale(H.wnd, 8)};
     SetBkMode(dc, TRANSPARENT);
     HFONT old = SelectObject(dc, H.f_hello);
+    if (H.editing) { /* what to do, beside Reset and Done */
+        const wchar_t *how = trw(L"Drag a button or counter to move it. Click it to change its colour or remove it.");
+        r.right -= ui_scale(H.wnd, 2 * 104 + 24);
+        RECT calc = r;
+        SelectObject(dc, H.f_date);
+        SetTextColor(dc, theme_colour(TC_TEXT));
+        DrawTextW(dc, how, -1, &calc, DT_WORDBREAK | DT_CALCRECT | DT_NOPREFIX);
+        if (calc.bottom < r.bottom)
+            r.top += (r.bottom - calc.bottom) / 2;
+        DrawTextW(dc, how, -1, &r, DT_WORDBREAK | DT_END_ELLIPSIS | DT_NOPREFIX);
+        SelectObject(dc, old);
+        free(hello);
+        return;
+    }
     put_text(dc, H.f_hello, theme_colour(TC_TEXT), hello, r, DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
     free(hello);
     wchar_t date[120] = L"", clock[40];
@@ -211,54 +364,157 @@ static void draw_hello(HDC dc, const RECT *rc)
     SelectObject(dc, old);
 }
 
+/* ---- drawing off screen, with smooth rounded corners ---- */
+
+typedef struct {
+    HDC dc, to;
+    HBITMAP bmp, old_bmp;
+    HFONT old_font;
+    uint32_t *px; /* 0xRRGGBB, top row first */
+    RECT at, box; /* its place in to; 0, 0, w, h */
+} canvas;
+
+static bool canvas_open(canvas *c, const DRAWITEMSTRUCT *di)
+{
+    memset(c, 0, sizeof *c);
+    c->to = di->hDC;
+    c->at = di->rcItem;
+    c->box = (RECT){0, 0, c->at.right - c->at.left, c->at.bottom - c->at.top};
+    if (c->box.right <= 0 || c->box.bottom <= 0)
+        return false;
+    BITMAPINFO bi = {0};
+    bi.bmiHeader.biSize = sizeof bi.bmiHeader;
+    bi.bmiHeader.biWidth = c->box.right;
+    bi.bmiHeader.biHeight = -c->box.bottom;
+    bi.bmiHeader.biPlanes = 1;
+    bi.bmiHeader.biBitCount = 32;
+    bi.bmiHeader.biCompression = BI_RGB;
+    void *bits = NULL;
+    c->dc = CreateCompatibleDC(c->to);
+    c->bmp = CreateDIBSection(c->to, &bi, DIB_RGB_COLORS, &bits, NULL, 0);
+    if (!c->dc || !c->bmp) {
+        if (c->bmp)
+            DeleteObject(c->bmp);
+        if (c->dc)
+            DeleteDC(c->dc);
+        return false;
+    }
+    c->px = bits;
+    c->old_bmp = SelectObject(c->dc, c->bmp);
+    c->old_font = SelectObject(c->dc, H.f_label);
+    SetBkMode(c->dc, TRANSPARENT);
+    FillRect(c->dc, &c->box, theme_brush(TC_PANEL));
+    return true;
+}
+
+static void canvas_close(canvas *c)
+{
+    BitBlt(c->to, c->at.left, c->at.top, c->box.right, c->box.bottom, c->dc, 0, 0, SRCCOPY);
+    SelectObject(c->dc, c->old_font);
+    SelectObject(c->dc, c->old_bmp);
+    DeleteObject(c->bmp);
+    DeleteDC(c->dc);
+}
+
+static uint32_t mix(uint32_t under, COLORREF over, double cover)
+{
+    double r = (under >> 16) & 255, g = (under >> 8) & 255, b = under & 255;
+    r += (GetRValue(over) - r) * cover;
+    g += (GetGValue(over) - g) * cover;
+    b += (GetBValue(over) - b) * cover;
+    return (uint32_t)(r + 0.5) << 16 | (uint32_t)(g + 0.5) << 8 | (uint32_t)(b + 0.5);
+}
+
+static double unit(double v)
+{
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
+/* A filled box with round corners and an edge line of the given thickness
+ * inside it. Each pixel is covered by how far it is inside the shape. */
+static void round_box(canvas *c, RECT r, int radius, COLORREF fill, COLORREF edge, int line)
+{
+    double hw = (r.right - r.left) / 2.0, hh = (r.bottom - r.top) / 2.0, rad = radius;
+    double cx = r.left + hw, cy = r.top + hh;
+    rad = rad > hw ? hw : rad;
+    rad = rad > hh ? hh : rad;
+    GdiFlush();
+    for (int y = r.top < 0 ? 0 : r.top; y < r.bottom && y < c->box.bottom; y++) {
+        uint32_t *p = c->px + (size_t)y * (size_t)c->box.right;
+        double dy = fabs(y + 0.5 - cy) - (hh - rad);
+        for (int x = r.left < 0 ? 0 : r.left; x < r.right && x < c->box.right; x++) {
+            double dx = fabs(x + 0.5 - cx) - (hw - rad);
+            double in = dx > 0 && dy > 0 ? rad - sqrt(dx * dx + dy * dy) : rad - (dx > dy ? dx : dy);
+            double outer = unit(in + 0.5), inner = unit(in - line + 0.5);
+            if (outer > 0 && line)
+                p[x] = mix(p[x], edge, outer);
+            if (line ? inner > 0 : outer > 0)
+                p[x] = mix(p[x], fill, line ? inner : outer);
+        }
+    }
+}
+
+/* What a button or counter of this colour is painted in: a tint of it that
+ * suits the theme, so the theme's own text colour reads on any choice. */
+static COLORREF card_fill(COLORREF colour, bool hot, bool pressed)
+{
+    COLORREF base = theme_dark() ? blend(theme_colour(TC_PANEL), theme_colour(TC_TEXT), 5) : theme_colour(TC_FIELD);
+    return blend(base, colour, (theme_dark() ? 17 : 13) + (pressed ? 16 : hot ? 9 : 0));
+}
+
+static void draw_card(canvas *c, const DRAWITEMSTRUCT *di, COLORREF colour)
+{
+    bool pressed = di->itemState & ODS_SELECTED, hot = H.hot == di->hwndItem;
+    bool focus = (di->itemState & ODS_FOCUS) && !(di->itemState & ODS_NOFOCUSRECT);
+    COLORREF fill = card_fill(colour, hot, pressed);
+    round_box(c, c->box, ui_scale(H.wnd, CORNER), fill, focus ? theme_colour(TC_TEXT) : blend(fill, colour, hot ? 70 : 32),
+              focus ? ui_scale(H.wnd, 2) : ui_scale(H.wnd, 1));
+}
+
+/* While customising, a cross in the corner that removes it. */
+static void draw_cross(canvas *c)
+{
+    if (!H.editing)
+        return;
+    int d = ui_scale(H.wnd, 20), in = ui_scale(H.wnd, 5);
+    RECT r = {c->box.right - in - d, in, c->box.right - in, in + d};
+    round_box(c, r, d / 2, theme_colour(TC_TEXT), 0, 0);
+    HPEN pen = CreatePen(PS_SOLID, ui_scale(H.wnd, 2), theme_colour(TC_PANEL)), old = SelectObject(c->dc, pen);
+    int a = ui_scale(H.wnd, 6);
+    MoveToEx(c->dc, r.left + a, r.top + a, NULL);
+    LineTo(c->dc, r.right - a, r.bottom - a);
+    MoveToEx(c->dc, r.right - a - 1, r.top + a, NULL);
+    LineTo(c->dc, r.left + a - 1, r.bottom - a);
+    SelectObject(c->dc, old);
+    DeleteObject(pen);
+}
+
 static void draw_counter(const DRAWITEMSTRUCT *di)
 {
     int i = (int)(di->CtlID - ID_COUNTER);
-    RECT r = di->rcItem;
-    int w = r.right - r.left, h = r.bottom - r.top;
-    HDC dc = CreateCompatibleDC(di->hDC);
-    HBITMAP bmp = CreateCompatibleBitmap(di->hDC, w, h);
-    HBITMAP old_bmp = SelectObject(dc, bmp);
-    HFONT old_font = SelectObject(dc, H.f_label);
-    bool pressed = di->itemState & ODS_SELECTED;
+    size_t at;
+    canvas c;
+    if (!find_shown(di->hwndItem, &at) || !canvas_open(&c, di))
+        return;
+    COLORREF colour = shown_colour(COUNTERS, at);
+    int w = c.box.right, h = c.box.bottom;
+    draw_card(&c, di, colour);
+    RECT bar = {ui_scale(H.wnd, 9), ui_scale(H.wnd, 13), ui_scale(H.wnd, 13), h - ui_scale(H.wnd, 13)};
+    round_box(&c, bar, ui_scale(H.wnd, 2), colour, 0, 0);
 
-    RECT box = {0, 0, w, h};
-    COLORREF panel = theme_colour(TC_PANEL), ink = theme_colour(TC_TEXT);
-    HBRUSH fill = CreateSolidBrush(blend(panel, ink, pressed ? 12 : 7));
-    FillRect(dc, &box, fill);
-    DeleteObject(fill);
-    HBRUSH edge = CreateSolidBrush(blend(panel, ink, 16));
-    FrameRect(dc, &box, edge);
-    DeleteObject(edge);
-    RECT bar = {0, 0, ui_scale(H.wnd, 5), h};
-    HBRUSH accent = CreateSolidBrush(k_counters[i].colour);
-    FillRect(dc, &bar, accent);
-    DeleteObject(accent);
-
-    SetBkMode(dc, TRANSPARENT);
-    int pad = ui_scale(H.wnd, 16);
-    RECT lab = {pad, ui_scale(H.wnd, 8), w - ui_scale(H.wnd, 8), ui_scale(H.wnd, 30)};
-    put_text(dc, H.f_label, theme_colour(TC_DIM), trw(k_counters[i].label), lab,
-             DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
+    COLORREF ink = theme_colour(TC_TEXT), dim = blend(theme_colour(TC_TEXT), theme_colour(TC_PANEL), 28);
+    int pad = ui_scale(H.wnd, 22), end = w - ui_scale(H.wnd, 8);
+    RECT lab = {pad, ui_scale(H.wnd, 8), H.editing ? w - ui_scale(H.wnd, CROSS) : end, ui_scale(H.wnd, 30)};
+    put_text(c.dc, H.f_label, dim, trw(k_counters[i].text), lab, DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
     bool sub = i == 3 && H.last_sub[0];
-    RECT big = {pad, ui_scale(H.wnd, 28), w - ui_scale(H.wnd, 8),
-                sub ? ui_scale(H.wnd, 64) : h - ui_scale(H.wnd, 6)};
-    put_text(dc, H.f_big, ink, H.values[i], big, DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
+    RECT big = {pad, ui_scale(H.wnd, 28), end, sub ? ui_scale(H.wnd, 64) : h - ui_scale(H.wnd, 6)};
+    put_text(c.dc, H.f_big, ink, H.values[i], big, DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
     if (sub) {
-        RECT s = {pad, ui_scale(H.wnd, 60), w - ui_scale(H.wnd, 8), h - ui_scale(H.wnd, 4)};
-        put_text(dc, H.f_small, theme_colour(TC_DIM), H.last_sub, s,
-                 DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
+        RECT s = {pad, ui_scale(H.wnd, 60), end, h - ui_scale(H.wnd, 4)};
+        put_text(c.dc, H.f_small, dim, H.last_sub, s, DT_LEFT | DT_VCENTER | DT_END_ELLIPSIS);
     }
-    if (di->itemState & ODS_FOCUS) {
-        RECT f = box;
-        InflateRect(&f, -ui_scale(H.wnd, 3), -ui_scale(H.wnd, 3));
-        DrawFocusRect(dc, &f);
-    }
-    BitBlt(di->hDC, r.left, r.top, w, h, dc, 0, 0, SRCCOPY);
-    SelectObject(dc, old_font);
-    SelectObject(dc, old_bmp);
-    DeleteObject(bmp);
-    DeleteDC(dc);
+    draw_cross(&c);
+    canvas_close(&c);
 }
 
 /* "Last ticket booked at": open that ticket */
@@ -800,24 +1056,557 @@ static void open_row(int i)
         PostMessageW(g_app.main, WM_COMMAND, IDM_REFRESH_STATUS, 0);
 }
 
+/* A label of up to two lines in r, in smaller letters where one of a
+ * language's words would not fit. how: DT_BOTTOM or DT_VCENTER. */
+static void draw_label(HDC dc, const wchar_t *text, RECT r, UINT how)
+{
+    HFONT old = SelectObject(dc, H.tile_font), small = NULL;
+    SetTextColor(dc, theme_colour(TC_TEXT));
+    int room = r.right - r.left, height = r.bottom - r.top;
+    if (room <= 0 || height <= 0)
+        return;
+    RECT calc = {0, 0, room, 0};
+    for (int pct = 100;; pct -= 8) {
+        calc = (RECT){0, 0, room, 0};
+        DrawTextW(dc, text, -1, &calc, DT_WORDBREAK | DT_CALCRECT | DT_NOPREFIX);
+        if ((calc.right <= room && calc.bottom <= height) || pct < 68)
+            break;
+        LOGFONTW lf;
+        GetObjectW(H.tile_font, sizeof lf, &lf);
+        lf.lfHeight = MulDiv(lf.lfHeight, pct - 8, 100);
+        HFONT next = CreateFontIndirectW(&lf);
+        SelectObject(dc, next);
+        if (small)
+            DeleteObject(small);
+        small = next;
+    }
+    int th = calc.bottom < height ? calc.bottom : height;
+    r.top = how == DT_BOTTOM ? r.bottom - th : r.top + (height - th) / 2;
+    r.bottom = r.top + th;
+    DrawTextW(dc, text, -1, &r, DT_WORDBREAK | DT_END_ELLIPSIS | DT_NOPREFIX);
+    SelectObject(dc, old);
+    if (small)
+        DeleteObject(small);
+}
+
+/* One large button: its icon on a square of its colour, and its name under
+ * it, or beside it when there isn't the height. */
+static void draw_tile(const DRAWITEMSTRUCT *di)
+{
+    size_t at;
+    canvas c;
+    if (!find_shown(di->hwndItem, &at) || !canvas_open(&c, di))
+        return;
+    const item *t = &k_tiles[TILES->t[at].kind];
+    COLORREF colour = shown_colour(TILES, at);
+    int w = c.box.right, h = c.box.bottom, pad = ui_scale(H.wnd, 14);
+    bool low = h < ui_scale(H.wnd, 92);
+    draw_card(&c, di, colour);
+
+    int d = ui_scale(H.wnd, 38);
+    if (low) {
+        pad = ui_scale(H.wnd, 10);
+        if (d > h - pad)
+            d = h - pad;
+    }
+    RECT badge = {pad, low ? (h - d) / 2 : pad, pad + d, (low ? (h - d) / 2 : pad) + d};
+    round_box(&c, badge, ui_scale(H.wnd, 9), colour, 0, 0);
+    int size = d * 58 / 100;
+    HBITMAP icon = toolbar_icon(t->id, size, theme_text_on(colour));
+    if (icon) {
+        HDC src = CreateCompatibleDC(c.dc);
+        HBITMAP old = SelectObject(src, icon);
+        BLENDFUNCTION how = {AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
+        GdiAlphaBlend(c.dc, badge.left + (d - size) / 2, badge.top + (d - size) / 2, size, size, src, 0, 0, size,
+                      size, how);
+        SelectObject(src, old);
+        DeleteDC(src);
+        DeleteObject(icon);
+    }
+    RECT text = {pad, badge.bottom + ui_scale(H.wnd, 4), w - ui_scale(H.wnd, 8), h - ui_scale(H.wnd, 10)};
+    if (low)
+        text = (RECT){badge.right + ui_scale(H.wnd, 10), ui_scale(H.wnd, 2),
+                      w - ui_scale(H.wnd, H.editing ? CROSS : 6), h - ui_scale(H.wnd, 2)};
+    draw_label(c.dc, trw(t->text), text, low ? DT_VCENTER : DT_BOTTOM);
+    draw_cross(&c);
+    canvas_close(&c);
+}
+
+/* The buttons shown while customising: Add a button, Done and Reset. */
+static void draw_edit_button(const DRAWITEMSTRUCT *di)
+{
+    canvas c;
+    if (!canvas_open(&c, di))
+        return;
+    bool strong = di->CtlID == ID_DONE, lit = H.hot == di->hwndItem || (di->itemState & ODS_SELECTED);
+    bool focus = di->itemState & ODS_FOCUS;
+    COLORREF panel = theme_colour(TC_PANEL), text = theme_colour(TC_TEXT);
+    COLORREF fill = strong ? blend(BLUE, text, lit ? 15 : 0) : blend(panel, text, lit ? 12 : di->CtlID == ID_ADD ? 0 : 6);
+    round_box(&c, c.box, ui_scale(H.wnd, di->CtlID == ID_ADD ? CORNER : 6), fill,
+              focus ? text : strong ? fill : blend(panel, text, 45), ui_scale(H.wnd, focus ? 2 : 1));
+    wchar_t label[64];
+    GetWindowTextW(di->hwndItem, label, 64);
+    RECT r = c.box;
+    if (di->CtlID == ID_ADD && r.bottom >= ui_scale(H.wnd, 76)) {
+        RECT plus = {0, 0, r.right, r.bottom * 62 / 100};
+        put_text(c.dc, H.f_big, text, L"+", plus, DT_CENTER | DT_VCENTER);
+        r.top = r.bottom * 52 / 100;
+    }
+    put_text(c.dc, H.f_row, strong ? theme_text_on(fill) : text, label, r, DT_CENTER | DT_VCENTER | DT_END_ELLIPSIS);
+    canvas_close(&c);
+}
+
+/* ---- customising: dragged, recoloured, added and removed ---- */
+
+static struct {
+    HWND wnd;       /* the button held down, or NULL */
+    POINT grab, at; /* where on it, and the mouse when it was pressed */
+    bool moved;
+    wt_tile before[NTILES]; /* the order then, for Esc */
+} g_held;
+static DWORD g_removed; /* when a cross was last pressed */
+
+static void layout(void);
+
+static void redraw(void)
+{
+    RedrawWindow(H.wnd, NULL, NULL, RDW_INVALIDATE | RDW_ALLCHILDREN);
+}
+
+/* Show what is shown, and make Tab and the arrow keys follow its order. */
+static void show_items(void)
+{
+    HWND after = HWND_TOP;
+    for (size_t j = 0; j < WT_ARRAY_LEN(g_groups); j++) {
+        group *g = &g_groups[j];
+        for (int k = 0; k < g->nitems; k++) {
+            int at = wt_tiles_find(g->t, g->n, k);
+            LONG_PTR style = GetWindowLongPtrW(g->wnds[k], GWL_STYLE) & ~(LONG_PTR)WS_GROUP;
+            SetWindowLongPtrW(g->wnds[k], GWL_STYLE, at == 0 ? style | WS_GROUP : style);
+            if (at < 0)
+                ShowWindow(g->wnds[k], SW_HIDE);
+        }
+        for (size_t i = 0; i < g->n; i++) {
+            SetWindowPos(g->wnds[g->t[i].kind], after, 0, 0, 0, 0,
+                         SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+            after = g->wnds[g->t[i].kind];
+        }
+    }
+    bool more = TILES->n < NTILES || COUNTERS->n < NCOUNTERS;
+    HWND own[] = {H.add, H.done, H.reset};
+    for (size_t i = 0; i < WT_ARRAY_LEN(own); i++) {
+        SetWindowPos(own[i], after, 0, 0, 0, 0,
+                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE |
+                         (H.editing && (own[i] != H.add || more) ? SWP_SHOWWINDOW : SWP_HIDEWINDOW));
+        after = own[i];
+    }
+}
+
+static void focus_first(void)
+{
+    HWND w = TILES->n      ? H.buttons[TILES->t[0].kind]
+             : COUNTERS->n ? H.counters[COUNTERS->t[0].kind]
+             : H.editing   ? H.add
+             : IsWindowVisible(H.all) ? H.all
+                           : NULL;
+    if (w)
+        SetFocus(w);
+}
+
+static void changed(group *g)
+{
+    HWND f = GetFocus();
+    bool inside = f && IsChild(H.wnd, f);
+    group_save(g);
+    show_items();
+    layout();
+    redraw();
+    if (inside && !IsWindowVisible(f))
+        focus_first();
+}
+
+/* Let go of a button being dragged, back where it came from. */
+static bool drag_undo(void)
+{
+    size_t at;
+    group *g = find_shown(g_held.wnd, &at);
+    if (!g)
+        return false;
+    memcpy(g->t, g_held.before, g->n * sizeof g->t[0]);
+    g_held.moved = false;
+    g_held.wnd = NULL;
+    ReleaseCapture();
+    layout();
+    redraw();
+    return true;
+}
+
+static void set_editing(bool on)
+{
+    drag_undo();
+    H.editing = on;
+    CheckMenuItem(GetMenu(g_app.main), IDM_HOME_CUSTOMISE, MF_BYCOMMAND | (on ? MF_CHECKED : 0));
+    HWND f = GetFocus();
+    show_items();
+    layout();
+    redraw();
+    if (!f || f == H.wnd || (IsChild(H.wnd, f) && !IsWindowVisible(f)))
+        focus_first();
+}
+
+void home_customise(void)
+{
+    if (H.wnd)
+        set_editing(!H.editing);
+}
+
+static void reset_all(void)
+{
+    if (ui_msg(g_app.main, MB_YESNO | MB_ICONQUESTION,
+               TR("Put the home screen's buttons and counters back to how they were at first?")) != IDYES)
+        return;
+    group_usual(TILES);
+    group_save(TILES);
+    group_usual(COUNTERS);
+    changed(COUNTERS);
+}
+
+static void remove_item(group *g, size_t at)
+{
+    wt_tiles_remove(g->t, &g->n, at);
+    changed(g);
+}
+
+/* A small square of a colour, for a menu. */
+static HBITMAP swatch(COLORREF colour)
+{
+    int size = ui_scale(H.wnd, 16);
+    BITMAPINFO bi = {0};
+    bi.bmiHeader.biSize = sizeof bi.bmiHeader;
+    bi.bmiHeader.biWidth = size;
+    bi.bmiHeader.biHeight = size;
+    bi.bmiHeader.biPlanes = 1;
+    bi.bmiHeader.biBitCount = 32;
+    void *bits = NULL;
+    HBITMAP b = CreateDIBSection(NULL, &bi, DIB_RGB_COLORS, &bits, NULL, 0);
+    if (b)
+        for (int i = 0; i < size * size; i++)
+            ((uint32_t *)bits)[i] = 0xFF000000u | mix(0, colour, 1);
+    return b;
+}
+
+static void menu_swatch(HMENU m, UINT id, HBITMAP b)
+{
+    MENUITEMINFOW mi = {0};
+    mi.cbSize = sizeof mi;
+    mi.fMask = MIIM_BITMAP;
+    mi.hbmpItem = b;
+    SetMenuItemInfoW(m, id, FALSE, &mi);
+}
+
+static uint32_t to_saved(COLORREF c)
+{
+    return mix(0, c, 1);
+}
+
+static void other_colour(group *g, size_t at)
+{
+    static COLORREF mixed[16]; /* the window's own "custom colours", while Bookr is open */
+    static bool ready;
+    for (int i = 0; i < 16 && !ready; i++)
+        mixed[i] = RGB(255, 255, 255);
+    ready = true;
+    int kind = g->t[at].kind;
+    CHOOSECOLORW cc = {0};
+    cc.lStructSize = sizeof cc;
+    cc.hwndOwner = g_app.main;
+    cc.rgbResult = shown_colour(g, at);
+    cc.lpCustColors = mixed;
+    cc.Flags = CC_RGBINIT | CC_FULLOPEN | CC_ANYCOLOR;
+    theme_suspend(true); /* Windows' own colour window keeps its look */
+    BOOL ok = ChooseColorW(&cc);
+    theme_suspend(false);
+    int now = wt_tiles_find(g->t, g->n, kind);
+    if (ok && now >= 0) {
+        g->t[now].colour = to_saved(cc.rgbResult);
+        changed(g);
+    }
+}
+
+enum { CMD_OTHER = 1, CMD_USUAL, CMD_EARLIER, CMD_LATER, CMD_REMOVE, CMD_CUSTOMISE, CMD_COLOUR = 100, CMD_ADD = 200,
+       CMD_ADD_COUNTER = 300 };
+
+static int pop_up(HMENU m, POINT p)
+{
+    int id = (int)TrackPopupMenuEx(m, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_TOPALIGN, p.x, p.y, H.wnd, NULL);
+    DestroyMenu(m);
+    return id;
+}
+
+/* The buttons and counters not shown, to add one. */
+static HMENU add_menu(void)
+{
+    HMENU m = CreatePopupMenu();
+    bool any = false;
+    for (int k = 0; k < NTILES; k++)
+        if (wt_tiles_find(TILES->t, TILES->n, k) < 0) {
+            AppendMenuW(m, MF_STRING, (UINT_PTR)(CMD_ADD + k), trw(k_tiles[k].text));
+            any = true;
+        }
+    for (int k = 0; k < NCOUNTERS; k++)
+        if (wt_tiles_find(COUNTERS->t, COUNTERS->n, k) < 0) {
+            if (any)
+                AppendMenuW(m, MF_SEPARATOR, 0, NULL);
+            any = false;
+            AppendMenuW(m, MF_STRING, (UINT_PTR)(CMD_ADD_COUNTER + k), trw(k_counters[k].text));
+        }
+    return m;
+}
+
+static void add_item(int id)
+{
+    group *g = id >= CMD_ADD_COUNTER ? COUNTERS : TILES;
+    int kind = id - (g == COUNTERS ? CMD_ADD_COUNTER : CMD_ADD);
+    if (id < CMD_ADD || kind >= g->nitems || wt_tiles_find(g->t, g->n, kind) >= 0)
+        return;
+    g->t[g->n++] = (wt_tile){kind, WT_TILE_USUAL};
+    changed(g);
+}
+
+/* The menu of a button or counter; of the background when g is NULL. */
+static void item_menu(group *g, size_t at, POINT p)
+{
+    HMENU m = CreatePopupMenu();
+    HBITMAP sw[NPALETTE] = {0};
+    int kind = g ? g->t[at].kind : -1;
+    if (g) {
+        HMENU colours = CreatePopupMenu();
+        COLORREF now = shown_colour(g, at);
+        for (int i = 0; i < NPALETTE; i++) {
+            AppendMenuW(colours, MF_STRING | (k_palette[i].colour == now ? MF_CHECKED : 0),
+                        (UINT_PTR)(CMD_COLOUR + i), trw(k_palette[i].name));
+            sw[i] = swatch(k_palette[i].colour);
+            menu_swatch(colours, (UINT)(CMD_COLOUR + i), sw[i]);
+        }
+        AppendMenuW(colours, MF_SEPARATOR, 0, NULL);
+        AppendMenuW(colours, MF_STRING, CMD_OTHER, trw(L"Other colour..."));
+        AppendMenuW(colours, MF_STRING | (g->t[at].colour == WT_TILE_USUAL ? MF_GRAYED : 0), CMD_USUAL,
+                    trw(L"Original colour"));
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)colours, trw(L"Colour"));
+        AppendMenuW(m, MF_STRING | (at == 0 ? MF_GRAYED : 0), CMD_EARLIER, trw(L"Move earlier"));
+        AppendMenuW(m, MF_STRING | (at + 1 == g->n ? MF_GRAYED : 0), CMD_LATER, trw(L"Move later"));
+        AppendMenuW(m, MF_STRING, CMD_REMOVE, trw(L"Remove from home screen"));
+        AppendMenuW(m, MF_SEPARATOR, 0, NULL);
+    }
+    if (TILES->n < NTILES || COUNTERS->n < NCOUNTERS)
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)add_menu(), trw(L"Add a button"));
+    AppendMenuW(m, MF_STRING | (H.editing ? MF_CHECKED : 0), CMD_CUSTOMISE, trw(L"Customise home screen"));
+    int id = pop_up(m, p);
+    for (int i = 0; i < NPALETTE; i++)
+        if (sw[i])
+            DeleteObject(sw[i]);
+    if (id == CMD_CUSTOMISE) {
+        home_customise();
+        return;
+    }
+    if (id >= CMD_ADD) {
+        add_item(id);
+        return;
+    }
+    int now = g ? wt_tiles_find(g->t, g->n, kind) : -1;
+    if (!id || now < 0)
+        return;
+    at = (size_t)now;
+    if (id == CMD_OTHER) {
+        other_colour(g, at);
+        return;
+    }
+    if (id == CMD_REMOVE) {
+        remove_item(g, at);
+        return;
+    }
+    if (id == CMD_EARLIER && at > 0)
+        wt_tiles_move(g->t, g->n, at, at - 1);
+    else if (id == CMD_LATER)
+        wt_tiles_move(g->t, g->n, at, at + 1);
+    else if (id == CMD_USUAL)
+        g->t[at].colour = WT_TILE_USUAL;
+    else if (id >= CMD_COLOUR && id < CMD_COLOUR + NPALETTE)
+        g->t[at].colour = to_saved(k_palette[id - CMD_COLOUR].colour);
+    changed(g);
+}
+
+/* under a button, for menus opened from the keyboard */
+static POINT under(HWND w)
+{
+    RECT r;
+    GetWindowRect(w, &r);
+    return (POINT){r.left + ui_scale(H.wnd, 12), r.bottom - ui_scale(H.wnd, 12)};
+}
+
+/* The held button follows the mouse; the others make room for it. */
+static void drag_to(POINT p)
+{
+    size_t at, best = 0;
+    group *g = find_shown(g_held.wnd, &at);
+    int slack = ui_scale(H.wnd, 5);
+    if (!g)
+        return;
+    if (!g_held.moved && abs(p.x - g_held.at.x) < slack && abs(p.y - g_held.at.y) < slack)
+        return;
+    g_held.moved = true;
+    ScreenToClient(H.wnd, &p);
+    RECT r;
+    GetClientRect(g_held.wnd, &r);
+    int x = p.x - g_held.grab.x, y = p.y - g_held.grab.y;
+    double least = 1e18;
+    for (size_t i = 0; i < g->n; i++) {
+        double dx = g->slot[i].left - x, dy = g->slot[i].top - y, d = dx * dx + dy * dy;
+        if (d < least) {
+            least = d;
+            best = i;
+        }
+    }
+    SetWindowPos(g_held.wnd, HWND_TOP, x, y, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE);
+    if (best != at) {
+        wt_tiles_move(g->t, g->n, at, best);
+        layout();
+        InvalidateRect(H.wnd, NULL, FALSE);
+    }
+    UpdateWindow(g_held.wnd);
+}
+
+static bool on_cross(HWND h, POINT p)
+{
+    RECT r;
+    GetClientRect(h, &r);
+    return p.x >= r.right - ui_scale(H.wnd, CROSS) && p.y < ui_scale(H.wnd, CROSS);
+}
+
+/* The large buttons, the counters and the customising buttons: light up
+ * under the mouse, and while customising are moved by it. */
+static LRESULT CALLBACK item_proc(HWND h, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR id, DWORD_PTR ref)
+{
+    (void)ref;
+    size_t at;
+    group *g = H.editing ? find_shown(h, &at) : NULL;
+    switch (msg) {
+    case WM_MOUSEMOVE:
+        if (H.hot != h) {
+            TRACKMOUSEEVENT te = {sizeof te, TME_LEAVE, h, 0};
+            HWND was = H.hot;
+            H.hot = h;
+            if (was)
+                InvalidateRect(was, NULL, FALSE);
+            InvalidateRect(h, NULL, FALSE);
+            TrackMouseEvent(&te);
+        }
+        if (g_held.wnd == h) {
+            POINT p = {(short)LOWORD(lp), (short)HIWORD(lp)};
+            ClientToScreen(h, &p);
+            drag_to(p);
+            return 0;
+        }
+        break;
+    case WM_MOUSELEAVE:
+        if (H.hot == h)
+            H.hot = NULL;
+        InvalidateRect(h, NULL, FALSE);
+        break;
+    case WM_SETCURSOR:
+        if (g) {
+            POINT p;
+            GetCursorPos(&p);
+            ScreenToClient(h, &p);
+            bool cross = !g_held.moved && on_cross(h, p);
+            SetCursor(LoadCursorW(NULL, cross ? IDC_HAND : IDC_SIZEALL));
+            return TRUE;
+        }
+        break;
+    case WM_LBUTTONDOWN:
+    case WM_LBUTTONDBLCLK:
+        if (g) {
+            if (on_cross(h, (POINT){(short)LOWORD(lp), (short)HIWORD(lp)}) &&
+                GetTickCount() - g_removed < GetDoubleClickTime())
+                return 0; /* the second press of a double-click, on the button that closed up */
+            g_held.wnd = h;
+            g_held.moved = false;
+            memcpy(g_held.before, g->t, sizeof g->t);
+            g_held.grab = (POINT){(short)LOWORD(lp), (short)HIWORD(lp)};
+            g_held.at = g_held.grab;
+            ClientToScreen(h, &g_held.at);
+            SetFocus(h);
+            SetCapture(h);
+            return 0;
+        }
+        break;
+    case WM_LBUTTONUP:
+        if (g_held.wnd == h) {
+            bool click = !g_held.moved;
+            POINT p = g_held.grab, screen = g_held.at;
+            bool cross = on_cross(h, p);
+            ReleaseCapture(); /* WM_CAPTURECHANGED puts it in its place */
+            g = H.editing && IsWindowEnabled(g_app.main) ? find_shown(h, &at) : NULL;
+            if (click && g) {
+                if (cross) {
+                    g_removed = GetTickCount();
+                    remove_item(g, at);
+                } else {
+                    item_menu(g, at, screen);
+                }
+            }
+            return 0;
+        }
+        break;
+    case WM_CAPTURECHANGED:
+        if (g_held.wnd == h) {
+            bool moved = g_held.moved;
+            g_held.wnd = NULL;
+            g_held.moved = false;
+            g = find_shown(h, &at);
+            if (moved && g)
+                changed(g);
+            return 0;
+        }
+        break;
+    case WM_KEYDOWN:
+        if (g && wp == VK_DELETE) {
+            remove_item(g, at);
+            return 0;
+        }
+        break;
+    case WM_NCDESTROY:
+        RemoveWindowSubclass(h, item_proc, id);
+        break;
+    default:
+        break;
+    }
+    return DefSubclassProc(h, msg, wp, lp);
+}
+
 static void make_tile_font(void)
 {
     if (H.tile_font)
         DeleteObject(H.tile_font);
-    LOGFONTW lf = {0};
-    lf.lfHeight = -ui_scale(H.wnd, 24);
-    lf.lfWeight = FW_NORMAL;
-    lf.lfQuality = CLEARTYPE_QUALITY;
-    wcscpy(lf.lfFaceName, L"Arial");
-    H.tile_font = CreateFontIndirectW(&lf);
+    H.tile_font = make_font(17, FW_SEMIBOLD);
+}
+
+/* Put each of a group in its slot, but for the one being dragged. */
+static void place(const group *g)
+{
+    for (size_t i = 0; i < g->n; i++) {
+        HWND w = g->wnds[g->t[i].kind];
+        const RECT *r = &g->slot[i];
+        if (w != g_held.wnd || !g_held.moved)
+            MoveWindow(w, r->left, r->top, r->right - r->left, r->bottom - r->top, TRUE);
+    }
 }
 
 static void layout(void)
 {
     int w = ui_scale(H.wnd, TILE_W), h = ui_scale(H.wnd, TILE_H);
-    int gap = ui_scale(H.wnd, GAP), m = ui_scale(H.wnd, MARGIN), top = ui_scale(H.wnd, TILES_TOP);
-    for (int i = 0; i < NTILES; i++)
-        MoveWindow(H.buttons[i], m + (i % 3) * (w + gap), top + (i / 3) * (h + gap), w, h, TRUE);
+    int gap = ui_scale(H.wnd, GAP), m = ui_scale(H.wnd, MARGIN), ch = ui_scale(H.wnd, COUNTER_H);
+    int ctop = ui_scale(H.wnd, MARGIN + HELLO_H), top = ctop + (COUNTERS->n ? ch + gap : 0);
 
     /* The greeting, counters and buttons on the left; the latest tickets in
      * a column to their right, top to bottom, when there is room. */
@@ -843,63 +1632,46 @@ static void layout(void)
     }
     pan_place();
     H.right = m + row;
-    int cw = (row - (NCOUNTERS - 1) * gap) / NCOUNTERS;
-    for (int i = 0; i < NCOUNTERS; i++)
-        MoveWindow(H.counters[i], m + i * (cw + gap), ui_scale(H.wnd, MARGIN + HELLO_H), cw,
-                   ui_scale(H.wnd, COUNTER_H), TRUE);
-}
-
-static COLORREF darker(COLORREF c, int pct)
-{
-    return RGB(GetRValue(c) * (100 - pct) / 100, GetGValue(c) * (100 - pct) / 100,
-               GetBValue(c) * (100 - pct) / 100);
-}
-
-static void draw_tile(const DRAWITEMSTRUCT *di)
-{
-    int i = (int)GetWindowLongPtrW(di->hwndItem, GWLP_USERDATA);
-    const tile *t = &k_tiles[i];
-    bool pressed = di->itemState & ODS_SELECTED;
-    RECT r = di->rcItem;
-
-    HBRUSH fill = CreateSolidBrush(pressed ? darker(t->colour, 15) : t->colour);
-    FillRect(di->hDC, &r, fill);
-    DeleteObject(fill);
-    HBRUSH edge = CreateSolidBrush(darker(t->colour, 30));
-    FrameRect(di->hDC, &r, edge);
-    DeleteObject(edge);
-
-    /* two centred lines of text, smaller where a language's words would not fit */
-    HFONT old = SelectObject(di->hDC, H.tile_font), small = NULL;
-    SetBkMode(di->hDC, TRANSPARENT);
-    SetTextColor(di->hDC, RGB(20, 20, 20));
-    RECT calc = r;
-    DrawTextW(di->hDC, trw(t->text), -1, &calc, DT_CENTER | DT_CALCRECT | DT_NOPREFIX);
-    int room = (r.right - r.left) - ui_scale(H.wnd, 12);
-    if (calc.right - calc.left > room && room > 0) {
-        LOGFONTW lf;
-        GetObjectW(H.tile_font, sizeof lf, &lf);
-        lf.lfHeight = MulDiv(lf.lfHeight, room, calc.right - calc.left);
-        small = CreateFontIndirectW(&lf);
-        SelectObject(di->hDC, small);
-        calc = r;
-        DrawTextW(di->hDC, trw(t->text), -1, &calc, DT_CENTER | DT_CALCRECT | DT_NOPREFIX);
+    if (COUNTERS->n) {
+        int n = (int)COUNTERS->n, cw = (row - (n - 1) * gap) / n, most = ui_scale(H.wnd, COUNTER_MAX_W);
+        cw = cw > most ? most : cw;
+        for (int i = 0; i < n; i++)
+            COUNTERS->slot[i] = (RECT){m + i * (cw + gap), ctop, m + i * (cw + gap) + cw, ctop + ch};
+        place(COUNTERS);
     }
-    RECT text = r;
-    int th = calc.bottom - calc.top;
-    text.top = r.top + (r.bottom - r.top - th) / 2 + (pressed ? 1 : 0);
-    text.bottom = text.top + th;
-    DrawTextW(di->hDC, trw(t->text), -1, &text, DT_CENTER | DT_NOPREFIX);
-    SelectObject(di->hDC, old);
-    if (small)
-        DeleteObject(small);
 
-    if (di->itemState & ODS_FOCUS) {
-        RECT f = r;
-        int inset = ui_scale(H.wnd, 5);
-        InflateRect(&f, -inset, -inset);
-        DrawFocusRect(di->hDC, &f);
+    /* the buttons, and Add a button after them */
+    bool add = H.editing && (TILES->n < NTILES || COUNTERS->n < NCOUNTERS);
+    wt_tile_space space = {row, rc.bottom - top - m, w, h, ui_scale(H.wnd, TILE_MIN_W), ui_scale(H.wnd, TILE_MIN_H),
+                           gap, COLS, ui_scale(H.wnd, SPARE)};
+    wt_tile_grid t = wt_tiles_grid(TILES->n + add, &space);
+    if (t.rows * (t.h + gap) - gap > space.height) { /* too many for a small window: closer together */
+        space.gap = gap = ui_scale(H.wnd, 6);
+        space.min_w = ui_scale(H.wnd, 112);
+        space.min_h = ui_scale(H.wnd, 34);
+        t = wt_tiles_grid(TILES->n + add, &space);
     }
+    if (add && TILES->n) { /* the columns stay as they will be after Done, if Add a button fits under them */
+        wt_tile_grid u = wt_tiles_grid(TILES->n, &space);
+        u.rows = ((int)TILES->n + u.cols) / u.cols;
+        if (u.rows * (u.h + gap) - gap <= space.height)
+            t = u;
+    }
+    for (int i = 0; i < (int)TILES->n + add; i++) {
+        int x = m + (i % t.cols) * (t.w + gap), y = top + (i / t.cols) * (t.h + gap);
+        if (i < (int)TILES->n)
+            TILES->slot[i] = (RECT){x, y, x + t.w, y + t.h};
+        else
+            MoveWindow(H.add, x, y, t.w, t.h, TRUE);
+    }
+    place(TILES);
+    H.bottom = top + t.rows * (t.h + gap);
+
+    int bh = ui_scale(H.wnd, 34), by = m + (ui_scale(H.wnd, HELLO_H - 8) - bh) / 2, bw = ui_scale(H.wnd, 104);
+    MoveWindow(H.done, H.right - bw, by, bw, bh, TRUE);
+    MoveWindow(H.reset, H.right - 2 * bw - ui_scale(H.wnd, 7), by, bw, bh, TRUE);
+    if (g_held.wnd && g_held.moved) /* stays over the rest */
+        SetWindowPos(g_held.wnd, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 }
 
 /* The shop name, large, bold and slanted across the lower right. */
@@ -929,8 +1701,12 @@ static void draw_watermark(HDC dc, const RECT *rc)
     DeleteObject(probe);
     /* It goes in the band below the buttons. Slanted 12 degrees, text px high
      * and k*px wide rises by about 0.21*k*px, so the band height limits px. */
-    int grid_bottom = ui_scale(H.wnd, TILES_TOP + ROWS * (TILE_H + GAP));
+    int grid_bottom = H.bottom;
     int band = height - grid_bottom - ui_scale(H.wnd, 8);
+    if (band < ui_scale(H.wnd, 40)) { /* the buttons need it all */
+        free(w);
+        return;
+    }
     double k = sz.cx / 100.0;
     int px = sz.cx > 0 ? MulDiv(100, width * 70 / 100, sz.cx) : 100;
     int px_band = (int)(band / (0.2126 * k + 1.1));
@@ -1010,21 +1786,43 @@ static LRESULT CALLBACK home_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             draw_all(di);
         else if (c == ID_DOCK)
             draw_dock(di);
+        else if (c == ID_ADD || c == ID_DONE || c == ID_RESET)
+            draw_edit_button(di);
         else
             draw_tile(di);
         return TRUE;
     }
     case WM_COMMAND: {
         int id = LOWORD(wp);
-        if (id == IDOK) { /* Enter (via IsDialogMessage): press the focused tile */
-            HWND f = GetFocus();
-            for (int i = 0; i < NTILES; i++)
-                if (f == H.buttons[i])
-                    id = k_tiles[i].id;
-            if (f && (GetParent(f) == hwnd || GetParent(f) == H.pan) && id == IDOK)
-                id = GetDlgCtrlID(f);
-            if (id == IDOK)
+        HWND from = (HWND)lp;
+        if (id == IDCANCEL) { /* Esc */
+            if (!drag_undo() && H.editing)
+                set_editing(false);
+            return 0;
+        }
+        if (id == IDOK) { /* Enter (via IsDialogMessage): press the focused button */
+            from = GetFocus();
+            if (!from || (GetParent(from) != hwnd && GetParent(from) != H.pan))
                 return 0;
+            id = GetDlgCtrlID(from);
+        }
+        size_t at;
+        group *g = H.editing ? find_shown(from, &at) : NULL;
+        if (g) { /* pressed with the keyboard: what the mouse does, in a menu */
+            item_menu(g, at, under(from));
+            return 0;
+        }
+        if (id == ID_ADD) {
+            add_item(pop_up(add_menu(), under(H.add)));
+            return 0;
+        }
+        if (id == ID_DONE) {
+            set_editing(false);
+            return 0;
+        }
+        if (id == ID_RESET) {
+            reset_all();
+            return 0;
         }
         if (id == ID_COUNTER + 3)
             open_last();
@@ -1042,8 +1840,20 @@ static LRESULT CALLBACK home_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             PostMessageW(g_app.main, WM_COMMAND, (WPARAM)id, 0);
         return 0;
     }
+    case WM_CONTEXTMENU: {
+        HWND w = (HWND)wp;
+        size_t at = 0;
+        if (w == H.pan || IsChild(H.pan, w))
+            return 0;
+        POINT p = {(short)LOWORD(lp), (short)HIWORD(lp)};
+        if (lp == -1) /* the menu key */
+            p = under(w);
+        group *g = find_shown(w, &at);
+        item_menu(g, at, p);
+        return 0;
+    }
     case WM_SETFOCUS:
-        SetFocus(H.buttons[0]);
+        focus_first();
         return 0;
     default:
         return DefWindowProcW(hwnd, msg, wp, lp);
@@ -1064,27 +1874,28 @@ HWND home_create(HWND parent)
                             WS_CHILD | WS_CLIPCHILDREN, 0, 0, 0, 0, parent, (HMENU)IDC_HOME,
                             g_app.inst, NULL);
     make_tile_font();
-    for (int i = 0; i < NTILES; i++) {
-        /* the accessible name is the label on one line, e.g. "NEW TICKET" */
-        wchar_t name[32];
-        wcsncpy(name, trw(k_tiles[i].text), 31);
-        name[31] = 0;
-        for (wchar_t *p = name; *p; p++)
-            if (*p == L'\n')
-                *p = L' ';
-        H.buttons[i] = CreateWindowExW(0, L"BUTTON", name,
-                                       WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_TABSTOP | BS_OWNERDRAW |
-                                           (i == 0 ? WS_GROUP : 0),
-                                       0, 0, 0, 0, H.wnd, (HMENU)(INT_PTR)k_tiles[i].id,
-                                       g_app.inst, NULL);
-        SetWindowLongPtrW(H.buttons[i], GWLP_USERDATA, i);
+    for (size_t j = 0; j < WT_ARRAY_LEN(g_groups); j++) {
+        group *g = &g_groups[j];
+        group_load(g);
+        for (int i = 0; i < g->nitems; i++) {
+            int id = g == COUNTERS ? ID_COUNTER + i : g->items[i].id;
+            g->wnds[i] = CreateWindowExW(0, L"BUTTON", trw(g->items[i].text),
+                                         WS_CHILD | WS_CLIPSIBLINGS | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 0, 0,
+                                         H.wnd, (HMENU)(INT_PTR)id, g_app.inst, NULL);
+            SetWindowSubclass(g->wnds[i], item_proc, 1, 0);
+        }
     }
-    for (int i = 0; i < NCOUNTERS; i++)
-        H.counters[i] = CreateWindowExW(0, L"BUTTON", trw(k_counters[i].label),
-                                        WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_TABSTOP | BS_OWNERDRAW |
-                                            (i == 0 ? WS_GROUP : 0),
-                                        0, 0, 0, 0, H.wnd, (HMENU)(INT_PTR)(ID_COUNTER + i),
-                                        g_app.inst, NULL);
+    const struct {
+        HWND *w;
+        int id;
+        const wchar_t *text;
+    } own[] = {{&H.add, ID_ADD, trw(L"Add a button")}, {&H.done, ID_DONE, trw(L"Done")}, {&H.reset, ID_RESET, trw(L"Reset")}};
+    for (size_t i = 0; i < WT_ARRAY_LEN(own); i++) {
+        *own[i].w = CreateWindowExW(0, L"BUTTON", own[i].text, WS_CHILD | WS_CLIPSIBLINGS | WS_TABSTOP | WS_GROUP | BS_OWNERDRAW,
+                                    0, 0, 0, 0, H.wnd, (HMENU)(INT_PTR)own[i].id, g_app.inst, NULL);
+        SetWindowSubclass(*own[i].w, item_proc, 1, 0);
+    }
+    show_items();
     wc.lpfnWndProc = pan_proc;
     wc.style = CS_DBLCLKS;
     wc.hCursor = NULL;

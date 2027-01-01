@@ -216,14 +216,14 @@ Bookr opens on a **home screen** of large buttons for the everyday jobs:
 
 | Button | Does |
 |---|---|
-| NEW TICKET | Choose or add the customer, then fill in the ticket |
-| EDIT TICKET | The ticket list, ready to search: type the number, press Enter |
-| SELL STOCK | A counter sale |
-| NEW CUSTOMER / NEW STOCK ITEM | A blank form |
-| OPEN TICKETS | Every ticket, coloured by state, filtered by all, completed or pending |
-| CUSTOMERS | Find, edit, add or remove customers |
-| STOCK | Find, change, receive, add or remove stock items |
-| QUOTATIONS | Open, expired, declined or converted quotations |
+| New ticket | Choose or add the customer, then fill in the ticket |
+| Edit ticket | The ticket list, ready to search: type the number, press Enter |
+| Sell stock | A counter sale |
+| New customer / New stock item | A blank form |
+| Open tickets | Every ticket, coloured by state, filtered by all, completed or pending |
+| Customers | Find, edit, add or remove customers |
+| Stock | Find, change, receive, add or remove stock items |
+| Quotations | Open, expired, declined or converted quotations |
 
 Above the buttons it greets you by the time of day with your shop name, and
 four **counters** show tickets in progress, tickets booked in today,
@@ -231,6 +231,13 @@ tickets completed today and when the last ticket was booked in. On the
 right, **Latest tickets** lists the newest tickets still in the shop: click
 one to open it, or its ✓ to mark the work complete. Drag its title bar to
 move it, or an edge to resize it; the arrow in its title bar puts it back.
+
+To **customise** the buttons and counters, choose **Setup > Customise home
+screen**, or right-click one. Drag them into the order you like, click one to
+change its colour or remove it, and use **Add a button** to pick from the 30
+there are. **Reset** puts everything back, and **Done** or Esc finishes. Each
+PC keeps its own home screen, and the setup password still guards the same
+commands.
 
 The **toolbar** under the menu has the same jobs plus new quotation, stock
 orders, the scheduler, the time clock, account payment, invoice, service

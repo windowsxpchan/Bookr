@@ -270,10 +270,12 @@ void toolbar_destroy(void);
 bool toolbar_customdraw(NMHDR *nm, LRESULT *result);
 void toolbar_theme_changed(void);
 void toolbar_logged_on(bool on);
+HBITMAP toolbar_icon(int id, int size, COLORREF colour); /* premultiplied; the caller deletes it */
 HWND home_create(HWND parent);
 void home_refresh(void); /* repaint, e.g. after the shop name changed */
 void home_dpi_changed(void);
 void home_destroy(void);
+void home_customise(void); /* start or end arranging the buttons */
 
 
 /* theme.c: dark mode. Dialogs and message boxes are themed automatically as

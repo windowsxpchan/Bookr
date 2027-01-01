@@ -284,6 +284,7 @@ Account: %s\nBalance owed: %s	Cuenta: %s\nSaldo pendiente: %s
 Add	Añadir
 Add &break...	Añadir &descanso...
 Add &labour...	&Mano de obra...
+Add a button	Añadir un botón
 Add a customer	Añadir un cliente
 Add a note	Añadir una nota
 Add as &labour	Como &mano de obra
@@ -328,6 +329,7 @@ Asked the customer to approve %s	Se pidió al cliente que aprobara %s
 Asked, waiting for an answer	Preguntado, esperando respuesta
 B&rowse...	E&xaminar...
 Back &up now	Hacer &copia ahora
+Back up	Copia de seguridad
 Back up &to:	Copiar &en:
 Back up by &itself once a day, keeping the last 14	Hacer una copia automática al &día y guardar las últimas 14
 Back up the data to %s before closing?	¿Hacer una copia de los datos en %s antes de cerrar?
@@ -341,6 +343,7 @@ Based on labour &and stock (not labour only)	Según mano de obra &y stock (no so
 Before import	Antes de importar
 Before reset	Antes de restablecer
 Beyond Economical Repair	Reparación no rentable
+Blue	Azul
 Book work	Reservar trabajo
 Book work for your employees (F11)	Reservar trabajo para sus empleados (F11)
 Booked in	Recibido
@@ -371,7 +374,6 @@ C&ollected	Re&cogido
 C&ontact number:	Número de c&ontacto:
 C&ost price:	Precio de c&oste:
 CUSTOMER COPY	COPIA DEL CLIENTE
-CUSTOMERS	CLIENTES
 Ca&ncel payment	Ca&ncelar pago
 Cancel	Cancelar
 Cancel &lay-by	Cancelar &apartado
@@ -459,6 +461,7 @@ Co&ntracts	Co&ntratos
 Collect on	Recoger el
 Collect on:	Recoger el:
 Collected on	Recogido el
+Colour	Color
 Commission	Comisión
 Commission is a percentage, up to 100.	La comisión es un porcentaje, hasta 100.
 Complete	Completado
@@ -513,6 +516,8 @@ Customer: %s (%u)	Cliente: %s (%u)
 Customer: walk-in	Cliente: de paso
 Customers	Clientes
 Customers file	Archivo de clientes
+Customise &home screen	&Personalizar pantalla de inicio
+Customise home screen	Personalizar pantalla de inicio
 Cut the paper after each slip (auto cutter)	Cortar el papel tras cada resguardo (cortador automático)
 D&eposit:	&Depósito:
 D&iscount %:	Desc&uento %:
@@ -547,15 +552,16 @@ Disc.	Desc.
 Discount	Descuento
 Discount on &labour %:	Descuento en &mano de obra %:
 Discount\t-	Descuento\t-
+Done	Listo
 Done. The data as it was before is kept in:\n%s\n\nTo undo, use File > Restore backup and choose that folder.	Hecho. Los datos anteriores se guardan en:\n%s\n\nPara deshacerlo, use Archivo > Restaurar copia y elija esa carpeta.
 Double-click a line to go to that day.	Haga doble clic en una línea para ir a ese día.
 Downloading Bookr %s...  %.1f MB	Descargando Bookr %s...  %.1f MB
 Downloading Bookr %s...  %.1f MB of %.1f MB	Descargando Bookr %s...  %.1f MB de %.1f MB
+Drag a button or counter to move it. Click it to change its colour or remove it.	Arrastre un botón o contador para moverlo. Pulse en él para cambiar su color o quitarlo.
 Due	Vence
 E&dit...	E&ditar...
 E&mployee:	E&mpleado:
 E&xit	&Salir
-EDIT\nTICKET	EDITAR\nTICKET
 Each	Unidad
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Cada copia es una carpeta nueva con fecha dentro de esta. Lo mejor es una memoria USB: una copia en el mismo ordenador no sirve si falla su disco.
 Earphones	Auriculares
@@ -630,6 +636,8 @@ Give a stock number or name.	Indique un número de stock o un nombre.
 Give the FTP server to upload automatically.	Indique el servidor FTP para subir automáticamente.
 Give the time, such as 1:30 or 1.5 hours.	Indique el tiempo, p. ej. 1:30 o 1.5 horas.
 Go back	Volver
+Green	Verde
+Grey	Gris
 Group	Grupo
 Holder	Titular
 Holder no.:	N.º de titular:
@@ -682,11 +690,13 @@ Log on to the setup commands, or log off	Entrar en los comandos de configuració
 Logged off: the setup commands need the password again.	Sesión cerrada: los comandos de configuración vuelven a pedir la contraseña.
 Logging on	Entrar
 Loudspeaker	Altavoz
+Low stock	Stock bajo
 Low stock only	Solo stock bajo
 Lunch	Comida
 M&odel:	M&odelo:
 Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory now.	¿Crear un ticket de trabajo a partir del presupuesto %s, %s?\n\nEl stock incluido sale del inventario ahora.
 Making the report failed	No se pudo crear el informe
+Manual	Manual
 Manual: %s	Manual: %s
 Manufacturer	Fabricante
 Mark not complete	Marcar como no completado
@@ -708,9 +718,8 @@ Mon	Lun
 Money owing	Deudas
 Month/day/year	Mes/día/año
 More than one stock item matches that: type more of its name or its stock number.	Hay más de un artículo que coincide: escriba más de su nombre o su número de stock.
-NEW\nCUSTOMER	NUEVO\nCLIENTE
-NEW\nSTOCK ITEM	NUEVO\nARTÍCULO
-NEW\nTICKET	NUEVO\nTICKET
+Move earlier	Mover hacia delante
+Move later	Mover hacia atrás
 Name	Nombre
 Name or number	Nombre o número
 Ne&w ticket...	Nue&vo ticket...
@@ -724,6 +733,8 @@ New employee	Nuevo empleado
 New lay-by	Nuevo apartado
 New quotation (F9)	Nuevo presupuesto (F9)
 New quote	Nuevo presupuesto
+New stock item	Nuevo artículo
+New stock order	Nuevo pedido de stock
 New supplier	Nuevo proveedor
 New ticket	Nuevo ticket
 New work ticket (F2)	Nuevo ticket de trabajo (F2)
@@ -762,7 +773,6 @@ Number, name, email, or the last 4 digits of the phone number:	Número, nombre, 
 Number, name, phone or email	Número, nombre, teléfono o correo
 O&pen ticket	A&brir ticket
 OK	Aceptar
-OPEN\nTICKETS	TICKETS\nABIERTOS
 Off	Desactivado
 On	Activado
 On the other PCs, open this address in a web browser:	En los otros PC, abra esta dirección en un navegador:
@@ -773,6 +783,7 @@ Open in WhatsApp	Abrir en WhatsApp
 In progress tickets	Tickets en curso
 Open tickets	Tickets abiertos
 Or&ders	Pe&didos
+Orange	Naranja
 Order	Pedido
 Order %s has been deleted on another computer.	El pedido %s se ha eliminado en otro ordenador.
 Order %s to %s (supplier %u)\nCreated %s	Pedido %s a %s (proveedor %u)\nCreado %s
@@ -783,6 +794,8 @@ Order qt&y:	Cant. a pe&dir:
 Order quantity	Cantidad a pedir
 Ordered	Pedido
 Orders	Pedidos
+Original colour	Color original
+Other colour...	Otro color...
 Out of memory making the slip.	Sin memoria al crear el resguardo.
 Out of memory.	Sin memoria.
 Outstanding	Pendiente
@@ -823,6 +836,7 @@ Phone	Teléfono
 Phone: %s	Teléfono: %s
 Phoned	Llamada telefónica
 Phoned them	Les he llamado
+Pink	Rosa
 Please enter the setup &password:	Introduzca la &contraseña de configuración:
 Port	Puerto
 Post to account	Cargar a cuenta
@@ -850,7 +864,8 @@ Printer:	Impresora:
 Priority	Prioridad
 Priority job	Trabajo prioritario
 Problem	Problema
-QUOTATIONS	PRESUPUESTOS
+Purple	Morado
+Put the home screen's buttons and counters back to how they were at first?	¿Volver a dejar los botones y contadores de la pantalla de inicio como estaban al principio?
 Qty	Cant.
 Quantity	Cantidad
 Quantity received	Cantidad recibida
@@ -886,6 +901,7 @@ Recorded: waiting for the customer to answer.	Registrado: esperando la respuesta
 Recording the approval failed: %s.	No se pudo registrar la aprobación: %s.
 Recording the notification failed	No se pudo registrar el aviso
 Recording the sale failed	No se pudo registrar la venta
+Red	Rojo
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	¿Entregar %s al cliente? Está totalmente pagado; después no se podrán cancelar sus pagos.
 Releasing the item failed	No se pudo entregar el artículo
 Reload it	Recargarlo
@@ -893,6 +909,7 @@ Remove	Quitar
 Remove %s, with their own holidays and breaks?	¿Eliminar a %s, con sus vacaciones y descansos?
 Remove account holder %u, %s?	¿Eliminar el titular de cuenta %u, %s?
 Remove customer %u, %s?	¿Eliminar el cliente %u, %s?
+Remove from home screen	Quitar de la pantalla de inicio
 Remove quotation %s, %s?%s	¿Eliminar el presupuesto %s, %s?%s
 Remove service contract %s?	¿Eliminar el contrato de servicio %s?
 Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the description and price.	¿Eliminar el artículo %s, %s?\n\nLos tickets que lo usaron conservan su propia copia de la descripción y el precio.
@@ -925,6 +942,7 @@ Reports	Informes
 Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.	Los informes se abren en el navegador, listos para imprimir. Una copia en hoja de cálculo se abre en su programa de hojas de cálculo.
 Reports to view, print or open as a spreadsheet (F12)	Informes para ver, imprimir o abrir como hoja de cálculo (F12)
 Reserve number when a ticket starts (network)	Reservar número al empezar un ticket (red)
+Reset	Restablecer
 Reset database	Restablecer base de datos
 Resetting failed: %s. Nothing was deleted.	No se pudo restablecer: %s. No se ha eliminado nada.
 Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\nIt replaces all the current data, on every computer that shares the data folder. The data as it is now is kept in the data folder's backups folder first.	¿Restaurar esta copia%s?\n\n%s\n%zu tickets, %zu clientes, %zu artículos.\n\nSustituye todos los datos actuales, en todos los ordenadores que comparten la carpeta de datos. Antes se guardan los datos actuales en la carpeta de copias de la carpeta de datos.
@@ -937,10 +955,8 @@ S&erial number:	Número de s&erie:
 S&etup	&Configuración
 S&uppliers...	&Proveedores...
 SALE	VENTA
-SELL\nSTOCK	VENDER\nSTOCK
 SHOP COPY	COPIA DE LA TIENDA
 STARTTLS (usually port 587)	STARTTLS (normalmente puerto 587)
-STOCK	STOCK
 Sale	Venta
 Sale %s recorded: %s%s paid by %s.	Venta %s registrada: %s%s pagado con %s.
 Sales price	Precio de venta
@@ -1074,6 +1090,7 @@ Tax	Impuesto
 Tax rate	Tipo de impuesto
 Tax registration number	Número de registro fiscal
 Te&xt printed on service contracts (terms):	Te&xto impreso en los contratos de servicio (condiciones):
+Teal	Verde azulado
 Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.	Los técnicos en otros PC de la red de la tienda pueden abrir los tickets en un navegador: leerlos, añadir notas, cambiar el estado, marcar el trabajo como completado y avisar al cliente. Los cambios se guardan aquí, como si se hicieran en Bookr, y suben los archivos WebLink si eso está activado.
 Tel. %s	Tel. %s
 Test &to:	Prueba &a:
@@ -1313,6 +1330,7 @@ Work ticket	Ticket de trabajo
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Tickets de trabajo, presupuestos, clientes, stock, pedidos de stock, cuentas, contratos de servicio, informes, la agenda de trabajo y el fichaje de empleados.\n\nF2 nuevo ticket   F3 editar ticket   Ctrl+T lista de tickets\nF4 añadir stock   F5 lista de stock   F6 vender\nF7 aceptar pago a cuenta   F8 imprimir factura\nF9 nuevo presupuesto   Ctrl+Q presupuestos   Ctrl+K clientes\nF11 agenda (en ella, F10 / F12: día anterior / siguiente)\nCtrl+O pedidos de stock   Ctrl+Shift+O nuevo pedido de stock\nCtrl+L fichaje de empleados\nCtrl+J contratos de servicio   F12 informes\nCtrl+R actualizar   Ctrl+U archivos WebLink
 Working: %s	Funciona: %s
 Works	Funciona
+Yellow	Amarillo
 Yes	Sí
 You have the latest version of Bookr (%s).	Tiene la última versión de Bookr (%s).
 Your name	Su nombre

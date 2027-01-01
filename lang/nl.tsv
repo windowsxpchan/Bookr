@@ -284,6 +284,7 @@ Account: %s\nBalance owed: %s	Rekening: %s\nTe betalen: %s
 Add	Toevoegen
 Add &break...	&Pauze toevoegen...
 Add &labour...	&Arbeid toevoegen...
+Add a button	Een knop toevoegen
 Add a customer	Een klant toevoegen
 Add a note	Een notitie toevoegen
 Add as &labour	Als &arbeid toevoegen
@@ -328,6 +329,7 @@ Asked the customer to approve %s	Klant om akkoord gevraagd voor %s
 Asked, waiting for an answer	Gevraagd, wacht op antwoord
 B&rowse...	Blade&ren...
 Back &up now	Nu &back-up maken
+Back up	Back-up maken
 Back up &to:	Back-up &naar:
 Back up by &itself once a day, keeping the last 14	Eén keer per dag &zelf een back-up maken, de laatste 14 bewaren
 Back up the data to %s before closing?	Een back-up van de gegevens naar %s maken voor het sluiten?
@@ -341,6 +343,7 @@ Based on labour &and stock (not labour only)	Op arbeid &en voorraad (niet alleen
 Before import	Voor de import
 Before reset	Voor het leegmaken
 Beyond Economical Repair	Reparatie niet rendabel
+Blue	Blauw
 Book work	Werk inplannen
 Book work for your employees (F11)	Werk inplannen voor uw medewerkers (F11)
 Booked in	Ontvangen
@@ -371,7 +374,6 @@ C&ollected	&Opgehaald
 C&ontact number:	C&ontactnummer:
 C&ost price:	&Inkoopprijs:
 CUSTOMER COPY	KLANTEXEMPLAAR
-CUSTOMERS	KLANTEN
 Ca&ncel payment	Betaling a&nnuleren
 Cancel	Annuleren
 Cancel &lay-by	&Reservering annuleren
@@ -459,6 +461,7 @@ Co&ntracts	Co&ntracten
 Collect on	Ophalen op
 Collect on:	Ophalen op:
 Collected on	Opgehaald op
+Colour	Kleur
 Commission	Commissie
 Commission is a percentage, up to 100.	De commissie is een percentage, tot 100.
 Complete	Voltooien
@@ -513,6 +516,8 @@ Customer: %s (%u)	Klant: %s (%u)
 Customer: walk-in	Klant: passant
 Customers	Klanten
 Customers file	Klantenbestand
+Customise &home screen	&Startscherm aanpassen
+Customise home screen	Startscherm aanpassen
 Cut the paper after each slip (auto cutter)	Papier afsnijden na elk bonnetje (automatische snijder)
 D&eposit:	&Aanbetaling:
 D&iscount %:	Ko&rting %:
@@ -547,15 +552,16 @@ Disc.	Krt.
 Discount	Korting
 Discount on &labour %:	Korting op &arbeid %:
 Discount\t-	Korting\t-
+Done	Klaar
 Done. The data as it was before is kept in:\n%s\n\nTo undo, use File > Restore backup and choose that folder.	Klaar. De eerdere gegevens staan in:\n%s\n\nOm het ongedaan te maken: Bestand > Back-up terugzetten en kies die map.
 Double-click a line to go to that day.	Dubbelklik op een regel om naar die dag te gaan.
 Downloading Bookr %s...  %.1f MB	Bookr %s downloaden...  %.1f MB
 Downloading Bookr %s...  %.1f MB of %.1f MB	Bookr %s downloaden...  %.1f MB van %.1f MB
+Drag a button or counter to move it. Click it to change its colour or remove it.	Sleep een knop of teller om die te verplaatsen. Klik erop om de kleur te wijzigen of die te verwijderen.
 Due	Verwacht
 E&dit...	Be&werken...
 E&mployee:	&Medewerker:
 E&xit	&Afsluiten
-EDIT\nTICKET	BON\nBEWERKEN
 Each	St.
 Each backup is a new dated folder inside this one. A flash drive is best: a copy on the same computer won't help if its disk fails.	Elke back-up is een nieuwe map met datum hierin. Liefst een usb-stick: een kopie op dezelfde computer helpt niet als de schijf kapotgaat.
 Earphones	Oordopjes
@@ -630,6 +636,8 @@ Give a stock number or name.	Geef een voorraadnummer of naam op.
 Give the FTP server to upload automatically.	Geef de FTP-server voor de automatische upload op.
 Give the time, such as 1:30 or 1.5 hours.	Geef de tijd op, bijv. 1:30 of 1.5 uur.
 Go back	Terug
+Green	Groen
+Grey	Grijs
 Group	Groep
 Holder	Houder
 Holder no.:	Houdernr.:
@@ -682,11 +690,13 @@ Log on to the setup commands, or log off	Aanmelden voor de instellingsopdrachten
 Logged off: the setup commands need the password again.	Afgemeld: de instellingsopdrachten vragen weer om het wachtwoord.
 Logging on	Aanmelden
 Loudspeaker	Luidspreker
+Low stock	Bijna op
 Low stock only	Alleen bijna op
 Lunch	Lunch
 M&odel:	M&odel:
 Make a work ticket from quotation %s, %s?\n\nStock on it comes out of inventory now.	Een bon maken van offerte %s, %s?\n\nDe voorraad op de offerte gaat nu uit de voorraad.
 Making the report failed	Het rapport kon niet worden gemaakt
+Manual	Handleiding
 Manual: %s	Handleiding: %s
 Manufacturer	Fabrikant
 Mark not complete	Als niet voltooid markeren
@@ -708,9 +718,8 @@ Mon	Ma
 Money owing	Openstaand
 Month/day/year	Maand/dag/jaar
 More than one stock item matches that: type more of its name or its stock number.	Meer dan één artikel past: typ meer van de naam of het voorraadnummer.
-NEW\nCUSTOMER	NIEUWE\nKLANT
-NEW\nSTOCK ITEM	NIEUW\nARTIKEL
-NEW\nTICKET	NIEUWE\nBON
+Move earlier	Naar voren
+Move later	Naar achteren
 Name	Naam
 Name or number	Naam of nummer
 Ne&w ticket...	Nie&uwe bon...
@@ -724,6 +733,8 @@ New employee	Nieuwe medewerker
 New lay-by	Nieuwe reservering
 New quotation (F9)	Nieuwe offerte (F9)
 New quote	Nieuwe offerte
+New stock item	Nieuw artikel
+New stock order	Nieuwe voorraadbestelling
 New supplier	Nieuwe leverancier
 New ticket	Nieuwe bon
 New work ticket (F2)	Nieuwe reparatiebon (F2)
@@ -762,7 +773,6 @@ Number, name, email, or the last 4 digits of the phone number:	Nummer, naam, e-m
 Number, name, phone or email	Nummer, naam, telefoon of e-mail
 O&pen ticket	Bon o&penen
 OK	OK
-OPEN\nTICKETS	OPEN\nBONNEN
 Off	Uit
 On	Aan
 On the other PCs, open this address in a web browser:	Open dit adres in een browser op de andere pc's:
@@ -773,6 +783,7 @@ Open in WhatsApp	Openen in WhatsApp
 In progress tickets	Bonnen in behandeling
 Open tickets	Open bonnen
 Or&ders	Bestel&lingen
+Orange	Oranje
 Order	Bestelling
 Order %s has been deleted on another computer.	Bestelling %s is op een andere computer verwijderd.
 Order %s to %s (supplier %u)\nCreated %s	Bestelling %s bij %s (leverancier %u)\nGemaakt %s
@@ -783,6 +794,8 @@ Order qt&y:	&Te bestellen aantal:
 Order quantity	Te bestellen aantal
 Ordered	Besteld
 Orders	Bestellingen
+Original colour	Oorspronkelijke kleur
+Other colour...	Andere kleur...
 Out of memory making the slip.	Te weinig geheugen om het bonnetje te maken.
 Out of memory.	Te weinig geheugen.
 Outstanding	Onbetaald
@@ -823,6 +836,7 @@ Phone	Telefoon
 Phone: %s	Telefoon: %s
 Phoned	Gebeld
 Phoned them	Gebeld
+Pink	Roze
 Please enter the setup &password:	Voer het &instellingenwachtwoord in:
 Port	Poort
 Post to account	Op rekening
@@ -850,7 +864,8 @@ Printer:	Printer:
 Priority	Prioriteit
 Priority job	Werk met prioriteit
 Problem	Probleem
-QUOTATIONS	OFFERTES
+Purple	Paars
+Put the home screen's buttons and counters back to how they were at first?	De knoppen en tellers van het startscherm terugzetten zoals ze eerst waren?
 Qty	Aantal
 Quantity	Aantal
 Quantity received	Ontvangen aantal
@@ -886,6 +901,7 @@ Recorded: waiting for the customer to answer.	Vastgelegd: wacht op antwoord van 
 Recording the approval failed: %s.	Vastleggen van het akkoord is mislukt: %s.
 Recording the notification failed	De melding kon niet worden geboekt
 Recording the sale failed	De verkoop kon niet worden geboekt
+Red	Rood
 Release %s to the customer? It's paid in full; after this its payments can't be cancelled.	%s aan de klant afgeven? Het is volledig betaald; daarna kunnen de betalingen niet meer worden geannuleerd.
 Releasing the item failed	Het artikel kon niet worden afgegeven
 Reload it	Opnieuw laden
@@ -893,6 +909,7 @@ Remove	Verwijderen
 Remove %s, with their own holidays and breaks?	%s verwijderen, samen met diens vakanties en pauzes?
 Remove account holder %u, %s?	Rekeninghouder %u, %s verwijderen?
 Remove customer %u, %s?	Klant %u, %s verwijderen?
+Remove from home screen	Van startscherm verwijderen
 Remove quotation %s, %s?%s	Offerte %s, %s verwijderen?%s
 Remove service contract %s?	Servicecontract %s verwijderen?
 Remove stock item %s, %s?\n\nTickets that used it keep their own copy of the description and price.	Voorraadartikel %s, %s verwijderen?\n\nBonnen die het gebruikten houden hun eigen kopie van de omschrijving en prijs.
@@ -925,6 +942,7 @@ Reports	Rapporten
 Reports open in your web browser, ready to print. A spreadsheet copy opens in your spreadsheet program.	Rapporten openen in uw browser, klaar om af te drukken. Een spreadsheetkopie opent in uw spreadsheetprogramma.
 Reports to view, print or open as a spreadsheet (F12)	Rapporten om te bekijken, af te drukken of als spreadsheet te openen (F12)
 Reserve number when a ticket starts (network)	Een nummer reserveren bij het openen van een bon (netwerk)
+Reset	Herstellen
 Reset database	Database leegmaken
 Resetting failed: %s. Nothing was deleted.	Leegmaken is mislukt: %s. Er is niets verwijderd.
 Restore this backup%s?\n\n%s\n%zu tickets, %zu customers, %zu stock items.\n\nIt replaces all the current data, on every computer that shares the data folder. The data as it is now is kept in the data folder's backups folder first.	Deze back-up terugzetten%s?\n\n%s\n%zu bonnen, %zu klanten, %zu voorraadartikelen.\n\nDit vervangt alle huidige gegevens, op elke computer die de gegevensmap deelt. Eerst worden de huidige gegevens in de back-upmap van de gegevensmap gezet.
@@ -937,10 +955,8 @@ S&erial number:	&Serienummer:
 S&etup	&Instellingen
 S&uppliers...	&Leveranciers...
 SALE	VERKOOP
-SELL\nSTOCK	VOORRAAD\nVERKOPEN
 SHOP COPY	WINKELEXEMPLAAR
 STARTTLS (usually port 587)	STARTTLS (meestal poort 587)
-STOCK	VOORRAAD
 Sale	Verkoop
 Sale %s recorded: %s%s paid by %s.	Verkoop %s geboekt: %s%s betaald per %s.
 Sales price	Verkoopprijs
@@ -1074,6 +1090,7 @@ Tax	Btw
 Tax rate	Btw-tarief
 Tax registration number	Btw-nummer
 Te&xt printed on service contracts (terms):	&Tekst op servicecontracten (voorwaarden):
+Teal	Blauwgroen
 Technicians at other PCs on the shop network can open the tickets in a web browser: read them, add notes, change the status, mark work complete and notify the customer. Changes are saved here, as if made in Bookr, and upload the WebLink files when that is turned on.	Technici op andere pc's in het winkelnetwerk kunnen bonnen in een browser openen: lezen, notities toevoegen, de status wijzigen, werk als voltooid markeren en de klant melden. Wijzigingen worden hier opgeslagen, zoals in Bookr, en sturen de WebLink-bestanden mee als dat aanstaat.
 Tel. %s	Tel. %s
 Test &to:	Test &naar:
@@ -1313,6 +1330,7 @@ Work ticket	Reparatiebon
 Work tickets, quotations, customers, stock, stock orders, accounts, service contracts, reports, the work scheduler and the employee time clock.\n\nF2 new ticket   F3 edit ticket   Ctrl+T ticket list\nF4 add stock   F5 stock list   F6 sell\nF7 accept account payment   F8 print invoice\nF9 new quotation   Ctrl+Q quotations   Ctrl+K customers\nF11 scheduler (in it, F10 / F12: previous / next day)\nCtrl+O stock orders   Ctrl+Shift+O new stock order\nCtrl+L employee time clock\nCtrl+J service contracts   F12 reports\nCtrl+R refresh   Ctrl+U WebLink files	Bonnen, offertes, klanten, voorraad, voorraadbestellingen, rekeningen, servicecontracten, rapporten, planning en prikklok.\n\nF2 nieuwe bon   F3 bon bewerken   Ctrl+T bonnenlijst\nF4 voorraad toevoegen   F5 voorraadlijst   F6 verkopen\nF7 betaling op rekening   F8 factuur afdrukken\nF9 nieuwe offerte   Ctrl+Q offertes   Ctrl+K klanten\nF11 planning (daarin F10 / F12: vorige / volgende dag)\nCtrl+O voorraadbestellingen   Ctrl+Shift+O nieuwe voorraadbestelling\nCtrl+L prikklok\nCtrl+J servicecontracten   F12 rapporten\nCtrl+R vernieuwen   Ctrl+U WebLink-bestanden
 Working: %s	Werkt: %s
 Works	Werkt
+Yellow	Geel
 Yes	Ja
 You have the latest version of Bookr (%s).	U hebt de nieuwste Bookr (%s).
 Your name	Uw naam
