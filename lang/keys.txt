@@ -1202,6 +1202,7 @@ The download was incomplete (%zu of %lu bytes).
 The email address
 The email wasn't sent.\n\n%s
 The estimate has changed since the customer approved it.
+The estimated cost is required. Enter 0 if there is nothing to pay.
 The fault
 The fault can't be empty.
 The fee can't be negative.

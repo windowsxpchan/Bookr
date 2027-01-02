@@ -1377,8 +1377,7 @@ static bool take_money(lan_req *r, const char *v, const char *label, bool blank_
 static void edit_form(lan_req *r, const wt_db *db, const wt_ticket *t, const wt_ticket *shown)
 {
     char est[24] = "", cd[11] = "", ct[6] = "";
-    if (shown->estimate > 0)
-        wt_format_fixed2(shown->estimate, est);
+    wt_format_fixed2(shown->estimate, est);
     if (wt_date_is_set(shown->collect_date))
         wt_date_format(shown->collect_date, cd);
     if (shown->collect_time >= 0)
@@ -1409,7 +1408,7 @@ static void edit_form(lan_req *r, const wt_db *db, const wt_ticket *t, const wt_
     out(r, "</table></div></div><div class=\"half\"><div class=\"card\"><h2>Booking</h2>"
            "<table class=\"info form\">");
     out(r, "<tr><th>Estimated cost</th><td><input type=\"text\" name=\"estimate\" "
-           "class=\"short\" size=\"10\" value=\"%s\" placeholder=\"0.00\"></td></tr>",
+           "class=\"short\" size=\"10\" value=\"%s\" placeholder=\"0.00\" required></td></tr>",
         est);
     out(r, "<tr><th>%s</th><td><input type=\"text\" name=\"collect_date\" class=\"short\" size=\"10\" "
            "value=\"%s\" placeholder=\"YYYY-MM-DD\"> <input type=\"text\" "
@@ -1464,7 +1463,7 @@ static void route_edit(lan_req *r)
               take_line(r, "description", "The fault", f.description, sizeof f.description) &&
               take_text(r, "work_required", "Work required", f.work_required,
                         sizeof f.work_required) &&
-              take_money(r, PV(r, "estimate", ""), "estimated cost", true, &f.estimate);
+              take_money(r, PV(r, "estimate", ""), "estimated cost", false, &f.estimate);
     if (ok && wt_is_blank(f.description)) {
         r->err = "The fault can't be empty.";
         ok = false;

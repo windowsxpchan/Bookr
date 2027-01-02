@@ -1156,6 +1156,7 @@ The download was incomplete (%zu of %lu bytes).	La descarga está incompleta (%z
 The email address	La dirección de correo
 The email wasn't sent.\n\n%s	No se envió el correo.\n\n%s
 The estimate has changed since the customer approved it.	El presupuesto ha cambiado desde que el cliente lo aprobó.
+The estimated cost is required. Enter 0 if there is nothing to pay.	El coste estimado es obligatorio. Introduzca 0 si no hay nada que pagar.
 The fault	La avería
 The fault can't be empty.	La avería no puede estar vacía.
 The fee can't be negative.	La cuota no puede ser negativa.

@@ -288,7 +288,8 @@ A new ticket starts with the status "In progress". Fill in the customer, the
 device (make, model, serial number and the customer's **Password** or PIN for
 it), the fault and the work required, the collect-by date, any deposit, and
 the **Estimated cost**: what the customer was told the job will probably cost,
-before any charges are added.
+before any charges are added. The fault and the estimated cost are required;
+enter 0 if there is nothing to pay.
 
 - **Charges** can be hourly or flat labour, stock from inventory (with a
   per-line discount), parts that aren't in stock, or a percentage of labour

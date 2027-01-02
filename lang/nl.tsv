@@ -1156,6 +1156,7 @@ The download was incomplete (%zu of %lu bytes).	De download was onvolledig (%zu 
 The email address	Het e-mailadres
 The email wasn't sent.\n\n%s	De e-mail is niet verstuurd.\n\n%s
 The estimate has changed since the customer approved it.	De prijsopgave is gewijzigd sinds de klant akkoord ging.
+The estimated cost is required. Enter 0 if there is nothing to pay.	De geschatte kosten zijn verplicht. Voer 0 in als er niets te betalen is.
 The fault	De klacht
 The fault can't be empty.	De klacht kan niet leeg zijn.
 The fee can't be negative.	Het bedrag kan niet negatief zijn.

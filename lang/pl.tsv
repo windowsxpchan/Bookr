@@ -1156,6 +1156,7 @@ The download was incomplete (%zu of %lu bytes).	Pobieranie było niepełne (%zu 
 The email address	Adres e-mail
 The email wasn't sent.\n\n%s	E-mail nie został wysłany.\n\n%s
 The estimate has changed since the customer approved it.	Wycena zmieniła się od akceptacji przez klienta.
+The estimated cost is required. Enter 0 if there is nothing to pay.	Szacowany koszt jest wymagany. Wpisz 0, jeśli nie ma nic do zapłaty.
 The fault	Usterka
 The fault can't be empty.	Usterka nie może być pusta.
 The fee can't be negative.	Opłata nie może być ujemna.

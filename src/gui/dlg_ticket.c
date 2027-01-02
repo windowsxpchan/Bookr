@@ -733,6 +733,9 @@ static void load_form(HWND dlg, ticket_ctx *cx)
 /* Read the header fields into f. False (with a message) if invalid. */
 static bool read_form(HWND dlg, wt_ticket *f)
 {
+    /* a ticket needs an estimated cost, 0 included: -1 marks it as left blank.
+     * The quotation window has no such box. */
+    wt_cents blank_estimate = GetDlgItem(dlg, IDC_T_ESTIMATE) ? -1 : 0;
     wt_ticket_init(f);
     if (!ui_get_text(dlg, IDC_T_DESC, f->description, sizeof f->description,
                      "Brief description") ||
@@ -747,13 +750,19 @@ static bool read_form(HWND dlg, wt_ticket *f)
                      "Work required") ||
         !ui_get_text(dlg, IDC_T_NOTES, f->notes, sizeof f->notes, "Notes") ||
         !ui_get_money(dlg, IDC_T_DEPOSIT, 0, &f->deposit, "Deposit") ||
-        !ui_get_money(dlg, IDC_T_ESTIMATE, 0, &f->estimate, "Estimated cost") ||
+        !ui_get_money(dlg, IDC_T_ESTIMATE, blank_estimate, &f->estimate, "Estimated cost") ||
         !ui_get_text(dlg, IDC_T_DEPMETHOD, f->deposit_method, sizeof f->deposit_method,
                      "Deposit method"))
         return false;
     if (!f->description[0]) {
         ui_msg(dlg, MB_ICONWARNING, TR("The brief description of the work is required."));
         SetFocus(GetDlgItem(dlg, IDC_T_DESC));
+        return false;
+    }
+    if (f->estimate < 0) {
+        ui_msg(dlg, MB_ICONWARNING,
+               TR("The estimated cost is required. Enter 0 if there is nothing to pay."));
+        SetFocus(GetDlgItem(dlg, IDC_T_ESTIMATE));
         return false;
     }
     f->priority = ui_get_check(dlg, IDC_T_PRIORITY);
